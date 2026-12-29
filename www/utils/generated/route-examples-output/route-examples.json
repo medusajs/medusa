@@ -47,6 +47,15 @@
   "POST /admin/events/failed/discard": {
     "js-sdk": "sdk.admin.event.discard({ ids: [\"evbus_123\"] })\n.then(({ ids }) => {\n  console.log(ids)\n})"
   },
+  "GET /admin/events/delivered": {
+    "js-sdk": "sdk.admin.event.listDelivered({\n  name: \"order.placed\",\n  limit: 10,\n  offset: 0,\n})\n.then(({ events, count, limit, offset }) => {\n  console.log(events)\n})"
+  },
+  "GET /admin/events/delivered/{id}": {
+    "js-sdk": "sdk.admin.event.retrieveDelivered(\"evbus_123\")\n.then(({ event }) => {\n  console.log(event)\n})"
+  },
+  "GET /admin/events/delivered/{id}/payload": {
+    "js-sdk": "sdk.admin.event.retrieveDeliveredPayload(\"evbus_123\")\n.then(({ payload }) => {\n  console.log(payload)\n})"
+  },
   "GET /admin/events/queue": {
     "js-sdk": "sdk.admin.event.listQueued({ state: [\"retrying\", \"scheduled\"] })\n.then(({ events, count, limit, offset }) => {\n  console.log(events)\n})"
   },

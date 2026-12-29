@@ -9,6 +9,13 @@ export const listFailedTransformQueryConfig = {
   isList: true,
 }
 
+export const listDeliveredTransformQueryConfig = {
+  defaults,
+  allowed: [...defaults, "delivered_at"],
+  defaultLimit: 20,
+  isList: true,
+}
+
 export const listQueuedTransformQueryConfig = {
   defaults,
   allowed: defaults,

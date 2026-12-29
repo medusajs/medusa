@@ -216,6 +216,7 @@ export default class PostgresEventBusService
       client: this.#client,
       logger: this.logger_,
       retentionDays: retentionDays(this.#options.deadLetterRetentionDays),
+      deliveredRetentionMinutes: this.#options.deliveredRetentionMinutes ?? 0,
       delivers: moduleDeclaration.worker_mode !== "server",
       subscribersOf: (eventName) => this.#queuedSubscribersOf(eventName),
       retry: (ids) => this.retryDeadLetters(ids),
@@ -241,6 +242,19 @@ export default class PostgresEventBusService
           `The Postgres event bus option ${key} must be a positive number of milliseconds.`
         )
       }
+    }
+    const deliveredRetentionMinutes = this.#options.deliveredRetentionMinutes
+    if (
+      deliveredRetentionMinutes !== undefined &&
+      !(
+        Number.isFinite(deliveredRetentionMinutes) &&
+        deliveredRetentionMinutes >= 0
+      )
+    ) {
+      throw new MedusaError(
+        MedusaError.Types.INVALID_DATA,
+        "The Postgres event bus option deliveredRetentionMinutes must be a number of minutes, or 0 to keep no delivered events."
+      )
     }
     const idlePollIntervalMs = this.#options.idlePollIntervalMs
     if (
@@ -318,6 +332,7 @@ export default class PostgresEventBusService
       deadLetterRetentionDays: retentionDays(
         this.#options.deadLetterRetentionDays
       ),
+      deliveredRetentionMinutes: this.#options.deliveredRetentionMinutes ?? 0,
       subscribersOf: (eventName) => this.#queuedSubscribersOf(eventName),
       toEvent: (row: MessageRow) => ({
         name: row.event_name,
@@ -878,6 +893,17 @@ export default class PostgresEventBusService
     return await this.#storedEvents.discardFailed(ids)
   }
 
+  async listAndCountDeliveredEvents(
+    filters: EventBusTypes.FilterableDeliveredEventProps = {},
+    config: { skip?: number; take?: number; order?: "ASC" | "DESC" } = {}
+  ) {
+    return await this.#storedEvents.listAndCountDelivered(filters, config)
+  }
+
+  async retrieveDeliveredEvent(id: string) {
+    return await this.#storedEvents.retrieveDelivered(id)
+  }
+
   async listAndCountQueuedEvents(
     filters: EventBusTypes.FilterableQueuedEventProps = {},
     config: { skip?: number; take?: number } = {}
@@ -989,6 +1015,7 @@ export default class PostgresEventBusService
       event_group_id: eventGroupId ?? null,
       ordering_key: delivery.orderingKey,
       delay_ms: delayMs || null,
+      delete_on_delivery: delivery.deleteOnDelivery,
       status,
       wait_ms: waitMs,
     }

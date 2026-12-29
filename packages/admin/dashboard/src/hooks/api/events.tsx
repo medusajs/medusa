@@ -18,6 +18,10 @@ export const eventsQueryKeys = {
   summary: () => [EVENTS_QUERY_KEY, "summary"] as const,
   queue: (query?: HttpTypes.AdminQueuedEventListParams) =>
     [EVENTS_QUERY_KEY, "queue", query] as const,
+  delivered: (query?: HttpTypes.AdminDeliveredEventListParams) =>
+    [EVENTS_QUERY_KEY, "delivered", query] as const,
+  deliveredDetail: (id: string) =>
+    [EVENTS_QUERY_KEY, "delivered_detail", id] as const,
   subscribers: () => [EVENTS_QUERY_KEY, "subscribers"] as const,
   retryPreview: (body: HttpTypes.AdminRetryFailedEvents) =>
     [EVENTS_QUERY_KEY, "retry_preview", body] as const,
@@ -85,6 +89,33 @@ export const useQueuedEvents = (
   return { ...data, ...rest }
 }
 
+export const useDeliveredEvents = (
+  query?: HttpTypes.AdminDeliveredEventListParams,
+  options?: EventQueryOptions<HttpTypes.AdminDeliveredEventListResponse>
+) => {
+  const { data, ...rest } = useQuery({
+    queryFn: () => sdk.admin.event.listDelivered(query),
+    queryKey: eventsQueryKeys.delivered(query),
+    staleTime,
+    ...options,
+  })
+
+  return { ...data, ...rest }
+}
+
+export const useDeliveredEvent = (
+  id: string,
+  options?: EventQueryOptions<HttpTypes.AdminDeliveredEventResponse>
+) => {
+  const { data, ...rest } = useQuery({
+    queryFn: () => sdk.admin.event.retrieveDelivered(id),
+    queryKey: eventsQueryKeys.deliveredDetail(id),
+    ...options,
+  })
+
+  return { ...data, ...rest }
+}
+
 export const useEventSubscribers = (
   options?: EventQueryOptions<HttpTypes.AdminEventSubscriberListResponse>
 ) => {
@@ -116,8 +147,9 @@ export const useRetryFailedEventsPreview = (
 /**
  * A mutation, so that the payload isn't kept in the query cache.
  */
-export const useRevealFailedEventPayload = (
+export const useRevealEventPayload = (
   id: string,
+  status: "failed" | "delivered",
   options?: UseMutationOptions<
     HttpTypes.AdminFailedEventPayloadResponse,
     FetchError,
@@ -125,7 +157,11 @@ export const useRevealFailedEventPayload = (
   >
 ) => {
   return useMutation({
-    mutationFn: () => sdk.admin.event.retrieveFailedPayload(id),
+    mutationFn: () => {
+      return status === "delivered"
+        ? sdk.admin.event.retrieveDeliveredPayload(id)
+        : sdk.admin.event.retrieveFailedPayload(id)
+    },
     ...options,
   })
 }

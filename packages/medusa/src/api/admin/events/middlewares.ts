@@ -7,6 +7,7 @@ import { PolicyOperation } from "@medusajs/framework/utils"
 import * as QueryConfig from "./query-config"
 import {
   AdminDiscardFailedEvents,
+  AdminGetDeliveredEventsParams,
   AdminGetFailedEventsParams,
   AdminGetQueuedEventsParams,
   AdminRetryFailedEvents,
@@ -92,6 +93,34 @@ export const adminEventRoutesMiddlewares: MiddlewareRoute[] = [
     method: ["GET"],
     matcher: "/admin/events/failed/:id/payload",
     // Payloads can hold secrets, so who read one is recorded.
+    audit: {
+      action: "event.reveal_payload",
+      resource: (req) => ({ type: "event", id: req.params.id }),
+    },
+    middlewares: [
+      readEvents,
+      authorize({ resource: "event_payload", operation: PolicyOperation.read }),
+    ],
+  },
+  {
+    method: ["GET"],
+    matcher: "/admin/events/delivered",
+    middlewares: [
+      readEvents,
+      validateAndTransformQuery(
+        AdminGetDeliveredEventsParams,
+        QueryConfig.listDeliveredTransformQueryConfig
+      ),
+    ],
+  },
+  {
+    method: ["GET"],
+    matcher: "/admin/events/delivered/:id",
+    middlewares: [readEvents],
+  },
+  {
+    method: ["GET"],
+    matcher: "/admin/events/delivered/:id/payload",
     audit: {
       action: "event.reveal_payload",
       resource: (req) => ({ type: "event", id: req.params.id }),

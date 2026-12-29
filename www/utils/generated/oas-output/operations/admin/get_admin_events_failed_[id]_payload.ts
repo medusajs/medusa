@@ -2,7 +2,8 @@
  * @oas [get] /admin/events/failed/{id}/payload
  * operationId: GetEventsFailedIdPayload
  * summary: Get a Failed Event's Payload
- * description: Retrieve the full data and metadata of a failed event, without hiding sensitive values. If Role-Based Access Control (RBAC) is enabled, the user must have the `event_payload:read` policy. This API route only works with the Postgres Event Module.
+ * description: Retrieve the full data and metadata of a failed event, without hiding sensitive values. If Role-Based Access Control (RBAC) is enabled, the user must have the `event_payload:read` policy.
+ *   This API route only works with the Postgres Event Module.
  * x-authenticated: true
  * parameters:
  *   - name: id

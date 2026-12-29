@@ -1,0 +1,152 @@
+{
+  "giftCards": {
+    "createDescription": "새 기프트 카드를 생성합니다",
+    "viewMore": "더 보기",
+    "notFound": "기프트 카드를 찾을 수 없음",
+    "giftCardProduct": "기프트 카드 제품",
+    "customGiftCard": "사용자 지정 기프트 카드",
+    "creationDate": "생성일",
+    "generalDetails": "일반 정보",
+    "generalDetailsHint": "기프트 카드에 대한 정보를 입력하세요",
+    "notePlaceholder": "이 기프트 카드에 대한 메모를 추가하세요",
+    "searchCurrency": "통화 검색...",
+    "createSuccessToast": "기프트 카드가 성공적으로 생성되었습니다",
+    "orderNumber": "주문 #{{displayId}}",
+    "expiration": {
+      "label": "만료일",
+      "expiresAt": "만료 일시",
+      "edit": "만료일 편집",
+      "description": "기프트 카드의 만료일을 편집합니다",
+      "none": "만료일 없음",
+      "set": "만료일 설정",
+      "required": "만료 날짜와 시간을 선택하세요",
+      "successToast": "만료일이 성공적으로 업데이트되었습니다"
+    },
+    "note": {
+      "edit": "메모 편집",
+      "description": "기프트 카드의 메모를 편집합니다"
+    },
+    "validation": {
+      "currencyRequired": "통화는 필수입니다"
+    },
+    "list": {
+      "empty": {
+        "heading": "기프트 카드를 찾을 수 없음",
+        "description": "기프트 카드를 생성하여 시작하세요."
+      },
+      "filtered": {
+        "description": "필터 조건과 일치하는 기프트 카드가 없습니다."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "이 주문에 적용된 기프트 카드",
+      "tooltip": "“환불” 크레딧 라인은 항상 먼저 고객의 스토어 크레딧 계정에 크레딧을 적용하려고 시도합니다. 고객에게 스토어 크레딧 계정이 없으면 새로 생성됩니다.",
+      "emptyHeading": "기프트 카드 없음",
+      "emptyDescription": "이 주문에는 기프트 카드가 없습니다"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "기프트 카드 제품",
+    "create": "기프트 카드 제품 생성",
+    "createDescription": "새 기프트 카드 제품을 생성합니다",
+    "edit": "기프트 카드 제품 편집",
+    "editDescription": "기프트 카드 제품을 편집합니다",
+    "generalDetailsHint": "기프트 카드 제품에 대한 정보를 입력하세요",
+    "titlePlaceholder": "Medusa 기프트 카드",
+    "subtitlePlaceholder": "친구와 가족을 위한 기프트 카드",
+    "descriptionPlaceholder": "이번 연휴, Medusa 기프트 카드로 친구와 가족에게 기쁨을 선물하세요",
+    "deleteWarning": "기프트 카드 제품 {{title}}을(를) 삭제하시겠습니까?",
+    "removeWarning_other": "판매 채널 {{salesChannel}}에서 기프트 카드 제품 {{count}}개를 제거하시겠습니까?",
+    "removeSuccessToast": "기프트 카드 제품이 제거되었습니다",
+    "section": {
+      "emptyHeading": "기프트 카드 제품 없음",
+      "emptyDescription": "표시할 기프트 카드 제품이 없습니다. 하나를 생성하여 시작하세요."
+    },
+    "list": {
+      "empty": {
+        "heading": "기프트 카드 제품을 찾을 수 없음",
+        "description": "새 기프트 카드 제품을 생성하여 시작하세요."
+      },
+      "filtered": {
+        "description": "필터 조건과 일치하는 기프트 카드 제품이 없습니다."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "구성되지 않음",
+      "availableIn": "{{total}}개 중 {{available}}개 판매 채널에서 사용 가능"
+    },
+    "media": {
+      "title": "제품 미디어",
+      "edit": "제품 미디어 편집",
+      "uploadHint": "기프트 카드 제품의 이미지를 업로드하세요"
+    },
+    "denominations": {
+      "label": "액면가",
+      "singular": "액면가",
+      "hint": "액면가는 기프트 카드 제품에서 선택할 수 있는 여러 금액을 의미합니다.",
+      "add": "액면가 추가",
+      "edit": "액면가 편집",
+      "editDescription": "기프트 카드 액면가를 편집합니다",
+      "required": "액면가를 하나 이상 추가하세요.",
+      "emptyHeading": "액면가 없음",
+      "emptyDescription": "액면가를 추가하여 시작하세요",
+      "deleteWarning": "액면가 {{title}}을(를) 삭제하시겠습니까?",
+      "missingOption": "제품에 액면가를 추가할 \"{{option}}\" 옵션이 없습니다.",
+      "successToast": "액면가가 성공적으로 업데이트되었습니다",
+      "count_other": "{{count}}개 액면가"
+    }
+  },
+  "storeCredits": {
+    "domain": "스토어 크레딧",
+    "accounts": "스토어 크레딧 계정",
+    "create": "스토어 크레딧 계정 생성",
+    "createDescription": "새 스토어 크레딧 계정을 생성합니다",
+    "createHint": "고객을 위해 새 스토어 크레딧 계정을 생성합니다",
+    "createSuccessToast": "스토어 크레딧 계정이 성공적으로 생성되었습니다.",
+    "searchCustomer": "고객 검색...",
+    "loadingCustomers": "고객 불러오는 중...",
+    "noCustomers": "고객을 찾을 수 없음",
+    "accountCode": "계정 코드",
+    "credits": "적립",
+    "debits": "차감",
+    "currencyAccount": "{{currency}} 계정",
+    "credit": {
+      "title": "스토어 크레딧 계정 적립",
+      "description": "스토어 크레딧 계정에 크레딧을 적립합니다",
+      "action": "계정에 적립"
+    },
+    "debit": {
+      "title": "스토어 크레딧 계정 차감",
+      "description": "스토어 크레딧 계정에서 차감합니다",
+      "action": "계정에서 차감"
+    },
+    "validation": {
+      "currencyRequired": "통화를 선택하세요",
+      "amountPositive": "금액은 0보다 커야 합니다",
+      "amountExceedsBalance": "금액은 현재 잔액을 초과할 수 없습니다"
+    },
+    "list": {
+      "empty": {
+        "heading": "스토어 크레딧 계정을 찾을 수 없음",
+        "description": "새 스토어 크레딧 계정을 생성하여 시작하세요."
+      },
+      "filtered": {
+        "description": "필터 조건과 일치하는 스토어 크레딧 계정이 없습니다."
+      }
+    },
+    "transactions": {
+      "title": "거래 내역",
+      "empty": {
+        "heading": "거래 내역을 찾을 수 없음"
+      },
+      "filtered": {
+        "description": "필터 조건과 일치하는 거래 내역이 없습니다."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "스토어 크레딧 계정 없음",
+      "emptyDescription": "이 고객에게 적립하려면 계정을 생성하세요",
+      "emptyDescriptionReadOnly": "이 고객에게는 스토어 크레딧 계정이 없습니다"
+    }
+  }
+}

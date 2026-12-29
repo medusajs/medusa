@@ -327,11 +327,16 @@ describe("workflow recorder", () => {
   })
 
   describe("legacy options", () => {
-    it("treats storeExecution as store", () => {
-      expect(toWorkflowOptions({ storeExecution: true }).store).toBe(true)
-      expect(normalizeLegacyOptions({ storeExecution: true })).toEqual({
-        store: true,
-      })
+    it.each([
+      [{ store: true }, { store: true }],
+      [{ storeExecution: true }, { store: true }],
+      [{ store: false }, { durability: "none" }],
+      [{}, {}],
+      [{ store: true, durability: "none" as const }, { durability: "none" }],
+      [{ store: false, durability: "full" as const }, { durability: "full" }],
+    ])("resolves %j to %j", (options, expected) => {
+      expect(normalizeLegacyOptions(options)).toEqual(expected)
+      expect(toWorkflowOptions(options)).toEqual(expected)
     })
 
     it("drops the ignored step options", () => {

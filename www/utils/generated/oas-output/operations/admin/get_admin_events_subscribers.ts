@@ -2,9 +2,9 @@
  * @oas [get] /admin/events/subscribers
  * operationId: GetEventsSubscribers
  * summary: List Event Subscribers
- * description: Retrieve the list of event subscribers registered on the Medusa instance that handles the request, along with subscribers that are no longer registered but have failed events. This API route works with any Event Module Provider.
+ * description: Retrieve the list of event subscribers registered on the Medusa instance that handles the request, along with subscribers that are no longer registered but have failed events. This API
+ *   route works with any Event Module Provider.
  * x-authenticated: true
- * parameters: []
  * security:
  *   - api_token: []
  *   - cookie_auth: []

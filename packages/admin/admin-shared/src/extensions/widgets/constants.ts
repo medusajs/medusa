@@ -365,9 +365,16 @@ const LEGACY_POLICY_INJECTION_ZONES = [
 
 const POLICY_INJECTION_ZONES = ["policy.details", "policy.list"] as const
 
-const AUDIT_LOG_INJECTION_ZONES = ["audit_log.details", "audit_log.list"] as const
+const AUDIT_LOG_INJECTION_ZONES = [
+  "audit_log.details",
+  "audit_log.list",
+] as const
 
-const EVENT_INJECTION_ZONES = ["event.details", "event.list"] as const
+const EVENT_INJECTION_ZONES = [
+  "event.details",
+  "event.list",
+  "delivered_event.details",
+] as const
 
 const LEGACY_DRAFT_ORDER_INJECTION_ZONES = [
   "draft_order.details.before",

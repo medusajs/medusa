@@ -1,5 +1,19 @@
 # @medusajs/types
 
+## 2.25.6
+
+### Patch Changes
+
+- [#18609](https://github.com/medusajs/medusa/pull/18609) [`c4e9ef1`](https://github.com/medusajs/medusa/commit/c4e9ef1a13938cd8eb2f10c4382eff2fc2dbce4a) Thanks [@sradevski](https://github.com/sradevski)! - chore(types,orchestration,workflow-engine,workflows-sdk,workflows,core-flows): deprecate the `store` workflow option in favor of `durability`, and don't save executions with `store: false` because of `retentionTime`
+
+## 2.25.5
+
+### Patch Changes
+
+- [#18539](https://github.com/medusajs/medusa/pull/18539) [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,dashboard,admin-shared): add a `deliveredRetentionMinutes` option that keeps delivered events for a number of minutes, a `deleteOnDelivery` emit option, and a list of delivered events in the admin
+
+- [#18549](https://github.com/medusajs/medusa/pull/18549) [`42834ae`](https://github.com/medusajs/medusa/commit/42834aea814edd894d6cccb46f61569c0247b9af) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows,types): restore a cart's addresses when a cart update is rolled back
+
 ## 2.25.4
 
 ### Patch Changes

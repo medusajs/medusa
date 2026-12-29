@@ -1,7 +1,7 @@
 /**
  * @schema AdminFailedEventPayload
  * type: object
- * description: The failed event's payload.
+ * description: The event's payload.
  * x-schemaName: AdminFailedEventPayload
  * required:
  *   - data

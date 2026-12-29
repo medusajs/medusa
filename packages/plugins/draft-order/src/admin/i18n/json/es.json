@@ -1,0 +1,146 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Seleccionar región",
+      "chooseSalesChannelHint": "Elige un canal de venta",
+      "selectSalesChannel": "Seleccionar canal de venta",
+      "emailHint": "Ingresa un correo electrónico para asociar al pedido",
+      "emailDisabledTooltip": "No puedes cambiar el correo electrónico cuando hay un cliente seleccionado",
+      "customerHint": "Elige un cliente existente",
+      "selectCustomer": "Seleccionar cliente"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Se debe proporcionar un cliente o un correo electrónico",
+      "shippingAddressRequired": "La dirección de envío es obligatoria",
+      "billingAddressRequired": "La dirección de facturación es obligatoria"
+    },
+    "header": "Pedido borrador #{{displayId}}",
+    "total": "Total",
+    "deleteDraftOrder": "Eliminar pedido borrador",
+    "convertToOrder": "Convertir en pedido",
+    "convertWarning": "Estás a punto de convertir este pedido borrador en un pedido. Esta acción no puede deshacerse.",
+    "convertSuccessToast": "Pedido borrador convertido en pedido",
+    "jsonDescription": "Ver la representación JSON del pedido borrador.",
+    "loading": "Cargando datos del pedido borrador, por favor espera...",
+    "numberInput": {
+      "decrease": "Disminuir en {{step}}",
+      "increase": "Aumentar en {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "Hay una edición pendiente en este pedido borrador sin cambios. Haz clic abajo para cancelarla, o abre uno de los menús para empezar a hacer cambios.",
+      "withChanges": "Hay una edición pendiente en este pedido borrador con cambios. Haz clic abajo para cancelarla, o continúa para completar la edición."
+    },
+    "edit": {
+      "requestError": "No se pudo solicitar la edición del pedido: {{message}}",
+      "confirmError": "No se pudo confirmar la edición del pedido: {{message}}"
+    },
+    "activity": {
+      "created": "Pedido borrador creado",
+      "transferred": "Transferido",
+      "transferredDescription": "Pedido borrador transferido",
+      "customerUpdated": "Cliente actualizado",
+      "salesChannelUpdated": "Canal de venta actualizado",
+      "items": {
+        "updated": "Artículos actualizados",
+        "added": "Artículos agregados",
+        "removed": "Artículos eliminados",
+        "addedCount_one": "Se agregó {{count}} artículo",
+        "addedCount_other": "Se agregaron {{count}} artículos",
+        "removedCount_one": "Se eliminó {{count}} artículo",
+        "removedCount_other": "Se eliminaron {{count}} artículos"
+      },
+      "shipping": {
+        "updated": "Métodos de envío actualizados",
+        "added": "Métodos de envío agregados",
+        "removed": "Métodos de envío eliminados",
+        "addedCount_one": "Se agregó {{count}} método de envío",
+        "addedCount_other": "Se agregaron {{count}} métodos de envío",
+        "removedCount_one": "Se eliminó {{count}} método de envío",
+        "removedCount_other": "Se eliminaron {{count}} métodos de envío"
+      },
+      "promotions": {
+        "updated": "Promociones actualizadas",
+        "added": "Promociones agregadas",
+        "removed": "Promociones eliminadas",
+        "addedCount_one": "Se agregó {{count}} promoción",
+        "addedCount_other": "Se agregaron {{count}} promociones",
+        "removedCount_one": "Se eliminó {{count}} promoción",
+        "removedCount_other": "Se eliminaron {{count}} promociones"
+      }
+    },
+    "addresses": {
+      "billing": "Facturación",
+      "shippingHint": "Dirección usada para el envío",
+      "billingHint": "Dirección usada para la facturación",
+      "sameAsShippingHint": "Usar la misma dirección para facturación y envío",
+      "savedAddressesLabel": "Direcciones guardadas",
+      "savedAddressesHint": "Elige una de las direcciones guardadas del cliente.",
+      "selectShippingAddress": "Seleccionar dirección de envío",
+      "selectBillingAddress": "Seleccionar dirección de facturación",
+      "editShippingDescription": "Editar la dirección de envío del pedido borrador",
+      "editBillingDescription": "Editar la dirección de facturación del pedido borrador"
+    },
+    "email": {
+      "description": "Editar el correo electrónico del pedido borrador"
+    },
+    "metadata": {
+      "description": "Agrega metadatos al pedido borrador."
+    },
+    "salesChannel": {
+      "description": "Actualizar el canal de venta asociado al pedido borrador"
+    },
+    "transferOwnership": {
+      "description": "Transferir la propiedad de este pedido borrador a un nuevo cliente",
+      "currentOwnerHint": "El cliente actualmente asociado a este pedido borrador.",
+      "newCustomerLabel": "Nuevo cliente",
+      "newCustomerHint": "El cliente al que se transferirá este pedido borrador."
+    },
+    "promotions": {
+      "edit": "Editar promociones",
+      "applyLabel": "Aplicar promociones",
+      "applyHint": "Gestiona las promociones que se deben aplicar al pedido."
+    },
+    "items": {
+      "edit": "Editar artículos",
+      "editCustomItems": "Editar artículos personalizados",
+      "description": "Editar los artículos del pedido borrador",
+      "hint": "Elige artículos del catálogo de productos.",
+      "search": "Buscar artículos",
+      "emptyHeading": "No hay artículos en este pedido",
+      "emptyDescription": "Agrega artículos al pedido para empezar.",
+      "notFoundHeading": "No se encontraron artículos",
+      "notFoundDescription": "No se encontraron artículos para \"{{query}}\".",
+      "addVariantsHint": "Elige variantes de producto para agregar al pedido.",
+      "update": "Actualizar artículos",
+      "stock": "Stock",
+      "available": "{{quantity}} disponibles",
+      "customItemDescription": "Agrega un artículo personalizado al pedido. Esto añadirá una nueva línea de artículo que no está asociada a un producto existente.",
+      "titleHint": "Ingresa el título del artículo",
+      "unitPriceHint": "Ingresa el precio unitario del artículo",
+      "quantityHint": "Ingresa la cantidad del artículo",
+      "add": "Agregar artículo"
+    },
+    "shipping": {
+      "edit": "Editar envío",
+      "add": "Agregar envío",
+      "noItems": "Este pedido borrador no tiene artículos. Agrega artículos al pedido antes de agregar el envío.",
+      "hint": "Elige qué método(s) de envío usar para los artículos del pedido.",
+      "action": "Acción",
+      "addOption": "Agregar opción de envío",
+      "removeOption": "Eliminar opción de envío",
+      "update": "Actualizar",
+      "methodHint": "Agrega un método de envío para el perfil de envío seleccionado. Puedes ver los artículos que se enviarán con este método en la vista previa a continuación.",
+      "itemsToShipLabel": "Artículos a enviar",
+      "itemsToShipHint": "Artículos con el perfil de envío seleccionado.",
+      "locationHint": "Elige desde dónde quieres enviar los artículos.",
+      "selectLocation": "Seleccionar ubicación",
+      "chooseLocationAndProfileFirst": "Primero elige una ubicación y un perfil de envío.",
+      "chooseLocationFirst": "Primero elige una ubicación.",
+      "chooseProfileFirst": "Primero elige un perfil de envío.",
+      "optionHint": "Elige la opción de envío a usar.",
+      "selectOption": "Seleccionar opción de envío",
+      "customAmountLabel": "Monto personalizado",
+      "customAmountHint": "Define un monto personalizado para la opción de envío."
+    }
+  }
+}

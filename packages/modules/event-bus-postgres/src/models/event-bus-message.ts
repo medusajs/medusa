@@ -2,8 +2,7 @@ import { EventPriority, model } from "@medusajs/framework/utils"
 
 /**
  * One emitted event, whatever its number of subscribers. Delivered rows are
- * deleted, so the table holds only pending, queued and grouped rows and dead
- * letters.
+ * deleted, or kept for the `deliveredRetentionMinutes` option.
  */
 export const EventBusMessage = model
   .define("event_bus_message", {
@@ -16,7 +15,7 @@ export const EventBusMessage = model
     // be released or cleared. A queued row waits behind its ordering key's
     // head, the key's only pending row.
     status: model
-      .enum(["pending", "queued", "dead", "grouped"])
+      .enum(["pending", "queued", "dead", "grouped", "delivered"])
       .default("pending"),
     // Lower is claimed first.
     priority: model.number().default(EventPriority.DEFAULT),
@@ -45,8 +44,8 @@ export const EventBusMessage = model
     // dispatcher whose lease expired can't change the row.
     owner: model.text().nullable(),
     // When a pending row is due, or, while `owner` holds it, when the lease
-    // ends. A dead row keeps the time it died, and a grouped row when it
-    // expires.
+    // ends. A dead row keeps the time it died, a delivered one when it was
+    // delivered, and a grouped row when it expires.
     available_at: model.dateTime(),
     last_error: model.text().nullable(),
     // The failures `last_error` joins, one per subscriber. Kept, like it, when
@@ -54,6 +53,9 @@ export const EventBusMessage = model
     subscriber_errors: model
       .json<{ subscriber_id: string | null; message: string }[]>()
       .default([]),
+    // The `deleteOnDelivery` emit option: deleted once delivered, whatever the
+    // `deliveredRetentionMinutes`.
+    delete_on_delivery: model.boolean().default(false),
   })
   .indexes([
     {
@@ -112,6 +114,13 @@ export const EventBusMessage = model
       name: "IDX_event_bus_message_group_expiry",
       on: ["available_at"],
       where: "status = 'grouped'",
+    },
+    {
+      // Serves the purge and the listing, newest first. Listing by name scans
+      // it: one more index would cost every kept event more than that saves.
+      name: "IDX_event_bus_message_delivered_available_at",
+      on: ["available_at"],
+      where: "status = 'delivered'",
     },
   ])
   .skipDeletedAtIndex()

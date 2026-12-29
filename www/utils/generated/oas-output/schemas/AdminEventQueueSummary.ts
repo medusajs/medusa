@@ -8,6 +8,7 @@
  *   - oldest_ready_ms
  *   - failed
  *   - failed_event_names
+ *   - delivered_retention_minutes
  * properties:
  *   states:
  *     type: object
@@ -59,6 +60,10 @@
  *       type: string
  *       title: failed_event_names
  *       description: An event's name.
+ *   delivered_retention_minutes:
+ *     type: number
+ *     title: delivered_retention_minutes
+ *     description: The number of minutes that delivered events are kept. It's `null` when events are deleted once they're delivered.
  * 
 */
 

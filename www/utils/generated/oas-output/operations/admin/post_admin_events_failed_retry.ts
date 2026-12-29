@@ -2,9 +2,9 @@
  * @oas [post] /admin/events/failed/retry
  * operationId: PostEventsFailedRetry
  * summary: Retry Failed Events
- * description: Queue failed events for delivery again, either by filters or all of them. Subscribers that already succeeded don't run again, and events that have no subscriber left to run remain failed. This API route only works with the Postgres Event Module.
+ * description: Queue failed events for delivery again, either by filters or all of them. Subscribers that already succeeded don't run again, and events that have no subscriber left to run remain failed.
+ *   This API route only works with the Postgres Event Module.
  * x-authenticated: true
- * parameters: []
  * security:
  *   - api_token: []
  *   - cookie_auth: []

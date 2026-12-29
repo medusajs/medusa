@@ -11,11 +11,11 @@
  *   - expires_at
  *   - id
  *   - name
- *   - attempts
+ *   - errors
  *   - max_attempts
  *   - ordering_key
  *   - completed_subscriber_ids
- *   - errors
+ *   - attempts
  *   - last_error
  *   - missing_subscriber_ids
  *   - can_retry

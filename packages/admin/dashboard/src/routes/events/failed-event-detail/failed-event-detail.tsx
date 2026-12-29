@@ -4,9 +4,9 @@ import { useLoaderData, useParams } from "react-router-dom"
 import { SingleColumnPageSkeleton } from "../../../components/common/skeleton"
 import { LayoutComposer } from "../../../components/layout-composer"
 import { useFailedEvent } from "../../../hooks/api/events"
+import { EventPayloadSection } from "../common/event-payload-section"
+import { EventSubscribersSection } from "../common/event-subscribers-section"
 import { EventGeneralSection } from "./components/event-general-section"
-import { EventPayloadSection } from "./components/event-payload-section"
-import { EventSubscribersSection } from "./components/event-subscribers-section"
 import { failedEventLoader } from "./loader"
 
 export const FailedEventDetail = () => {

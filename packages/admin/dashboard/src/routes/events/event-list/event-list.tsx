@@ -26,6 +26,10 @@ export const EventList = () => {
         Object.values(summary.states).reduce((sum, count) => sum + count, 0),
     },
     {
+      to: `${EVENTS_PATH}/delivered`,
+      label: t("events.tabs.delivered"),
+    },
+    {
       to: `${EVENTS_PATH}/subscribers`,
       label: t("events.tabs.subscribers"),
       count: subscribers?.length,

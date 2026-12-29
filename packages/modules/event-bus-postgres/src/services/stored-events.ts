@@ -2,13 +2,16 @@ import type { EventBusTypes, Logger } from "@medusajs/framework/types"
 import { MedusaError } from "@medusajs/framework/utils"
 import type { SqlClient } from "@medusajs/framework/utils/distributed-dispatcher"
 import {
+  COUNT_DELIVERED,
   COUNT_FAILED,
   COUNT_FAILED_BY_SUBSCRIBER,
   COUNT_QUEUED,
   DISCARD_FAILED,
-  FailedRow,
+  FinishedRow,
+  GET_DELIVERED,
   GET_FAILED,
   LIST_QUEUED,
+  listDeliveredSql,
   listFailedSql,
   NOW,
   QUEUE_SUMMARY,
@@ -21,6 +24,7 @@ import {
 const DEFAULT_PAGE = 20
 const MAX_PAGE = 500
 const RETRY_BATCH_SIZE = 500
+const MINUTE_MS = 60 * 1000
 const DAY_MS = 24 * 60 * 60 * 1000
 
 const DUE_STATES: EventBusTypes.QueuedEventState[] = [
@@ -33,6 +37,10 @@ type StoredEventsOptions = {
   client: SqlClient
   logger: Logger
   retentionDays: number
+  /**
+   * How many minutes delivered events are kept.
+   */
+  deliveredRetentionMinutes: number
   /**
    * Whether this instance delivers events, so that it registers every
    * subscriber. A server may lack those registered on workers only.
@@ -55,35 +63,89 @@ export class StoredEvents {
     filters: EventBusTypes.FilterableFailedEventProps,
     config: { skip?: number; take?: number; order?: "ASC" | "DESC" }
   ): Promise<[EventBusTypes.FailedEventDTO[], number]> {
-    const params = failedParams(filters)
+    const [rows, count] = await this.#listAndCount(
+      listFailedSql(config.order === "ASC" ? "ASC" : "DESC"),
+      COUNT_FAILED,
+      failedParams(filters),
+      config
+    )
+    return [rows.map((row) => this.#toFailedEvent(row)), count]
+  }
+
+  async listAndCountDelivered(
+    filters: EventBusTypes.FilterableDeliveredEventProps,
+    config: { skip?: number; take?: number; order?: "ASC" | "DESC" }
+  ): Promise<[EventBusTypes.DeliveredEventDTO[], number]> {
+    const [rows, count] = await this.#listAndCount(
+      listDeliveredSql(config.order === "ASC" ? "ASC" : "DESC"),
+      COUNT_DELIVERED,
+      [
+        ...finishedParams(filters, filters.delivered_at),
+        this.options.deliveredRetentionMinutes,
+      ],
+      config
+    )
+    return [rows.map((row) => this.#toDeliveredEvent(row)), count]
+  }
+
+  async #listAndCount(
+    list: string,
+    count: string,
+    params: unknown[],
+    config: { skip?: number; take?: number }
+  ): Promise<[FinishedRow[], number]> {
     const [{ rows }, { rows: counts }] = await Promise.all([
-      this.options.client.query<FailedRow>(
-        listFailedSql(config.order === "ASC" ? "ASC" : "DESC"),
-        [...params, ...pageParams(config)]
-      ),
-      this.options.client.query<{ count: number }>(COUNT_FAILED, params),
+      this.options.client.query<FinishedRow>(list, [
+        ...params,
+        ...pageParams(config),
+      ]),
+      this.options.client.query<{ count: number }>(count, params),
     ])
-    return [rows.map((row) => this.#toFailedEvent(row)), counts[0].count]
+    return [rows, counts[0].count]
   }
 
   async retrieveFailed(
     id: string
   ): Promise<EventBusTypes.FailedEventWithPayloadDTO> {
-    const { rows } = await this.options.client.query<
-      FailedRow & { data: unknown; metadata: Record<string, unknown> | null }
-    >(GET_FAILED, [id])
-    if (!rows.length) {
+    const row = await this.#retrieve(GET_FAILED, [id])
+    if (!row) {
       throw new MedusaError(
         MedusaError.Types.NOT_FOUND,
         `Failed event with id: ${id} was not found`
       )
     }
-    const [row] = rows
     return {
       ...this.#toFailedEvent(row),
       data: row.data,
       metadata: row.metadata,
     }
+  }
+
+  async retrieveDelivered(
+    id: string
+  ): Promise<EventBusTypes.DeliveredEventWithPayloadDTO> {
+    const row = await this.#retrieve(GET_DELIVERED, [
+      id,
+      this.options.deliveredRetentionMinutes,
+    ])
+    if (!row) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_FOUND,
+        `Delivered event with id: ${id} was not found`
+      )
+    }
+    return {
+      ...this.#toDeliveredEvent(row),
+      data: row.data,
+      metadata: row.metadata,
+    }
+  }
+
+  async #retrieve(statement: string, params: unknown[]) {
+    const { rows } = await this.options.client.query<
+      FinishedRow & { data: unknown; metadata: Record<string, unknown> | null }
+    >(statement, params)
+    return rows[0]
   }
 
   async countFailedBySubscriber(): Promise<Record<string, number>> {
@@ -220,6 +282,8 @@ export class StoredEvents {
       oldest_ready_ms: null,
       failed: 0,
       failed_event_names: [],
+      delivered_retention_minutes:
+        this.options.deliveredRetentionMinutes || null,
     }
     for (const { state, count, oldest_ms, event_name } of rows) {
       if (state === "failed") {
@@ -269,7 +333,26 @@ export class StoredEvents {
     }
   }
 
-  #toFailedEvent(row: FailedRow): EventBusTypes.FailedEventDTO {
+  #toDeliveredEvent(row: FinishedRow): EventBusTypes.DeliveredEventDTO {
+    const deliveredAt = new Date(row.available_at)
+    return {
+      id: row.id,
+      name: row.event_name,
+      failed_attempts: row.attempts,
+      max_attempts: row.max_attempts,
+      ordering_key: row.ordering_key,
+      completed_subscriber_ids: row.completed_subscriber_ids,
+      errors: row.subscriber_errors,
+      created_at: new Date(row.created_at),
+      delivered_at: deliveredAt,
+      expires_at: new Date(
+        deliveredAt.getTime() +
+          this.options.deliveredRetentionMinutes * MINUTE_MS
+      ),
+    }
+  }
+
+  #toFailedEvent(row: FinishedRow): EventBusTypes.FailedEventDTO {
     const failedAt = new Date(row.available_at)
     const errors = row.subscriber_errors.length
       ? row.subscriber_errors
@@ -386,13 +469,20 @@ function describeFailure(error: unknown) {
 
 const FAILED_UP_TO = 6
 
+function failedParams(filters: EventBusTypes.FilterableFailedEventProps) {
+  return finishedParams(filters, filters.failed_at)
+}
+
 /**
- * The parameters of `FAILED_FILTERS`.
+ * The parameters of `finishedFilters`.
  */
-function failedParams(
-  filters: EventBusTypes.FilterableFailedEventProps
+function finishedParams(
+  filters: Pick<
+    EventBusTypes.FilterableFailedEventProps,
+    "id" | "name" | "subscriber_id"
+  >,
+  { $gt, $gte, $lt, $lte }: EventBusTypes.FinishedEventDateRange = {}
 ): unknown[] {
-  const { $gt, $gte, $lt, $lte } = filters.failed_at ?? {}
   return [
     toList(filters.id),
     toList(filters.name),

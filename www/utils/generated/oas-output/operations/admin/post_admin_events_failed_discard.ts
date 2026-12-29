@@ -4,7 +4,6 @@
  * summary: Discard Failed Events
  * description: Delete failed events by their IDs. Deleted events can't be retried afterwards. This API route only works with the Postgres Event Module.
  * x-authenticated: true
- * parameters: []
  * security:
  *   - api_token: []
  *   - cookie_auth: []

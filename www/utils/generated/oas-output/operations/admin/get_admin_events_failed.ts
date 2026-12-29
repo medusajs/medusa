@@ -2,7 +2,8 @@
  * @oas [get] /admin/events/failed
  * operationId: GetEventsFailed
  * summary: List Failed Events
- * description: Retrieve a list of events whose delivery failed after all attempts. The events can be filtered by fields such as `id`. The events can also be sorted or paginated. This API route only works with the Postgres Event Module.
+ * description: Retrieve a list of events whose delivery failed after all attempts. The events can be filtered by fields such as `id`. The events can also be sorted or paginated. This API route only
+ *   works with the Postgres Event Module.
  * x-authenticated: true
  * parameters:
  *   - name: limit
@@ -77,6 +78,31 @@
  *             type: string
  *             title: subscriber_id
  *             description: A subscriber's ID.
+ *   - name: failed_at
+ *     in: query
+ *     description: Filter by the date the event's last attempt failed. Dates are ISO 8601 strings.
+ *     required: false
+ *     schema:
+ *       type: object
+ *       description: Filter by the date the event's last attempt failed. Dates are ISO 8601 strings.
+ *       x-schemaName: AdminFailedEventDateRange
+ *       properties:
+ *         $gt:
+ *           type: string
+ *           title: $gt
+ *           description: Filter by values greater than this parameter. Useful for numbers and dates only.
+ *         $gte:
+ *           type: string
+ *           title: $gte
+ *           description: Filter by values greater than or equal to this parameter. Useful for numbers and dates only.
+ *         $lt:
+ *           type: string
+ *           title: $lt
+ *           description: Filter by values less than this parameter. Useful for numbers and dates only.
+ *         $lte:
+ *           type: string
+ *           title: $lte
+ *           description: Filter by values less than or equal to this parameter. Useful for numbers and dates only.
  * security:
  *   - api_token: []
  *   - cookie_auth: []

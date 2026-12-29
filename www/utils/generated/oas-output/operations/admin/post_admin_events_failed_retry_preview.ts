@@ -4,7 +4,6 @@
  * summary: Preview Failed Events Retry
  * description: Retrieve how many failed events would be delivered again if you retry them, either by filters or all of them. This doesn't retry the events. This API route only works with the Postgres Event Module.
  * x-authenticated: true
- * parameters: []
  * security:
  *   - api_token: []
  *   - cookie_auth: []

@@ -1,0 +1,158 @@
+{
+  "giftCards": {
+    "createDescription": "Utwórz nową kartę podarunkową",
+    "viewMore": "Zobacz więcej",
+    "notFound": "Nie znaleziono karty podarunkowej",
+    "giftCardProduct": "Produkt karty podarunkowej",
+    "customGiftCard": "Niestandardowa karta podarunkowa",
+    "creationDate": "Data utworzenia",
+    "generalDetails": "Szczegóły ogólne",
+    "generalDetailsHint": "Podaj szczegóły karty podarunkowej",
+    "notePlaceholder": "Dodaj notatkę o tej karcie podarunkowej",
+    "searchCurrency": "Szukaj waluty...",
+    "createSuccessToast": "Karta podarunkowa została pomyślnie utworzona",
+    "orderNumber": "Zamówienie #{{displayId}}",
+    "expiration": {
+      "label": "Data ważności",
+      "expiresAt": "Wygasa",
+      "edit": "Edytuj datę ważności",
+      "description": "Edytuj datę ważności karty podarunkowej",
+      "none": "Brak daty ważności",
+      "set": "Ustaw datę ważności",
+      "required": "Wybierz datę i godzinę ważności",
+      "successToast": "Data ważności została pomyślnie zaktualizowana"
+    },
+    "note": {
+      "edit": "Edytuj notatkę",
+      "description": "Edytuj notatkę karty podarunkowej"
+    },
+    "validation": {
+      "currencyRequired": "Waluta jest wymagana"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nie znaleziono kart podarunkowych",
+        "description": "Utwórz kartę podarunkową, aby rozpocząć."
+      },
+      "filtered": {
+        "description": "Żadna karta podarunkowa nie pasuje do kryteriów filtrowania."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Karty podarunkowe zastosowane do tego zamówienia",
+      "tooltip": "Linia kredytowa „zwrot” zawsze najpierw spróbuje zastosować kredyt do konta kredytu sklepowego klienta. Jeśli klient nie ma konta kredytu sklepowego, zostanie utworzone nowe.",
+      "emptyHeading": "Brak kart podarunkowych",
+      "emptyDescription": "Na tym zamówieniu nie ma kart podarunkowych"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Produkty kart podarunkowych",
+    "create": "Utwórz produkt karty podarunkowej",
+    "createDescription": "Utwórz nowy produkt karty podarunkowej",
+    "edit": "Edytuj produkt karty podarunkowej",
+    "editDescription": "Edytuj produkt karty podarunkowej",
+    "generalDetailsHint": "Podaj szczegóły produktu karty podarunkowej",
+    "titlePlaceholder": "Karta podarunkowa Medusa",
+    "subtitlePlaceholder": "Karta podarunkowa dla Twoich przyjaciół i rodziny",
+    "descriptionPlaceholder": "Spraw radość przyjaciołom i rodzinie w tym sezonie świątecznym dzięki Karcie podarunkowej Medusa",
+    "deleteWarning": "Czy na pewno chcesz usunąć produkt karty podarunkowej „{{title}}”?",
+    "removeWarning_one": "Czy na pewno chcesz usunąć {{count}} produkt karty podarunkowej z kanału sprzedaży „{{salesChannel}}”?",
+    "removeWarning_few": "Czy na pewno chcesz usunąć {{count}} produkty kart podarunkowych z kanału sprzedaży „{{salesChannel}}”?",
+    "removeWarning_many": "Czy na pewno chcesz usunąć {{count}} produktów kart podarunkowych z kanału sprzedaży „{{salesChannel}}”?",
+    "removeWarning_other": "Czy na pewno chcesz usunąć {{count}} produktów kart podarunkowych z kanału sprzedaży „{{salesChannel}}”?",
+    "removeSuccessToast": "Usunięto produkt(y) karty podarunkowej",
+    "section": {
+      "emptyHeading": "Brak produktów kart podarunkowych",
+      "emptyDescription": "Nie ma produktów kart podarunkowych do wyświetlenia. Utwórz jeden, aby rozpocząć."
+    },
+    "list": {
+      "empty": {
+        "heading": "Nie znaleziono produktów kart podarunkowych",
+        "description": "Utwórz nowy produkt karty podarunkowej, aby rozpocząć."
+      },
+      "filtered": {
+        "description": "Żaden produkt karty podarunkowej nie pasuje do kryteriów filtrowania."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Nieskonfigurowane",
+      "availableIn": "Dostępne w {{available}} z {{total}}"
+    },
+    "media": {
+      "title": "Zdjęcia produktu",
+      "edit": "Edytuj zdjęcia produktu",
+      "uploadHint": "Prześlij zdjęcia dla produktu karty podarunkowej"
+    },
+    "denominations": {
+      "label": "Nominały",
+      "singular": "Nominał",
+      "hint": "Nominały to różne wartości, które można wybrać dla produktu karty podarunkowej.",
+      "add": "Dodaj nominał",
+      "edit": "Edytuj nominały",
+      "editDescription": "Edytuj nominały karty podarunkowej",
+      "required": "Dodaj co najmniej jeden nominał.",
+      "emptyHeading": "Brak nominałów",
+      "emptyDescription": "Dodaj nominał, aby rozpocząć",
+      "deleteWarning": "Czy na pewno chcesz usunąć nominał „{{title}}”?",
+      "missingOption": "Produkt nie ma opcji „{{option}}”, do której można dodać nominały.",
+      "successToast": "Nominały zostały pomyślnie zaktualizowane",
+      "count_one": "{{count}} nominał",
+      "count_few": "{{count}} nominały",
+      "count_many": "{{count}} nominałów",
+      "count_other": "{{count}} nominałów"
+    }
+  },
+  "storeCredits": {
+    "domain": "Kredyty sklepowe",
+    "accounts": "Konta kredytów sklepowych",
+    "create": "Utwórz konto kredytu sklepowego",
+    "createDescription": "Utwórz nowe konto kredytu sklepowego",
+    "createHint": "Utwórz nowe konto kredytu sklepowego dla klienta",
+    "createSuccessToast": "Konto kredytu sklepowego zostało pomyślnie utworzone.",
+    "searchCustomer": "Szukaj klienta...",
+    "loadingCustomers": "Ładowanie klientów...",
+    "noCustomers": "Nie znaleziono klientów",
+    "accountCode": "Kod konta",
+    "credits": "Kredyty",
+    "debits": "Debety",
+    "currencyAccount": "Konto {{currency}}",
+    "credit": {
+      "title": "Uznaj konto kredytu sklepowego",
+      "description": "Uznaj konto kredytu sklepowego",
+      "action": "Uznaj konto"
+    },
+    "debit": {
+      "title": "Obciąż konto kredytu sklepowego",
+      "description": "Obciąż konto kredytu sklepowego",
+      "action": "Obciąż konto"
+    },
+    "validation": {
+      "currencyRequired": "Wybierz walutę",
+      "amountPositive": "Kwota musi być większa niż 0",
+      "amountExceedsBalance": "Kwota nie może być większa niż aktualne saldo"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nie znaleziono kont kredytów sklepowych",
+        "description": "Utwórz nowe konto kredytu sklepowego, aby rozpocząć."
+      },
+      "filtered": {
+        "description": "Żadne konto kredytu sklepowego nie pasuje do kryteriów filtrowania."
+      }
+    },
+    "transactions": {
+      "title": "Transakcje",
+      "empty": {
+        "heading": "Nie znaleziono transakcji"
+      },
+      "filtered": {
+        "description": "Żadna transakcja nie pasuje do kryteriów filtrowania."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Brak kont kredytów sklepowych",
+      "emptyDescription": "Utwórz konto, aby uznać temu klientowi kredyt",
+      "emptyDescriptionReadOnly": "Ten klient nie ma kont kredytów sklepowych"
+    }
+  }
+}

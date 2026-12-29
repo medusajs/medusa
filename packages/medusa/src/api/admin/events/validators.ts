@@ -5,19 +5,21 @@ const stringOrArray = z.union([z.string(), z.array(z.string())])
 
 const date = z.string().datetime({ offset: true })
 
+const dateRange = z
+  .object({
+    $gt: date.optional(),
+    $gte: date.optional(),
+    $lt: date.optional(),
+    $lte: date.optional(),
+  })
+  .strict()
+  .optional()
+
 const failedEventFilters = z.object({
   id: stringOrArray.optional(),
   name: stringOrArray.optional(),
   subscriber_id: stringOrArray.optional(),
-  failed_at: z
-    .object({
-      $gt: date.optional(),
-      $gte: date.optional(),
-      $lt: date.optional(),
-      $lte: date.optional(),
-    })
-    .strict()
-    .optional(),
+  failed_at: dateRange,
 })
 
 // The most the event bus returns at once.
@@ -44,6 +46,22 @@ export const AdminGetFailedEventsParams = paginationParams
         .default("-failed_at"),
     })
   )
+
+export type AdminGetDeliveredEventsParamsType = z.infer<
+  typeof AdminGetDeliveredEventsParams
+>
+export const AdminGetDeliveredEventsParams = paginationParams.merge(
+  z.object({
+    id: stringOrArray.optional(),
+    name: stringOrArray.optional(),
+    subscriber_id: stringOrArray.optional(),
+    delivered_at: dateRange,
+    order: z
+      .enum(["delivered_at", "-delivered_at"])
+      .optional()
+      .default("-delivered_at"),
+  })
+)
 
 const state = z.enum([
   "delivering",

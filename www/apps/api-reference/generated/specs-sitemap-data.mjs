@@ -146,6 +146,9 @@ export const specsSitemapData = {
     {
       "tagSectionId": "events",
       "operationSectionIds": [
+        "events_geteventsdelivered",
+        "events_geteventsdeliveredid",
+        "events_geteventsdeliveredidpayload",
         "events_geteventsfailed",
         "events_posteventsfaileddiscard",
         "events_posteventsfailedretry",

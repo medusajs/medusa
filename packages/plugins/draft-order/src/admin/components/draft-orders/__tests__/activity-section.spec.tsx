@@ -5,7 +5,15 @@ import { MemoryRouter } from "react-router-dom"
 
 import { ActivitySection } from "../activity-section"
 
+jest.mock("react-i18next", () => ({
+  useTranslation: () => ({ t: (key: string) => `t(${key})` }),
+}))
+
 jest.mock("@medusajs/dashboard/hooks", () => ({
+  useDate: () => ({
+    getFullDate: ({ date }: { date: string }) => date,
+    getRelativeDate: (date: string) => date,
+  }),
   usePermissions: () => ({
     hasPermission: () => true,
     hasAllPermissions: () => true,
@@ -70,8 +78,8 @@ describe("ActivitySection", () => {
 
     const html = render("apk_123")
 
-    expect(html).toContain("Items added")
-    expect(html).not.toContain("By")
+    expect(html).toContain("t(draftOrders.activity.items.added)")
+    expect(html).not.toContain("t(fields.by)")
     expect(mockUseUser).not.toHaveBeenCalledWith(
       "apk_123",
       undefined,
@@ -89,8 +97,8 @@ describe("ActivitySection", () => {
 
     const html = render("user_123")
 
-    expect(html).toContain("Items added")
-    expect(html).not.toContain("By")
+    expect(html).toContain("t(draftOrders.activity.items.added)")
+    expect(html).not.toContain("t(fields.by)")
   })
 
   it("should show the user who confirmed the edit", () => {
@@ -102,6 +110,7 @@ describe("ActivitySection", () => {
 
     const html = render("user_123")
 
+    expect(html).toContain("t(fields.by)")
     expect(html).toContain("Jane")
     expect(html).toContain("/settings/users/user_123")
   })

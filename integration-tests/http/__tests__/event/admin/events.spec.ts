@@ -250,6 +250,136 @@ medusaIntegrationTestRunner({
       })
     })
 
+    describe("delivered events", () => {
+      const listDelivered = async (params = {}, headers = adminHeaders) =>
+        (await api.get("/admin/events/delivered", { ...headers, params })).data
+      const deliverEvent = async (data: Record<string, unknown>) => {
+        down = false
+        await eventBus.emit({ name: EVENT, data })
+        await waitFor(
+          async () => (await listDelivered({ name: EVENT })).count === 1
+        )
+        return (await listDelivered({ name: EVENT })).events[0]
+      }
+
+      it("shows a delivered event with its subscribers, and hides its payload until it's revealed", async () => {
+        const { id, ...listed } = await deliverEvent({ token: "secret-token" })
+        expect(listed).toEqual(
+          expect.objectContaining({
+            name: EVENT,
+            failed_attempts: 0,
+            completed_subscriber_ids: ["send-email", "reserve-points"],
+            delivered_at: expect.any(String),
+          })
+        )
+        expect(listed).not.toHaveProperty("data")
+        expect((await listDelivered({ subscriber_id: "unknown" })).count).toBe(
+          0
+        )
+
+        const { event } = (
+          await api.get(`/admin/events/delivered/${id}`, adminHeaders)
+        ).data
+        expect(event).not.toHaveProperty("metadata")
+        expect(event.data).toEqual({ token: "[hidden]" })
+        expect(event.subscribers).toEqual([
+          {
+            id: "send-email",
+            registered: true,
+            source: "src/subscribers/send-email.ts",
+            status: "succeeded",
+            error: null,
+          },
+          expect.objectContaining({ id: "reserve-points", error: null }),
+        ])
+
+        const { payload } = (
+          await api.get(`/admin/events/delivered/${id}/payload`, adminHeaders)
+        ).data
+        expect(payload.data).toEqual({ token: "secret-token" })
+
+        const audit = getContainer().resolve<IAuditModuleService>(Modules.AUDIT)
+        await audit.flush()
+        const { audit_logs } = (
+          await api.get("/admin/audit-logs", adminHeaders)
+        ).data
+        expect(
+          audit_logs.filter(({ resource_id }) => resource_id === id)
+        ).toEqual([expect.objectContaining({ action: "event.reveal_payload" })])
+
+        const { summary } = (
+          await api.get("/admin/events/summary", adminHeaders)
+        ).data
+        expect(summary.delivered_retention_minutes).toBe(60)
+      })
+
+      it("needs the policies to read them and their payload", async () => {
+        const { id } = await deliverEvent({})
+        const path = `/admin/events/delivered`
+
+        for (const url of [path, `${path}/${id}`]) {
+          expect(await status(api.get(url, readerHeaders))).toBe(200)
+          expect(await status(api.get(url, noRolesHeaders))).toBe(403)
+        }
+        expect(
+          await status(api.get(`${path}/${id}/payload`, readerHeaders))
+        ).toBe(403)
+      })
+
+      it.each([
+        {
+          name: "auth.password_reset",
+          secret: "token",
+          request: () =>
+            api.post("/auth/user/emailpass/reset-password", {
+              identifier: "admin@medusa.js",
+            }),
+        },
+        {
+          name: "auth.verification_requested",
+          secret: "code",
+          request: () =>
+            api.post(
+              "/auth/verification/request",
+              {
+                entity_id: "admin@medusa.js",
+                entity_type: "email",
+                code_provider: "token",
+              },
+              adminHeaders
+            ),
+        },
+      ])(
+        "doesn't keep a delivered $name, which holds a $secret",
+        async ({ name, secret, request }) => {
+          const received = jest.fn()
+          eventBus.subscribe(name, async ({ data }) => received(data), {
+            subscriberId: `send-${secret}`,
+          })
+
+          await request()
+          await waitFor(async () => received.mock.calls.length === 1)
+          // It is in the queue until its delivery is recorded.
+          await waitFor(async () => {
+            const { data } = await api.get("/admin/events/queue", adminHeaders)
+            return data.count === 0
+          })
+
+          expect(received).toHaveBeenCalledWith(
+            expect.objectContaining({ [secret]: expect.any(String) })
+          )
+          expect((await listDelivered()).count).toBe(0)
+        }
+      )
+
+      it("doesn't find a failed event", async () => {
+        const { id } = await failEvent()
+        expect(
+          await status(api.get(`/admin/events/delivered/${id}`, adminHeaders))
+        ).toBe(404)
+      })
+    })
+
     it("lists queued events and summarizes them", async () => {
       await failEvent()
       await eventBus.emit(

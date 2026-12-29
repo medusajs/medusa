@@ -1,0 +1,158 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Wybierz region",
+      "chooseSalesChannelHint": "Wybierz kanał sprzedaży",
+      "selectSalesChannel": "Wybierz kanał sprzedaży",
+      "emailHint": "Wprowadź adres e-mail powiązany z zamówieniem",
+      "emailDisabledTooltip": "Nie można zmienić adresu e-mail, gdy wybrano klienta",
+      "customerHint": "Wybierz istniejącego klienta",
+      "selectCustomer": "Wybierz klienta"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Należy podać klienta lub adres e-mail",
+      "shippingAddressRequired": "Adres dostawy jest wymagany",
+      "billingAddressRequired": "Adres rozliczeniowy jest wymagany"
+    },
+    "header": "Szkic zamówienia #{{displayId}}",
+    "total": "Suma",
+    "deleteDraftOrder": "Usuń szkic zamówienia",
+    "convertToOrder": "Przekonwertuj na zamówienie",
+    "convertWarning": "Zamierzasz przekonwertować ten szkic zamówienia na zamówienie. Tej akcji nie można cofnąć.",
+    "convertSuccessToast": "Szkic zamówienia został przekonwertowany na zamówienie",
+    "jsonDescription": "Wyświetl reprezentację JSON szkicu zamówienia.",
+    "loading": "Ładowanie danych szkicu zamówienia, proszę czekać...",
+    "numberInput": {
+      "decrease": "Zmniejsz o {{step}}",
+      "increase": "Zwiększ o {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "Ten szkic zamówienia ma oczekującą edycję bez zmian. Kliknij poniżej, aby ją anulować, lub otwórz jedno z menu, aby zacząć wprowadzać zmiany.",
+      "withChanges": "Ten szkic zamówienia ma oczekującą edycję ze zmianami. Kliknij poniżej, aby ją anulować, lub kontynuuj, aby ją zakończyć."
+    },
+    "edit": {
+      "requestError": "Nie udało się zgłosić edycji zamówienia: {{message}}",
+      "confirmError": "Nie udało się potwierdzić edycji zamówienia: {{message}}"
+    },
+    "activity": {
+      "created": "Utworzono szkic zamówienia",
+      "transferred": "Przeniesiono",
+      "transferredDescription": "Przeniesiono szkic zamówienia",
+      "customerUpdated": "Zaktualizowano klienta",
+      "salesChannelUpdated": "Zaktualizowano kanał sprzedaży",
+      "items": {
+        "updated": "Zaktualizowano przedmioty",
+        "added": "Dodano przedmioty",
+        "removed": "Usunięto przedmioty",
+        "addedCount_one": "Dodano {{count}} przedmiot",
+        "addedCount_few": "Dodano {{count}} przedmioty",
+        "addedCount_many": "Dodano {{count}} przedmiotów",
+        "addedCount_other": "Dodano {{count}} przedmiotów",
+        "removedCount_one": "Usunięto {{count}} przedmiot",
+        "removedCount_few": "Usunięto {{count}} przedmioty",
+        "removedCount_many": "Usunięto {{count}} przedmiotów",
+        "removedCount_other": "Usunięto {{count}} przedmiotów"
+      },
+      "shipping": {
+        "updated": "Zaktualizowano metody dostawy",
+        "added": "Dodano metody dostawy",
+        "removed": "Usunięto metody dostawy",
+        "addedCount_one": "Dodano {{count}} metodę dostawy",
+        "addedCount_few": "Dodano {{count}} metody dostawy",
+        "addedCount_many": "Dodano {{count}} metod dostawy",
+        "addedCount_other": "Dodano {{count}} metod dostawy",
+        "removedCount_one": "Usunięto {{count}} metodę dostawy",
+        "removedCount_few": "Usunięto {{count}} metody dostawy",
+        "removedCount_many": "Usunięto {{count}} metod dostawy",
+        "removedCount_other": "Usunięto {{count}} metod dostawy"
+      },
+      "promotions": {
+        "updated": "Zaktualizowano promocje",
+        "added": "Dodano promocje",
+        "removed": "Usunięto promocje",
+        "addedCount_one": "Dodano {{count}} promocję",
+        "addedCount_few": "Dodano {{count}} promocje",
+        "addedCount_many": "Dodano {{count}} promocji",
+        "addedCount_other": "Dodano {{count}} promocji",
+        "removedCount_one": "Usunięto {{count}} promocję",
+        "removedCount_few": "Usunięto {{count}} promocje",
+        "removedCount_many": "Usunięto {{count}} promocji",
+        "removedCount_other": "Usunięto {{count}} promocji"
+      }
+    },
+    "addresses": {
+      "billing": "Rozliczenia",
+      "shippingHint": "Adres używany do wysyłki",
+      "billingHint": "Adres używany do rozliczeń",
+      "sameAsShippingHint": "Użyj tego samego adresu do rozliczeń i wysyłki",
+      "savedAddressesLabel": "Zapisane adresy",
+      "savedAddressesHint": "Wybierz jeden z zapisanych adresów klienta.",
+      "selectShippingAddress": "Wybierz adres dostawy",
+      "selectBillingAddress": "Wybierz adres rozliczeniowy",
+      "editShippingDescription": "Edytuj adres dostawy szkicu zamówienia",
+      "editBillingDescription": "Edytuj adres rozliczeniowy szkicu zamówienia"
+    },
+    "email": {
+      "description": "Edytuj adres e-mail szkicu zamówienia"
+    },
+    "metadata": {
+      "description": "Dodaj metadane do szkicu zamówienia."
+    },
+    "salesChannel": {
+      "description": "Zaktualizuj kanał sprzedaży powiązany ze szkicem zamówienia"
+    },
+    "transferOwnership": {
+      "description": "Przenieś własność tego szkicu zamówienia na nowego klienta",
+      "currentOwnerHint": "Klient aktualnie powiązany z tym szkicem zamówienia.",
+      "newCustomerLabel": "Nowy klient",
+      "newCustomerHint": "Klient, na którego zostanie przeniesiony ten szkic zamówienia."
+    },
+    "promotions": {
+      "edit": "Edytuj promocje",
+      "applyLabel": "Zastosuj promocje",
+      "applyHint": "Zarządzaj promocjami, które mają zostać zastosowane do zamówienia."
+    },
+    "items": {
+      "edit": "Edytuj przedmioty",
+      "editCustomItems": "Edytuj niestandardowe przedmioty",
+      "description": "Edytuj przedmioty w szkicu zamówienia",
+      "hint": "Wybierz przedmioty z katalogu produktów.",
+      "search": "Szukaj przedmiotów",
+      "emptyHeading": "Brak przedmiotów w tym zamówieniu",
+      "emptyDescription": "Dodaj przedmioty do zamówienia, aby rozpocząć.",
+      "notFoundHeading": "Nie znaleziono przedmiotów",
+      "notFoundDescription": "Nie znaleziono przedmiotów dla „{{query}}”.",
+      "addVariantsHint": "Wybierz warianty produktów do dodania do zamówienia.",
+      "update": "Zaktualizuj przedmioty",
+      "stock": "Stan magazynowy",
+      "available": "Dostępne: {{quantity}}",
+      "customItemDescription": "Dodaj niestandardowy przedmiot do zamówienia. Zostanie dodana nowa pozycja, niepowiązana z istniejącym produktem.",
+      "titleHint": "Wprowadź nazwę przedmiotu",
+      "unitPriceHint": "Wprowadź cenę jednostkową przedmiotu",
+      "quantityHint": "Wprowadź ilość przedmiotu",
+      "add": "Dodaj przedmiot"
+    },
+    "shipping": {
+      "edit": "Edytuj dostawę",
+      "add": "Dodaj dostawę",
+      "noItems": "Ten szkic zamówienia nie ma obecnie żadnych przedmiotów. Dodaj przedmioty do zamówienia przed dodaniem dostawy.",
+      "hint": "Wybierz, które metody dostawy użyć dla przedmiotów w zamówieniu.",
+      "action": "Akcja",
+      "addOption": "Dodaj opcję dostawy",
+      "removeOption": "Usuń opcję dostawy",
+      "update": "Zaktualizuj",
+      "methodHint": "Dodaj metodę dostawy dla wybranego profilu wysyłki. Przedmioty, które zostaną wysłane tą metodą, zobaczysz w podglądzie poniżej.",
+      "itemsToShipLabel": "Przedmioty do wysyłki",
+      "itemsToShipHint": "Przedmioty z wybranym profilem wysyłki.",
+      "locationHint": "Wybierz, skąd chcesz wysłać przedmioty.",
+      "selectLocation": "Wybierz lokalizację",
+      "chooseLocationAndProfileFirst": "Najpierw wybierz lokalizację i profil wysyłki.",
+      "chooseLocationFirst": "Najpierw wybierz lokalizację.",
+      "chooseProfileFirst": "Najpierw wybierz profil wysyłki.",
+      "optionHint": "Wybierz opcję dostawy do użycia.",
+      "selectOption": "Wybierz opcję dostawy",
+      "customAmountLabel": "Kwota niestandardowa",
+      "customAmountHint": "Ustaw niestandardową kwotę dla opcji dostawy."
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { zodValidator } from "@medusajs/framework"
 import {
   AdminDiscardFailedEvents,
+  AdminGetDeliveredEventsParams,
   AdminGetFailedEventsParams,
   AdminGetQueuedEventsParams,
   AdminRetryFailedEvents,
@@ -39,16 +40,17 @@ describe("AdminDiscardFailedEvents", () => {
 })
 
 describe("list params", () => {
-  it.each([AdminGetFailedEventsParams, AdminGetQueuedEventsParams])(
-    "reject a limit above what the event bus returns",
-    async (params) => {
-      await expect(zodValidator(params, {})).resolves.toEqual(
-        expect.objectContaining({ limit: 20, offset: 0 })
-      )
-      await expect(zodValidator(params, { limit: "500" })).resolves.toEqual(
-        expect.objectContaining({ limit: 500 })
-      )
-      await expect(zodValidator(params, { limit: "501" })).rejects.toThrow()
-    }
-  )
+  it.each([
+    AdminGetDeliveredEventsParams,
+    AdminGetFailedEventsParams,
+    AdminGetQueuedEventsParams,
+  ])("reject a limit above what the event bus returns", async (params) => {
+    await expect(zodValidator(params, {})).resolves.toEqual(
+      expect.objectContaining({ limit: 20, offset: 0 })
+    )
+    await expect(zodValidator(params, { limit: "500" })).resolves.toEqual(
+      expect.objectContaining({ limit: 500 })
+    )
+    await expect(zodValidator(params, { limit: "501" })).rejects.toThrow()
+  })
 })

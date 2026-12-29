@@ -6,7 +6,6 @@ get:
     events. The summary is `null` if the Event Module Provider in use doesn't
     store events. Only the Postgres Event Module stores them.
   x-authenticated: true
-  parameters: []
   security:
     - api_token: []
     - cookie_auth: []

@@ -51,13 +51,72 @@ You can't delete a core policy from the Medusa Admin dashboard, since policies a
 
 </Note>
 
+You can also create policies for your custom resources. Learn how in the [Define Custom Policies](../define-policies/page.mdx) guide.
+
+### Policies That Expose Payloads
+
+Some core policies allow a user to view stored payloads. A payload can hold data of any resource, such as an order's email and addresses, and Medusa doesn't check the policies of those resources before returning it. So, a user with one of these policies can view a customer's details in a payload, even if they don't have the `order:read` or `customer:read` policies.
+
+The following policies expose payloads:
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Policy
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Exposed Data
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+`workflow_execution:read`
+
+      </Table.Cell>
+      <Table.Cell>
+
+The input, step outputs, and result of every [stored workflow execution](!docs!/learn/fundamentals/workflows/store-executions), and the live events of any workflow through the [Subscribe to Workflow](!api!/admin/workflows-executions/subscribe-to-workflow) API route. For example, Medusa stores the executions of the workflow that completes a cart for three days, including the customer's email, addresses, and payment details.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+`notification:read`
+
+      </Table.Cell>
+      <Table.Cell>
+
+The `data` property of every notification, which holds the data that your customizations and Medusa pass to notification templates. Learn more in the [Send Notification](../../../infrastructure-modules/notification/send-notification/page.mdx) guide.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+`event_payload:read`
+
+      </Table.Cell>
+      <Table.Cell>
+
+The full payload and error stack traces of failed and delivered events, when you use an Event Module that stores events. Payloads can hold secrets, such as the token of the `auth.password_reset` event. Viewing a payload also requires the `event:read` policy.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+The `event:read` policy alone doesn't expose event payloads. Medusa replaces a payload's values with `[hidden]`, except for booleans, empty values, and IDs that Medusa generates. However, users with the `event:read` policy can view the error messages of failed subscribers, so don't include sensitive data in the errors that your subscribers throw.
+
 <Note type="warning">
 
-The `notification:read` policy allows a user to view the `data` property of every notification, which holds the data that your customizations and Medusa pass to notification templates. Only assign it to roles whose users can see that data. Learn more in the [Send Notification](../../../infrastructure-modules/notification/send-notification/page.mdx) guide.
+Only assign these policies to roles whose users can view all data in your store. Wildcard policies that cover them, such as `*:read`, also expose payloads.
 
 </Note>
-
-You can also create policies for your custom resources. Learn how in the [Define Custom Policies](../define-policies/page.mdx) guide.
 
 ---
 
