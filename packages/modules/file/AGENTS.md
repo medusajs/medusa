@@ -83,11 +83,13 @@ await fileModule.createAssetReferences({
 
 In workflows, use `createAssetReferencesStep` and `deleteAssetReferencesStep` from `@medusajs/medusa/core-flows`.
 
+Admin users can unlink any reference from a file (`DELETE /admin/assets/:id/references/:reference_id`, which runs `deleteAssetReferencesWorkflow`). It only deletes the reference, then emits `asset-reference.deleted` (`AssetReferenceWorkflowEvents.DELETED`) with `{ id, asset_id, reference, reference_id }`. Subscribe to it to clean up your own record, such as clearing a brand's logo. The steps don't emit it.
+
 ### Data models, links, and events
 
 - `Asset` (table `asset`): `file_id` (provider's file key), `provider_id`, `url`, `filename`, `mime_type`, `size` (bytes), `access`, `alt_text` (translatable), `metadata`. `(file_id, provider_id)` is unique.
 - `AssetReference` (table `asset_reference`): `asset_id`, `reference`, `reference_id`. Polymorphic, like `translation` and `rbac_role_assignment`. `(asset_id, reference, reference_id)` is unique. `reference` is the snake-case name of the data model that uses the asset (`product_image`, `brand`), and is shown to merchants in words (`2 product images`).
-- `reference: "product_image"` is owned by the product workflows, which keep it in sync with the images' URLs. Don't create or delete those yourself.
+- `reference: "product_image"` is owned by the product workflows, which keep it in sync with the images' URLs. Don't create or delete those yourself. When one is unlinked from a file in the admin, a core subscriber removes the image from its product.
 - Linkables: `asset` (`asset_id`), `assetReference` (`asset_reference_id`), and the virtual `file` (`file_id`), which has no data model.
 - Events: `file.asset.created`, `file.asset.updated`, `file.asset.deleted`, `file.asset-reference.created`, `file.asset-reference.deleted`. `createFiles` and `deleteFiles` emit the asset events for tracked files only.
 - Custom providers extend `AbstractFileProviderService` from `@medusajs/framework/utils`.
