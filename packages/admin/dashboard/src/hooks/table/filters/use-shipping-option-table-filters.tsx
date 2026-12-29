@@ -2,11 +2,13 @@ import { useTranslation } from "react-i18next"
 import { HttpTypes } from "@medusajs/types"
 
 import { Filter } from "../../../components/table/data-table"
+import { useCanFilterShippingOptionsByLocation } from "../../use-resource-permissions"
 
 export const useShippingOptionTableFilters = (
   locations: HttpTypes.AdminStockLocation[]
 ) => {
   const { t } = useTranslation()
+  const canFilterByLocation = useCanFilterShippingOptionsByLocation()
 
   const locationFilter: Filter = {
     key: "stock_location_id",
@@ -24,7 +26,5 @@ export const useShippingOptionTableFilters = (
     type: "date",
   }))
 
-  const filters = [locationFilter, ...dateFilters]
-
-  return filters
+  return canFilterByLocation ? [locationFilter, ...dateFilters] : dateFilters
 }

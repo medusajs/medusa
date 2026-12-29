@@ -562,7 +562,14 @@ export function getRouteMap({
                       lazy: () =>
                         import("../../routes/orders/order-create-fulfillment"),
                       handle: {
-                        permissions: ["order:update", "fulfillment:create"],
+                        permissions: [
+                          "order:update",
+                          "fulfillment:create",
+                          "shipping_option:read",
+                          "service_zone:read",
+                          "fulfillment_set:read",
+                          "stock_location:read",
+                        ],
                       },
                     },
                     {
@@ -987,6 +994,8 @@ export function getRouteMap({
                         permissions: [
                           "price_list:update",
                           "product:read",
+                          "product_variant:read",
+                          "price:read",
                           "store:read",
                           "region:read",
                           "price_preference:read",

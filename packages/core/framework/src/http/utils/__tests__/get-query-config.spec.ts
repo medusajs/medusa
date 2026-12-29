@@ -1,6 +1,18 @@
 import { QueryConfig, RequestQueryFields } from "@medusajs/types"
 import { prepareListQuery } from "../get-query-config"
 
+const mockGetNotAllowedFields = jest.fn()
+
+jest.mock("@medusajs/modules-sdk", () => ({
+  MedusaModule: { isInstalled: () => true },
+}))
+
+jest.mock("../policies/rbac-field-filter", () => ({
+  RBACFieldFilter: jest.fn(() => ({
+    getNotAllowedFields: mockGetNotAllowedFields,
+  })),
+}))
+
 describe("prepareListQuery", () => {
   describe("buildOrder functionality", () => {
     it("should return undefined order when no order is provided", async () => {
@@ -733,6 +745,80 @@ describe("prepareListQuery", () => {
       expect(result.remoteQueryConfig.pagination.order).toEqual({
         created_at: "DESC",
       })
+    })
+  })
+
+  describe("RBAC request filters", () => {
+    const req = {
+      auth_context: { actor_id: "user_1", actor_type: "user" },
+      rbac_context: {
+        policies: [{ resource: "product", operation: "read" }],
+        permissions: ["product:read"],
+      },
+    } as any
+
+    const queryConfig: QueryConfig<any> = {
+      entity: "product",
+      defaults: ["id"],
+      isList: true,
+    }
+
+    beforeEach(() => {
+      mockGetNotAllowedFields
+        .mockReset()
+        .mockImplementation(({ parsedFields }) =>
+          [...parsedFields.fields].filter((field) =>
+            /^(variants|tags)(\.|$)/.test(field)
+          )
+        )
+    })
+
+    it.each([
+      ["a nested field", { variants: { sku: "secret" } }, "variants.sku"],
+      [
+        "an operator",
+        { variants: { created_at: { $gt: "2026-01-01" } } },
+        "variants.created_at",
+      ],
+      ["a relation", { tags: ["ptag_1"] }, "tags"],
+      ["$and", { $and: [{ variants: { sku: "a" } }] }, "variants.sku"],
+      [
+        "nested logical operators",
+        { $or: [{ title: "a" }, { variants: { $or: [{ sku: "a" }] } }] },
+        "variants.sku",
+      ],
+    ])(
+      "should throw when filtering through %s the actor cannot read",
+      async (_, filters, field) => {
+        await expect(
+          prepareListQuery({ fields: "id", ...filters }, queryConfig, req)
+        ).rejects.toThrow(`Filter field ${field} is not valid`)
+      }
+    )
+
+    it("should allow filters on fields the actor can read", async () => {
+      const result = await prepareListQuery(
+        {
+          fields: "id",
+          q: "shirt",
+          title: "Shirt",
+          created_at: { $gt: "2026-01-01" },
+          $or: [{ handle: "shirt" }],
+        } as RequestQueryFields,
+        queryConfig,
+        req
+      )
+
+      expect(result.remoteQueryConfig.fields).toEqual(["id"])
+    })
+
+    it("should not check filters when the request has no RBAC context", async () => {
+      await prepareListQuery(
+        { fields: "id", variants: { sku: "a" } } as RequestQueryFields,
+        queryConfig
+      )
+
+      expect(mockGetNotAllowedFields).not.toHaveBeenCalled()
     })
   })
 
