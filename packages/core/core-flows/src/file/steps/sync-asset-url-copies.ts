@@ -144,7 +144,10 @@ export const syncAssetUrlCopiesStep = createStep(
       container
         .resolve<IProductModuleService>(Modules.PRODUCT)
         .listProductVariants(
-          { product_id: productIds },
+          {
+            product_id: productIds,
+            thumbnail: changes.map((change) => change.previous_url),
+          },
           { select: ["id", "thumbnail", "product_id"], take: null }
         ),
     ])
