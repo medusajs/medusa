@@ -109,5 +109,9 @@ export const generatedEditDates = {
   "app/ai-toolkit/agent-environments/page.mdx": "2026-12-23T08:08:43.113Z",
   "app/ai-toolkit/docs-mcp/page.mdx": "2026-12-23T07:48:33.344Z",
   "app/ai-toolkit/page.mdx": "2026-12-23T08:29:19.081Z",
-  "app/security/troubleshooting/page.mdx": "2026-12-29T12:23:01.295Z"
+  "app/security/troubleshooting/page.mdx": "2026-12-29T12:23:01.295Z",
+  "app/ai-toolkit/docs-mcp/migrate-from-bigcommerce/page.mdx": "2026-12-29T12:57:21.647Z",
+  "app/ai-toolkit/docs-mcp/migrate-from-magento/page.mdx": "2026-12-29T12:57:21.648Z",
+  "app/ai-toolkit/docs-mcp/migrate-from-shopify/page.mdx": "2026-12-29T12:57:21.648Z",
+  "app/ai-toolkit/docs-mcp/migrate-from-woocommerce/page.mdx": "2026-12-29T12:57:21.648Z"
 }

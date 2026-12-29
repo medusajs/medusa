@@ -8,6 +8,7 @@ export const sitemapUrls = [
   "/ai-toolkit/docs-mcp/ask-medusa-question",
   "/ai-toolkit/docs-mcp/extend-products",
   "/ai-toolkit/docs-mcp/integrate-providers",
+  "/ai-toolkit/docs-mcp/migrate-from-bigcommerce",
   "/ai-toolkit/docs-mcp/migrate-from-magento",
   "/ai-toolkit/docs-mcp/migrate-from-shopify",
   "/ai-toolkit/docs-mcp/migrate-from-woocommerce",
