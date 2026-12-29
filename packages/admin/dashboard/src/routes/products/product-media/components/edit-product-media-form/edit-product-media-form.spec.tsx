@@ -125,6 +125,13 @@ const media = [
   },
 ]
 
+const pickedMedia = {
+  id: "asset_picked",
+  url: "https://example.com/picked.png",
+  isThumbnail: false,
+  file: null,
+}
+
 const submit = async (
   values: (Omit<(typeof media)[number], "file"> & {
     file: Blob | null
@@ -237,6 +244,30 @@ describe("EditProductMediaForm", () => {
       ],
       thumbnail: "https://example.com/second.png",
     })
+  })
+
+  it("should send picked files by their URL without uploading them", async () => {
+    await submit([
+      { ...media[0], isThumbnail: false },
+      { ...pickedMedia, isThumbnail: true },
+    ])
+
+    expect(mocks.uploadCreate).not.toHaveBeenCalled()
+    expect(mocks.mutateAsync.mock.calls[0][0]).toEqual({
+      images: [
+        { id: "img_1", url: "https://example.com/existing.png" },
+        { url: "https://example.com/picked.png" },
+      ],
+      thumbnail: "https://example.com/picked.png",
+    })
+  })
+
+  it("should not send the generated ID of a thumbnail that isn't one of the images", async () => {
+    await submit([{ ...media[0], id: "generated" }])
+
+    expect(mocks.mutateAsync.mock.calls[0][0].images).toEqual([
+      { url: "https://example.com/existing.png" },
+    ])
   })
 
   it("should offer to delete the files of the removed images after the update", async () => {

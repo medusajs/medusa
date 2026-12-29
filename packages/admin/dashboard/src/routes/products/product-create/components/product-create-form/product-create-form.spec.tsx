@@ -141,6 +141,13 @@ const otherMedia = ["media_2", "media_3"].map((id) => ({
   file: new Blob([id], { type: "image/png" }),
 }))
 
+const pickedMedia = ["asset_1", "asset_2"].map((id) => ({
+  id,
+  url: `https://example.com/${id}.png`,
+  isThumbnail: false,
+  file: null,
+}))
+
 const submit = async (
   media: (Omit<typeof thumbnail, "file"> & {
     file: Blob | null
@@ -248,4 +255,34 @@ describe("ProductCreateForm", () => {
     })
   })
 
+  it("should send picked files by their URL without uploading them", async () => {
+    await submit([pickedMedia[0], { ...pickedMedia[1], isThumbnail: true }])
+
+    expect(mocks.uploadCreate).not.toHaveBeenCalled()
+    // The thumbnail stays an image, so that its file is linked to the product.
+    expect(mocks.mutateAsync.mock.calls[0][0]).toMatchObject({
+      thumbnail: "https://example.com/asset_2.png",
+      images: [
+        { url: "https://example.com/asset_1.png" },
+        { url: "https://example.com/asset_2.png" },
+      ],
+    })
+  })
+
+  it("should keep the order of picked and uploaded files", async () => {
+    mocks.uploadCreate.mockResolvedValue({
+      files: [{ id: "new.png", url: "https://example.com/new.png" }],
+    })
+
+    await submit([pickedMedia[0], otherMedia[0], pickedMedia[1]])
+
+    expect(mocks.uploadCreate).toHaveBeenCalledWith({
+      files: [otherMedia[0].file],
+    })
+    expect(mocks.mutateAsync.mock.calls[0][0].images).toEqual([
+      { url: "https://example.com/asset_1.png" },
+      { url: "https://example.com/new.png" },
+      { url: "https://example.com/asset_2.png" },
+    ])
+  })
 })
