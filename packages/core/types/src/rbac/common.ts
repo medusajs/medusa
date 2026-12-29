@@ -177,6 +177,9 @@ export type PolicyOperationValue =
  * loader. It also seeds {@link PolicyResourceRegistry}.
  */
 export const CORE_POLICY_RESOURCES = [
+  // Cart
+  "cart",
+
   // Customer
   "customer",
   "customer_address",
@@ -208,6 +211,7 @@ export const CORE_POLICY_RESOURCES = [
   "refund",
   "capture",
   "refund_reason",
+  "account_holder",
 
   // Pricing
   "price_list",

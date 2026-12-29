@@ -1818,6 +1818,66 @@ medusaIntegrationTestRunner({
           )
         })
 
+        it("should not copy the customer of an address that belongs to another cart", async () => {
+          const salesChannel = await scModuleService.createSalesChannels({
+            name: "Webshop",
+          })
+
+          const region = await regionModuleService.createRegions({
+            name: "US",
+            currency_code: "usd",
+            countries: ["us"],
+          })
+
+          const [otherCart, cart] = await cartModuleService.createCarts([
+            {
+              currency_code: "usd",
+              sales_channel_id: salesChannel.id,
+              region_id: region.id,
+              shipping_address: {
+                customer_id: "cus_other",
+                address_1: "123 Main St",
+                country_code: "us",
+              },
+            },
+            {
+              currency_code: "usd",
+              sales_channel_id: salesChannel.id,
+              region_id: region.id,
+            },
+          ])
+          const addressId = otherCart.shipping_address!.id
+
+          await updateCartWorkflow(appContainer).run({
+            input: { id: cart.id, shipping_address: { id: addressId } },
+          })
+
+          const { result: createdCart } = await createCartWorkflow(
+            appContainer
+          ).run({
+            input: {
+              sales_channel_id: salesChannel.id,
+              region_id: region.id,
+              shipping_address: addressId,
+            },
+          })
+
+          const carts = await cartModuleService.listCarts(
+            { id: [cart.id, createdCart.id] },
+            { relations: ["shipping_address"] }
+          )
+
+          expect(carts).toHaveLength(2)
+          for (const { shipping_address } of carts) {
+            expect(shipping_address).toEqual(
+              expect.objectContaining({
+                address_1: "123 Main St",
+                customer_id: null,
+              })
+            )
+          }
+        })
+
         it("should rollback address updates on workflow failure", async () => {
           const salesChannel = await scModuleService.createSalesChannels({
             name: "Webshop",
