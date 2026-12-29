@@ -1,0 +1,150 @@
+import { CodeTab, CodeTabs, Note } from "docs-ui"
+
+export const metadata = {
+  title: `Troubleshooting Medusa Security`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn how to find out why [Medusa Security](../page.mdx) blocked a request, and how to resolve common issues with blocked requests.
+
+<Note title="Agent Hand-off">
+
+Your AI agent can perform the steps in this guide. Run the following prompt in your agent from your project's root directory:
+
+```bash title="Prompt"
+Fetch https://docs.medusajs.com/cloud/security/troubleshooting.md and help me find out why a request to my project was blocked
+```
+
+</Note>
+
+## Find Out Why a Request Was Blocked
+
+<RolesBadge roles={["developer"]} />
+
+Medusa Security blocks requests before they reach your Medusa application or storefront. So, blocked requests don't appear in your environment's [runtime logs](../../logs/page.mdx#view-runtime-logs-on-cloud). Use the request's Ray ID, which is a unique identifier of the request, to look it up instead.
+
+To find out why a request was blocked:
+
+1. Get the request's Ray ID from the error page or the `cf-ray` response header. If a customer reports the issue, ask them for the Ray ID on the error page.
+2. Look up the Ray ID within seven days of the request:
+
+<CodeTabs group="security-lookup">
+  <CodeTab label="Cloud Dashboard" value="dashboard">
+
+  In your project's dashboard, click **Security** in the sidebar, then click **Analytics**. Enter the Ray ID in the [Ray ID Lookup](../analytics/page.mdx#look-up-a-request-by-ray-id) section.
+
+  </CodeTab>
+  <CodeTab label="Cloud CLI" value="cli">
+
+  Run the [security events](../../cli/commands/security/page.mdx#security-events) command:
+
+  ```bash
+  mcloud security events \
+    --organization org_123 \
+    --project proj_123 \
+    --ray-id <ray-id>
+  ```
+
+  </CodeTab>
+</CodeTabs>
+
+3. Check the security feature that acted on the request, then follow its section in this guide:
+   - **Medusa Instant Protection**: [403 Error: Requested Fields Are Not Allowed](#403-error-requested-fields-are-not-allowed).
+   - **Bot Detection**: [Script or Integration Is Blocked](#script-or-integration-is-blocked).
+   - **Basic Protection Ruleset** or **DDoS Protection**: [Legitimate Request Is Blocked](#legitimate-request-is-blocked).
+
+If you don't have the Ray ID, find the request in the [security events list](../analytics/page.mdx#security-events) by its time, path, or IP address. The list is a sample of events, so it may not include every blocked request.
+
+---
+
+## Ray ID Lookup Doesn't Find the Request
+
+If the lookup doesn't return an event, check the following:
+
+- **The request is older than seven days**: The lookup only searches requests from the last seven days. Reproduce the issue to get a new Ray ID.
+- **The request belongs to another project**: The lookup only searches requests sent to the domains of the project you're viewing.
+- **Medusa Security didn't block the request**: Your Medusa application or storefront may have returned the error. For example, a custom middleware can return a `403` response. Check the environment's [runtime logs](../../logs/page.mdx#view-runtime-logs-on-cloud) for the request.
+
+---
+
+## 403 Error: Requested Fields Are Not Allowed
+
+[Medusa Instant Protection](../page.mdx#medusa-instant-protection) returns a `403` response with the following message when a request matches one of its rules:
+
+```json
+{
+  "message": "One or more of the requested fields are not allowed on this endpoint."
+}
+```
+
+This happens when a request to a `/store` API route does one of the following:
+
+- Requests a disallowed relation in the `fields` query parameter, such as `orders`. Learn how to resolve it in the [Project Troubleshooting](../../projects/troubleshooting/page.mdx#403-error-requested-fields-are-not-allowed) guide.
+- Passes the `fields` query parameter in bracket notation, such as `fields[]=id`. Pass a comma-separated list instead:
+
+```bash
+# Blocked
+/store/products?fields[]=id&fields[]=title
+
+# Allowed
+/store/products?fields=id,title
+```
+
+---
+
+## Script or Integration Is Blocked
+
+[Bot Detection](../page.mdx#bot-detection) may block automated requests, such as requests from a script, a scheduled job in another system, or a third-party service.
+
+Bot Detection treats requests with a missing or empty `User-Agent` header as automated and potentially malicious. To resolve the issue, send a `User-Agent` header that identifies your script or service:
+
+```ts
+await fetch(`${backendUrl}/store/products`, {
+  headers: {
+    "User-Agent": "acme-erp-sync/1.0",
+    "x-publishable-api-key": publishableKey,
+  },
+})
+```
+
+If a third-party service sends the requests, check whether its settings allow you to set the `User-Agent` header.
+
+If the request already has a `User-Agent` header, [contact support](#contact-support-about-a-blocked-request).
+
+---
+
+## Legitimate Request Is Blocked
+
+A false positive is a legitimate request that a security feature blocks because it resembles an attack. The cause depends on the feature that blocked the request.
+
+### Basic Protection Ruleset
+
+The [Basic Protection Ruleset](../page.mdx#basic-protection-ruleset) blocks requests that match known attack patterns, such as SQL injection and cross-site scripting (XSS).
+
+To resolve the issue:
+
+1. In the [event's details](../analytics/page.mdx#security-events), check the matched rule's description to learn which pattern the request matched.
+2. Look for values in the request that resemble the pattern, such as SQL, HTML, or shell commands in a query parameter or header.
+3. If you control the client that sends the request, remove or change these values, then send the request again.
+
+If you can't change the request, [contact support](#contact-support-about-a-blocked-request).
+
+### DDoS Protection
+
+[DDoS Protection](../page.mdx#ddos-protection) mitigates floods of requests. A load test or a script that sends many requests in a short time can resemble an attack.
+
+To resolve the issue, reduce the number of requests that your script sends at the same time, and add a delay between them. For example, retrieve records in larger pages rather than sending a request for each record.
+
+---
+
+## Contact Support About a Blocked Request
+
+If you can't resolve the issue with the steps in this guide, contact support through the Cloud dashboard. Include the following details:
+
+- The request's Ray ID.
+- The security feature and matched rule from the [event's details](../analytics/page.mdx#security-events).
+- The request's time, domain, HTTP method, and path.
+- Why the request is legitimate, such as the integration or customer flow that sends it.
+
+Don't include secrets in your message, such as API keys, authentication tokens, or cookies.
