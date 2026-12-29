@@ -381,7 +381,7 @@ export interface IFileModuleService extends IModuleService {
    * Records that hold a copy of an asset's URL, such as product images, aren't updated. To update them too, use the
    * `rewriteAssetUrlsWorkflow` or `transferAssetsWorkflow` instead.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @param {RelocateAssetDTO[]} data - The new locations of the assets' files.
    * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
@@ -405,7 +405,7 @@ export interface IFileModuleService extends IModuleService {
    * Records that hold a copy of the asset's URL, such as product images, aren't updated. To update them too, use the
    * `rewriteAssetUrlsWorkflow` or `transferAssetsWorkflow` instead.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @param {RelocateAssetDTO} data - The new location of the asset's file.
    * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.

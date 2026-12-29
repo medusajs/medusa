@@ -5,7 +5,7 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 /**
  * The data to relocate assets.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export type RelocateAssetsStepInput = {
   /**
@@ -21,7 +21,7 @@ export const relocateAssetsStepId = "relocate-assets"
  *
  * Records that hold a copy of an asset's URL aren't updated. Use `syncAssetUrlCopiesStep` after it.
  *
- * @since 2.26.0
+ * @since 2.25.8
  *
  * @example
  * const data = relocateAssetsStep({

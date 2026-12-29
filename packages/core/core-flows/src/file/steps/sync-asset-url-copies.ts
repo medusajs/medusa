@@ -15,7 +15,7 @@ import { PRODUCT_IMAGE_ASSET_REFERENCE } from "../../product/utils/product-image
 /**
  * A change in an asset's URL.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export type AssetUrlChange = {
   /**
@@ -35,7 +35,7 @@ export type AssetUrlChange = {
 /**
  * The asset URL changes to apply to the records that hold a copy of the URLs.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export type SyncAssetUrlCopiesStepInput = {
   /**
@@ -77,7 +77,7 @@ export const syncAssetUrlCopiesStepId = "sync-asset-url-copies"
  *
  * If the Product Module isn't installed, the step does nothing.
  *
- * @since 2.26.0
+ * @since 2.25.8
  *
  * @example
  * syncAssetUrlCopiesStep({

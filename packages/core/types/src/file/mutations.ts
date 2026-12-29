@@ -132,7 +132,7 @@ export interface CreateAssetReferenceDTO {
 /**
  * The new location of an asset's file.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export interface RelocateAssetDTO {
   /**

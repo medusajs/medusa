@@ -15,7 +15,7 @@ import {
 /**
  * The data to rewrite the URLs of assets.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export type RewriteAssetUrlsWorkflowInput = {
   /**
@@ -66,7 +66,7 @@ export const rewriteAssetUrlsWorkflowId = "rewrite-asset-urls"
  * You can use this workflow within your customizations or your own custom workflows, allowing you to
  * rewrite asset URLs within your custom flows.
  *
- * @since 2.26.0
+ * @since 2.25.8
  *
  * @example
  * To replace the prefix of all URLs, for example in a script that you run with `medusa exec`:

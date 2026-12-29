@@ -9,7 +9,7 @@ import { syncAssetUrlCopiesStep, transferAssetsStep } from "../steps"
 /**
  * The data to transfer assets to the active File Module Provider.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export type TransferAssetsWorkflowInput = {
   /**
@@ -42,7 +42,7 @@ export const transferAssetsWorkflowId = "transfer-assets"
  * Run this workflow from a script, such as with `medusa exec`. Don't expose it on an API route, because it sends requests
  * to the URLs stored in the assets.
  *
- * @since 2.26.0
+ * @since 2.25.8
  *
  * @example
  * To transfer the public assets of all previous providers in batches:

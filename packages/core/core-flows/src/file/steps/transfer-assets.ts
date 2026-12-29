@@ -15,7 +15,7 @@ import type { AssetUrlChange } from "./sync-asset-url-copies"
 /**
  * The assets to transfer to the active File Module Provider.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export type TransferAssetsStepInput = {
   /**
@@ -27,7 +27,7 @@ export type TransferAssetsStepInput = {
 /**
  * The transferred assets.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export type TransferAssetsStepOutput = {
   /**
@@ -167,7 +167,7 @@ export const transferAssetsStepId = "transfer-assets"
  * Records that hold a copy of an asset's URL aren't updated. Pass the returned `changes`
  * to `syncAssetUrlCopiesStep` after it.
  *
- * @since 2.26.0
+ * @since 2.25.8
  *
  * @example
  * const { assets, changes } = transferAssetsStep({
