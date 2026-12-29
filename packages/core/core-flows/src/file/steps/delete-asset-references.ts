@@ -1,4 +1,3 @@
-import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import type {
   CreateAssetReferenceDTO,
   IFileModuleService,
@@ -59,8 +58,7 @@ export const deleteAssetReferencesStepId = "delete-asset-references"
  * custom data models, both when a record stops using an asset and when the record is deleted. Otherwise, the
  * asset can't be deleted.
  *
- * The step returns the details of the references that it deleted. If the File Module isn't installed, the step
- * does nothing.
+ * The step returns the details of the references that it deleted.
  *
  * @since 2.25.8
  *
@@ -88,10 +86,6 @@ export const deleteAssetReferencesStepId = "delete-asset-references"
 export const deleteAssetReferencesStep = createStep(
   deleteAssetReferencesStepId,
   async (input: DeleteAssetReferencesStepInput, { container }) => {
-    if (!MedusaModule.isInstalled(Modules.FILE)) {
-      return new StepResponse<DeletedAssetReference[]>([])
-    }
-
     const service = container.resolve<IFileModuleService>(Modules.FILE)
 
     const references = await service.listAssetReferences(
