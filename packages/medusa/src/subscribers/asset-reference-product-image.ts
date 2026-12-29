@@ -26,7 +26,6 @@ export default async function assetReferenceProductImageHandler({
 
   if (
     reference !== PRODUCT_IMAGE_ASSET_REFERENCE ||
-    !MedusaModule.isInstalled(Modules.FILE) ||
     !MedusaModule.isInstalled(Modules.PRODUCT)
   ) {
     return

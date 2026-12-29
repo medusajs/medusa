@@ -1,4 +1,3 @@
-import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import type { IFileModuleService } from "@medusajs/framework/types"
 import {
   ContainerRegistrationKeys,
@@ -54,8 +53,6 @@ export const syncProductImageAssetReferencesStepId =
  * This step makes each image of the specified products reference the asset that has the same URL, and
  * deletes the references that no longer match. The assets and their files are never deleted.
  *
- * If the File Module isn't installed, the step does nothing.
- *
  * @since 2.25.8
  *
  * @example
@@ -67,10 +64,7 @@ export const syncProductImageAssetReferencesStepId =
 export const syncProductImageAssetReferencesStep = createStep(
   syncProductImageAssetReferencesStepId,
   async (data: SyncProductImageAssetReferencesStepInput, { container }) => {
-    if (
-      (!data.product_ids.length && !data.previous_image_ids?.length) ||
-      !MedusaModule.isInstalled(Modules.FILE)
-    ) {
+    if (!data.product_ids.length && !data.previous_image_ids?.length) {
       return new StepResponse(void 0)
     }
 
