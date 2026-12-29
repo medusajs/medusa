@@ -6,6 +6,8 @@ import { FilterableSalesChannelProps, SalesChannelDTO } from "./common"
 import {
   CreateSalesChannelDTO,
   UpdateSalesChannelDTO,
+  UpdateSalesChannelWithIdDTO,
+  UpdateSalesChannelWithSelectorDTO,
   UpsertSalesChannelDTO,
 } from "./mutations"
 
@@ -92,6 +94,76 @@ export interface ISalesChannelModuleService extends IModuleService {
   updateSalesChannels(
     selector: FilterableSalesChannelProps,
     data: UpdateSalesChannelDTO,
+    sharedContext?: Context
+  ): Promise<SalesChannelDTO[]>
+
+  /**
+   * This method updates an existing sales channel, identified by the ID in the passed object.
+   *
+   * @param {UpdateSalesChannelWithIdDTO} data - The ID of the sales channel and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<SalesChannelDTO>} The updated sales channel.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const salesChannel = await salesChannelModuleService.updateSalesChannels({
+   *   id: "sc_123",
+   *   name: "New name",
+   * })
+   */
+  updateSalesChannels(
+    data: UpdateSalesChannelWithIdDTO,
+    sharedContext?: Context
+  ): Promise<SalesChannelDTO>
+
+  /**
+   * This method updates existing sales channels matching the filters in the passed object.
+   *
+   * @param {UpdateSalesChannelWithSelectorDTO} data - The filters specifying which sales channels to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<SalesChannelDTO[]>} The updated sales channels.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const salesChannels = await salesChannelModuleService.updateSalesChannels({
+   *   selector: {
+   *     id: ["sc_123", "sc_321"],
+   *   },
+   *   data: {
+   *     name: "New name",
+   *   },
+   * })
+   */
+  updateSalesChannels(
+    data: UpdateSalesChannelWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<SalesChannelDTO[]>
+
+  /**
+   * This method updates multiple sales channels, each with its own attributes.
+   *
+   * @param {(UpdateSalesChannelWithIdDTO | UpdateSalesChannelWithSelectorDTO)[]} data - The updates to perform. Each identifies sales channels either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<SalesChannelDTO[]>} The updated sales channels.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const salesChannels = await salesChannelModuleService.updateSalesChannels([
+   *   {
+   *     id: "sc_123",
+   *     name: "New name",
+   *   },
+   *   {
+   *     id: "sc_321",
+   *     name: "Another name",
+   *   },
+   * ])
+   */
+  updateSalesChannels(
+    data: (UpdateSalesChannelWithIdDTO | UpdateSalesChannelWithSelectorDTO)[],
     sharedContext?: Context
   ): Promise<SalesChannelDTO[]>
 

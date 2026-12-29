@@ -27,13 +27,29 @@ import {
   ProductTypeDTO,
   ProductVariantDTO,
   UpdateProductCategoryDTO,
+  UpdateProductCategoryWithIdDTO,
+  UpdateProductCategoryWithSelectorDTO,
   UpdateProductCollectionDTO,
+  UpdateProductCollectionWithIdDTO,
+  UpdateProductCollectionWithSelectorDTO,
   UpdateProductDTO,
+  UpdateProductWithIdDTO,
+  UpdateProductWithSelectorDTO,
   UpdateProductOptionDTO,
+  UpdateProductOptionWithIdDTO,
+  UpdateProductOptionWithSelectorDTO,
   UpdateProductOptionValueDTO,
+  UpdateProductOptionValueWithIdDTO,
+  UpdateProductOptionValueWithSelectorDTO,
   UpdateProductTagDTO,
+  UpdateProductTagWithIdDTO,
+  UpdateProductTagWithSelectorDTO,
   UpdateProductTypeDTO,
+  UpdateProductTypeWithIdDTO,
+  UpdateProductTypeWithSelectorDTO,
   UpdateProductVariantDTO,
+  UpdateProductVariantWithIdDTO,
+  UpdateProductVariantWithSelectorDTO,
   UpsertProductCategoryDTO,
   UpsertProductCollectionDTO,
   UpsertProductDTO,
@@ -339,6 +355,76 @@ export interface IProductModuleService extends IModuleService {
   updateProducts(
     selector: FilterableProductProps,
     data: UpdateProductDTO,
+    sharedContext?: Context
+  ): Promise<ProductDTO[]>
+
+  /**
+   * This method updates an existing product, identified by the ID in the passed object.
+   *
+   * @param {UpdateProductWithIdDTO} data - The ID of the product and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductDTO>} The updated product.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const product = await productModuleService.updateProducts({
+   *   id: "prod_123",
+   *   title: "New name",
+   * })
+   */
+  updateProducts(
+    data: UpdateProductWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductDTO>
+
+  /**
+   * This method updates existing products matching the filters in the passed object.
+   *
+   * @param {UpdateProductWithSelectorDTO} data - The filters specifying which products to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductDTO[]>} The updated products.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const products = await productModuleService.updateProducts({
+   *   selector: {
+   *     id: ["prod_123", "prod_321"],
+   *   },
+   *   data: {
+   *     title: "New name",
+   *   },
+   * })
+   */
+  updateProducts(
+    data: UpdateProductWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductDTO[]>
+
+  /**
+   * This method updates multiple products, each with its own attributes.
+   *
+   * @param {(UpdateProductWithIdDTO | UpdateProductWithSelectorDTO)[]} data - The updates to perform. Each identifies products either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductDTO[]>} The updated products.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const products = await productModuleService.updateProducts([
+   *   {
+   *     id: "prod_123",
+   *     title: "New name",
+   *   },
+   *   {
+   *     id: "prod_321",
+   *     title: "Another name",
+   *   },
+   * ])
+   */
+  updateProducts(
+    data: (UpdateProductWithIdDTO | UpdateProductWithSelectorDTO)[],
     sharedContext?: Context
   ): Promise<ProductDTO[]>
 
@@ -696,6 +782,76 @@ export interface IProductModuleService extends IModuleService {
   ): Promise<ProductTagDTO[]>
 
   /**
+   * This method updates an existing product tag, identified by the ID in the passed object.
+   *
+   * @param {UpdateProductTagWithIdDTO} data - The ID of the product tag and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductTagDTO>} The updated product tag.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productTag = await productModuleService.updateProductTags({
+   *   id: "ptag_123",
+   *   value: "New name",
+   * })
+   */
+  updateProductTags(
+    data: UpdateProductTagWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductTagDTO>
+
+  /**
+   * This method updates existing product tags matching the filters in the passed object.
+   *
+   * @param {UpdateProductTagWithSelectorDTO} data - The filters specifying which product tags to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductTagDTO[]>} The updated product tags.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productTags = await productModuleService.updateProductTags({
+   *   selector: {
+   *     id: ["ptag_123", "ptag_321"],
+   *   },
+   *   data: {
+   *     value: "New name",
+   *   },
+   * })
+   */
+  updateProductTags(
+    data: UpdateProductTagWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductTagDTO[]>
+
+  /**
+   * This method updates multiple product tags, each with its own attributes.
+   *
+   * @param {(UpdateProductTagWithIdDTO | UpdateProductTagWithSelectorDTO)[]} data - The updates to perform. Each identifies product tags either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductTagDTO[]>} The updated product tags.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productTags = await productModuleService.updateProductTags([
+   *   {
+   *     id: "ptag_123",
+   *     value: "New name",
+   *   },
+   *   {
+   *     id: "ptag_321",
+   *     value: "Another name",
+   *   },
+   * ])
+   */
+  updateProductTags(
+    data: (UpdateProductTagWithIdDTO | UpdateProductTagWithSelectorDTO)[],
+    sharedContext?: Context
+  ): Promise<ProductTagDTO[]>
+
+  /**
    * This method is used to delete product tags by their ID.
    *
    * @param {string[]} productTagIds - The IDs of the product tags to be deleted.
@@ -990,6 +1146,76 @@ export interface IProductModuleService extends IModuleService {
   updateProductTypes(
     selector: FilterableProductTypeProps,
     data: UpdateProductTypeDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypeDTO[]>
+
+  /**
+   * This method updates an existing product type, identified by the ID in the passed object.
+   *
+   * @param {UpdateProductTypeWithIdDTO} data - The ID of the product type and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductTypeDTO>} The updated product type.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productType = await productModuleService.updateProductTypes({
+   *   id: "ptyp_123",
+   *   value: "New name",
+   * })
+   */
+  updateProductTypes(
+    data: UpdateProductTypeWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypeDTO>
+
+  /**
+   * This method updates existing product types matching the filters in the passed object.
+   *
+   * @param {UpdateProductTypeWithSelectorDTO} data - The filters specifying which product types to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductTypeDTO[]>} The updated product types.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productTypes = await productModuleService.updateProductTypes({
+   *   selector: {
+   *     id: ["ptyp_123", "ptyp_321"],
+   *   },
+   *   data: {
+   *     value: "New name",
+   *   },
+   * })
+   */
+  updateProductTypes(
+    data: UpdateProductTypeWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypeDTO[]>
+
+  /**
+   * This method updates multiple product types, each with its own attributes.
+   *
+   * @param {(UpdateProductTypeWithIdDTO | UpdateProductTypeWithSelectorDTO)[]} data - The updates to perform. Each identifies product types either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductTypeDTO[]>} The updated product types.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productTypes = await productModuleService.updateProductTypes([
+   *   {
+   *     id: "ptyp_123",
+   *     value: "New name",
+   *   },
+   *   {
+   *     id: "ptyp_321",
+   *     value: "Another name",
+   *   },
+   * ])
+   */
+  updateProductTypes(
+    data: (UpdateProductTypeWithIdDTO | UpdateProductTypeWithSelectorDTO)[],
     sharedContext?: Context
   ): Promise<ProductTypeDTO[]>
 
@@ -1362,6 +1588,76 @@ export interface IProductModuleService extends IModuleService {
   updateProductOptions(
     selector: FilterableProductOptionProps,
     data: UpdateProductOptionDTO,
+    sharedContext?: Context
+  ): Promise<ProductOptionDTO[]>
+
+  /**
+   * This method updates an existing product option, identified by the ID in the passed object.
+   *
+   * @param {UpdateProductOptionWithIdDTO} data - The ID of the product option and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductOptionDTO>} The updated product option.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productOption = await productModuleService.updateProductOptions({
+   *   id: "opt_123",
+   *   title: "New name",
+   * })
+   */
+  updateProductOptions(
+    data: UpdateProductOptionWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductOptionDTO>
+
+  /**
+   * This method updates existing product options matching the filters in the passed object.
+   *
+   * @param {UpdateProductOptionWithSelectorDTO} data - The filters specifying which product options to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductOptionDTO[]>} The updated product options.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productOptions = await productModuleService.updateProductOptions({
+   *   selector: {
+   *     id: ["opt_123", "opt_321"],
+   *   },
+   *   data: {
+   *     title: "New name",
+   *   },
+   * })
+   */
+  updateProductOptions(
+    data: UpdateProductOptionWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductOptionDTO[]>
+
+  /**
+   * This method updates multiple product options, each with its own attributes.
+   *
+   * @param {(UpdateProductOptionWithIdDTO | UpdateProductOptionWithSelectorDTO)[]} data - The updates to perform. Each identifies product options either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductOptionDTO[]>} The updated product options.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productOptions = await productModuleService.updateProductOptions([
+   *   {
+   *     id: "opt_123",
+   *     title: "New name",
+   *   },
+   *   {
+   *     id: "opt_321",
+   *     title: "Another name",
+   *   },
+   * ])
+   */
+  updateProductOptions(
+    data: (UpdateProductOptionWithIdDTO | UpdateProductOptionWithSelectorDTO)[],
     sharedContext?: Context
   ): Promise<ProductOptionDTO[]>
 
@@ -1827,6 +2123,79 @@ export interface IProductModuleService extends IModuleService {
   ): Promise<ProductOptionValueDTO[]>
 
   /**
+   * This method updates an existing product option value, identified by the ID in the passed object.
+   *
+   * @param {UpdateProductOptionValueWithIdDTO} data - The ID of the product option value and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductOptionValueDTO>} The updated product option value.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productOptionValue = await productModuleService.updateProductOptionValues({
+   *   id: "optval_123",
+   *   value: "New name",
+   * })
+   */
+  updateProductOptionValues(
+    data: UpdateProductOptionValueWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductOptionValueDTO>
+
+  /**
+   * This method updates existing product option values matching the filters in the passed object.
+   *
+   * @param {UpdateProductOptionValueWithSelectorDTO} data - The filters specifying which product option values to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductOptionValueDTO[]>} The updated product option values.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productOptionValues = await productModuleService.updateProductOptionValues({
+   *   selector: {
+   *     id: ["optval_123", "optval_321"],
+   *   },
+   *   data: {
+   *     value: "New name",
+   *   },
+   * })
+   */
+  updateProductOptionValues(
+    data: UpdateProductOptionValueWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductOptionValueDTO[]>
+
+  /**
+   * This method updates multiple product option values, each with its own attributes.
+   *
+   * @param {(UpdateProductOptionValueWithIdDTO | UpdateProductOptionValueWithSelectorDTO)[]} data - The updates to perform. Each identifies product option values either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductOptionValueDTO[]>} The updated product option values.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productOptionValues = await productModuleService.updateProductOptionValues([
+   *   {
+   *     id: "optval_123",
+   *     value: "New name",
+   *   },
+   *   {
+   *     id: "optval_321",
+   *     value: "Another name",
+   *   },
+   * ])
+   */
+  updateProductOptionValues(
+    data: (
+      | UpdateProductOptionValueWithIdDTO
+      | UpdateProductOptionValueWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<ProductOptionValueDTO[]>
+
+  /**
    * This method is used to delete a product option.
    *
    * @param {string[]} productOptionValueIds - The IDs of the product option values to delete.
@@ -2203,6 +2572,78 @@ export interface IProductModuleService extends IModuleService {
   updateProductVariants(
     selector: FilterableProductVariantProps,
     data: UpdateProductVariantDTO,
+    sharedContext?: Context
+  ): Promise<ProductVariantDTO[]>
+
+  /**
+   * This method updates an existing product variant, identified by the ID in the passed object.
+   *
+   * @param {UpdateProductVariantWithIdDTO} data - The ID of the product variant and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductVariantDTO>} The updated product variant.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productVariant = await productModuleService.updateProductVariants({
+   *   id: "variant_123",
+   *   title: "New name",
+   * })
+   */
+  updateProductVariants(
+    data: UpdateProductVariantWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductVariantDTO>
+
+  /**
+   * This method updates existing product variants matching the filters in the passed object.
+   *
+   * @param {UpdateProductVariantWithSelectorDTO} data - The filters specifying which product variants to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductVariantDTO[]>} The updated product variants.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productVariants = await productModuleService.updateProductVariants({
+   *   selector: {
+   *     id: ["variant_123", "variant_321"],
+   *   },
+   *   data: {
+   *     title: "New name",
+   *   },
+   * })
+   */
+  updateProductVariants(
+    data: UpdateProductVariantWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductVariantDTO[]>
+
+  /**
+   * This method updates multiple product variants, each with its own attributes.
+   *
+   * @param {(UpdateProductVariantWithIdDTO | UpdateProductVariantWithSelectorDTO)[]} data - The updates to perform. Each identifies product variants either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductVariantDTO[]>} The updated product variants.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productVariants = await productModuleService.updateProductVariants([
+   *   {
+   *     id: "variant_123",
+   *     title: "New name",
+   *   },
+   *   {
+   *     id: "variant_321",
+   *     title: "Another name",
+   *   },
+   * ])
+   */
+  updateProductVariants(
+    data: (
+      UpdateProductVariantWithIdDTO | UpdateProductVariantWithSelectorDTO
+    )[],
     sharedContext?: Context
   ): Promise<ProductVariantDTO[]>
 
@@ -2606,6 +3047,78 @@ export interface IProductModuleService extends IModuleService {
   ): Promise<ProductCollectionDTO[]>
 
   /**
+   * This method updates an existing product collection, identified by the ID in the passed object.
+   *
+   * @param {UpdateProductCollectionWithIdDTO} data - The ID of the product collection and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductCollectionDTO>} The updated product collection.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productCollection = await productModuleService.updateProductCollections({
+   *   id: "pcol_123",
+   *   title: "New name",
+   * })
+   */
+  updateProductCollections(
+    data: UpdateProductCollectionWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductCollectionDTO>
+
+  /**
+   * This method updates existing product collections matching the filters in the passed object.
+   *
+   * @param {UpdateProductCollectionWithSelectorDTO} data - The filters specifying which product collections to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductCollectionDTO[]>} The updated product collections.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productCollections = await productModuleService.updateProductCollections({
+   *   selector: {
+   *     id: ["pcol_123", "pcol_321"],
+   *   },
+   *   data: {
+   *     title: "New name",
+   *   },
+   * })
+   */
+  updateProductCollections(
+    data: UpdateProductCollectionWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductCollectionDTO[]>
+
+  /**
+   * This method updates multiple product collections, each with its own attributes.
+   *
+   * @param {(UpdateProductCollectionWithIdDTO | UpdateProductCollectionWithSelectorDTO)[]} data - The updates to perform. Each identifies product collections either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductCollectionDTO[]>} The updated product collections.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productCollections = await productModuleService.updateProductCollections([
+   *   {
+   *     id: "pcol_123",
+   *     title: "New name",
+   *   },
+   *   {
+   *     id: "pcol_321",
+   *     title: "Another name",
+   *   },
+   * ])
+   */
+  updateProductCollections(
+    data: (
+      UpdateProductCollectionWithIdDTO | UpdateProductCollectionWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<ProductCollectionDTO[]>
+
+  /**
    * This method is used to delete collections by their ID.
    *
    * @param {string[]} productCollectionIds - The IDs of the product collections to be updated.
@@ -2969,6 +3482,78 @@ export interface IProductModuleService extends IModuleService {
   updateProductCategories(
     selector: FilterableProductCategoryProps,
     data: UpdateProductCategoryDTO,
+    sharedContext?: Context
+  ): Promise<ProductCategoryDTO[]>
+
+  /**
+   * This method updates an existing product category, identified by the ID in the passed object.
+   *
+   * @param {UpdateProductCategoryWithIdDTO} data - The ID of the product category and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductCategoryDTO>} The updated product category.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productCategory = await productModuleService.updateProductCategories({
+   *   id: "pcat_123",
+   *   name: "New name",
+   * })
+   */
+  updateProductCategories(
+    data: UpdateProductCategoryWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductCategoryDTO>
+
+  /**
+   * This method updates existing product categories matching the filters in the passed object.
+   *
+   * @param {UpdateProductCategoryWithSelectorDTO} data - The filters specifying which product categories to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductCategoryDTO[]>} The updated product categories.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productCategories = await productModuleService.updateProductCategories({
+   *   selector: {
+   *     id: ["pcat_123", "pcat_321"],
+   *   },
+   *   data: {
+   *     name: "New name",
+   *   },
+   * })
+   */
+  updateProductCategories(
+    data: UpdateProductCategoryWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductCategoryDTO[]>
+
+  /**
+   * This method updates multiple product categories, each with its own attributes.
+   *
+   * @param {(UpdateProductCategoryWithIdDTO | UpdateProductCategoryWithSelectorDTO)[]} data - The updates to perform. Each identifies product categories either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductCategoryDTO[]>} The updated product categories.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const productCategories = await productModuleService.updateProductCategories([
+   *   {
+   *     id: "pcat_123",
+   *     name: "New name",
+   *   },
+   *   {
+   *     id: "pcat_321",
+   *     name: "Another name",
+   *   },
+   * ])
+   */
+  updateProductCategories(
+    data: (
+      UpdateProductCategoryWithIdDTO | UpdateProductCategoryWithSelectorDTO
+    )[],
     sharedContext?: Context
   ): Promise<ProductCategoryDTO[]>
 

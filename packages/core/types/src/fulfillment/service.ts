@@ -35,10 +35,18 @@ import {
   UpdateFulfillmentSetDTO,
   UpdateGeoZoneDTO,
   UpdateServiceZoneDTO,
+  UpdateServiceZoneWithIdDTO,
+  UpdateServiceZoneWithSelectorDTO,
   UpdateShippingOptionDTO,
+  UpdateShippingOptionWithIdDTO,
+  UpdateShippingOptionWithSelectorDTO,
   UpdateShippingOptionRuleDTO,
   UpdateShippingOptionTypeDTO,
+  UpdateShippingOptionTypeWithIdDTO,
+  UpdateShippingOptionTypeWithSelectorDTO,
   UpdateShippingProfileDTO,
+  UpdateShippingProfileWithIdDTO,
+  UpdateShippingProfileWithSelectorDTO,
   UpsertServiceZoneDTO,
   UpsertShippingOptionDTO,
   UpsertShippingOptionTypeDTO,
@@ -628,6 +636,76 @@ export interface IFulfillmentModuleService extends IModuleService {
   updateServiceZones(
     selector: FilterableServiceZoneProps,
     data: UpdateServiceZoneDTO,
+    sharedContext?: Context
+  ): Promise<ServiceZoneDTO[]>
+
+  /**
+   * This method updates an existing service zone, identified by the ID in the passed object.
+   *
+   * @param {UpdateServiceZoneWithIdDTO} data - The ID of the service zone and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ServiceZoneDTO>} The updated service zone.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const serviceZone = await fulfillmentModuleService.updateServiceZones({
+   *   id: "serzo_123",
+   *   name: "New name",
+   * })
+   */
+  updateServiceZones(
+    data: UpdateServiceZoneWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ServiceZoneDTO>
+
+  /**
+   * This method updates existing service zones matching the filters in the passed object.
+   *
+   * @param {UpdateServiceZoneWithSelectorDTO} data - The filters specifying which service zones to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ServiceZoneDTO[]>} The updated service zones.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const serviceZones = await fulfillmentModuleService.updateServiceZones({
+   *   selector: {
+   *     id: ["serzo_123", "serzo_321"],
+   *   },
+   *   data: {
+   *     name: "New name",
+   *   },
+   * })
+   */
+  updateServiceZones(
+    data: UpdateServiceZoneWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ServiceZoneDTO[]>
+
+  /**
+   * This method updates multiple service zones, each with its own attributes.
+   *
+   * @param {(UpdateServiceZoneWithIdDTO | UpdateServiceZoneWithSelectorDTO)[]} data - The updates to perform. Each identifies service zones either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ServiceZoneDTO[]>} The updated service zones.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const serviceZones = await fulfillmentModuleService.updateServiceZones([
+   *   {
+   *     id: "serzo_123",
+   *     name: "New name",
+   *   },
+   *   {
+   *     id: "serzo_321",
+   *     name: "Another name",
+   *   },
+   * ])
+   */
+  updateServiceZones(
+    data: (UpdateServiceZoneWithIdDTO | UpdateServiceZoneWithSelectorDTO)[],
     sharedContext?: Context
   ): Promise<ServiceZoneDTO[]>
 
@@ -1431,6 +1509,78 @@ export interface IFulfillmentModuleService extends IModuleService {
   ): Promise<ShippingOptionDTO[]>
 
   /**
+   * This method updates an existing shipping option, identified by the ID in the passed object.
+   *
+   * @param {UpdateShippingOptionWithIdDTO} data - The ID of the shipping option and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ShippingOptionDTO>} The updated shipping option.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const shippingOption = await fulfillmentModuleService.updateShippingOptions({
+   *   id: "so_123",
+   *   name: "New name",
+   * })
+   */
+  updateShippingOptions(
+    data: UpdateShippingOptionWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ShippingOptionDTO>
+
+  /**
+   * This method updates existing shipping options matching the filters in the passed object.
+   *
+   * @param {UpdateShippingOptionWithSelectorDTO} data - The filters specifying which shipping options to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ShippingOptionDTO[]>} The updated shipping options.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const shippingOptions = await fulfillmentModuleService.updateShippingOptions({
+   *   selector: {
+   *     id: ["so_123", "so_321"],
+   *   },
+   *   data: {
+   *     name: "New name",
+   *   },
+   * })
+   */
+  updateShippingOptions(
+    data: UpdateShippingOptionWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ShippingOptionDTO[]>
+
+  /**
+   * This method updates multiple shipping options, each with its own attributes.
+   *
+   * @param {(UpdateShippingOptionWithIdDTO | UpdateShippingOptionWithSelectorDTO)[]} data - The updates to perform. Each identifies shipping options either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ShippingOptionDTO[]>} The updated shipping options.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const shippingOptions = await fulfillmentModuleService.updateShippingOptions([
+   *   {
+   *     id: "so_123",
+   *     name: "New name",
+   *   },
+   *   {
+   *     id: "so_321",
+   *     name: "Another name",
+   *   },
+   * ])
+   */
+  updateShippingOptions(
+    data: (
+      UpdateShippingOptionWithIdDTO | UpdateShippingOptionWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<ShippingOptionDTO[]>
+
+  /**
    * This method updates or creates a shipping option if it doesn't exist.
    *
    * @param {UpsertShippingOptionDTO} data - The attributes in the shipping option to be created or updated.
@@ -1813,6 +1963,78 @@ export interface IFulfillmentModuleService extends IModuleService {
     data: UpdateShippingProfileDTO,
     sharedContext?: Context
   ): Promise<ShippingProfileDTO>
+
+  /**
+   * This method updates an existing shipping profile, identified by the ID in the passed object.
+   *
+   * @param {UpdateShippingProfileWithIdDTO} data - The ID of the shipping profile and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ShippingProfileDTO>} The updated shipping profile.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const shippingProfile = await fulfillmentModuleService.updateShippingProfiles({
+   *   id: "sp_123",
+   *   name: "New name",
+   * })
+   */
+  updateShippingProfiles(
+    data: UpdateShippingProfileWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ShippingProfileDTO>
+
+  /**
+   * This method updates existing shipping profiles matching the filters in the passed object.
+   *
+   * @param {UpdateShippingProfileWithSelectorDTO} data - The filters specifying which shipping profiles to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ShippingProfileDTO[]>} The updated shipping profiles.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const shippingProfiles = await fulfillmentModuleService.updateShippingProfiles({
+   *   selector: {
+   *     id: ["sp_123", "sp_321"],
+   *   },
+   *   data: {
+   *     name: "New name",
+   *   },
+   * })
+   */
+  updateShippingProfiles(
+    data: UpdateShippingProfileWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ShippingProfileDTO[]>
+
+  /**
+   * This method updates multiple shipping profiles, each with its own attributes.
+   *
+   * @param {(UpdateShippingProfileWithIdDTO | UpdateShippingProfileWithSelectorDTO)[]} data - The updates to perform. Each identifies shipping profiles either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ShippingProfileDTO[]>} The updated shipping profiles.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const shippingProfiles = await fulfillmentModuleService.updateShippingProfiles([
+   *   {
+   *     id: "sp_123",
+   *     name: "New name",
+   *   },
+   *   {
+   *     id: "sp_321",
+   *     name: "Another name",
+   *   },
+   * ])
+   */
+  updateShippingProfiles(
+    data: (
+      UpdateShippingProfileWithIdDTO | UpdateShippingProfileWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<ShippingProfileDTO[]>
 
   /**
    * This method deletes shipping profiles by their IDs.
@@ -2364,6 +2586,79 @@ export interface IFulfillmentModuleService extends IModuleService {
   updateShippingOptionTypes(
     selector: FilterableShippingOptionTypeProps,
     data: UpdateShippingOptionTypeDTO,
+    sharedContext?: Context
+  ): Promise<ShippingOptionTypeDTO[]>
+
+  /**
+   * This method updates an existing shipping option type, identified by the ID in the passed object.
+   *
+   * @param {UpdateShippingOptionTypeWithIdDTO} data - The ID of the shipping option type and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ShippingOptionTypeDTO>} The updated shipping option type.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const shippingOptionType = await fulfillmentModuleService.updateShippingOptionTypes({
+   *   id: "sotype_123",
+   *   label: "New name",
+   * })
+   */
+  updateShippingOptionTypes(
+    data: UpdateShippingOptionTypeWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ShippingOptionTypeDTO>
+
+  /**
+   * This method updates existing shipping option types matching the filters in the passed object.
+   *
+   * @param {UpdateShippingOptionTypeWithSelectorDTO} data - The filters specifying which shipping option types to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ShippingOptionTypeDTO[]>} The updated shipping option types.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const shippingOptionTypes = await fulfillmentModuleService.updateShippingOptionTypes({
+   *   selector: {
+   *     id: ["sotype_123", "sotype_321"],
+   *   },
+   *   data: {
+   *     label: "New name",
+   *   },
+   * })
+   */
+  updateShippingOptionTypes(
+    data: UpdateShippingOptionTypeWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ShippingOptionTypeDTO[]>
+
+  /**
+   * This method updates multiple shipping option types, each with its own attributes.
+   *
+   * @param {(UpdateShippingOptionTypeWithIdDTO | UpdateShippingOptionTypeWithSelectorDTO)[]} data - The updates to perform. Each identifies shipping option types either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ShippingOptionTypeDTO[]>} The updated shipping option types.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const shippingOptionTypes = await fulfillmentModuleService.updateShippingOptionTypes([
+   *   {
+   *     id: "sotype_123",
+   *     label: "New name",
+   *   },
+   *   {
+   *     id: "sotype_321",
+   *     label: "Another name",
+   *   },
+   * ])
+   */
+  updateShippingOptionTypes(
+    data: (
+      | UpdateShippingOptionTypeWithIdDTO
+      | UpdateShippingOptionTypeWithSelectorDTO
+    )[],
     sharedContext?: Context
   ): Promise<ShippingOptionTypeDTO[]>
 

@@ -31,8 +31,8 @@ describe("NormalizeUpdateArgs", () => {
     [
       "a selector",
       { selector: { name: "a" }, data: { name: "b" } },
-      { name: "a" },
-      { name: "b" },
+      [{ selector: { name: "a" }, data: { name: "b" } }],
+      undefined,
     ],
     ["an array", [{ id: "1", name: "a" }], [{ id: "1", name: "a" }], undefined],
   ])(
@@ -74,22 +74,6 @@ describe("NormalizeUpdateArgs", () => {
     expect(withoutContext.input).toEqual(args[0])
     expect(withoutContext.data).toEqual(args[1])
     expect(warn).not.toHaveBeenCalled()
-  })
-
-  it.each([undefined, null, "1", ["1"]])(
-    "rejects when the selector is %p",
-    async (selector) => {
-      await expect(
-        service.update({ selector, data: { name: "a" } })
-      ).rejects.toThrow(`"selector" must be an object`)
-      expect(getFreshManager).not.toHaveBeenCalled()
-    }
-  )
-
-  it("accepts an empty selector", async () => {
-    expect(
-      await service.update({ selector: {}, data: { name: "a" } })
-    ).toMatchObject({ input: {}, data: { name: "a" } })
   })
 
   it("warns when the object has no id or selector", async () => {

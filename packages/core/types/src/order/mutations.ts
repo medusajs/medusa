@@ -2375,3 +2375,17 @@ export interface CreateOrderCreditLineDTO {
    */
   metadata?: Record<string, unknown> | null
 }
+
+/**
+ * The attributes to update in the return reason with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateOrderReturnReasonWithIdDTO extends UpdateOrderReturnReasonDTO {
+  /**
+   * The ID of the return reason to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}

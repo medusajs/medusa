@@ -28,7 +28,7 @@ const matched = await apiKeyModule.authenticate("sk_...") // ApiKeyDTO | false
 ### Custom (non-generated) service methods
 
 - `createApiKeys` / `upsertApiKeys`: generate the token; the raw token is returned only in this response.
-- `updateApiKeys(idOrSelector, data)`: only `title` is persisted; other fields are ignored.
+- `updateApiKeys` (`(id, data)`, `(selector, data)`, `{ id, ...data }`, `{ selector, data }`, or an array of either object): only `title` is persisted; other fields are ignored.
 - `revoke(idOrSelector, { revoked_by, revoke_in? })`: sets `revoked_at` to now + `revoke_in` seconds.
 - `authenticate(token)`: matches an unrevoked secret key; used by the framework `authenticate` middleware for `Authorization: Basic <sk_... or base64>` headers.
 - `deleteApiKeys`: overridden to block deleting unrevoked keys.
