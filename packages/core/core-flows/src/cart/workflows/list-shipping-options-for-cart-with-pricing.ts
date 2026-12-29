@@ -440,9 +440,6 @@ export const listShippingOptionsForCartWithPricingWorkflow = createWorkflow(
           (input.options ?? []).map(({ id, data }) => [id, data])
         )
 
-        // Providers may forward the context to third-party services.
-        const { customer: _customer, email: _email, ...providerCart } = cart
-
         return shippingOptionsCalculated.map(
           (so) =>
             ({
@@ -450,7 +447,7 @@ export const listShippingOptionsForCartWithPricingWorkflow = createWorkflow(
               optionData: so.data,
               context: {
                 ...setCalculatedShippingPricingContextResult,
-                ...providerCart,
+                ...cart,
                 items: filterCartItemsByShippingProfile(
                   cart.items,
                   so.shipping_profile_id
