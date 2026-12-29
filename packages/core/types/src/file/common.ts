@@ -24,7 +24,7 @@ export interface FileDTO {
    *
    * The File Module always sets it. It's optional so that custom implementations can omit it.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    */
   asset?: AssetDTO | null
 }
@@ -61,7 +61,7 @@ export interface UploadFileUrlDTO {
  * The asset details. An asset is the record of a file stored through
  * the File Module.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export interface AssetDTO {
   /**
@@ -134,7 +134,7 @@ export interface AssetDTO {
 /**
  * The filters to apply on the retrieved assets.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export interface FilterableAssetProps extends BaseFilterable<FilterableAssetProps> {
   /**
@@ -186,7 +186,7 @@ export interface FilterableAssetProps extends BaseFilterable<FilterableAssetProp
  * The asset reference details. A reference states that a record of any data model uses
  * an asset. An asset can't be deleted while it has references.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export interface AssetReferenceDTO {
   /**
@@ -230,7 +230,7 @@ export interface AssetReferenceDTO {
 /**
  * The filters to apply on the retrieved asset references.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export interface FilterableAssetReferenceProps extends BaseFilterable<FilterableAssetReferenceProps> {
   /**
@@ -254,7 +254,7 @@ export interface FilterableAssetReferenceProps extends BaseFilterable<Filterable
 /**
  * The assets to count the references of.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export interface AssetReferenceCountFilters {
   /**
@@ -266,7 +266,7 @@ export interface AssetReferenceCountFilters {
 /**
  * The number of records of a data model that use an asset.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export interface AssetReferenceCountDTO {
   /**

@@ -223,12 +223,15 @@ export default class FileModuleService
     @MedusaContext() sharedContext: Context = {}
   ): Promise<void> {
     const keys = Array.isArray(ids) ? ids : [ids]
-    // Not filtered by the active provider, so that a file stored by another one isn't taken for an untracked file.
+    // Includes assets stored by other providers, so that they're refused below. Otherwise, they'd be
+    // treated as untracked files and their keys passed to the active provider.
     const assets = await this.listAssets(
       { file_id: keys },
       { order: { filename: "ASC", id: "ASC" } },
       sharedContext
     )
+
+    this.validateActiveProvider_(assets)
 
     if (assets.length) {
       const counts = await this.listAssetReferenceCounts(
@@ -257,8 +260,6 @@ export default class FileModuleService
       if (inUse.length) {
         throw new MedusaError(MedusaError.Types.NOT_ALLOWED, inUse.join(" "))
       }
-
-      this.validateActiveProvider_(assets)
     }
 
     // The provider is called first and outside of a transaction. If it fails, the assets remain and

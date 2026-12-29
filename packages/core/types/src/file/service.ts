@@ -44,7 +44,7 @@ export interface IFileModuleService extends IModuleService {
    * the provider's identifier and the `id` set in `medusa-config.ts`. Compare it with an asset's `provider_id`
    * to check whether the asset's file can be downloaded or deleted.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @returns {string} The registered ID of the File Module Provider.
    *
@@ -272,7 +272,7 @@ export interface IFileModuleService extends IModuleService {
   /**
    * This method retrieves an asset by its ID.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @param {string} id - The ID of the asset.
    * @param {FindConfig<AssetDTO>} config - The configurations determining how the asset is retrieved. Its properties, such as `select` or `relations`, accept the
@@ -292,7 +292,7 @@ export interface IFileModuleService extends IModuleService {
   /**
    * This method retrieves a list of assets based on optional filters and configuration.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @param {FilterableAssetProps} filters - The filters to apply on the retrieved assets.
    * @param {FindConfig<AssetDTO>} config - The configurations determining how the assets are retrieved. Its properties, such as `select` or `relations`, accept the
@@ -314,7 +314,7 @@ export interface IFileModuleService extends IModuleService {
   /**
    * This method retrieves a paginated list of assets along with the total count of available assets satisfying the provided filters.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @param {FilterableAssetProps} filters - The filters to apply on the retrieved assets.
    * @param {FindConfig<AssetDTO>} config - The configurations determining how the assets are retrieved. Its properties, such as `select` or `relations`, accept the
@@ -338,7 +338,7 @@ export interface IFileModuleService extends IModuleService {
    * This method updates existing assets. Only the filename, alternative text, and metadata can be updated. Any other
    * attribute is ignored.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @param {UpdateAssetDTO[]} data - The attributes to update in the assets.
    * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
@@ -359,7 +359,7 @@ export interface IFileModuleService extends IModuleService {
    * This method updates an existing asset. Only the filename, alternative text, and metadata can be updated. Any other
    * attribute is ignored.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @param {UpdateAssetDTO} data - The attributes to update in the asset.
    * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
@@ -380,7 +380,7 @@ export interface IFileModuleService extends IModuleService {
    * The module doesn't know when the record that uses an asset is deleted. So, delete the record's references yourself
    * using {@link deleteAssetReferences}.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @param {CreateAssetReferenceDTO[]} data - The asset references to be created.
    * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
@@ -405,7 +405,7 @@ export interface IFileModuleService extends IModuleService {
    * The module doesn't know when the record that uses the asset is deleted. So, delete the record's references yourself
    * using {@link deleteAssetReferences}.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @param {CreateAssetReferenceDTO} data - The asset reference to be created.
    * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
@@ -426,7 +426,7 @@ export interface IFileModuleService extends IModuleService {
   /**
    * This method retrieves a list of asset references based on optional filters and configuration.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @param {FilterableAssetReferenceProps} filters - The filters to apply on the retrieved asset references.
    * @param {FindConfig<AssetReferenceDTO>} config - The configurations determining how the asset references are retrieved. Its properties, such as `select` or `relations`, accept the
@@ -449,7 +449,7 @@ export interface IFileModuleService extends IModuleService {
   /**
    * This method retrieves a paginated list of asset references along with the total count of available asset references satisfying the provided filters.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @param {FilterableAssetReferenceProps} filters - The filters to apply on the retrieved asset references.
    * @param {FindConfig<AssetReferenceDTO>} config - The configurations determining how the asset references are retrieved. Its properties, such as `select` or `relations`, accept the
@@ -473,7 +473,7 @@ export interface IFileModuleService extends IModuleService {
    * This method counts how many records of each data model use the specified assets. Data models that don't use an asset
    * are omitted, so an asset without references has no counts.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @param {AssetReferenceCountFilters} filters - The assets to count the references of.
    * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
@@ -494,7 +494,7 @@ export interface IFileModuleService extends IModuleService {
    * This method permanently deletes asset references, either by their IDs or by filters. The assets aren't deleted. Call it when
    * a record stops using its assets, or when the record is deleted. If there are no matching references, it does nothing.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @param {string | string[] | FilterableAssetReferenceProps | FilterableAssetReferenceProps[]} idsOrSelector - The IDs of the asset references, or the filters that
    * specify which ones to delete. If you pass multiple filters, the references that match any of them are deleted.

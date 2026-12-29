@@ -797,7 +797,7 @@ moduleIntegrationTestRunner<IFileModuleService>({
             )
           })
 
-          it("reports the references before a provider mismatch", async () => {
+          it("reports a provider mismatch before the references", async () => {
             await service.createAssetReferences(
               reference(shirt.id, "product", "prod_1")
             )
@@ -805,7 +805,7 @@ moduleIntegrationTestRunner<IFileModuleService>({
 
             await expectBlocked(
               [shirt.file_id],
-              `The file "shirt.png" can't be deleted because it's used by 1 product. Remove it from them first.`
+              `The active file provider is ${PROVIDER_ID}, so it can't access the files of the following assets: ${shirt.id} (stored by ${OTHER_PROVIDER_ID})`
             )
           })
 

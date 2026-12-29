@@ -30,14 +30,14 @@ export interface CreateFileDTO {
   /**
    * The alternative text that describes the file. It's stored in the file's asset.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    */
   alt_text?: string | null
 
   /**
    * Holds custom data in key-value pairs. It's stored in the file's asset.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    */
   metadata?: Record<string, unknown> | null
 
@@ -45,7 +45,7 @@ export interface CreateFileDTO {
    * Whether to record the file as an asset. Defaults to `true`. Pass `false` for temporary
    * files, such as import chunks.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    */
   track?: boolean
 }
@@ -77,7 +77,7 @@ export interface GetUploadFileUrlDTO {
  * The attributes to update in an asset. The attributes that describe
  * the stored file, such as its URL, can't be updated.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export interface UpdateAssetDTO {
   /**
@@ -104,7 +104,7 @@ export interface UpdateAssetDTO {
 /**
  * The asset reference to be created.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export interface CreateAssetReferenceDTO {
   /**
