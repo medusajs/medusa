@@ -263,10 +263,14 @@ class AdyenProviderService extends AbstractPaymentProvider<AdyenOptions> {
         })
       )
 
-      // The storefront supplies the details, so the result must be checked
-      // against the session, as the details could be another payment's.
+      // The storefront supplies the details, so they could be another payment's.
+      // Adyen's reference is optional, but a payment can't be authorized without it.
+      const isOtherPayment = response.merchantReference
+        ? response.merchantReference !== session.session_id
+        : response.resultCode === ResultCode.Authorised
+
       if (
-        response.merchantReference !== session.session_id ||
+        isOtherPayment ||
         (response.amount &&
           (response.amount.value !== session.amount ||
             response.amount.currency !== session.currency))
