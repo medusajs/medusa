@@ -1520,12 +1520,16 @@ export class TransactionOrchestrator extends EventEmitter {
     const hasTransactionTimeout = !!this.options.timeout
     const isIdempotent = !!this.options.idempotent
 
+    if (this.options.durability) {
+      this.options.store = this.options.durability !== "none"
+    }
+
     if (
       hasStepTimeouts ||
       hasRetriesTimeout ||
       hasTransactionTimeout ||
       isIdempotent ||
-      this.options.retentionTime ||
+      (this.options.retentionTime && this.options.store !== false) ||
       hasAsyncSteps
     ) {
       this.options.store = true

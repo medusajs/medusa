@@ -1,5 +1,41 @@
 # @medusajs/event-bus-postgres
 
+## 2.25.7
+
+### Patch Changes
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e)]:
+  - @medusajs/framework@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- [#18572](https://github.com/medusajs/medusa/pull/18572) [`1405d3d`](https://github.com/medusajs/medusa/commit/1405d3df4ba82d04732b9192aeda8a1492996e1b) Thanks [@sradevski](https://github.com/sradevski)! - fix(medusa,payment,event-bus-postgres): remove failed payment webhooks from Redis
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- [#18539](https://github.com/medusajs/medusa/pull/18539) [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,dashboard,admin-shared): add a `deliveredRetentionMinutes` option that keeps delivered events for a number of minutes, a `deleteOnDelivery` emit option, and a list of delivered events in the admin
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- [#18393](https://github.com/medusajs/medusa/pull/18393) [`992afec`](https://github.com/medusajs/medusa/commit/992afec0180cb15b5135a6ff84c0fbb2512736e9) Thanks [@sradevski](https://github.com/sradevski)! - feat(types,core-flows,event-bus-postgres,event-bus-redis): deliver the events of an ordering key one at a time, in order, on the Postgres event bus
+
+- [#18476](https://github.com/medusajs/medusa/pull/18476) [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,utils,framework,rbac,dashboard,admin-shared): add an Events page to the admin to view, retry and discard failed events, and to see the queue and subscribers
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/framework@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

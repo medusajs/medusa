@@ -95,6 +95,24 @@ export const GET = async (
 
 The value of `req.query.name` is the value passed in `?name=John`, for example.
 
+### Array Query Parameters
+
+Medusa parses query parameters with the [qs](https://www.npmjs.com/package/qs) library. So, you can pass an array in a query parameter in any of the following formats:
+
+- Repeated: `?id=prod_1&id=prod_2`
+- Bracketed: `?id[]=prod_1&id[]=prod_2`
+- Indexed: `?id[0]=prod_1&id[1]=prod_2`
+
+In all of these examples, `req.query.id` is the array `["prod_1", "prod_2"]`.
+
+<Note title="Array Limit">
+
+Since Medusa v2.25.4, Medusa parses up to `1000` values of an array query parameter. In the indexed format, that means indices from `0` to `999`. Medusa parses a parameter with a higher index, such as `?id[1000]=prod_1`, as an object whose keys are the indices, for example `{ "1000": "prod_1" }`.
+
+If your API route accepts more values in a single query parameter, send them in the request body of a `POST` request instead.
+
+</Note>
+
 ### Validate Query Parameters
 
 You can apply validation rules on received query parameters to ensure they match specified rules and types.

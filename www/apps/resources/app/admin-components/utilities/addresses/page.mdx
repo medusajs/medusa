@@ -16,13 +16,18 @@ These utilities are available since Medusa [v2.21.0](https://github.com/medusajs
 
 </Note>
 
-The `@medusajs/dashboard/lib` subpath exports the utilities that the Medusa Admin uses to display and compare addresses. Use them in your [admin extensions](!docs!/learn/fundamentals/admin) to show an order's or customer's address the same way the Medusa Admin does.
+The `@medusajs/dashboard/lib` subpath exports the utilities that the Medusa Admin uses to display and compare addresses and countries. Use them in your [admin extensions](!docs!/learn/fundamentals/admin) to show an order's or customer's address the same way the Medusa Admin does.
 
 ```tsx
 import {
   getFormattedAddress,
   getFormattedCountry,
   isSameAddress,
+  // Available since v2.25.7
+  countries,
+  formatLocaleCode,
+  getCountryByIso2,
+  getCountryDisplayName,
 } from "@medusajs/dashboard/lib"
 ```
 
@@ -75,7 +80,7 @@ Returns a `string[]` of the address's lines. The array is empty when you don't p
 
 <Note>
 
-When the address has no `country` object, the utility resolves the country's display name from the `country_code`. If the code isn't a supported country, it falls back to the uppercase code.
+The utility shows the country's name in the admin user's language, using [getCountryDisplayName](#getcountrydisplayname). When the address has no `country` object, it resolves the name from the `country_code`. If the code isn't a supported country, it falls back to the uppercase code.
 
 </Note>
 
@@ -83,7 +88,7 @@ When the address has no `country` object, the utility resolves the country's dis
 
 ## getFormattedCountry
 
-Returns a country's display name from its ISO 2 code.
+Returns a country's display name from its ISO 2 code, in the admin user's language. It's equivalent to passing the code to [getCountryDisplayName](#getcountrydisplayname).
 
 ```tsx
 import { getFormattedCountry } from "@medusajs/dashboard/lib"
@@ -99,14 +104,14 @@ getFormattedCountry("us") // "United States"
       name: "countryCode",
       type: "`string | null | undefined`",
       optional: false,
-      description: "The country's lowercase ISO 2 code.",
+      description: "The country's ISO 2 code. The casing doesn't matter.",
     },
   ]}
 />
 
 ### Returns
 
-Returns a `string` of the country's display name. It returns the passed code when the country isn't supported, and an empty string when you don't pass a code.
+Returns a `string` of the country's display name. It returns the uppercase code when the country isn't supported, and an empty string when you don't pass a code.
 
 ---
 
@@ -145,3 +150,201 @@ const isSame = isSameAddress(
 ### Returns
 
 Returns a `boolean` that is `true` when the compared fields match. It returns `false` when either address is missing.
+
+---
+
+## getCountryDisplayName
+
+<Note>
+
+This utility is available since Medusa [v2.25.7](https://github.com/medusajs/medusa/releases/tag/v2.25.7).
+
+</Note>
+
+Returns a country's name in the admin user's language. The Medusa Admin uses it wherever it shows a country, since a country's `display_name`, whether from the static `countries` list or the Medusa backend, is always in English.
+
+```tsx
+import { getCountryDisplayName } from "@medusajs/dashboard/lib"
+
+getCountryDisplayName("de") // "Germany" in English
+getCountryDisplayName(region.countries[0])
+```
+
+### Parameters
+
+<TypeList
+  types={[
+    {
+      name: "country",
+      type: "`string | object | null | undefined`",
+      optional: false,
+      description: "The country's ISO 2 code, or an object that has the country's `iso_2` and `display_name`, such as a region's country.",
+      children: [
+        {
+          name: "iso_2",
+          type: "`string | null`",
+          optional: true,
+          description: "The country's ISO 2 code. The casing doesn't matter.",
+        },
+        {
+          name: "display_name",
+          type: "`string | null`",
+          optional: true,
+          description: "The country's display name, used as a fallback when the name can't be localized.",
+        },
+      ],
+    },
+  ]}
+/>
+
+### Returns
+
+Returns a `string` of the country's name. It resolves the name in the following order:
+
+1. The name localized to the admin user's language with the browser's `Intl.DisplayNames` API.
+2. The `display_name` of the passed object.
+3. The `display_name` of the matching country in the [countries](#countries) list.
+4. The uppercase ISO 2 code.
+
+When you don't pass an ISO 2 code, it returns the passed `display_name`, or an empty string.
+
+---
+
+## getCountryByIso2
+
+<Note>
+
+This utility is available since Medusa [v2.25.7](https://github.com/medusajs/medusa/releases/tag/v2.25.7).
+
+</Note>
+
+Returns a country from the [countries](#countries) list by its ISO 2 code.
+
+```tsx
+import { getCountryByIso2 } from "@medusajs/dashboard/lib"
+
+const country = getCountryByIso2("us")
+country?.iso_3 // "usa"
+```
+
+### Parameters
+
+<TypeList
+  types={[
+    {
+      name: "iso2",
+      type: "`string | null`",
+      optional: false,
+      description: "The country's ISO 2 code. The casing doesn't matter.",
+    },
+  ]}
+/>
+
+### Returns
+
+Returns the matching `StaticCountry` object, or `undefined` when you don't pass a code or the country isn't in the list.
+
+---
+
+## countries
+
+<Note>
+
+This utility is available since Medusa [v2.25.7](https://github.com/medusajs/medusa/releases/tag/v2.25.7).
+
+</Note>
+
+An array of the countries that the Medusa Admin supports, such as in its country selects. Each item is a `StaticCountry` object.
+
+```tsx
+import { countries } from "@medusajs/dashboard/lib"
+
+const options = countries.map((country) => ({
+  value: country.iso_2,
+  label: country.display_name,
+}))
+```
+
+<Note title="Tip">
+
+The `display_name` of each country is in English. Use [getCountryDisplayName](#getcountrydisplayname) to show the name in the admin user's language.
+
+</Note>
+
+### StaticCountry Properties
+
+<TypeList
+  types={[
+    {
+      name: "iso_2",
+      type: "`string`",
+      optional: false,
+      description: "The country's lowercase ISO 2 code, such as `us`.",
+    },
+    {
+      name: "iso_3",
+      type: "`string`",
+      optional: false,
+      description: "The country's lowercase ISO 3 code, such as `usa`.",
+    },
+    {
+      name: "num_code",
+      type: "`string`",
+      optional: false,
+      description: "The country's numeric ISO code, such as `840`.",
+    },
+    {
+      name: "name",
+      type: "`string`",
+      optional: false,
+      description: "The country's uppercase name, such as `UNITED STATES`.",
+    },
+    {
+      name: "display_name",
+      type: "`string`",
+      optional: false,
+      description: "The country's English display name, such as `United States`.",
+    },
+  ]}
+/>
+
+---
+
+## formatLocaleCode
+
+<Note>
+
+This utility is available since Medusa [v2.25.7](https://github.com/medusajs/medusa/releases/tag/v2.25.7).
+
+</Note>
+
+Converts a Medusa Admin language code to a BCP 47 language tag. The Medusa Admin's language codes, such as `ptBR` or `zhCN`, don't separate the region with a hyphen, so the browser's `Intl` APIs don't accept them. Use this utility before passing the admin user's language to those APIs.
+
+```tsx
+import { formatLocaleCode } from "@medusajs/dashboard/lib"
+import { useTranslation } from "react-i18next"
+
+const LocalizedDate = ({ date }: { date: Date }) => {
+  const { i18n } = useTranslation()
+  const locale = formatLocaleCode(i18n.language)
+
+  return <span>{date.toLocaleDateString(locale)}</span>
+}
+```
+
+### Parameters
+
+<TypeList
+  types={[
+    {
+      name: "code",
+      type: "`string`",
+      optional: false,
+      description: "The language code, such as `ptBR`.",
+    },
+  ]}
+/>
+
+### Returns
+
+Returns a `string` of the language tag, such as `pt-BR`. It returns codes without a region, such as `en`, as is.

@@ -1,0 +1,146 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Regio selecteren",
+      "chooseSalesChannelHint": "Kies een verkoopkanaal",
+      "selectSalesChannel": "Verkoopkanaal selecteren",
+      "emailHint": "Voer een e-mailadres in om aan de bestelling te koppelen",
+      "emailDisabledTooltip": "U kunt het e-mailadres niet wijzigen wanneer er een klant is geselecteerd",
+      "customerHint": "Kies een bestaande klant",
+      "selectCustomer": "Klant selecteren"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Er moet een klant of een e-mailadres worden opgegeven",
+      "shippingAddressRequired": "Verzendadres is verplicht",
+      "billingAddressRequired": "Factuuradres is verplicht"
+    },
+    "header": "Conceptbestelling #{{displayId}}",
+    "total": "Totaal",
+    "deleteDraftOrder": "Conceptbestelling verwijderen",
+    "convertToOrder": "Omzetten naar bestelling",
+    "convertWarning": "U staat op het punt deze conceptbestelling om te zetten in een bestelling. Deze actie kan niet ongedaan worden gemaakt.",
+    "convertSuccessToast": "Conceptbestelling omgezet naar bestelling",
+    "jsonDescription": "Bekijk de JSON-weergave van de conceptbestelling.",
+    "loading": "Gegevens voor de conceptbestelling worden geladen, even geduld...",
+    "numberInput": {
+      "decrease": "Verlagen met {{step}}",
+      "increase": "Verhogen met {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "Er staat een wijziging in behandeling voor deze conceptbestelling zonder wijzigingen. Klik hieronder om deze te annuleren, of open een van de menu's om wijzigingen aan te brengen.",
+      "withChanges": "Er staat een wijziging in behandeling voor deze conceptbestelling met wijzigingen. Klik hieronder om deze te annuleren, of ga door om de wijziging af te ronden."
+    },
+    "edit": {
+      "requestError": "Aanvragen van bestellingswijziging mislukt: {{message}}",
+      "confirmError": "Bevestigen van bestellingswijziging mislukt: {{message}}"
+    },
+    "activity": {
+      "created": "Conceptbestelling aangemaakt",
+      "transferred": "Overgedragen",
+      "transferredDescription": "Conceptbestelling overgedragen",
+      "customerUpdated": "Klant bijgewerkt",
+      "salesChannelUpdated": "Verkoopkanaal bijgewerkt",
+      "items": {
+        "updated": "Items bijgewerkt",
+        "added": "Items toegevoegd",
+        "removed": "Items verwijderd",
+        "addedCount_one": "{{count}} item toegevoegd",
+        "addedCount_other": "{{count}} items toegevoegd",
+        "removedCount_one": "{{count}} item verwijderd",
+        "removedCount_other": "{{count}} items verwijderd"
+      },
+      "shipping": {
+        "updated": "Verzendmethoden bijgewerkt",
+        "added": "Verzendmethoden toegevoegd",
+        "removed": "Verzendmethoden verwijderd",
+        "addedCount_one": "{{count}} verzendmethode toegevoegd",
+        "addedCount_other": "{{count}} verzendmethoden toegevoegd",
+        "removedCount_one": "{{count}} verzendmethode verwijderd",
+        "removedCount_other": "{{count}} verzendmethoden verwijderd"
+      },
+      "promotions": {
+        "updated": "Promoties bijgewerkt",
+        "added": "Promoties toegevoegd",
+        "removed": "Promoties verwijderd",
+        "addedCount_one": "{{count}} promotie toegevoegd",
+        "addedCount_other": "{{count}} promoties toegevoegd",
+        "removedCount_one": "{{count}} promotie verwijderd",
+        "removedCount_other": "{{count}} promoties verwijderd"
+      }
+    },
+    "addresses": {
+      "billing": "Factuuradres",
+      "shippingHint": "Adres dat voor verzending wordt gebruikt",
+      "billingHint": "Adres dat voor facturatie wordt gebruikt",
+      "sameAsShippingHint": "Gebruik hetzelfde adres voor facturatie en verzending",
+      "savedAddressesLabel": "Opgeslagen adressen",
+      "savedAddressesHint": "Kies een van de opgeslagen adressen van de klant.",
+      "selectShippingAddress": "Verzendadres selecteren",
+      "selectBillingAddress": "Factuuradres selecteren",
+      "editShippingDescription": "Bewerk het verzendadres van de conceptbestelling",
+      "editBillingDescription": "Bewerk het factuuradres van de conceptbestelling"
+    },
+    "email": {
+      "description": "Bewerk het e-mailadres van de conceptbestelling"
+    },
+    "metadata": {
+      "description": "Voeg metadata toe aan de conceptbestelling."
+    },
+    "salesChannel": {
+      "description": "Werk bij aan welk verkoopkanaal de conceptbestelling is gekoppeld"
+    },
+    "transferOwnership": {
+      "description": "Draag het eigendom van deze conceptbestelling over aan een nieuwe klant",
+      "currentOwnerHint": "De klant die momenteel aan deze conceptbestelling is gekoppeld.",
+      "newCustomerLabel": "Nieuwe klant",
+      "newCustomerHint": "De klant naar wie deze conceptbestelling moet worden overgedragen."
+    },
+    "promotions": {
+      "edit": "Promoties bewerken",
+      "applyLabel": "Promoties toepassen",
+      "applyHint": "Beheer de promoties die op de bestelling moeten worden toegepast."
+    },
+    "items": {
+      "edit": "Items bewerken",
+      "editCustomItems": "Aangepaste items bewerken",
+      "description": "Bewerk de items in de conceptbestelling",
+      "hint": "Kies items uit de productcatalogus.",
+      "search": "Zoek naar items",
+      "emptyHeading": "Er zitten geen items in deze bestelling",
+      "emptyDescription": "Voeg items toe aan de bestelling om te beginnen.",
+      "notFoundHeading": "Geen items gevonden",
+      "notFoundDescription": "Geen items gevonden voor \"{{query}}\".",
+      "addVariantsHint": "Kies productvarianten om aan de bestelling toe te voegen.",
+      "update": "Items bijwerken",
+      "stock": "Voorraad",
+      "available": "{{quantity}} beschikbaar",
+      "customItemDescription": "Voeg een aangepast item toe aan de bestelling. Hiermee wordt een nieuwe orderregel toegevoegd die niet is gekoppeld aan een bestaand product.",
+      "titleHint": "Voer de titel van het item in",
+      "unitPriceHint": "Voer de stukprijs van het item in",
+      "quantityHint": "Voer de hoeveelheid van het item in",
+      "add": "Item toevoegen"
+    },
+    "shipping": {
+      "edit": "Verzending bewerken",
+      "add": "Verzending toevoegen",
+      "noItems": "Deze conceptbestelling bevat momenteel geen items. Voeg items toe aan de bestelling voordat u verzending toevoegt.",
+      "hint": "Kies welke verzendmethode(n) u wilt gebruiken voor de items in de bestelling.",
+      "action": "Actie",
+      "addOption": "Verzendoptie toevoegen",
+      "removeOption": "Verzendoptie verwijderen",
+      "update": "Bijwerken",
+      "methodHint": "Voeg een verzendmethode toe voor het geselecteerde verzendprofiel. In het voorbeeld hieronder ziet u welke items met deze methode worden verzonden.",
+      "itemsToShipLabel": "Te verzenden items",
+      "itemsToShipHint": "Items met het geselecteerde verzendprofiel.",
+      "locationHint": "Kies vanaf welke locatie u de items wilt verzenden.",
+      "selectLocation": "Locatie selecteren",
+      "chooseLocationAndProfileFirst": "Kies eerst een locatie en een verzendprofiel.",
+      "chooseLocationFirst": "Kies eerst een locatie.",
+      "chooseProfileFirst": "Kies eerst een verzendprofiel.",
+      "optionHint": "Kies de verzendoptie die u wilt gebruiken.",
+      "selectOption": "Verzendoptie selecteren",
+      "customAmountLabel": "Aangepast bedrag",
+      "customAmountHint": "Stel een aangepast bedrag in voor de verzendoptie."
+    }
+  }
+}

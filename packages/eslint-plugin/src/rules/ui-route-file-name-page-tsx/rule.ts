@@ -2,6 +2,7 @@ import * as path from "path"
 import { AST_NODE_TYPES, TSESTree } from "@typescript-eslint/utils"
 import { createRule } from "../../create-rule"
 import { toPosix } from "../../util/filename"
+import { getFileReportLoc } from "../../util/report"
 
 type MessageIds = "wrongFileName"
 
@@ -68,13 +69,16 @@ export const rule = createRule<[], MessageIds>({
           callSites.push(node)
         }
       },
-      "Program:exit"(node) {
+      "Program:exit"() {
         for (const call of callSites) {
           if (
             call.callee.type === AST_NODE_TYPES.Identifier &&
             defineRouteConfigNames.has(call.callee.name)
           ) {
-            context.report({ node, messageId: "wrongFileName" })
+            context.report({
+              loc: getFileReportLoc(context.sourceCode),
+              messageId: "wrongFileName",
+            })
             return
           }
         }

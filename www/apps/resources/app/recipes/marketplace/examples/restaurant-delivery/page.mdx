@@ -2144,7 +2144,7 @@ This step is async and its only purpose is to wait until it’s marked as succes
 Finally, create the workflow at `src/workflows/delivery/workflows/handle-delivery.ts`:
 
 export const handleDeliveryWorkflowHighlights = [
-  ["25", "store", "Indicate that the workflow's execution should be stored."],
+  ["25", "durability", "Indicate that the workflow's execution should be stored."],
   ["26", "retentionTime", "Specify the time to keep the workflow's execution stored."]
 ]
 
@@ -2173,7 +2173,7 @@ export const handleDeliveryWorkflowId = "handle-delivery-workflow"
 export const handleDeliveryWorkflow = createWorkflow(
   {
     name: handleDeliveryWorkflowId,
-    store: true,
+    durability: "full",
     retentionTime: TWO_HOURS,
   },
   function (input: WorkflowInput) {
@@ -2208,7 +2208,7 @@ export const handleDeliveryWorkflow = createWorkflow(
 
 In the workflow, you execute the steps in the same order mentioned earlier. The workflow has the following options:
 
-- `store` set to `true` to indicate that this workflow’s executions should be stored.
+- `durability` set to `full` to store every step of this workflow’s executions. If you use a Medusa version before v2.25.6, set the `store` option to `true` instead.
 - `retentionTime` which indicates how long the workflow should be stored. It’s set to two hours.
 
 In the next steps, you’ll execute the workflow and see it in action as you add more API routes to handle the delivery.

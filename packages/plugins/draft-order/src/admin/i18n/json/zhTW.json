@@ -1,0 +1,140 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "選擇區域",
+      "chooseSalesChannelHint": "選擇銷售管道",
+      "selectSalesChannel": "選擇銷售管道",
+      "emailHint": "輸入要與訂單關聯的電子郵件",
+      "emailDisabledTooltip": "選取顧客後即無法變更電子郵件",
+      "customerHint": "選擇現有顧客",
+      "selectCustomer": "選擇顧客"
+    },
+    "validation": {
+      "customerOrEmailRequired": "必須提供顧客或電子郵件其中之一",
+      "shippingAddressRequired": "必須提供運送地址",
+      "billingAddressRequired": "必須提供帳單地址"
+    },
+    "header": "訂單草稿 #{{displayId}}",
+    "total": "總計",
+    "deleteDraftOrder": "刪除訂單草稿",
+    "convertToOrder": "轉為訂單",
+    "convertWarning": "您即將把此訂單草稿轉為訂單。此操作無法復原。",
+    "convertSuccessToast": "訂單草稿已轉為訂單",
+    "jsonDescription": "檢視此訂單草稿的 JSON 資料。",
+    "loading": "正在載入訂單草稿資料，請稍候...",
+    "numberInput": {
+      "decrease": "減少 {{step}}",
+      "increase": "增加 {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "此訂單草稿有一項待處理的編輯，但沒有任何變更。點選下方即可取消，或開啟任一選單開始進行變更。",
+      "withChanges": "此訂單草稿有一項含變更的待處理編輯。點選下方即可取消，或繼續完成編輯。"
+    },
+    "edit": {
+      "requestError": "無法請求訂單編輯：{{message}}",
+      "confirmError": "無法確認訂單編輯：{{message}}"
+    },
+    "activity": {
+      "created": "已建立訂單草稿",
+      "transferred": "已轉移",
+      "transferredDescription": "訂單草稿已轉移",
+      "customerUpdated": "顧客已更新",
+      "salesChannelUpdated": "銷售管道已更新",
+      "items": {
+        "updated": "項目已更新",
+        "added": "項目已新增",
+        "removed": "項目已移除",
+        "addedCount_other": "已新增 {{count}} 個項目",
+        "removedCount_other": "已移除 {{count}} 個項目"
+      },
+      "shipping": {
+        "updated": "運送方式已更新",
+        "added": "運送方式已新增",
+        "removed": "運送方式已移除",
+        "addedCount_other": "已新增 {{count}} 種運送方式",
+        "removedCount_other": "已移除 {{count}} 種運送方式"
+      },
+      "promotions": {
+        "updated": "促銷已更新",
+        "added": "促銷已新增",
+        "removed": "促銷已移除",
+        "addedCount_other": "已新增 {{count}} 個促銷",
+        "removedCount_other": "已移除 {{count}} 個促銷"
+      }
+    },
+    "addresses": {
+      "billing": "帳單",
+      "shippingHint": "用於運送的地址",
+      "billingHint": "用於帳單的地址",
+      "sameAsShippingHint": "帳單與運送使用相同地址",
+      "savedAddressesLabel": "已儲存的地址",
+      "savedAddressesHint": "選擇顧客已儲存的地址之一。",
+      "selectShippingAddress": "選擇運送地址",
+      "selectBillingAddress": "選擇帳單地址",
+      "editShippingDescription": "編輯此訂單草稿的運送地址",
+      "editBillingDescription": "編輯此訂單草稿的帳單地址"
+    },
+    "email": {
+      "description": "編輯此訂單草稿的電子郵件"
+    },
+    "metadata": {
+      "description": "為此訂單草稿新增中繼資料。"
+    },
+    "salesChannel": {
+      "description": "更新此訂單草稿所關聯的銷售管道"
+    },
+    "transferOwnership": {
+      "description": "將此訂單草稿的擁有權轉移給新顧客",
+      "currentOwnerHint": "目前與此訂單草稿關聯的顧客。",
+      "newCustomerLabel": "新顧客",
+      "newCustomerHint": "要將此訂單草稿轉移給的顧客。"
+    },
+    "promotions": {
+      "edit": "編輯促銷",
+      "applyLabel": "套用促銷",
+      "applyHint": "管理應套用於訂單的促銷。"
+    },
+    "items": {
+      "edit": "編輯項目",
+      "editCustomItems": "編輯自訂項目",
+      "description": "編輯訂單草稿中的項目",
+      "hint": "從商品目錄中選擇項目。",
+      "search": "搜尋項目",
+      "emptyHeading": "此訂單中沒有項目",
+      "emptyDescription": "新增項目以開始。",
+      "notFoundHeading": "找不到項目",
+      "notFoundDescription": "找不到符合「{{query}}」的項目。",
+      "addVariantsHint": "選擇要加入訂單的商品變體。",
+      "update": "更新項目",
+      "stock": "庫存",
+      "available": "{{quantity}} 個可用",
+      "customItemDescription": "將自訂項目加入訂單。這會新增一個不與現有商品關聯的新項目列。",
+      "titleHint": "輸入項目名稱",
+      "unitPriceHint": "輸入項目單價",
+      "quantityHint": "輸入項目數量",
+      "add": "新增項目"
+    },
+    "shipping": {
+      "edit": "編輯運送",
+      "add": "新增運送",
+      "noItems": "此訂單草稿目前沒有項目。請先新增項目，再新增運送。",
+      "hint": "選擇要用於訂單中項目的運送方式。",
+      "action": "操作",
+      "addOption": "新增運送選項",
+      "removeOption": "移除運送選項",
+      "update": "更新",
+      "methodHint": "為所選運送配置檔新增運送方式。您可以在下方預覽中查看將使用此方式運送的項目。",
+      "itemsToShipLabel": "待運送項目",
+      "itemsToShipHint": "使用所選運送配置檔的項目。",
+      "locationHint": "選擇要從何處運送項目。",
+      "selectLocation": "選擇地點",
+      "chooseLocationAndProfileFirst": "請先選擇地點和運送配置檔。",
+      "chooseLocationFirst": "請先選擇地點。",
+      "chooseProfileFirst": "請先選擇運送配置檔。",
+      "optionHint": "選擇要使用的運送選項。",
+      "selectOption": "選擇運送選項",
+      "customAmountLabel": "自訂金額",
+      "customAmountHint": "為運送選項設定自訂金額。"
+    }
+  }
+}

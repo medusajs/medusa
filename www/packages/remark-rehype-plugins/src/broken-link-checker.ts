@@ -292,6 +292,16 @@ function checkLink({
     return
   }
 
+  if (/^\.\.?\//.test(likeWithoutHash)) {
+    throw new Error(
+      getErrorMessage({
+        link,
+        file,
+        additionalMessage: `Relative links must end with page.mdx.`,
+      })
+    )
+  }
+
   const parsedLink = parseCrossProjectLink(likeWithoutHash)
 
   if (!parsedLink) {

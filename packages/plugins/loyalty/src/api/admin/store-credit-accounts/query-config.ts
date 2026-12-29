@@ -15,11 +15,13 @@ export const storeCreditAccountFields = [
 export const retrieveStoreCreditAccountTransformQueryConfig = {
   defaults: storeCreditAccountFields,
   isList: false,
+  entity: "store_credit_account",
 };
 
 export const listStoreCreditAccountsTransformQueryConfig = {
   defaults: storeCreditAccountFields,
   isList: true,
+  entity: "store_credit_account",
 };
 
 export const storeCreditAccountTransactionsFields = [
@@ -37,9 +39,11 @@ export const storeCreditAccountTransactionsFields = [
 export const retrieveStoreCreditAccountTransactionsTransformQueryConfig = {
   defaults: storeCreditAccountTransactionsFields,
   isList: false,
+  entity: "account_transaction",
 };
 
 export const listStoreCreditAccountTransactionsTransformQueryConfig = {
   defaults: storeCreditAccountTransactionsFields,
   isList: true,
+  entity: "account_transaction",
 };

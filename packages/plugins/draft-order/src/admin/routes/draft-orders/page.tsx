@@ -1,6 +1,6 @@
 import { defineRouteConfig } from "@medusajs/admin-sdk"
 import { LayoutComposer } from "@medusajs/dashboard/components"
-import { usePermissions } from "@medusajs/dashboard/hooks"
+import { useDate, usePermissions } from "@medusajs/dashboard/hooks"
 import type { HttpTypes } from "@medusajs/types"
 import {
   Container,
@@ -22,7 +22,6 @@ import {
   CREATE_DRAFT_ORDER_PERMISSIONS,
   VIEW_DRAFT_ORDER_PERMISSIONS,
 } from "../../lib/permissions"
-import { getFullDate } from "../../lib/utils/date-utils"
 import { useTranslation } from "react-i18next"
 
 const PAGE_SIZE = 20
@@ -120,6 +119,7 @@ const columnHelper = createDataTableColumnHelper<HttpTypes.AdminOrder>()
 
 const useColumns = () => {
   const { t } = useTranslation()
+  const { getFullDate } = useDate()
 
   return useMemo(
     () => [
@@ -165,7 +165,7 @@ const useColumns = () => {
         enableSorting: true,
       }),
     ],
-    [t]
+    [t, getFullDate]
   )
 }
 

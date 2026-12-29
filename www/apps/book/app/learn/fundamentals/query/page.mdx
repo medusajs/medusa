@@ -2185,6 +2185,12 @@ export const GET = async (
 
 Query then applies the filter using cross-module joins in the database, as long as the filter meets the [database filtering conditions](#query-in-memory-filtering-conditions).
 
+<Note title="Using the RBAC Module?">
+
+Starting from Medusa [v2.25.7](https://github.com/medusajs/medusa/releases/tag/v2.25.7), if you use the [RBAC Module](!resources!/enterprise/rbac) and the query configuration sets the `entity` property, the middleware checks that the user's role can read the data models on `relationPath`. If it can't, the request fails with a `Filter field brand_id is not valid` error. Learn more in the [Protect API Routes](!resources!/enterprise/rbac/protect-routes#filters-on-resources-the-actor-cant-read) guide.
+
+</Note>
+
 <Note title="Deprecation Notice">
 
 The `maybeApplyLinkFilter` middleware is deprecated starting from Medusa v2.22.7 and will be removed in the next minor release. Use `applyCrossModuleFilter` instead, which filters through cross-module joins without an extra query.

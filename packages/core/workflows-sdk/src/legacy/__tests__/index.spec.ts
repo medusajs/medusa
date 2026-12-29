@@ -2,6 +2,7 @@ import { z } from "@medusajs/deps/zod"
 import { expectTypeOf } from "expect-type"
 import {
   FeatureFlag,
+  MedusaError,
   TransactionState,
   WORKFLOW_ENGINE_V2_FLAG,
 } from "@medusajs/utils"
@@ -1008,6 +1009,64 @@ describe("Workflow composer", () => {
         },
       ])
     }
+  })
+
+  describe("when a workflow fails", () => {
+    it("should throw an Error instance that keeps the original error's properties", async () => {
+      const step1 = createStep("step1", async () => {
+        throw new MedusaError(
+          MedusaError.Types.NOT_FOUND,
+          "Product was not found",
+          "product_missing"
+        )
+      })
+      const workflow = createWorkflow(getNewWorkflowId(), function () {
+        return new WorkflowResponse(step1())
+      })
+
+      const error = await workflow.run().catch((e) => e)
+
+      expect(error).toBeInstanceOf(Error)
+      expect(String(error)).toContain("Product was not found")
+      expect(MedusaError.isMedusaError(error)).toBe(true)
+      expect(error).toMatchObject({
+        message: "Product was not found",
+        type: MedusaError.Types.NOT_FOUND,
+        code: "product_missing",
+        stack: expect.stringContaining("step1"),
+      })
+    })
+
+    it("should throw an Error instance when a step throws a non-error value", async () => {
+      const step1 = createStep("step1", async () => {
+        throw { reason: "out of stock" }
+      })
+      const workflow = createWorkflow(getNewWorkflowId(), function () {
+        return new WorkflowResponse(step1())
+      })
+
+      const error = await workflow.run().catch((e) => e)
+
+      expect(error).toBeInstanceOf(Error)
+      expect(error.message).toBe(JSON.stringify({ reason: "out of stock" }))
+    })
+
+    it("should return the error as thrownError when throwOnError is false", async () => {
+      const step1 = createStep("step1", async () => {
+        throw new Error("boom")
+      })
+      const workflow = createWorkflow(getNewWorkflowId(), function () {
+        return new WorkflowResponse(step1())
+      })
+
+      const { errors, thrownError } = (await workflow.run({
+        throwOnError: false,
+      })) as any
+
+      expect(thrownError).toBeInstanceOf(Error)
+      expect(String(thrownError)).toBe("Error: boom")
+      expect(errors[0].error.message).toBe("boom")
+    })
   })
 
   describe("when defining workflows", () => {

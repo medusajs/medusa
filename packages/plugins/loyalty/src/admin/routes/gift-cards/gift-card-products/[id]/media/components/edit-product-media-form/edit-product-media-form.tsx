@@ -28,6 +28,7 @@ import { Fragment, useCallback, useState } from "react"
 import { useFieldArray, useForm } from "react-hook-form"
 import { Link } from "react-router-dom"
 import { z } from "@medusajs/framework/zod"
+import { useTranslation } from "react-i18next"
 import { KeyboundForm } from "../../../../../../../components/keybound-form"
 import {
   RouteFocusModal,
@@ -49,6 +50,7 @@ type ProductMediaViewProps = {
 type Media = z.infer<typeof MediaSchema>
 
 export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
+  const { t } = useTranslation()
   const [selection, setSelection] = useState<Record<string, true>>({})
   const { handleSuccess } = useRouteModal()
 
@@ -112,7 +114,7 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
         .catch(() => {
           form.setError("media", {
             type: "invalid_file",
-            message: "Failed to upload media",
+            message: t("products.media.failedToUpload"),
           })
           return { files: [] }
         })
@@ -135,7 +137,7 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
       },
       {
         onSuccess: () => {
-          toast.success("Product media updated")
+          toast.success(t("products.media.successToast"))
           handleSuccess()
         },
         onError: (error) => {
@@ -204,7 +206,9 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
         <RouteFocusModal.Header>
           <div className="flex items-center justify-end gap-x-2">
             <Button variant="secondary" size="small" asChild>
-              <Link to={{ pathname: ".", search: undefined }}>Gallery</Link>
+              <Link to={{ pathname: ".", search: undefined }}>
+                {t("products.media.galleryLabel")}
+              </Link>
             </Button>
           </div>
         </RouteFocusModal.Header>
@@ -257,13 +261,15 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
         </RouteFocusModal.Body>
         <CommandBar open={!!selectionCount}>
           <CommandBar.Bar>
-            <CommandBar.Value>{selectionCount} selected</CommandBar.Value>
+            <CommandBar.Value>
+              {t("general.countSelected", { count: selectionCount })}
+            </CommandBar.Value>
             <CommandBar.Seperator />
             {selectionCount === 1 && (
               <Fragment>
                 <CommandBar.Command
                   action={handlePromoteToThumbnail}
-                  label="Make thumbnail"
+                  label={t("products.media.makeThumbnail")}
                   shortcut="t"
                 />
                 <CommandBar.Seperator />
@@ -271,7 +277,7 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
             )}
             <CommandBar.Command
               action={handleDelete}
-              label="Delete"
+              label={t("actions.delete")}
               shortcut="d"
             />
           </CommandBar.Bar>
@@ -280,11 +286,11 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
           <div className="flex items-center justify-end gap-x-2">
             <RouteFocusModal.Close asChild>
               <Button variant="secondary" size="small">
-                Cancel
+                {t("actions.cancel")}
               </Button>
             </RouteFocusModal.Close>
             <Button size="small" type="submit" isLoading={isPending}>
-              Save
+              {t("actions.save")}
             </Button>
           </div>
         </RouteFocusModal.Footer>
@@ -347,6 +353,7 @@ const MediaGridItem = ({
   checked,
   onCheckedChange,
 }: MediaGridItemProps) => {
+  const { t } = useTranslation()
   const handleToggle = useCallback(
     (value: boolean) => {
       onCheckedChange(value)
@@ -380,7 +387,7 @@ const MediaGridItem = ({
     >
       {media.isThumbnail && (
         <div className="absolute left-2 top-2">
-          <Tooltip content="Thumbnail">
+          <Tooltip content={t("products.media.thumbnailTooltip")}>
             <ThumbnailBadge />
           </Tooltip>
         </div>

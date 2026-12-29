@@ -250,4 +250,27 @@ describe("RedisLockingProvider - execute", () => {
       expect.any(String)
     )
   })
+  it("should not leave a rejection unhandled when redis fails during acquisition and cleanup", async () => {
+    const logger = { warn: jest.fn() }
+    provider = new RedisLockingProvider(
+      {
+        redisClient: redisClientMock as any,
+        prefix: "test:",
+        logger: logger as any,
+      },
+      {} as any
+    )
+
+    redisClientMock.acquireLock.mockRejectedValue(new Error("SET failed"))
+    redisClientMock.releaseLock.mockRejectedValue(new Error("DEL failed"))
+
+    await expect(provider.execute("key", async () => {})).rejects.toThrow(
+      "SET failed"
+    )
+    await settle()
+
+    expect(logger.warn).toHaveBeenCalledWith(
+      expect.stringContaining("DEL failed")
+    )
+  })
 })

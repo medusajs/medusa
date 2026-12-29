@@ -57,12 +57,14 @@ The Medusa Enterprise license only covers the packages mentioned in this documen
   ]}
 />
 
-If your organization is on the Cloud **Scale** or **Enterprise** plan, you don't need to set up enterprise features in your Cloud deployments. Cloud injects your license key, and since Medusa v2.23.0, Medusa registers the licensed modules for you:
+If your organization is on the Cloud **Scale** or **Enterprise** plan, your license covers RBAC and SSO by default. Cloud injects your license key in your deployments, and since Medusa v2.23.0, Medusa registers the following modules for you:
 
 - The [RBAC Module](!resources!/enterprise/rbac) is on by default.
 - The [Audit Module](!resources!/enterprise/audit) is on once you [turn on audit logs](../organizations/audit-logs/page.mdx) in Cloud.
 
-You only need the following steps to use these features in local development or to use other enterprise features, such as [SSO](!resources!/enterprise/sso).
+Your license also covers [SSO](!resources!/enterprise/sso), but you need to [register its provider](#3-register-the-module-or-provider) with your identity provider's credentials, even in Cloud deployments.
+
+You only need the following steps to set up SSO or to use the RBAC and Audit modules in local development.
 
 ### 1. Obtain a License Key
 
@@ -86,7 +88,7 @@ Medusa verifies the license key with Medusa's public key by default. You only ne
 
 ### 3. Register the Module or Provider
 
-Since Medusa v2.23.0, Medusa only registers the RBAC and Audit modules for you in Cloud deployments. When you run Medusa locally, add the feature's module or provider to `medusa-config.ts`. Refer to the documentation of the feature you're using for its configuration steps.
+Since Medusa v2.23.0, Medusa only registers the RBAC and Audit modules for you in Cloud deployments. To use them locally, or to use SSO in any environment, add the feature's module or provider to `medusa-config.ts`. Refer to the documentation of the feature you're using for its configuration steps.
 
 For example:
 

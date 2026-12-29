@@ -17,6 +17,7 @@ import { parse } from "path"
 import { configManager } from "../config"
 import { container } from "../container"
 import { ResourceLoader } from "../utils/resource-loader"
+import { getSubscriberSource } from "./subscriber-source"
 import { SubscriberArgs, SubscriberConfig } from "./types"
 
 type SubscriberHandler<T> = (args: SubscriberArgs<T>) => Promise<void>
@@ -205,6 +206,7 @@ export class SubscriberLoader extends ResourceLoader {
     const events = Array.isArray(event) ? event : [event]
 
     const subscriberId = this.inferIdentifier(fileName, config, handler)
+    const source = getSubscriberSource(fileName, configManager.baseDir)
 
     for (const e of events) {
       const subscriber = async (data: T) => {
@@ -218,6 +220,7 @@ export class SubscriberLoader extends ResourceLoader {
       eventBusService.subscribe(e, subscriber as Subscriber, {
         ...config.context,
         subscriberId,
+        ...(source ? { source } : {}),
       })
 
       registerDevServerResource({

@@ -75,13 +75,14 @@ export function loadDatabaseConfig(
     options?.database?.clientUrl ?? getEnv("DATABASE_URL", moduleName)
 
   const poolEnvConfig = getEnv("DATABASE_POOL", moduleName)
+  const driverOptionsEnvConfig = getEnv("DATABASE_DRIVER_OPTIONS", moduleName)
+  const envDriverOptions = driverOptionsEnvConfig
+    ? JSON.parse(driverOptionsEnvConfig)
+    : undefined
   const database = {
     clientUrl,
     schema: getEnv("DATABASE_SCHEMA", moduleName) ?? "public",
-    driverOptions: JSON.parse(
-      getEnv("DATABASE_DRIVER_OPTIONS", moduleName) ||
-        JSON.stringify(getDefaultDriverOptions(clientUrl))
-    ),
+    driverOptions: envDriverOptions ?? getDefaultDriverOptions(clientUrl),
     pool: poolEnvConfig ? JSON.parse(poolEnvConfig) : undefined,
     debug: false,
     connection: undefined,
@@ -94,6 +95,7 @@ export function loadDatabaseConfig(
     database.schema = options.database!.schema ?? database.schema
     database.driverOptions =
       options.database!.driverOptions ??
+      envDriverOptions ??
       getDefaultDriverOptions(database.clientUrl)
     database.pool = options.database!.pool ?? database.pool
     database.debug = options.database!.debug ?? database.debug

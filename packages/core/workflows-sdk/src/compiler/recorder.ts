@@ -50,7 +50,7 @@ export class WorkflowRecorder {
   readonly hooks: Record<string, (...args: any[]) => void> = {}
   readonly hookHandlers = new Map<
     string,
-    { invoke: StepInvokeFn; compensate?: StepCompensateFn }
+    { invoke: StepInvokeFn; compensate?: StepCompensateFn; file?: string }
   >()
   isAsync = false
   /**

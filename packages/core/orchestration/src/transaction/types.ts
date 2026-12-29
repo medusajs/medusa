@@ -136,9 +136,15 @@ export type TransactionModelOptions = {
   /**
    * If true, the state of the transaction will be persisted.
    *
-   * Learn more in [this documentation](https://docs.medusajs.com/learn/fundamentals/workflows/store-executions).
+   * @deprecated Use `durability` instead: `"summary"` or `"full"` for `true`, `"none"` for `false`. Ignored when `durability` is set.
    */
   store?: boolean
+
+  /**
+   * How much of the execution is saved while it runs. With `none`, nothing is saved and `retentionTime` is ignored, unless
+   * another option or step can't work without saving it. This engine saves `summary` and `full` the same way.
+   */
+  durability?: "none" | "summary" | "full"
 
   /**
    * The number of seconds that the workflow execution should be stored in the database.

@@ -5,6 +5,7 @@ describe("loadDatabaseConfig", function () {
     delete process.env.DATABASE_URL
     delete process.env.MEDUSA_DATABASE_URL
     delete process.env.PRODUCT_DATABASE_URL
+    delete process.env.DATABASE_DRIVER_OPTIONS
   })
 
   it("should return the local configuration using the environment variable respecting their precedence", function () {
@@ -224,6 +225,30 @@ describe("loadDatabaseConfig", function () {
       debug: false,
       schema: "",
     })
+  })
+
+  it("should use the driver options environment variable when the options don't set driver options", function () {
+    process.env.DATABASE_DRIVER_OPTIONS = '{"connection":{"ssl":false}}'
+
+    const config = loadDatabaseConfig("product", {
+      database: { clientUrl: "postgres://postgres:5432/medusa-test" },
+    })
+
+    expect(config.driverOptions).toEqual({ connection: { ssl: false } })
+  })
+
+  it("should prefer the options' driver options over the environment variable", function () {
+    process.env.DATABASE_DRIVER_OPTIONS = '{"connection":{"ssl":false}}'
+    const driverOptions = { connection: { ssl: { rejectUnauthorized: true } } }
+
+    const config = loadDatabaseConfig("product", {
+      database: {
+        clientUrl: "postgres://postgres:5432/medusa-test",
+        driverOptions,
+      },
+    })
+
+    expect(config.driverOptions).toEqual(driverOptions)
   })
 
   it("should throw if no clientUrl is provided", function () {

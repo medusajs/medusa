@@ -1,5 +1,6 @@
 import { SalesChannelDTO } from "@medusajs/types";
 import { Tooltip } from "@medusajs/ui";
+import { useTranslation } from "react-i18next";
 import { PlaceholderCell } from "../../placeholder-cell";
 
 type SalesChannelsCellProps = {
@@ -9,6 +10,8 @@ type SalesChannelsCellProps = {
 export const SalesChannelsCell = ({
   salesChannels,
 }: SalesChannelsCellProps) => {
+  const { t } = useTranslation();
+
   if (!salesChannels || !salesChannels.length) {
     return <PlaceholderCell />;
   }
@@ -32,7 +35,7 @@ export const SalesChannelsCell = ({
           }
         >
           <span className="text-xs">
-            {`+ ${salesChannels.length - 2} more`}
+            {t("general.plusCountMore", { count: salesChannels.length - 2 })}
           </span>
         </Tooltip>
       </div>
@@ -51,9 +54,10 @@ export const SalesChannelsCell = ({
 };
 
 export const SalesChannelHeader = () => {
+  const { t } = useTranslation();
   return (
     <div className="flex h-full w-full items-center">
-      <span>Sales Channels</span>
+      <span>{t("fields.salesChannels")}</span>
     </div>
   );
 };

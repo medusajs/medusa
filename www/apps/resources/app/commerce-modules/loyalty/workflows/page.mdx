@@ -133,7 +133,12 @@ await removeGiftCardFromCartWorkflow(container)
 
 ### Refresh Cart Gift Cards
 
-Refresh gift card credit lines on a cart to account for balance or cart total changes. Expired gift cards are silently removed from the cart during a refresh rather than causing an error, so the cart can continue to be updated:
+Refresh gift card credit lines on a cart to account for balance or cart total changes. Expired gift cards are silently removed from the cart during a refresh rather than causing an error, so the cart can continue to be updated.
+
+The workflow also removes credit lines that the cart can no longer use:
+
+- Gift card and store credit lines in a currency other than the cart's currency. For example, after the cart's region changes.
+- Store credit lines whose store credit account doesn't belong to the cart's customer. For example, after the cart is transferred to another customer, or if the cart has no customer.
 
 ```ts
 import { refreshCartGiftCardsWorkflow } from "@medusajs/loyalty-plugin/workflows"
@@ -186,7 +191,7 @@ await linkGiftCardsToOrderWorkflow(container)
 
 ### Claim Gift Card
 
-Claim a gift card for a customer:
+Claim a gift card for a customer. The workflow throws an error if the gift card has expired:
 
 ```ts
 import { claimGiftCardWorkflow } from "@medusajs/loyalty-plugin/workflows"

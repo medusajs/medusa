@@ -843,7 +843,7 @@ export const migrateProductsFromMagentoWorkflow = createWorkflow(
   {
     name: migrateProductsFromMagentoWorkflowId,
     retentionTime: 10000,
-    store: true,
+    durability: "full",
   },
   (input: MigrateProductsFromMagentoWorkflowInput) => {
     const { pagination, products, attributes } = getMagentoProductsStep(
@@ -856,7 +856,7 @@ export const migrateProductsFromMagentoWorkflow = createWorkflow(
 
 You create a workflow using `createWorkflow` from the Workflows SDK. It accepts two parameters:
 
-1. An object with the workflow's configuration, including the name and whether to store the workflow's executions. You enable storing the workflow execution so that you can view it later in the Medusa Admin dashboard.
+1. An object with the workflow's configuration, including the name and whether to store the workflow's executions. You set the `durability` option to store the workflow execution so that you can view it later in the Medusa Admin dashboard. If you use a Medusa version before v2.25.6, set the `store` option to `true` instead.
 2. A workflow constructor function, which holds the workflow's implementation. The function receives the input data for the workflow, which is the pagination parameters.
 
 In the workflow constructor function, you use the `getMagentoProductsStep` step to retrieve the products from Magento, passing it the pagination parameters from the workflow's input.

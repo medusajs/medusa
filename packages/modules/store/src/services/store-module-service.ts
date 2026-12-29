@@ -16,7 +16,9 @@ import {
   MedusaContext,
   MedusaError,
   MedusaService,
+  normalizeBulkUpdateInput,
   normalizeCurrencyCode,
+  NormalizeUpdateArgs,
   promiseAll,
   removeUndefined,
 } from "@medusajs/framework/utils"
@@ -158,20 +160,52 @@ export default class StoreModuleService
     sharedContext?: Context
   ): Promise<StoreTypes.StoreDTO[]>
 
+  // @ts-expect-error
+  async updateStores(
+    data: StoreTypes.UpdateStoreWithIdDTO,
+    sharedContext?: Context
+  ): Promise<StoreTypes.StoreDTO>
+  // @ts-expect-error
+  async updateStores(
+    data: StoreTypes.UpdateStoreWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<StoreTypes.StoreDTO[]>
+  // @ts-expect-error
+  async updateStores(
+    data: (
+      StoreTypes.UpdateStoreWithIdDTO | StoreTypes.UpdateStoreWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<StoreTypes.StoreDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateStores(
-    idOrSelector: string | StoreTypes.FilterableStoreProps,
-    data: StoreTypes.UpdateStoreDTO,
+    idOrSelectorOrData:
+      | string
+      | StoreTypes.FilterableStoreProps
+      | (
+          | StoreTypes.UpdateStoreWithIdDTO
+          | StoreTypes.UpdateStoreWithSelectorDTO
+        )[],
+    data?: StoreTypes.UpdateStoreDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<StoreTypes.StoreDTO | StoreTypes.StoreDTO[]> {
     let normalizedInput: UpdateStoreInput[] = []
-    if (isString(idOrSelector)) {
-      normalizedInput = [{ id: idOrSelector, ...data }]
+    if (isString(idOrSelectorOrData)) {
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<StoreTypes.UpdateStoreDTO>(
+          idOrSelectorOrData,
+          this.storeService_,
+          sharedContext
+        )
     } else {
       const stores = await this.storeService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -188,7 +222,7 @@ export default class StoreModuleService
       StoreTypes.StoreDTO[] | StoreTypes.StoreDTO
     >(updateResult)
 
-    return isString(idOrSelector) ? stores[0] : stores
+    return isString(idOrSelectorOrData) ? stores[0] : stores
   }
 
   @InjectTransactionManager()

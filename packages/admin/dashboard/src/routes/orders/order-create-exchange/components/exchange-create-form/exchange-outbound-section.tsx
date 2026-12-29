@@ -229,6 +229,7 @@ export const ExchangeOutboundSection = ({
         { shipping_option_id: selectedOptionId },
         {
           onError: (error) => {
+            form.setValue("outbound_option_id", "")
             toast.error(error.message)
           },
         }

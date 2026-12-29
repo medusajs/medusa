@@ -227,6 +227,17 @@ export const useRbacPolicyPermissions = () =>
 export const useAuditLogPermissions = () => useResourcePermissions("audit_log")
 
 /**
+ * Hook for checking event permissions. Retrying a failed event updates it.
+ */
+export const useEventPermissions = () => useResourcePermissions("event")
+
+/**
+ * Hook for checking permissions on event payloads, which can hold secrets.
+ */
+export const useEventPayloadPermissions = () =>
+  useResourcePermissions("event_payload")
+
+/**
  * Hook for checking API key-specific permissions.
  */
 export const useApiKeyPermissions = () => useResourcePermissions("api_key")
@@ -338,4 +349,19 @@ export const useCanOpenTranslations = (): boolean => {
   const { hasAllPermissions } = usePermissions()
 
   return hasAllPermissions(TRANSLATION_EDITOR_READ_PERMISSIONS)
+}
+
+/**
+ * Whether the user can filter shipping options by stock location. The API
+ * rejects the filter unless every relation it goes through is readable.
+ */
+export const useCanFilterShippingOptionsByLocation = () => {
+  const { hasAllPermissions } = usePermissions()
+
+  return hasAllPermissions([
+    "shipping_option:read",
+    "service_zone:read",
+    "fulfillment_set:read",
+    "stock_location:read",
+  ])
 }

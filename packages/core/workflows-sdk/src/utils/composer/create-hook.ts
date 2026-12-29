@@ -129,22 +129,27 @@ export function createHook<Name extends string, TInvokeInput, TInvokeOutput>(
     invokeFn: InvokeFn<TInvokeInput, unknown, TInvokeResultCompensateInput>,
     compensateFn?: CompensateFn<TInvokeResultCompensateInput>
   ) {
-    if (context.hookHandlers.has(name)) {
+    const file = getCallerFilePath() ?? undefined
+    const registered = context.hookHandlers.get(name)
+    if (registered) {
+      const files = [registered.file, file].filter(Boolean).join(", ")
       throw new Error(
-        `Cannot define multiple hook handlers for the ${name} hook`
+        `Cannot define multiple hook handlers for the ${name} hook of the "${context.workflowId}" workflow.` +
+          (files ? ` Handlers are registered in: ${files}` : "")
       )
     }
 
     context.hookHandlers.set(name, {
       invoke: invokeFn,
       compensate: compensateFn ?? (() => void 0),
+      file,
     })
 
     // Build-time collection of which file registers which hook.
     ;(global as any)[HOOK_REGISTRATIONS_KEY]?.push({
       workflowId: context.workflowId,
       hook: name,
-      file: getCallerFilePath(),
+      file,
     })
 
     context.legacyHooks?.[name]?.(invokeFn, compensateFn)

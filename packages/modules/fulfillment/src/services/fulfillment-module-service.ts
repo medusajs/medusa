@@ -33,6 +33,8 @@ import {
   MedusaContext,
   MedusaError,
   ModulesSdkUtils,
+  normalizeBulkUpdateInput,
+  NormalizeUpdateArgs,
   promiseAll,
 } from "@medusajs/framework/utils"
 import {
@@ -932,11 +934,37 @@ export default class FulfillmentModuleService
     sharedContext?: Context
   ): Promise<FulfillmentTypes.ServiceZoneDTO[]>
 
+  // @ts-expect-error
+  async updateServiceZones(
+    data: FulfillmentTypes.UpdateServiceZoneWithIdDTO,
+    sharedContext?: Context
+  ): Promise<FulfillmentTypes.ServiceZoneDTO>
+  // @ts-expect-error
+  async updateServiceZones(
+    data: FulfillmentTypes.UpdateServiceZoneWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<FulfillmentTypes.ServiceZoneDTO[]>
+  // @ts-expect-error
+  async updateServiceZones(
+    data: (
+      | FulfillmentTypes.UpdateServiceZoneWithIdDTO
+      | FulfillmentTypes.UpdateServiceZoneWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<FulfillmentTypes.ServiceZoneDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateServiceZones(
-    idOrSelector: string | FulfillmentTypes.FilterableServiceZoneProps,
+    idOrSelectorOrData:
+      | string
+      | FulfillmentTypes.FilterableServiceZoneProps
+      | (
+          | FulfillmentTypes.UpdateServiceZoneWithIdDTO
+          | FulfillmentTypes.UpdateServiceZoneWithSelectorDTO
+        )[],
     data: FulfillmentTypes.UpdateServiceZoneDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
@@ -944,11 +972,19 @@ export default class FulfillmentModuleService
   > {
     const normalizedInput: UpdateServiceZoneDTO[] = []
 
-    if (isString(idOrSelector)) {
-      normalizedInput.push({ id: idOrSelector, ...data })
+    if (isString(idOrSelectorOrData)) {
+      normalizedInput.push({ id: idOrSelectorOrData, ...data })
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput.push(
+        ...(await normalizeBulkUpdateInput<FulfillmentTypes.UpdateServiceZoneDTO>(
+          idOrSelectorOrData,
+          this.serviceZoneService_,
+          sharedContext
+        ))
+      )
     } else {
       const serviceZones = await this.serviceZoneService_.list(
-        { ...idOrSelector },
+        { ...idOrSelectorOrData },
         {},
         sharedContext
       )
@@ -967,7 +1003,7 @@ export default class FulfillmentModuleService
       sharedContext
     )
 
-    const toReturn = isString(idOrSelector)
+    const toReturn = isString(idOrSelectorOrData)
       ? updatedServiceZones[0]
       : updatedServiceZones
 
@@ -1213,11 +1249,37 @@ export default class FulfillmentModuleService
     sharedContext?: Context
   ): Promise<FulfillmentTypes.ShippingOptionDTO[]>
 
+  // @ts-expect-error
+  async updateShippingOptions(
+    data: FulfillmentTypes.UpdateShippingOptionWithIdDTO,
+    sharedContext?: Context
+  ): Promise<FulfillmentTypes.ShippingOptionDTO>
+  // @ts-expect-error
+  async updateShippingOptions(
+    data: FulfillmentTypes.UpdateShippingOptionWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<FulfillmentTypes.ShippingOptionDTO[]>
+  // @ts-expect-error
+  async updateShippingOptions(
+    data: (
+      | FulfillmentTypes.UpdateShippingOptionWithIdDTO
+      | FulfillmentTypes.UpdateShippingOptionWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<FulfillmentTypes.ShippingOptionDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateShippingOptions(
-    idOrSelector: string | FulfillmentTypes.FilterableShippingOptionProps,
+    idOrSelectorOrData:
+      | string
+      | FulfillmentTypes.FilterableShippingOptionProps
+      | (
+          | FulfillmentTypes.UpdateShippingOptionWithIdDTO
+          | FulfillmentTypes.UpdateShippingOptionWithSelectorDTO
+        )[],
     data: FulfillmentTypes.UpdateShippingOptionDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
@@ -1225,11 +1287,19 @@ export default class FulfillmentModuleService
   > {
     const normalizedInput: UpdateShippingOptionsInput[] = []
 
-    if (isString(idOrSelector)) {
-      normalizedInput.push({ id: idOrSelector, ...data })
+    if (isString(idOrSelectorOrData)) {
+      normalizedInput.push({ id: idOrSelectorOrData, ...data })
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput.push(
+        ...(await normalizeBulkUpdateInput<FulfillmentTypes.UpdateShippingOptionDTO>(
+          idOrSelectorOrData,
+          this.shippingOptionService_,
+          sharedContext
+        ))
+      )
     } else {
       const shippingOptions = await this.shippingOptionService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -1247,7 +1317,7 @@ export default class FulfillmentModuleService
       FulfillmentTypes.ShippingOptionDTO | FulfillmentTypes.ShippingOptionDTO[]
     >(updatedShippingOptions)
 
-    return isString(idOrSelector) ? serialized[0] : serialized
+    return isString(idOrSelectorOrData) ? serialized[0] : serialized
   }
 
   @InjectTransactionManager()
@@ -1529,11 +1599,37 @@ export default class FulfillmentModuleService
     sharedContext?: Context
   ): Promise<FulfillmentTypes.ShippingOptionTypeDTO[]>
 
+  // @ts-expect-error
+  async updateShippingOptionTypes(
+    data: FulfillmentTypes.UpdateShippingOptionTypeWithIdDTO,
+    sharedContext?: Context
+  ): Promise<FulfillmentTypes.ShippingOptionTypeDTO>
+  // @ts-expect-error
+  async updateShippingOptionTypes(
+    data: FulfillmentTypes.UpdateShippingOptionTypeWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<FulfillmentTypes.ShippingOptionTypeDTO[]>
+  // @ts-expect-error
+  async updateShippingOptionTypes(
+    data: (
+      | FulfillmentTypes.UpdateShippingOptionTypeWithIdDTO
+      | FulfillmentTypes.UpdateShippingOptionTypeWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<FulfillmentTypes.ShippingOptionTypeDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateShippingOptionTypes(
-    idOrSelector: string | FulfillmentTypes.FilterableShippingOptionTypeProps,
+    idOrSelectorOrData:
+      | string
+      | FulfillmentTypes.FilterableShippingOptionTypeProps
+      | (
+          | FulfillmentTypes.UpdateShippingOptionTypeWithIdDTO
+          | FulfillmentTypes.UpdateShippingOptionTypeWithSelectorDTO
+        )[],
     data: FulfillmentTypes.UpdateShippingOptionTypeDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
@@ -1541,17 +1637,24 @@ export default class FulfillmentModuleService
     | FulfillmentTypes.ShippingOptionTypeDTO
   > {
     let normalizedInput: FulfillmentTypes.UpdateShippingOptionTypeDTO[] = []
-    if (isString(idOrSelector)) {
+    if (isString(idOrSelectorOrData)) {
       // Check if the type exists in the first place
       await this.shippingOptionTypeService_.retrieve(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
-      normalizedInput = [{ id: idOrSelector, ...data }]
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<FulfillmentTypes.UpdateShippingOptionTypeDTO>(
+          idOrSelectorOrData,
+          this.shippingOptionTypeService_,
+          sharedContext
+        )
     } else {
       const types = await this.shippingOptionTypeService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -1572,7 +1675,7 @@ export default class FulfillmentModuleService
         FulfillmentTypes.ShippingOptionTypeDTO[]
       >(types)
 
-    return isString(idOrSelector) ? updatedTypes[0] : updatedTypes
+    return isString(idOrSelectorOrData) ? updatedTypes[0] : updatedTypes
   }
 
   // @ts-expect-error
@@ -1588,18 +1691,44 @@ export default class FulfillmentModuleService
     sharedContext?: Context
   ): Promise<FulfillmentTypes.ShippingProfileDTO>
 
+  // @ts-expect-error
+  async updateShippingProfiles(
+    data: FulfillmentTypes.UpdateShippingProfileWithIdDTO,
+    sharedContext?: Context
+  ): Promise<FulfillmentTypes.ShippingProfileDTO>
+  // @ts-expect-error
+  async updateShippingProfiles(
+    data: FulfillmentTypes.UpdateShippingProfileWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<FulfillmentTypes.ShippingProfileDTO[]>
+  // @ts-expect-error
+  async updateShippingProfiles(
+    data: (
+      | FulfillmentTypes.UpdateShippingProfileWithIdDTO
+      | FulfillmentTypes.UpdateShippingProfileWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<FulfillmentTypes.ShippingProfileDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateShippingProfiles(
-    idOrSelector: string | FulfillmentTypes.FilterableShippingProfileProps,
+    idOrSelectorOrData:
+      | string
+      | FulfillmentTypes.FilterableShippingProfileProps
+      | (
+          | FulfillmentTypes.UpdateShippingProfileWithIdDTO
+          | FulfillmentTypes.UpdateShippingProfileWithSelectorDTO
+        )[],
     data: FulfillmentTypes.UpdateShippingProfileDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
     FulfillmentTypes.ShippingProfileDTO | FulfillmentTypes.ShippingProfileDTO[]
   > {
     const profiles = await this.updateShippingProfiles_(
-      idOrSelector,
+      idOrSelectorOrData,
       data,
       sharedContext
     )
@@ -1609,28 +1738,41 @@ export default class FulfillmentModuleService
         FulfillmentTypes.ShippingProfileDTO[]
       >(profiles)
 
-    return isString(idOrSelector) ? updatedProfiles[0] : updatedProfiles
+    return isString(idOrSelectorOrData) ? updatedProfiles[0] : updatedProfiles
   }
 
   @InjectTransactionManager()
   protected async updateShippingProfiles_(
-    idOrSelector: string | FulfillmentTypes.FilterableShippingProfileProps,
+    idOrSelectorOrData:
+      | string
+      | FulfillmentTypes.FilterableShippingProfileProps
+      | (
+          | FulfillmentTypes.UpdateShippingProfileWithIdDTO
+          | FulfillmentTypes.UpdateShippingProfileWithSelectorDTO
+        )[],
     data: FulfillmentTypes.UpdateShippingProfileDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<InferEntityType<typeof ShippingProfile>[]> {
     let normalizedInput: ({
       id: string
     } & FulfillmentTypes.UpdateShippingProfileDTO)[] = []
-    if (isString(idOrSelector)) {
+    if (isString(idOrSelectorOrData)) {
       await this.shippingProfileService_.retrieve(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
-      normalizedInput = [{ id: idOrSelector, ...data }]
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<FulfillmentTypes.UpdateShippingProfileDTO>(
+          idOrSelectorOrData,
+          this.shippingProfileService_,
+          sharedContext
+        )
     } else {
       const profiles = await this.shippingProfileService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )

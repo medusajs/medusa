@@ -20,7 +20,7 @@ When you self-host Medusa, you're responsible for setting up a firewall, mitigat
 
 Medusa Security includes the following features:
 
-- [Configurable Features Per Environment](#configurable-security-features-per-environment): Enable or disable specific security features for different environments of your project.
+- [Environment Selection](#choose-protected-environments): Choose which of your project's environments Medusa Security protects.
 - [Medusa Instant Protection](#medusa-instant-protection): Blocks requests that try to exploit vulnerabilities and attack patterns specific to Medusa applications.
 - [Basic Protection Ruleset](#basic-protection-ruleset): Blocks requests that try to exploit common web attacks and widely exploited vulnerabilities.
 - [DDoS Protection](#ddos-protection): Detects and mitigates distributed denial-of-service (DDoS) attacks.
@@ -54,40 +54,47 @@ To enable Medusa Security for an existing project:
 1. If you're in a different organization, [switch to the organization](../organizations/page.mdx#switch-organization).
 2. Click **Projects** in the sidebar and select the project you want to manage.
 3. In the project's dashboard, click **Security** in the sidebar, then click **Settings**.
-4. Enable Medusa Security for the project.
-   - If you're concerned about security features blocking legitimate requests, enable them first on a [preview](../environments/preview/page.mdx) or staging environment to check how they perform.
-   - Enable Medusa Security for your Production environment once you have verified that it works correctly in your preview or staging environment. Learn how to choose environments in the [Configurable Security Features Per Environment](#configurable-security-features-per-environment) section.
+4. In the **Environments** dropdown, select the environments to protect, then close the dropdown to save your selection.
+   - If you're concerned about security features blocking legitimate requests, select a [preview](../environments/preview/page.mdx) or staging environment first to check how they perform.
+   - Select your Production environment once you have verified that it works correctly in your preview or staging environment. Learn more about the available options in the [Choose Protected Environments](#choose-protected-environments) section.
 
-Until Medusa enables it automatically, you can disable security features at any time if you notice too many false positives. Use [Security Analytics](./analytics/page.mdx) to review the requests that security features block.
+Until Medusa enables it automatically, you can remove an environment from the selection at any time if you notice too many false positives. Use [Security Analytics](./analytics/page.mdx) to review the requests that security features block. To resolve issues with blocked requests, refer to the [Troubleshooting](./troubleshooting/page.mdx) guide.
 
 ---
 
 ## Medusa Security on Default and Custom Domains
 
-Medusa Security is enabled by default for all [custom domains](../environments/custom-domains/page.mdx). For the default `medusajs.app` and `medusajs.site` [subdomains](../environments/subdomains/page.mdx), you can [manage which security features apply](#configurable-security-features-per-environment).
+Medusa Security is enabled by default for all [custom domains](../environments/custom-domains/page.mdx). For the default `medusajs.app` and `medusajs.site` [subdomains](../environments/subdomains/page.mdx), you can [choose which environments it protects](#choose-protected-environments).
 
-So, if you disable a security feature for an environment, Medusa stops applying it to requests sent to the environment's default domains only. Requests sent to the environment's custom domains still receive the feature's protection.
+So, if you don't select an environment, Medusa stops protecting requests sent to the environment's default domains only. Requests sent to the environment's custom domains still receive the protection of all security features.
 
 ---
 
-## Configurable Security Features Per Environment
+## Choose Protected Environments
 
-Each Medusa Security feature applies to the default domains of the environments you select for it. For example, you can apply bot detection to your Production environment only, so that it doesn't interfere with automated tests that send requests to your [preview environments](../environments/preview/page.mdx).
+<RolesBadge roles={["developer"]} />
 
-For each feature, you can select:
+You choose the environments whose default domains Medusa Security protects. Your selection applies to all security features, so you can't enable or disable a feature separately.
 
-- **Environment types**: Production, Long-lived, or Previews. The feature applies to every environment of the selected types, including environments you create later.
-- **Specific environments**: Individual environments of your project. The feature applies to those environments only.
+You can select:
 
-You can combine both. For example, you can apply a feature to the Production environment type and to a specific [long-lived environment](../environments/long-lived/page.mdx), such as Staging.
+- **Environment types**: Production, Long-lived, or Previews. Medusa Security protects every environment of the selected types, including environments you create later.
+- **Specific environments**: Individual environments of your project. Medusa Security protects those environments only.
 
-Your selection doesn't affect custom domains. Medusa always applies all security features to them, as explained in the [Medusa Security on Default and Custom Domains](#medusa-security-on-default-and-custom-domains) section.
+You can combine both. For example, you can select the Production environment type and a specific [long-lived environment](../environments/long-lived/page.mdx), such as Staging.
 
-To manage the environments of a feature, check the steps below relevant to the feature you want to configure.
+To choose the protected environments:
 
-<Note>
+1. If you're in a different organization, [switch to the organization](../organizations/page.mdx#switch-organization).
+2. Click **Projects** in the sidebar and select the project you want to manage.
+3. In the project's dashboard, click **Security** in the sidebar, then click **Settings**.
+4. In the "Medusa Security" section, click the **Environments** dropdown.
+5. Select the environments or environment types to protect.
+6. Close the dropdown to save your selection.
 
-For Production environments, it is recommended to enable all security features to ensure maximum protection for your live application.
+<Note type="warning">
+
+Medusa Security doesn't protect the default domains of environments that you don't select. It's recommended to always select the Production environment type to protect your live application. [Custom domains](#medusa-security-on-default-and-custom-domains) always receive the protection of all security features.
 
 </Note>
 
@@ -107,24 +114,6 @@ You should still update your application regularly to receive the fixes in your 
 
 </Note>
 
-### Configure Environments for Medusa Instant Protection
-
-<RolesBadge roles={["developer"]} />
-
-To configure which environments Medusa Instant Protection applies to:
-
-1. If you're in a different organization, [switch to the organization](../organizations/page.mdx#switch-organization).
-2. Click **Projects** in the sidebar and select the project you want to manage.
-3. In the project's dashboard, click **Security** in the sidebar, then click **Settings**.
-4. In the "Medusa Instant Protection" section, click the **Environments** dropdown.
-5. Select the environments or environment types where you want to enable the feature.
-
-<Note type="warning">
-
-If you deselect all environments, the feature is turned off for your project's default domains. An environment that a feature doesn't apply to doesn't receive its protection on its default domains. [Custom domains](#medusa-security-on-default-and-custom-domains) always receive it.
-
-</Note>
-
 ---
 
 ## Basic Protection Ruleset
@@ -134,24 +123,6 @@ The Basic Protection Ruleset is a managed web application firewall (WAF) ruleset
 Medusa inspects incoming requests, such as their URLs and headers, and blocks requests that match known attack patterns. This stops automated scanners that probe every server on the internet for these vulnerabilities before they reach your Medusa application.
 
 The ruleset receives updates whenever a new wide-ranging vulnerability emerges, so your projects stay protected against new threats without any action on your part. Its rules also aim to minimize false positives, so they don't block legitimate traffic to your Medusa application.
-
-### Configure Environments for the Basic Protection Ruleset
-
-<RolesBadge roles={["developer"]} />
-
-To configure which environments the Basic Protection Ruleset applies to:
-
-1. If you're in a different organization, [switch to the organization](../organizations/page.mdx#switch-organization).
-2. Click **Projects** in the sidebar and select the project you want to manage.
-3. In the project's dashboard, click **Security** in the sidebar, then click **Settings**.
-4. In the "Basic Protection Ruleset" section, click the **Environments** dropdown.
-5. Select the environments or environment types where you want to enable the feature.
-
-<Note type="warning">
-
-If you deselect all environments, the feature is turned off for your project's default domains. An environment that a feature doesn't apply to doesn't receive its protection on its default domains. [Custom domains](#medusa-security-on-default-and-custom-domains) always receive it.
-
-</Note>
 
 ---
 
@@ -166,24 +137,6 @@ Medusa Security protects your projects against DDoS attacks at both the network 
 
 DDoS protection detects attacks automatically and mitigates them as they happen, without manual intervention. Legitimate traffic continues to reach your application while Medusa mitigates the attack.
 
-### Configure Environments for DDoS Protection
-
-<RolesBadge roles={["developer"]} />
-
-To configure which environments DDoS Protection applies to:
-
-1. If you're in a different organization, [switch to the organization](../organizations/page.mdx#switch-organization).
-2. Click **Projects** in the sidebar and select the project you want to manage.
-3. In the project's dashboard, click **Security** in the sidebar, then click **Settings**.
-4. In the "DDoS Protection" section, click the **Environments** dropdown.
-5. Select the environments or environment types where you want to enable the feature.
-
-<Note type="warning">
-
-If you deselect all environments, the feature is turned off for your project's default domains. An environment that a feature doesn't apply to doesn't receive its protection on its default domains. [Custom domains](#medusa-security-on-default-and-custom-domains) always receive it.
-
-</Note>
-
 ---
 
 ## Bot Detection
@@ -197,23 +150,5 @@ Bot detection doesn't block verified bots, such as search engine crawlers, so yo
 <Note>
 
 If you have scripts or services that send requests to your Medusa application, make sure they send a `User-Agent` header. Bot detection treats requests with a missing or empty `User-Agent` header as automated and potentially malicious.
-
-</Note>
-
-### Configure Environments for Bot Detection
-
-<RolesBadge roles={["developer"]} />
-
-To configure which environments Bot Detection applies to:
-
-1. If you're in a different organization, [switch to the organization](../organizations/page.mdx#switch-organization).
-2. Click **Projects** in the sidebar and select the project you want to manage.
-3. In the project's dashboard, click **Security** in the sidebar, then click **Settings**.
-4. In the "Bot Detection" section, click the **Environments** dropdown.
-5. Select the environments or environment types where you want to enable the feature.
-
-<Note type="warning">
-
-If you deselect all environments, the feature is turned off for your project's default domains. An environment that a feature doesn't apply to doesn't receive its protection on its default domains. [Custom domains](#medusa-security-on-default-and-custom-domains) always receive it.
 
 </Note>

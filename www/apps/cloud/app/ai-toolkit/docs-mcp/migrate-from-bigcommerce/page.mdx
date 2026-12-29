@@ -1,0 +1,181 @@
+import { Prerequisites, Table } from "docs-ui"
+
+export const metadata = {
+  title: `Migrate from BigCommerce to Medusa`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn how to use the [Docs MCP server](../page.mdx) to migrate your store's data from BigCommerce into Medusa.
+
+## What is the Migration Tool?
+
+The `get_import_data_from_shopify_or_other_platform_guide` tool returns a complete, step-by-step implementation guide for migrating existing store data into Medusa from BigCommerce.
+
+Tell your AI agent what you want to bring over from BigCommerce, and it produces a working import that maps BigCommerce's data model onto Medusa's. Depending on the approach you choose, you can re-run the import whenever you need it.
+
+The tool focuses on catalog data:
+
+- Products, variants, prices, and images
+- Inventory levels
+- Categories, including the category trees of multiple storefronts
+
+It can also support other types, such as orders and customers.
+
+<Note>
+
+The same tool also has curated guides for [Shopify](../migrate-from-shopify/page.mdx), [WooCommerce](../migrate-from-woocommerce/page.mdx), and [Magento / Adobe Commerce](../migrate-from-magento/page.mdx). For any other source, such as PrestaShop or commercetools, it returns a generic migration guide. Always tell your AI agent the actual platform you're migrating from, so it maps the data model correctly.
+
+</Note>
+
+---
+
+## Who is this Useful for?
+
+This tool is useful for:
+
+- Merchants and teams migrating an existing store from BigCommerce to Medusa.
+- Agencies and solution partners performing repeated BigCommerce migrations for clients.
+- Teams running Medusa alongside a BigCommerce store that needs continuous data synchronization.
+- Developers who need to seed a Medusa development environment with real catalog data.
+
+---
+
+## Why Use This Tool?
+
+In a migration, a plausible-looking result is the most dangerous. The import runs and rows appear in the database, but problems surface later: products that aren't purchasable, images that break when you switch off the BigCommerce store, and records you can't match back to BigCommerce to re-sync.
+
+Compared to reading the documentation yourself or [asking a Medusa question](../ask-medusa-question/page.mdx), this tool gives you:
+
+- **A migration plan, not a pile of answers.** Your agent gets the ordered approach for moving data from BigCommerce into Medusa, instead of assembling one from separate answers about importers, workflows, and file providers.
+- **Source-platform quirks accounted for.** The curated BigCommerce guide covers how BigCommerce models and exports its data, knowledge that lives in BigCommerce's ecosystem, not Medusa's documentation.
+- **Imports you can run again.** With the API-based approach, the import is idempotent and resumable, so the migration becomes ongoing synchronization instead of a one-time event.
+
+Your agent still calls `ask_medusa_question` for the exact Medusa APIs and workflows involved. The guide decides the approach; the documentation supplies the details.
+
+---
+
+## Migration Approaches
+
+The tool supports two migration approaches, and returns a different guide for each:
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Approach
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        How it works
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        When to use it
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      **Custom** (default)
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Builds a custom module and workflows in your Medusa application that pull data from BigCommerce's API. The import is idempotent, resumable, and re-runnable, and you can trigger it from an admin widget, a scheduled job, a CLI command, or a webhook.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      You need to migrate inventory levels or re-host images in Medusa's file provider, or you want ongoing synchronization rather than a one-time cutover.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      **CSV**
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Builds a transform from BigCommerce's CSV export into the CSV format that Medusa's built-in product importer accepts. You then import the resulting file from the Medusa Admin.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      You can't create a store-level API account on BigCommerce, or you want a single minimum-effort cutover and will handle stock quantities and images yourself.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+By default, re-running the custom import refreshes product details and stock, but not the prices or SKUs of existing variants. It also doesn't add new variants to existing products. If you need ongoing synchronization, ask your agent to include variant matching in the implementation.
+
+The CSV approach is much faster to build, but it's lossy:
+
+- It doesn't migrate inventory quantities.
+- Images stay as URLs pointing to BigCommerce's CDN, unless you ask your agent to re-host them in a follow-up step.
+- The export identifies categories and brands only by numeric IDs, so you must provide their names separately.
+- The export doesn't state the currency, weight unit, or whether prices include tax, so your agent asks you for them.
+
+<Note type="warning">
+
+Don't mix the two approaches on the same store. The CSV approach doesn't create the source ID mappings that the API-based importer relies on, so a later API-based import can't reliably match the existing records.
+
+</Note>
+
+### What the Tool Doesn't Migrate
+
+Neither approach migrates the following BigCommerce data as part of a product import:
+
+- Product modifiers, such as engraving text or gift wrap. Medusa has no built-in equivalent, so they need custom work.
+- Price Lists, bulk pricing, and customer group discounts.
+- Product videos, reviews, and the files of digital products.
+
+Your agent lists these limitations in its final report, so you can plan follow-up work before you switch off the BigCommerce store.
+
+---
+
+## How to Use the Migration Tool
+
+<Prerequisites
+  items={[
+    {
+      text: "Docs MCP server connected to your AI tool or IDE",
+      link: "/ai-toolkit/docs-mcp"
+    }
+  ]}
+/>
+
+After [connecting to the Docs MCP server](../page.mdx#connect-to-the-docs-mcp-server), ask your AI agent to migrate your data. Your agent calls the migration tool with BigCommerce as the source platform, the data type, and the approach, then follows the returned guide.
+
+For example:
+
+```bash title="Example prompt"
+Migrate my BigCommerce store's products to Medusa.
+```
+
+Other prompts that trigger the tool:
+
+```bash title="Example prompts"
+Import our BigCommerce catalog into Medusa.
+```
+
+```bash title="Example prompts"
+We're switching from BigCommerce. Move our products and customers over to Medusa.
+```
+
+### What to Expect
+
+1. Your AI agent asks which approach you want, if you haven't specified one, and explains the trade-offs.
+2. It calls the migration tool for BigCommerce, along with the data type and approach.
+3. It scaffolds the module, workflows, and any triggers or transforms the guide specifies.
+4. It guides you through running the import and verifying the migrated data.
+
+<Note title="Tip">
+
+When migrating multiple data types, start with products. Other entities, such as orders and inventory, reference products, so migrating them first avoids unresolved references.
+
+</Note>

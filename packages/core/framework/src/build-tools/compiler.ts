@@ -215,6 +215,46 @@ export class Compiler {
   }
 
   /**
+   * Passes the backend source files through the transformer and writes
+   * the result to the dist folder, replacing the emitted output
+   */
+  async #transformEmittedFiles(
+    tsConfig: tsStatic.ParsedCommandLine,
+    transformer: (filePath: string) => Promise<string>,
+    dist: string
+  ) {
+    const fs = new FileSystem(dist)
+    const files = tsConfig.fileNames.filter((fileName) => {
+      const relativeFileName = path.relative(this.#projectRoot, fileName)
+      return (
+        this.#isScriptFile(fileName) &&
+        !isFileIgnored(relativeFileName, this.#backendIgnoreFiles)
+      )
+    })
+
+    await Promise.all(
+      files.map(async (file) => {
+        const outputPath = path
+          .relative(this.#projectRoot, file)
+          .replace(/\.ts$/, ".js")
+        try {
+          await fs.create(outputPath, await transformer(file))
+        } catch (error) {
+          /**
+           * Keep the output emitted by TypeScript for this file, so that
+           * a single file that cannot be transformed does not stop the
+           * develop process.
+           */
+          this.#logger.error(
+            `Unable to transform "${path.relative(this.#projectRoot, file)}"`,
+            error
+          )
+        }
+      })
+    )
+  }
+
+  /**
    * Given a tsconfig file, this method will write the compiled
    * output to the specified destination
    */
@@ -612,9 +652,18 @@ export class Compiler {
 
   /**
    * Compiles the plugin source code to JavaScript using the
-   * TypeScript's official compiler
+   * TypeScript's official compiler.
+   *
+   * The TypeScript compiler does not rewrite the "paths" aliases. When
+   * a "transformer" is provided, every compiled file is passed through it
+   * after the emit, and its output replaces the one written by
+   * TypeScript. This keeps the initial build consistent with the files
+   * emitted later by "developPluginBackend".
    */
-  async buildPluginBackend(tsConfig: tsStatic.ParsedCommandLine) {
+  async buildPluginBackend(
+    tsConfig: tsStatic.ParsedCommandLine,
+    transformer?: (filePath: string) => Promise<string>
+  ) {
     const tracker = this.#trackDuration()
     const dist = this.#pluginsDistFolder
     this.#logger.info("Compiling plugin source...")
@@ -642,6 +691,13 @@ export class Compiler {
     if (emitSkipped) {
       this.#logger.warn("Plugin build completed without emitting any output")
       return false
+    }
+
+    /**
+     * Step 3: Replace the emitted files with the transformed output
+     */
+    if (transformer) {
+      await this.#transformEmittedFiles(tsConfig, transformer, dist)
     }
 
     /**

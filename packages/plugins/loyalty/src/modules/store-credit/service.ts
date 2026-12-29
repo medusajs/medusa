@@ -22,16 +22,20 @@ import {
   IStoreCreditModuleService,
   ModuleAccountStats,
   ModuleAccountTransaction,
+  ModuleClaimAccount,
   ModuleCreditAccount,
   ModuleDebitAccount,
   ModuleRetrieveAccountStats,
   ModuleStoreCreditAccount,
   ModuleStoreCreditAccountFilters,
   ModuleUpdateStoreCreditAccount,
+  ModuleVoidAccount,
   TransactionType,
 } from "../../types";
 import AccountTransaction from "./models/account-transaction";
 import StoreCreditAccount from "./models/store-credit-account";
+
+const CLAIM_REFERENCE = "store-credit";
 
 type InjectedDependencies = {
   baseRepository: DAL.RepositoryService;
@@ -431,6 +435,154 @@ class StoreCreditService
       transactions.push(createdTransaction);
 
       await manager.flush();
+    }
+
+    return transactions;
+  }
+
+  @InjectManager()
+  async claimAccount(
+    data: ModuleClaimAccount,
+    @MedusaContext() sharedContext: Context = {}
+  ) {
+    const transactions = await this.claimAccount_(data, sharedContext);
+
+    return await this.baseRepository_.serialize<ModuleAccountTransaction[]>(
+      transactions
+    );
+  }
+
+  @InjectTransactionManager()
+  protected async claimAccount_(
+    { account_id, claimant_account_id, amount }: ModuleClaimAccount,
+    @MedusaContext() sharedContext: Context = {}
+  ) {
+    const debits = await this.debitAccounts_(
+      [
+        {
+          account_id,
+          amount,
+          reference: CLAIM_REFERENCE,
+          reference_id: claimant_account_id,
+        },
+      ],
+      sharedContext
+    );
+    const credits = await this.creditAccounts_(
+      [
+        {
+          account_id: claimant_account_id,
+          amount,
+          reference: CLAIM_REFERENCE,
+          reference_id: account_id,
+        },
+      ],
+      sharedContext
+    );
+
+    return [...debits, ...credits];
+  }
+
+  @InjectManager()
+  async voidAccounts(
+    data: ModuleVoidAccount[],
+    @MedusaContext() sharedContext: Context = {}
+  ) {
+    const transactions = await this.voidAccounts_(data, sharedContext);
+
+    return await this.baseRepository_.serialize<ModuleAccountTransaction[]>(
+      transactions
+    );
+  }
+
+  @InjectTransactionManager()
+  protected async voidAccounts_(
+    data: ModuleVoidAccount[],
+    @MedusaContext() sharedContext: Context = {}
+  ) {
+    const accountIds = data.map(({ account_id }) => account_id);
+
+    await this.lockAccountsForUpdate_(accountIds, sharedContext);
+
+    const claims = await this.accountTransactionService_.list(
+      {
+        account_id: accountIds,
+        type: TransactionType.DEBIT,
+        reference: CLAIM_REFERENCE,
+      },
+      { take: null },
+      sharedContext
+    );
+    const claimantAccountIds = claims.map((claim) => claim.reference_id!);
+
+    await this.lockAccountsForUpdate_(claimantAccountIds, sharedContext);
+
+    const recoveries = await this.accountTransactionService_.list(
+      {
+        account_id: claimantAccountIds,
+        type: TransactionType.DEBIT,
+        reference: CLAIM_REFERENCE,
+        reference_id: accountIds,
+      },
+      { take: null },
+      sharedContext
+    );
+
+    const transactions: ModuleAccountTransaction[] = [];
+
+    const debitUpTo = async (
+      debit: Omit<ModuleDebitAccount, "amount">,
+      limit?: BigNumberValue
+    ) => {
+      const { balance } = await this.retrieveAccountStats(
+        { account_id: debit.account_id },
+        sharedContext
+      );
+      const amount = MathBN.min(balance, limit ?? balance);
+
+      if (amount.gt(0)) {
+        transactions.push(
+          ...(await this.debitAccounts_([{ ...debit, amount }], sharedContext))
+        );
+      }
+    };
+
+    for (const account of data) {
+      await debitUpTo(account);
+
+      const accountClaims = claims.filter(
+        (claim) => claim.account_id === account.account_id
+      );
+
+      for (const claimantId of new Set(
+        accountClaims.map((claim) => claim.reference_id!)
+      )) {
+        const claimed = MathBN.sum(
+          ...accountClaims
+            .filter((claim) => claim.reference_id === claimantId)
+            .map((claim) => claim.amount)
+        );
+        const recovered = MathBN.sum(
+          0,
+          ...recoveries
+            .filter(
+              (recovery) =>
+                recovery.account_id === claimantId &&
+                recovery.reference_id === account.account_id
+            )
+            .map((recovery) => recovery.amount)
+        );
+
+        await debitUpTo(
+          {
+            account_id: claimantId,
+            reference: CLAIM_REFERENCE,
+            reference_id: account.account_id,
+            note: account.note,
+          },
+          MathBN.sub(claimed, recovered)
+        );
+      }
     }
 
     return transactions;

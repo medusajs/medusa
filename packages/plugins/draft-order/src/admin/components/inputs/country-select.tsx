@@ -2,12 +2,18 @@ import {
   ComponentPropsWithoutRef,
   forwardRef,
   useImperativeHandle,
+  useMemo,
   useRef,
 } from "react"
 
+import {
+  countries,
+  formatLocaleCode,
+  getCountryDisplayName,
+} from "@medusajs/dashboard/lib"
 import { TrianglesMini } from "@medusajs/icons"
 import { clx } from "@medusajs/ui"
-import { countries } from "../../lib/data/countries"
+import { useTranslation } from "react-i18next"
 
 export const CountrySelect = forwardRef<
   HTMLSelectElement,
@@ -21,9 +27,23 @@ export const CountrySelect = forwardRef<
     { className, disabled, placeholder, value, defaultValue, ...props },
     ref
   ) => {
+    const { t, i18n } = useTranslation()
     const innerRef = useRef<HTMLSelectElement>(null)
 
     useImperativeHandle(ref, () => innerRef.current as HTMLSelectElement)
+
+    const options = useMemo(
+      () =>
+        countries
+          .map((country) => ({
+            label: getCountryDisplayName(country),
+            value: country.iso_2.toLowerCase(),
+          }))
+          .sort((a, b) =>
+            a.label.localeCompare(b.label, formatLocaleCode(i18n.language))
+          ),
+      [i18n.language]
+    )
 
     const isPlaceholder = innerRef.current?.value === ""
 
@@ -59,15 +79,13 @@ export const CountrySelect = forwardRef<
         >
           {/* Add an empty option so the first option is preselected */}
           <option value="" disabled className="text-ui-fg-muted">
-            {placeholder || "Select country"}
+            {placeholder || t("fields.selectCountry")}
           </option>
-          {countries.map((country) => {
-            return (
-              <option key={country.iso_2} value={country.iso_2.toLowerCase()}>
-                {country.display_name}
-              </option>
-            )
-          })}
+          {options.map(({ label, value }) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
         </select>
       </div>
     )
