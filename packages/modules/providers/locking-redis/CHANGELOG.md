@@ -1,5 +1,49 @@
 # @medusajs/locking-redis
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18627](https://github.com/medusajs/medusa/pull/18627) [`e792427`](https://github.com/medusajs/medusa/commit/e792427d4aee2905a8aefbecbf5f2897ef902841) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(locking-redis): prevent multi-key deadlocks and leaked keys on timeout
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e)]:
+  - @medusajs/framework@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/framework@2.25.4
+
+## 2.25.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- Updated dependencies [[`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/framework@2.25.2
+
 ## 2.25.1
 
 ### Patch Changes

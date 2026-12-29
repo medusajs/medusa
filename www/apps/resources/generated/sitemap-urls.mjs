@@ -456,6 +456,7 @@ export const sitemapUrls = [
   "/lint/rules/workflow-must-return-workflow-response",
   "/lint/rules/zod-import-source",
   "/medusa-cli/commands/build",
+  "/medusa-cli/commands/bundle-analyze",
   "/medusa-cli/commands/codemod",
   "/medusa-cli/commands/db",
   "/medusa-cli/commands/develop",

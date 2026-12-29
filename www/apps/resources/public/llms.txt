@@ -462,6 +462,7 @@
 - [zod-import-source - ESLint plugin rules](http://localhost:3000/resources/lint/rules/zod-import-source)
 - [Medusa CLI Reference](http://localhost:3000/resources/medusa-cli)
 - [build Command - Medusa CLI Reference](http://localhost:3000/resources/medusa-cli/commands/build)
+- [bundle:analyze Command - Medusa CLI Reference](http://localhost:3000/resources/medusa-cli/commands/bundle-analyze)
 - [codemod Command - Medusa CLI Reference](http://localhost:3000/resources/medusa-cli/commands/codemod)
 - [db Commands - Medusa CLI Reference](http://localhost:3000/resources/medusa-cli/commands/db)
 - [develop Command - Medusa CLI Reference](http://localhost:3000/resources/medusa-cli/commands/develop)

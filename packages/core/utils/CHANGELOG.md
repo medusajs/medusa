@@ -1,5 +1,65 @@
 # @medusajs/utils
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18602](https://github.com/medusajs/medusa/pull/18602) [`c4a6c97`](https://github.com/medusajs/medusa/commit/c4a6c9734e7a6484a380e5cec9420907e930594d) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(utils): pick the migration class by type instead of by export position
+
+- [#18573](https://github.com/medusajs/medusa/pull/18573) [`f17c114`](https://github.com/medusajs/medusa/commit/f17c114c39508c3ad91db493ee7fe0b865405249) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(utils): refuse query keys and options that can run as raw SQL
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- [#18551](https://github.com/medusajs/medusa/pull/18551) [`611af9c`](https://github.com/medusajs/medusa/commit/611af9c1cb4731ea025bbfd4786d91fc42b49c85) Thanks [@sradevski](https://github.com/sradevski)! - fix(utils): load cascading soft delete and restore relations with one query per relation and level
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- [#18476](https://github.com/medusajs/medusa/pull/18476) [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,utils,framework,rbac,dashboard,admin-shared): add an Events page to the admin to view, retry and discard failed events, and to see the queue and subscribers
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.4
+
+## 2.25.3
+
+### Patch Changes
+
+- [#18419](https://github.com/medusajs/medusa/pull/18419) [`71ecb40`](https://github.com/medusajs/medusa/commit/71ecb409c7b0964e9f72f27fd85773eb086ffcfc) Thanks [@sradevski](https://github.com/sradevski)! - feat(utils,event-bus-redis): drain the Redis event bus's queue after switching to the Postgres one, and pick the event bus on Medusa Cloud
+
+  The Redis event bus gets a `drainOnly` option: registered under its own key next to another event bus, its worker delivers the events left in its queue with that event bus's subscribers, for 10 minutes after each start by default (`durationMs`), logging how many are left every minute. On Medusa Cloud, `MEDUSA_CLOUD_EVENT_BUS` (`postgres` or `redis`) picks the event bus, and with `MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE=redis`, `defineConfig` registers the Redis event bus in drain mode while `REDIS_URL` is set. The Postgres event bus can now be registered without a `key`.
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18375](https://github.com/medusajs/medusa/pull/18375) [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43) Thanks [@sradevski](https://github.com/sradevski)! - fix(utils,workflow-engine): claim at most the limit of due rows, picking them once in a materialized CTE
+
+- [#18375](https://github.com/medusajs/medusa/pull/18375) [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43) Thanks [@sradevski](https://github.com/sradevski)! - chore(utils,framework,workflow-engine,workflows): move the workflow engine's generic dispatch code (SQL client, notifiers, periodic tasks, claiming and polling) into `@medusajs/utils/distributed-dispatcher`, and its dedicated Postgres pool into `ModulesSdkUtils`, shared per database and Redis URL in a process
+
+- [#18417](https://github.com/medusajs/medusa/pull/18417) [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,utils,types,workflows,test-utils): add idle mode, Redis wake-ups, a separate-database mode and metrics to the Postgres event bus, sharing the dispatcher pool and Redis notifier with the workflow engine, and mark generated subscriber ids on their descriptors
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.2
+
 ## 2.25.1
 
 ### Patch Changes

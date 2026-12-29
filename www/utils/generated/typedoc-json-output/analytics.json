@@ -1,20 +1,20 @@
 {
 	"schemaVersion": "2.0",
-	"id": 70783,
+	"id": 71644,
 	"name": "analytics",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 70784,
+			"id": 71645,
 			"name": "IAnalyticsModuleService",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 70785,
+					"id": 71646,
 					"name": "getProvider",
 					"variant": "declaration",
 					"kind": 2048,
@@ -24,12 +24,12 @@
 							"fileName": "analytics/service.ts",
 							"line": 16,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/analytics/service.ts#L16"
+							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/analytics/service.ts#L16"
 						}
 					],
 					"signatures": [
 						{
-							"id": 70786,
+							"id": 71647,
 							"name": "getProvider",
 							"variant": "signature",
 							"kind": 4096,
@@ -75,7 +75,7 @@
 									"fileName": "analytics/service.ts",
 									"line": 16,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/analytics/service.ts#L16"
+									"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/analytics/service.ts#L16"
 								}
 							],
 							"type": {
@@ -92,7 +92,7 @@
 					]
 				},
 				{
-					"id": 70787,
+					"id": 71648,
 					"name": "track",
 					"variant": "declaration",
 					"kind": 2048,
@@ -102,12 +102,12 @@
 							"fileName": "analytics/service.ts",
 							"line": 35,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/analytics/service.ts#L35"
+							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/analytics/service.ts#L35"
 						}
 					],
 					"signatures": [
 						{
-							"id": 70788,
+							"id": 71649,
 							"name": "track",
 							"variant": "signature",
 							"kind": 4096,
@@ -161,12 +161,12 @@
 									"fileName": "analytics/service.ts",
 									"line": 35,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/analytics/service.ts#L35"
+									"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/analytics/service.ts#L35"
 								}
 							],
 							"parameters": [
 								{
-									"id": 70789,
+									"id": 71650,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -211,7 +211,7 @@
 					]
 				},
 				{
-					"id": 70790,
+					"id": 71651,
 					"name": "identify",
 					"variant": "declaration",
 					"kind": 2048,
@@ -221,12 +221,12 @@
 							"fileName": "analytics/service.ts",
 							"line": 52,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/analytics/service.ts#L52"
+							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/analytics/service.ts#L52"
 						}
 					],
 					"signatures": [
 						{
-							"id": 70791,
+							"id": 71652,
 							"name": "identify",
 							"variant": "signature",
 							"kind": 4096,
@@ -280,12 +280,12 @@
 									"fileName": "analytics/service.ts",
 									"line": 52,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/analytics/service.ts#L52"
+									"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/analytics/service.ts#L52"
 								}
 							],
 							"parameters": [
 								{
-									"id": 70792,
+									"id": 71653,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -334,9 +334,9 @@
 				{
 					"title": "Methods",
 					"children": [
-						70785,
-						70787,
-						70790
+						71646,
+						71648,
+						71651
 					]
 				}
 			],
@@ -345,7 +345,7 @@
 					"fileName": "analytics/service.ts",
 					"line": 5,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/analytics/service.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/analytics/service.ts#L5"
 				}
 			],
 			"extendedTypes": [
@@ -366,58 +366,58 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				70784
+				71645
 			]
 		}
 	],
 	"packageName": "@medusajs/types",
 	"symbolIdMap": {
-		"70783": {
+		"71644": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/analytics/service.ts",
 			"qualifiedName": ""
 		},
-		"70784": {
+		"71645": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/analytics/service.ts",
 			"qualifiedName": "IAnalyticsModuleService"
 		},
-		"70785": {
+		"71646": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/analytics/service.ts",
 			"qualifiedName": "IAnalyticsModuleService.getProvider"
 		},
-		"70786": {
+		"71647": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/analytics/service.ts",
 			"qualifiedName": "IAnalyticsModuleService.getProvider"
 		},
-		"70787": {
+		"71648": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/analytics/service.ts",
 			"qualifiedName": "IAnalyticsModuleService.track"
 		},
-		"70788": {
+		"71649": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/analytics/service.ts",
 			"qualifiedName": "IAnalyticsModuleService.track"
 		},
-		"70789": {
+		"71650": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/analytics/service.ts",
 			"qualifiedName": "data"
 		},
-		"70790": {
+		"71651": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/analytics/service.ts",
 			"qualifiedName": "IAnalyticsModuleService.identify"
 		},
-		"70791": {
+		"71652": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/analytics/service.ts",
 			"qualifiedName": "IAnalyticsModuleService.identify"
 		},
-		"70792": {
+		"71653": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/analytics/service.ts",
 			"qualifiedName": "data"
@@ -428,7 +428,7 @@
 			"1": "../../../../packages/core/types/src/analytics/service.ts"
 		},
 		"reflections": {
-			"1": 70783
+			"1": 71644
 		}
 	}
 }

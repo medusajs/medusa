@@ -1,5 +1,63 @@
 # Change Log
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18626](https://github.com/medusajs/medusa/pull/18626) [`772d1c1`](https://github.com/medusajs/medusa/commit/772d1c1aba957c9bc0cd281c683f6592bbc47342) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(test-utils): don't reuse connections killed by a database snapshot or restore
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`89a4493`](https://github.com/medusajs/medusa/commit/89a4493cdd5efa2b4bfc6cdcaa2bb641e84bbe9d), [`f0a5db3`](https://github.com/medusajs/medusa/commit/f0a5db39fb549e0f110bce41fac7495911eb282d), [`73a0e32`](https://github.com/medusajs/medusa/commit/73a0e328c0c176bb17806051f074f9afcebca78b), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e), [`89a4493`](https://github.com/medusajs/medusa/commit/89a4493cdd5efa2b4bfc6cdcaa2bb641e84bbe9d), [`1c1fab3`](https://github.com/medusajs/medusa/commit/1c1fab34f40ee920195c11a26042c0c03c7b1f62)]:
+  - @medusajs/framework@2.25.7
+  - @medusajs/core-flows@2.25.7
+  - @medusajs/medusa@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies [[`c4e9ef1`](https://github.com/medusajs/medusa/commit/c4e9ef1a13938cd8eb2f10c4382eff2fc2dbce4a), [`1405d3d`](https://github.com/medusajs/medusa/commit/1405d3df4ba82d04732b9192aeda8a1492996e1b)]:
+  - @medusajs/core-flows@2.25.6
+  - @medusajs/medusa@2.25.6
+  - @medusajs/framework@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies [[`b92e5a6`](https://github.com/medusajs/medusa/commit/b92e5a6c1e35b091cf663d53bea63500c5761744), [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de), [`b1dc308`](https://github.com/medusajs/medusa/commit/b1dc308fd526e5de708d6e099506a08c1d374dd0), [`42834ae`](https://github.com/medusajs/medusa/commit/42834aea814edd894d6cccb46f61569c0247b9af), [`deacd03`](https://github.com/medusajs/medusa/commit/deacd03ed16af036f2fbc725c4e858f014f85dc0)]:
+  - @medusajs/core-flows@2.25.5
+  - @medusajs/medusa@2.25.5
+  - @medusajs/framework@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`0401f1a`](https://github.com/medusajs/medusa/commit/0401f1af9d6cd7c0965c51dc4092c2ac5bb0a57b), [`db9f905`](https://github.com/medusajs/medusa/commit/db9f90550d738a416c9eb18828b09fce186506d5), [`992afec`](https://github.com/medusajs/medusa/commit/992afec0180cb15b5135a6ff84c0fbb2512736e9), [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3), [`de31b10`](https://github.com/medusajs/medusa/commit/de31b10a45baa3cab3f800af4fc9f3ff4736840c), [`d6d6aa5`](https://github.com/medusajs/medusa/commit/d6d6aa577108bc7ed92dd70b89a83469cb7e5f4c), [`5445b27`](https://github.com/medusajs/medusa/commit/5445b271247d2fe16be8ca747cc4365833ac523e)]:
+  - @medusajs/core-flows@2.25.4
+  - @medusajs/medusa@2.25.4
+  - @medusajs/framework@2.25.4
+
+## 2.25.3
+
+### Patch Changes
+
+- Updated dependencies [[`67141f7`](https://github.com/medusajs/medusa/commit/67141f70e9f93537039fa1ef7cf878cad3a28eff), [`d8ffb71`](https://github.com/medusajs/medusa/commit/d8ffb71ee45c03bf5e1f8516ded6604f14891b2c), [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/core-flows@2.25.3
+  - @medusajs/medusa@2.25.3
+  - @medusajs/framework@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18417](https://github.com/medusajs/medusa/pull/18417) [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,utils,types,workflows,test-utils): add idle mode, Redis wake-ups, a separate-database mode and metrics to the Postgres event bus, sharing the dispatcher pool and Redis notifier with the workflow engine, and mark generated subscriber ids on their descriptors
+
+- Updated dependencies [[`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee), [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174), [`351590b`](https://github.com/medusajs/medusa/commit/351590bd735c35abdb756cbd0cebb2623de5d074), [`892d53f`](https://github.com/medusajs/medusa/commit/892d53fab481154a34900d2c289a8654e6ce07b9), [`89d2c04`](https://github.com/medusajs/medusa/commit/89d2c04cf40f1aee478f0a1e22a75f46d811a845), [`b159f75`](https://github.com/medusajs/medusa/commit/b159f755c3fae1757bfa6a47a42edf8225c7e0fc)]:
+  - @medusajs/core-flows@2.25.2
+  - @medusajs/medusa@2.25.2
+  - @medusajs/framework@2.25.2
+
 ## 2.25.1
 
 ### Patch Changes

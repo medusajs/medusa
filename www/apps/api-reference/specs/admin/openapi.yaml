@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.25.1
+  version: 2.25.7
   title: Medusa Admin API
   license:
     name: MIT
@@ -133,6 +133,19 @@ tags:
       url: https://docs.medusajs.com/resources/commerce-modules/order
     x-associatedSchema:
       $ref: ./components/schemas/AdminDraftOrder.yaml
+  - name: Events
+    description: >
+      An event is emitted when an action occurs in the Medusa application, such
+      as when an order is placed. Subscribers listen to events and run when
+      they're emitted.
+
+
+      These API routes allow admin users to view queued and failed events, and
+      to retry or discard failed events. Except for retrieving the summary and
+      subscribers, they only work with the Postgres Event Module.
+    externalDocs:
+      description: Learn more about the Event Module.
+      url: https://docs.medusajs.com/resources/infrastructure-modules/event
   - name: Exchanges
     description: >
       An exchange is the replacement of an item that the customer ordered with
@@ -929,6 +942,30 @@ paths:
     $ref: paths/admin_draft-orders_{id}_edit_shipping-methods_method_{method_id}.yaml
   /admin/draft-orders/{id}/edit/shipping-methods/{action_id}:
     $ref: paths/admin_draft-orders_{id}_edit_shipping-methods_{action_id}.yaml
+  /admin/events/delivered:
+    $ref: paths/admin_events_delivered.yaml
+  /admin/events/delivered/{id}:
+    $ref: paths/admin_events_delivered_{id}.yaml
+  /admin/events/delivered/{id}/payload:
+    $ref: paths/admin_events_delivered_{id}_payload.yaml
+  /admin/events/failed:
+    $ref: paths/admin_events_failed.yaml
+  /admin/events/failed/discard:
+    $ref: paths/admin_events_failed_discard.yaml
+  /admin/events/failed/retry:
+    $ref: paths/admin_events_failed_retry.yaml
+  /admin/events/failed/retry/preview:
+    $ref: paths/admin_events_failed_retry_preview.yaml
+  /admin/events/failed/{id}:
+    $ref: paths/admin_events_failed_{id}.yaml
+  /admin/events/failed/{id}/payload:
+    $ref: paths/admin_events_failed_{id}_payload.yaml
+  /admin/events/queue:
+    $ref: paths/admin_events_queue.yaml
+  /admin/events/subscribers:
+    $ref: paths/admin_events_subscribers.yaml
+  /admin/events/summary:
+    $ref: paths/admin_events_summary.yaml
   /admin/exchanges:
     $ref: paths/admin_exchanges.yaml
   /admin/exchanges/{id}:
@@ -1347,6 +1384,10 @@ paths:
     $ref: paths/admin_workflows-executions.yaml
   /admin/workflows-executions/{id}:
     $ref: paths/admin_workflows-executions_{id}.yaml
+  /admin/workflows-executions/{workflow_id}/cancel:
+    $ref: paths/admin_workflows-executions_{workflow_id}_cancel.yaml
+  /admin/workflows-executions/{workflow_id}/compensation/retry:
+    $ref: paths/admin_workflows-executions_{workflow_id}_compensation_retry.yaml
   /admin/workflows-executions/{workflow_id}/run:
     $ref: paths/admin_workflows-executions_{workflow_id}_run.yaml
   /admin/workflows-executions/{workflow_id}/steps/failure:

@@ -145,6 +145,23 @@ Refer to the [Build Medusa Application](!docs!/learn/build) guide for next steps
 
       </Table.Cell>
     </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `--analyze` (v2.25.1+)
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Use with `--bundle`. After bundling, also write the `medusa-bundle.analysis.json` file that describes what the bundle contains, so that the [bundle:analyze](../bundle-analyze/page.mdx) command can read it. Learn more in the [Analyze the Bundle](#analyze-the-bundle) section.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `false`
+
+      </Table.Cell>
+    </Table.Row>
   </Table.Body>
 </Table>
 
@@ -206,6 +223,7 @@ In addition to the usual build output, a bundled build adds the following to the
 - `medusa-bundle.main.js`: The bundled backend code.
 - `medusa-bundle.main.cache`: The V8 code cache of the bundled backend code. The launcher uses it to skip parsing `medusa-bundle.main.js` when the application starts, which reduces the memory that the application uses. If the build can't create the code cache, it logs a warning and the bundle still runs without it.
 - `node_modules`: A small directory with the files that the bundle loads from disk, such as packages that can't be bundled.
+- `medusa-bundle.analysis.json`: Only when you pass the `--analyze` option. The analysis that the [bundle:analyze](../bundle-analyze/page.mdx) command reads. The application doesn't use it at runtime.
 
 <Note>
 
@@ -263,6 +281,22 @@ The check doesn't cover files that your code requires inside functions at runtim
 
 </Note>
 
+### Analyze the Bundle
+
+Since Medusa v2.25.1, you can inspect what a bundled build contains and what it still loads from disk. First, pass the `--analyze` option with the `--bundle` option:
+
+```bash npx2yarn
+npx medusa build --bundle --analyze
+```
+
+After bundling, the `build` command writes a `medusa-bundle.analysis.json` file to the `.medusa/server` directory. If the build can't write the file, it logs a warning and the build still succeeds.
+
+Then, run the [bundle:analyze](../bundle-analyze/page.mdx) command to view the analysis, such as the largest packages in the bundle, the packages that the bundle requires at runtime but that are missing, and why a specific package is or isn't in the bundle:
+
+```bash npx2yarn
+npx medusa bundle:analyze
+```
+
 ### Include Files Read at Runtime
 
 The bundle only contains the files that the build finds. If your application reads a file from a path that it computes at runtime, such as an email template that it picks by name, the build doesn't find the file, and the bundled application fails to read it.
@@ -313,7 +347,11 @@ module.exports = defineConfig({
 
 When you create a bundled build, the `build` command doesn't compile the listed packages into the bundle. Instead, it copies each package whole into the bundle's `node_modules` directory, with its installed dependencies, including optional ones. The bundled application then loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
 
-Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project. Builds without the `--bundle` option ignore `bundle.external`.
+Since Medusa v2.25.1, the `build` command copies a package installed in your project's `node_modules` directory to the same path in the bundle's `node_modules` directory. So, when your project installs several versions of a package, such as with pnpm, the bundle keeps each version, and each package loads the version it was installed with.
+
+Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project and that no bundled file imports. Builds without the `--bundle` option ignore `bundle.external`.
+
+Since Medusa v2.25.1, the `build` command always keeps the `pg` package out of the bundle, even if you don't list it in `bundle.external`. This allows [OpenTelemetry instrumentation](!docs!/learn/debugging-and-testing/instrumentation) to trace database queries in the bundled application.
 
 <Note title="Tip">
 

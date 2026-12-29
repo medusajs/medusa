@@ -27,3 +27,28 @@ describe("embedded package assets", () => {
     ])
   })
 })
+
+describe("bundle.include hint", () => {
+  it("shows the hint once in the stack of a failed read", () => {
+    execFileSync(process.execPath, [
+      "-e",
+      `
+      const fs = require("node:fs")
+      const assert = require("node:assert/strict")
+      const path = require("node:path")
+      const __medusaPathToKey = (file) => "app:" + path.basename(file)
+      ${RUNTIME_VIRTUAL_FS}
+      __medusaInstallVirtualFs({}, {})
+      const check = (error) => {
+        assert.equal(error.code, "ENOENT")
+        assert.equal(error.stack.split("add it to bundle.include").length - 1, 1, error.stack)
+        return true
+      }
+      assert.throws(() => fs.readFileSync("medusa-absent-file"), check)
+      assert.throws(() => fs.openSync("medusa-absent-file"), check)
+      fs.readFile("medusa-absent-file", check)
+      fs.promises.readFile("medusa-absent-file").then(assert.fail, check)
+      `,
+    ])
+  })
+})

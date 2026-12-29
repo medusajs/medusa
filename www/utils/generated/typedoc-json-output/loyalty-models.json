@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 71412,
+	"id": 72279,
 	"name": "loyalty-models",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 71413,
+			"id": 72280,
 			"name": "GiftCard",
 			"variant": "declaration",
 			"kind": 32,
@@ -17,7 +17,7 @@
 					"fileName": "gift-card.ts",
 					"line": 4,
 					"character": 0,
-					"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L4"
 				}
 			],
 			"type": {
@@ -39,24 +39,32 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 71414,
+									"id": 72281,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 71415,
+											"id": 72282,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
 											"flags": {},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "The ID of the gift card."
+													}
+												]
+											},
 											"sources": [
 												{
 													"fileName": "gift-card.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L7"
 												}
 											],
 											"type": {
@@ -84,17 +92,25 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71416,
+											"id": 72283,
 											"name": "status",
 											"variant": "declaration",
 											"kind": 1024,
 											"flags": {},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "The status of the gift card."
+													}
+												]
+											},
 											"sources": [
 												{
 													"fileName": "gift-card.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L8"
 												}
 											],
 											"type": {
@@ -126,17 +142,25 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71417,
+											"id": 72284,
 											"name": "value",
 											"variant": "declaration",
 											"kind": 1024,
 											"flags": {},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "The value of the gift card."
+													}
+												]
+											},
 											"sources": [
 												{
 													"fileName": "gift-card.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L9"
 												}
 											],
 											"type": {
@@ -152,17 +176,25 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71418,
+											"id": 72285,
 											"name": "code",
 											"variant": "declaration",
 											"kind": 1024,
 											"flags": {},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "The code of the gift card."
+													}
+												]
+											},
 											"sources": [
 												{
 													"fileName": "gift-card.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L10"
 												}
 											],
 											"type": {
@@ -178,17 +210,25 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71419,
+											"id": 72286,
 											"name": "currency_code",
 											"variant": "declaration",
 											"kind": 1024,
 											"flags": {},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "The ISO 3 currency code of the gift card. For example, `usd`."
+													}
+												]
+											},
 											"sources": [
 												{
 													"fileName": "gift-card.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L11"
 												}
 											],
 											"type": {
@@ -204,19 +244,27 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71420,
+											"id": 72287,
 											"name": "expires_at",
 											"variant": "declaration",
 											"kind": 1024,
 											"flags": {
 												"isOptional": true
 											},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "The date the gift card expires."
+													}
+												]
+											},
 											"sources": [
 												{
 													"fileName": "gift-card.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L12"
 												}
 											],
 											"type": {
@@ -232,19 +280,27 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71421,
+											"id": 72288,
 											"name": "reference_id",
 											"variant": "declaration",
 											"kind": 1024,
 											"flags": {
 												"isOptional": true
 											},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "The ID of the record that the gift card references."
+													}
+												]
+											},
 											"sources": [
 												{
 													"fileName": "gift-card.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L13"
 												}
 											],
 											"type": {
@@ -260,19 +316,27 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71422,
+											"id": 72289,
 											"name": "reference",
 											"variant": "declaration",
 											"kind": 1024,
 											"flags": {
 												"isOptional": true
 											},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "The type of record that the gift card references."
+													}
+												]
+											},
 											"sources": [
 												{
 													"fileName": "gift-card.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L14"
 												}
 											],
 											"type": {
@@ -288,19 +352,27 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71423,
+											"id": 72290,
 											"name": "line_item_id",
 											"variant": "declaration",
 											"kind": 1024,
 											"flags": {
 												"isOptional": true
 											},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "The ID of the associated line item."
+													}
+												]
+											},
 											"sources": [
 												{
 													"fileName": "gift-card.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L15"
 												}
 											],
 											"type": {
@@ -316,19 +388,27 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71424,
+											"id": 72291,
 											"name": "note",
 											"variant": "declaration",
 											"kind": 1024,
 											"flags": {
 												"isOptional": true
 											},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "The note of the gift card."
+													}
+												]
+											},
 											"sources": [
 												{
 													"fileName": "gift-card.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L16"
 												}
 											],
 											"type": {
@@ -344,19 +424,27 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71425,
+											"id": 72292,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
 											"flags": {
 												"isOptional": true
 											},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "Holds custom data in key-value pairs."
+													}
+												]
+											},
 											"sources": [
 												{
 													"fileName": "gift-card.ts",
 													"line": 17,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L17"
+													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L17"
 												}
 											],
 											"type": {
@@ -410,17 +498,17 @@
 										{
 											"title": "Properties",
 											"children": [
-												71415,
-												71416,
-												71417,
-												71418,
-												71419,
-												71420,
-												71421,
-												71422,
-												71423,
-												71424,
-												71425
+												72282,
+												72283,
+												72284,
+												72285,
+												72286,
+												72287,
+												72288,
+												72289,
+												72290,
+												72291,
+												72292
 											]
 										}
 									]
@@ -433,14 +521,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 71426,
+							"id": 72293,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 71427,
+									"id": 72294,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -452,7 +540,7 @@
 											"fileName": "gift-card.ts",
 											"line": 5,
 											"character": 4,
-											"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L5"
+											"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L5"
 										}
 									],
 									"type": {
@@ -462,7 +550,7 @@
 									"defaultValue": "\"loyalty_gift_card\""
 								},
 								{
-									"id": 71428,
+									"id": 72295,
 									"name": "name",
 									"variant": "declaration",
 									"kind": 1024,
@@ -474,7 +562,7 @@
 											"fileName": "gift-card.ts",
 											"line": 5,
 											"character": 36,
-											"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L5"
+											"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/plugins/loyalty/src/modules/loyalty/models/gift-card.ts#L5"
 										}
 									],
 									"type": {
@@ -488,8 +576,8 @@
 								{
 									"title": "Properties",
 									"children": [
-										71427,
-										71428
+										72294,
+										72295
 									]
 								}
 							]
@@ -505,93 +593,93 @@
 		{
 			"title": "Variables",
 			"children": [
-				71413
+				72280
 			]
 		}
 	],
 	"packageName": "@medusajs/loyalty-plugin",
 	"symbolIdMap": {
-		"71412": {
+		"72279": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/index.ts",
 			"qualifiedName": ""
 		},
-		"71413": {
+		"72280": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "default"
 		},
-		"71414": {
+		"72281": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object"
 		},
-		"71415": {
+		"72282": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object.id"
 		},
-		"71416": {
+		"72283": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object.status"
 		},
-		"71417": {
+		"72284": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object.value"
 		},
-		"71418": {
+		"72285": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object.code"
 		},
-		"71419": {
+		"72286": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object.currency_code"
 		},
-		"71420": {
+		"72287": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object.expires_at"
 		},
-		"71421": {
+		"72288": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object.reference_id"
 		},
-		"71422": {
+		"72289": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object.reference"
 		},
-		"71423": {
+		"72290": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object.line_item_id"
 		},
-		"71424": {
+		"72291": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object.note"
 		},
-		"71425": {
+		"72292": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"71426": {
+		"72293": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object"
 		},
-		"71427": {
+		"72294": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object.tableName"
 		},
-		"71428": {
+		"72295": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/loyalty/models/gift-card.ts",
 			"qualifiedName": "__object.name"
@@ -602,7 +690,7 @@
 			"1": "../../../../packages/plugins/loyalty/src/modules/loyalty/models/index.ts"
 		},
 		"reflections": {
-			"1": 71412
+			"1": 72279
 		}
 	}
 }

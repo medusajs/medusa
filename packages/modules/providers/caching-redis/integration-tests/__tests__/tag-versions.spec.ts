@@ -435,16 +435,16 @@ describe("RedisCachingProvider tag versions", () => {
     const tagsFor = (count: number) =>
       Array.from({ length: count }, (_, i) => `ProductVariant:variant_${i}`)
 
+    // Counts what this client sends. The server's own counters include the
+    // commands of the specs running in parallel.
     const countCommands = async (operation: () => Promise<unknown>) => {
-      const read = async () => {
-        const stats = await redis.info("stats")
-        return Number(/total_commands_processed:(\d+)/.exec(stats)![1])
+      const sendCommand = jest.spyOn(redis, "sendCommand")
+      try {
+        await operation()
+        return sendCommand.mock.calls.length
+      } finally {
+        sendCommand.mockRestore()
       }
-
-      const before = await read()
-      await operation()
-      // The second INFO is counted as well
-      return (await read()) - before - 1
     }
 
     it("does not grow with the number of tags of an entry", async () => {
@@ -470,8 +470,8 @@ describe("RedisCachingProvider tag versions", () => {
         expect(setCommands).toBe(4)
         // HMGET entry, HGETALL gens
         expect(getCommands).toBe(2)
-        // EVALSHA + SET XX on the unused tag (nothing to rotate, gens untouched)
-        expect(clearCommands).toBeLessThanOrEqual(3)
+        // EVALSHA, and EVAL when the script isn't loaded yet
+        expect(clearCommands).toBeLessThanOrEqual(2)
       }
     })
 
@@ -490,16 +490,17 @@ describe("RedisCachingProvider tag versions", () => {
           options: { autoInvalidate: true },
         })
       )
-      // EVALSHA + SET XX on the version key + HSET bucket generation
-      expect(clearCommands).toBeLessThanOrEqual(3)
+      // EVALSHA, and EVAL when the script isn't loaded yet
+      expect(clearCommands).toBeLessThanOrEqual(2)
 
       const revalidation = await countCommands(async () => {
         await provider.get({ key: "entry" })
         // Wait for the fire-and-forget generation update
         await new Promise((resolve) => setTimeout(resolve, 50))
       })
-      // HMGET, GET, HMGET tags, MGET versions, EVALSHA (EXISTS, HSET)
-      expect(revalidation).toBeLessThanOrEqual(7)
+      // HMGET entry, HGETALL gens, HMGET tags, MGET versions, EVALSHA, and EVAL
+      // when the script isn't loaded yet
+      expect(revalidation).toBeLessThanOrEqual(6)
 
       expect(await countCommands(() => provider.get({ key: "entry" }))).toBe(2)
     })

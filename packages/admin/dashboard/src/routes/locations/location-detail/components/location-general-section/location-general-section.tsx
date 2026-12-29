@@ -526,6 +526,7 @@ function FulfillmentSet(props: FulfillmentSetProps) {
   const { canUpdate: canUpdateLocation } = useStockLocationPermissions()
   const {
     canCreate: canCreateFulfillmentSet,
+    canUpdate: canUpdateFulfillmentSet,
     canDelete: canDeleteFulfillmentSet,
   } = useFulfillmentSetPermissions()
   const { canCreate: canCreateServiceZone, canRead: canReadServiceZones } =
@@ -534,7 +535,8 @@ function FulfillmentSet(props: FulfillmentSetProps) {
   const canEnable = canUpdateLocation && canCreateFulfillmentSet
   const canDisable = canUpdateLocation && canDeleteFulfillmentSet
 
-  const canCreateZone = canUpdateLocation && canCreateServiceZone
+  const canCreateZone =
+    canUpdateLocation && canUpdateFulfillmentSet && canCreateServiceZone
 
   const { fulfillmentSet, locationName, locationId, type } = props
 

@@ -239,6 +239,7 @@ type OrderItem {
   raw_compare_at_unit_price: JSON
   delivered_quantity: Int!
   raw_delivered_quantity: JSON
+  order: Order!
   item_id: String!
   item: OrderLineItem!
   quantity: Int!

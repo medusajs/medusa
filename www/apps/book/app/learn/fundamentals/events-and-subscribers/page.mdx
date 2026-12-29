@@ -170,6 +170,53 @@ When you execute a workflow in a subscriber and the workflow fails, the workflow
 
 ---
 
+## In-Process Subscribers
+
+<Note>
+
+In-process subscribers are available since Medusa [v2.25.1](https://github.com/medusajs/medusa/releases/tag/v2.25.1).
+
+</Note>
+
+By default, the Event Module handles a subscriber through its queue. For example, the Redis Event Module adds a job for the event, and a Medusa instance running in `worker` or `shared` mode picks it up.
+
+You can instead run a subscriber in-process, on the Medusa instance that emits the event. To do that, set the `inProcess` property in the `context` of the subscriber's configuration:
+
+```ts title="src/subscribers/clear-product-cache.ts"
+import { SubscriberArgs, type SubscriberConfig } from "@medusajs/framework"
+
+export default async function clearProductCacheHandler({
+  event: { data },
+  container,
+}: SubscriberArgs<{ id: string }>) {
+  // TODO clear a custom in-memory cache
+}
+
+export const config: SubscriberConfig = {
+  event: `product.updated`,
+  context: {
+    inProcess: true,
+  },
+}
+```
+
+An in-process subscriber:
+
+- Runs at most once, and Medusa never retries it.
+- Doesn't fail the flow that emitted the event if it throws an error. Medusa logs the error instead.
+- Receives a grouped event, such as an event emitted in a workflow, only when Medusa releases the group.
+- Is lost for an event if the Medusa application stops or crashes after emitting the event and before the subscriber finishes, since Medusa doesn't persist anything for it.
+
+So, only use in-process subscribers for work that's safe to miss, such as clearing a cache. For example, the [Caching Module](!resources!/infrastructure-modules/caching) uses an in-process subscriber to invalidate cached data when data changes.
+
+<Note>
+
+The Local and Redis Event Modules support in-process subscribers. A custom Event Module that doesn't support them handles an in-process subscriber as a regular subscriber.
+
+</Note>
+
+---
+
 ## Event Module
 
 The subscription and emitting of events is handled by an Event Module, an Infrastructure Module that implements the pub/sub functionalities of Medusa's event system.

@@ -441,6 +441,11 @@ It accepts one of the following values:
 - An object containing the following properties:
   - `key`: A string or `Buffer` containing the public key in PEM format.
   - `passphrase`: A string containing the passphrase for the public key, if applicable.
+- A `KeyObject` created with Node's `crypto.createPublicKey` method.
+
+When you set this option, Medusa only verifies authentication tokens with the public key. It never falls back to using the public key as a symmetric (HMAC) secret.
+
+Since [v2.25.1](https://github.com/medusajs/medusa/releases/tag/v2.25.1), Medusa validates the public key when it loads the configuration. If Medusa can't parse the value as a public key, it throws an error and the application doesn't start. When you set a PEM key in an environment variable, make sure its line breaks are actual newlines and not literal `\n` characters.
 
 <Note>
 
@@ -1397,7 +1402,9 @@ The `bundle.external` configuration is an array of names of packages to keep out
 
 Use it for packages that break when the build compiles them into the bundle, such as packages that locate a platform binary or their own files at runtime. The build copies each listed package whole next to the bundle, with its installed dependencies, including optional ones. The bundled application loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
 
-Each item must be a package name, such as `name` or `@scope/name`, not a path or a subpath. The build skips a package that isn't installed and logs a warning.
+Each item must be a package name, such as `name` or `@scope/name`, not a path or a subpath. The build skips a package that isn't installed in your project and that no bundled file imports, and logs a warning.
+
+Since Medusa v2.25.1, the build always keeps the `pg` package out of the bundle, so you don't need to list it. This allows [OpenTelemetry instrumentation](../../debugging-and-testing/instrumentation/page.mdx) to trace database queries in the bundled application.
 
 #### Example
 

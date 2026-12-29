@@ -24,6 +24,8 @@ This flow is implemented within the [createProductVariantsWorkflow](/references/
 
 When a product variant with `manage_inventory` set to `true` is added to the cart, the Medusa application checks whether there's sufficient stocked quantity. If not, an error is thrown and the product variant won't be added to the cart.
 
+If multiple line items in the cart use the same inventory item, such as different variants or bundles that share an [inventory kit](../inventory-kit/page.mdx) item, Medusa adds up the quantity that each line item requires from that inventory item. Then, it checks the total quantity against the available stock. This prevents customers from buying more than the available stock by splitting the purchase across line items. Medusa runs the same check when a line item's quantity is updated and when the cart is completed.
+
 <Note title="Tip">
 
 This flow is implemented within the [addToCartWorkflow](/references/medusa-workflows/addToCartWorkflow)

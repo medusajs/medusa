@@ -12,6 +12,7 @@ import {
   LEGACY_WORKFLOW_ENGINE_PACKAGE_NAMES,
   MODULE_PACKAGE_NAMES,
   Modules,
+  POSTGRES_EVENT_BUS_MODULE_PACKAGE_NAME,
   REVERSED_MODULE_PACKAGE_NAMES,
   TEMPORARY_REDIS_MODULE_PACKAGE_NAMES,
   WORKFLOW_ENGINE_V2_FLAG,
@@ -483,13 +484,7 @@ function resolveModules(
                 redis: { redisUrl: process.env.REDIS_URL },
               },
             },
-        {
-          resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS],
-          options: {
-            redisUrl: process.env.REDIS_URL,
-            workerOptions: { concurrency: 1 },
-          },
-        },
+        cloudEventBus(),
         {
           resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING],
           options: {
@@ -510,7 +505,7 @@ function resolveModules(
   } else {
     cloudModules.push(
       ...[
-        { resolve: MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] },
+        cloudEventBus(),
         { resolve: workflowEngine },
         { resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING] },
       ]
@@ -583,10 +578,94 @@ function resolveModules(
 
   applyDefaultAuthMfaOptions(modules, authModuleOptions)
 
-  return transformModules(
+  const resolvedModules = transformModules(
     workflowEngineV2 ? replaceLegacyWorkflowEngines(modules) : modules,
     projectDir
   )
+  if (isCloud) {
+    addRedisEventBusDrain(resolvedModules)
+  }
+  return resolvedModules
+}
+
+/**
+ * The key of the Redis event bus registered to drain its queue after a switch
+ * to another event bus.
+ */
+const REDIS_EVENT_BUS_DRAIN_KEY = "event_bus_redis_drain"
+
+/**
+ * The event bus on Cloud. `MEDUSA_CLOUD_EVENT_BUS` picks it, so the platform
+ * can roll the Postgres event bus out: `postgres` or `redis`. Unset, it is
+ * the Redis event bus when `REDIS_URL` is set, and the local one otherwise.
+ */
+function cloudEventBus(): InputConfigModules[number] {
+  const choice = process.env.MEDUSA_CLOUD_EVENT_BUS
+  if (choice === "postgres") {
+    return { resolve: POSTGRES_EVENT_BUS_MODULE_PACKAGE_NAME }
+  }
+  if (choice && choice !== "redis") {
+    console.warn(
+      `MEDUSA_CLOUD_EVENT_BUS is "${choice}", which isn't an event bus: use "postgres" or "redis". Using the default event bus.`
+    )
+  }
+  if (!process.env.REDIS_URL) {
+    if (choice === "redis") {
+      console.warn(
+        `MEDUSA_CLOUD_EVENT_BUS is "redis", but REDIS_URL isn't set. Using the local event bus.`
+      )
+    }
+    return { resolve: MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] }
+  }
+  return {
+    resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS],
+    options: {
+      redisUrl: process.env.REDIS_URL,
+      workerOptions: { concurrency: 1 },
+    },
+  }
+}
+
+/**
+ * On Cloud, with `MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE=redis`, a project that
+ * switched from the Redis event bus to another one keeps the Redis event bus
+ * registered in drain mode, delivering the events left in its queue with the
+ * new event bus's subscribers for 10 minutes after each start. The platform
+ * sets it for the switch, and removes it once the queue is drained.
+ */
+function addRedisEventBusDrain(
+  modules: Exclude<ConfigModule["modules"], undefined>
+) {
+  const drainMode = process.env.MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE
+  if (!drainMode) {
+    return
+  }
+  if (drainMode !== "redis") {
+    console.warn(
+      `Unknown MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE "${drainMode}": only "redis" is supported. No event bus is drained.`
+    )
+    return
+  }
+  const eventBus = modules[Modules.EVENT_BUS]
+  const resolve =
+    isObject(eventBus) && "resolve" in eventBus ? eventBus.resolve : undefined
+  if (
+    !process.env.REDIS_URL ||
+    resolve === TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] ||
+    resolve === "@medusajs/event-bus-redis" ||
+    REDIS_EVENT_BUS_DRAIN_KEY in modules
+  ) {
+    return
+  }
+
+  modules[REDIS_EVENT_BUS_DRAIN_KEY] = {
+    resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS],
+    options: {
+      redisUrl: process.env.REDIS_URL,
+      workerOptions: { concurrency: 1 },
+      drainOnly: true,
+    },
+  }
 }
 
 /**

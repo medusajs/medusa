@@ -42,6 +42,7 @@ import {
   useUpdateReturnItem,
   useUpdateReturnShipping,
 } from "../../../../../hooks/api/returns"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { useShippingOptions } from "../../../../../hooks/api/shipping-options"
 import { useStockLocations } from "../../../../../hooks/api/stock-locations"
 import { useOrderPermissions } from "../../../../../hooks/use-resource-permissions"
@@ -68,7 +69,7 @@ export const ReturnCreateForm = ({
   preview,
   activeReturn,
 }: ReturnCreateFormProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleSuccess } = useRouteModal()
   const { canUpdate: canConfirm } = useOrderPermissions()
 
@@ -316,7 +317,15 @@ export const ReturnCreateForm = ({
     await Promise.all(promises)
 
     if (selectedOptionId) {
-      await addReturnShipping({ shipping_option_id: selectedOptionId })
+      await addReturnShipping(
+        { shipping_option_id: selectedOptionId },
+        {
+          onError: (error) => {
+            form.setValue("option_id", "")
+            toast.error(error.message)
+          },
+        }
+      )
     }
   }
 
@@ -689,6 +698,9 @@ export const ReturnCreateForm = ({
                   )}
                   {isShippingPriceEdit ? (
                     <CurrencyInput
+                      intlConfig={{
+                        locale: getCurrencyInputLocale(i18n.language),
+                      }}
                       id="js-shipping-input"
                       onBlur={() => {
                         let actionId

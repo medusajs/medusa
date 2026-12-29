@@ -11,6 +11,7 @@ import {
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
 import { json2csv } from "json-2-csv"
 
+import { writeToStream } from "../../common/utils/write-to-stream"
 import {
   getLastFulfillmentStatus,
   getLastPaymentStatus,
@@ -133,10 +134,7 @@ export const exportOrdersStep = createStep(
         emptyFieldValue: "",
       })
 
-      const ok = writeStream.write((hasHeader ? "\n" : "") + batchCsv)
-      if (!ok) {
-        await new Promise((resolve) => writeStream.once("drain", resolve))
-      }
+      await writeToStream(writeStream, (hasHeader ? "\n" : "") + batchCsv)
 
       hasHeader = true
 

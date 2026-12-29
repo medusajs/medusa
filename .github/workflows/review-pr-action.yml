@@ -810,6 +810,8 @@ jobs:
         id: rewrite
         if: ${{ steps.recheck.outputs.skip != '1' }}
         env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_EVENT_NUMBER: ${{ inputs.pr_number }}
           TEMPLATE: ${{ steps.validate.outputs.template }}
           HAS_REWRITE: ${{ steps.recheck.outputs.has_rewrite }}
         run: |
@@ -817,11 +819,31 @@ jobs:
           SKIP_COMMENT=0
           if [[ "$HAS_REWRITE" == "true" ]]; then
             if [[ "$TEMPLATE" == "needs-rewrite" ]]; then
-              # Re-adding the label would emit a new `labeled` event and reset the rewrite timer.
-              echo "PR is already waiting on a rewrite; not repeating the request."
-              SKIP_COMMENT=1
-              jq '[.[] | select(. != "requires-rewrite")]' labels_to_add.json > labels_to_add.tmp
-              mv labels_to_add.tmp labels_to_add.json
+              EDITED_SINCE_REQUEST=$(gh api graphql -F owner="${GITHUB_REPOSITORY%/*}" -F name="${GITHUB_REPOSITORY#*/}" -F number="$GITHUB_EVENT_NUMBER" -f query='
+                query($owner: String!, $name: String!, $number: Int!) {
+                  repository(owner: $owner, name: $name) {
+                    pullRequest(number: $number) {
+                      lastEditedAt
+                      timelineItems(itemTypes: LABELED_EVENT, last: 100) {
+                        nodes { ... on LabeledEvent { createdAt label { name } } }
+                      }
+                    }
+                  }
+                }' --jq '.data.repository.pullRequest
+                  | ([.timelineItems.nodes[] | select(.label.name == "requires-rewrite") | .createdAt] | max) as $requested
+                  | $requested != null and (.lastEditedAt // "") > $requested')
+              if [[ "$EDITED_SINCE_REQUEST" == "true" ]]; then
+                # ai-rewrite-timer.yml doesn't close PRs edited after the label was
+                # added, so the label is re-added below to restart the timer.
+                echo "The rewrite was rejected; repeating the request."
+                bash scripts/labels.sh --workflow review --action remove --label requires-rewrite
+              else
+                # Re-adding the label would emit a new `labeled` event and reset the rewrite timer.
+                echo "PR is already waiting on a rewrite; not repeating the request."
+                SKIP_COMMENT=1
+                jq '[.[] | select(. != "requires-rewrite")]' labels_to_add.json > labels_to_add.tmp
+                mv labels_to_add.tmp labels_to_add.json
+              fi
             elif [[ -n "$TEMPLATE" ]]; then
               echo "Rewrite accepted; removing requires-rewrite."
               jq '. + ["requires-rewrite"] | unique' labels_to_remove.json > labels_to_remove.tmp

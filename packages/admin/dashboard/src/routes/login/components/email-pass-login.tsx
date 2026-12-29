@@ -117,6 +117,10 @@ export const EmailPassLogin = ({ onMfaChallenge }: EmailPassLoginProps) => {
                   <Form.Control>
                     <Input
                       type="password"
+                      translations={{
+                        showPassword: t("general.showPassword"),
+                        hidePassword: t("general.hidePassword"),
+                      }}
                       autoComplete="current-password"
                       {...field}
                       className="bg-ui-bg-field-component"

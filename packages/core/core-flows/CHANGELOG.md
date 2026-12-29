@@ -1,5 +1,81 @@
 # @medusajs/core-flows
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18553](https://github.com/medusajs/medusa/pull/18553) [`89a4493`](https://github.com/medusajs/medusa/commit/89a4493cdd5efa2b4bfc6cdcaa2bb641e84bbe9d) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): return empty lists from skipped shipping option rule steps
+
+- [#18574](https://github.com/medusajs/medusa/pull/18574) [`f0a5db3`](https://github.com/medusajs/medusa/commit/f0a5db39fb549e0f110bce41fac7495911eb282d) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): copy addresses passed by id instead of sharing them across carts
+
+- [#18589](https://github.com/medusajs/medusa/pull/18589) [`73a0e32`](https://github.com/medusajs/medusa/commit/73a0e328c0c176bb17806051f074f9afcebca78b) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): fail exports when the upload stream errors under backpressure
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e)]:
+  - @medusajs/framework@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- [#18609](https://github.com/medusajs/medusa/pull/18609) [`c4e9ef1`](https://github.com/medusajs/medusa/commit/c4e9ef1a13938cd8eb2f10c4382eff2fc2dbce4a) Thanks [@sradevski](https://github.com/sradevski)! - chore(types,orchestration,workflow-engine,workflows-sdk,workflows,core-flows): deprecate the `store` workflow option in favor of `durability`, and don't save executions with `store: false` because of `retentionTime`
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- [#18547](https://github.com/medusajs/medusa/pull/18547) [`b92e5a6`](https://github.com/medusajs/medusa/commit/b92e5a6c1e35b091cf663d53bea63500c5761744) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows,dashboard): handle shipping options without a price in order flows
+
+- [#18539](https://github.com/medusajs/medusa/pull/18539) [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,dashboard,admin-shared): add a `deliveredRetentionMinutes` option that keeps delivered events for a number of minutes, a `deleteOnDelivery` emit option, and a list of delivered events in the admin
+
+- [#18550](https://github.com/medusajs/medusa/pull/18550) [`b1dc308`](https://github.com/medusajs/medusa/commit/b1dc308fd526e5de708d6e099506a08c1d374dd0) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): recompute a line's compare-at price when refreshing cart items
+
+- [#18549](https://github.com/medusajs/medusa/pull/18549) [`42834ae`](https://github.com/medusajs/medusa/commit/42834aea814edd894d6cccb46f61569c0247b9af) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows,types): restore a cart's addresses when a cart update is rolled back
+
+- [#18569](https://github.com/medusajs/medusa/pull/18569) [`deacd03`](https://github.com/medusajs/medusa/commit/deacd03ed16af036f2fbc725c4e858f014f85dc0) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): restore all of a cart's tax lines when an update is rolled back
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- [#18221](https://github.com/medusajs/medusa/pull/18221) [`0401f1a`](https://github.com/medusajs/medusa/commit/0401f1af9d6cd7c0965c51dc4092c2ac5bb0a57b) Thanks [@benjaminkincses](https://github.com/benjaminkincses)! - fix(core-flows): clear the actor key when setAuthAppMetadataStep compensates
+
+- [#18355](https://github.com/medusajs/medusa/pull/18355) [`db9f905`](https://github.com/medusajs/medusa/commit/db9f90550d738a416c9eb18828b09fce186506d5) Thanks [@timhonders](https://github.com/timhonders)! - fix(core-flows): apply automatic promotions to draft orders without a linked promotion
+
+- [#18393](https://github.com/medusajs/medusa/pull/18393) [`992afec`](https://github.com/medusajs/medusa/commit/992afec0180cb15b5135a6ff84c0fbb2512736e9) Thanks [@sradevski](https://github.com/sradevski)! - feat(types,core-flows,event-bus-postgres,event-bus-redis): deliver the events of an ordering key one at a time, in order, on the Postgres event bus
+
+- [#18476](https://github.com/medusajs/medusa/pull/18476) [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,utils,framework,rbac,dashboard,admin-shared): add an Events page to the admin to view, retry and discard failed events, and to see the queue and subscribers
+
+- [#18370](https://github.com/medusajs/medusa/pull/18370) [`de31b10`](https://github.com/medusajs/medusa/commit/de31b10a45baa3cab3f800af4fc9f3ff4736840c) Thanks [@vholik](https://github.com/vholik)! - feat(core-flows): add paymentCaptured and paymentRefunded hooks to the capture and refund payment workflows
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/framework@2.25.4
+
+## 2.25.3
+
+### Patch Changes
+
+- [#18509](https://github.com/medusajs/medusa/pull/18509) [`67141f7`](https://github.com/medusajs/medusa/commit/67141f70e9f93537039fa1ef7cf878cad3a28eff) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): only use edit changes in order edit and draft order edit workflows, so they can't expose or confirm a pending order transfer
+
+- [#18506](https://github.com/medusajs/medusa/pull/18506) [`d8ffb71`](https://github.com/medusajs/medusa/commit/d8ffb71ee45c03bf5e1f8516ded6604f14891b2c) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): reject order transfer requests on draft orders
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18477](https://github.com/medusajs/medusa/pull/18477) [`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows,medusa,dashboard): only authorize payment sessions of the order in the URL
+
+- Updated dependencies [[`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/framework@2.25.2
+
 ## 2.25.1
 
 ### Patch Changes

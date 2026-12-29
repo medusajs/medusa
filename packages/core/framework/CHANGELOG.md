@@ -1,5 +1,101 @@
 # @medusajs/framework
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18619](https://github.com/medusajs/medusa/pull/18619) [`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b) Thanks [@sradevski](https://github.com/sradevski)! - fix(framework): record audit logs of unknown routes matched by a regular expression middleware
+
+- [#18546](https://github.com/medusajs/medusa/pull/18546) [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework,dashboard): reject filters on relations the actor's role can't read
+
+- Updated dependencies [[`c4a6c97`](https://github.com/medusajs/medusa/commit/c4a6c9734e7a6484a380e5cec9420907e930594d), [`78a5055`](https://github.com/medusajs/medusa/commit/78a50558a35cfa1bbb05323da76057a3a81ae795), [`f17c114`](https://github.com/medusajs/medusa/commit/f17c114c39508c3ad91db493ee7fe0b865405249)]:
+  - @medusajs/utils@2.25.7
+  - @medusajs/types@2.25.7
+  - @medusajs/cli@2.25.7
+  - @medusajs/modules-sdk@2.25.7
+  - @medusajs/orchestration@2.25.7
+  - @medusajs/workflows-sdk@2.25.7
+  - @medusajs/deps@2.25.7
+  - @medusajs/telemetry@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies [[`c4e9ef1`](https://github.com/medusajs/medusa/commit/c4e9ef1a13938cd8eb2f10c4382eff2fc2dbce4a)]:
+  - @medusajs/types@2.25.6
+  - @medusajs/orchestration@2.25.6
+  - @medusajs/workflows-sdk@2.25.6
+  - @medusajs/modules-sdk@2.25.6
+  - @medusajs/utils@2.25.6
+  - @medusajs/cli@2.25.6
+  - @medusajs/deps@2.25.6
+  - @medusajs/telemetry@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies [[`611af9c`](https://github.com/medusajs/medusa/commit/611af9c1cb4731ea025bbfd4786d91fc42b49c85), [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de), [`42834ae`](https://github.com/medusajs/medusa/commit/42834aea814edd894d6cccb46f61569c0247b9af)]:
+  - @medusajs/utils@2.25.5
+  - @medusajs/types@2.25.5
+  - @medusajs/cli@2.25.5
+  - @medusajs/modules-sdk@2.25.5
+  - @medusajs/orchestration@2.25.5
+  - @medusajs/workflows-sdk@2.25.5
+  - @medusajs/deps@2.25.5
+  - @medusajs/telemetry@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- [#18476](https://github.com/medusajs/medusa/pull/18476) [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,utils,framework,rbac,dashboard,admin-shared): add an Events page to the admin to view, retry and discard failed events, and to see the queue and subscribers
+
+- Updated dependencies [[`992afec`](https://github.com/medusajs/medusa/commit/992afec0180cb15b5135a6ff84c0fbb2512736e9), [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/types@2.25.4
+  - @medusajs/utils@2.25.4
+  - @medusajs/modules-sdk@2.25.4
+  - @medusajs/orchestration@2.25.4
+  - @medusajs/workflows-sdk@2.25.4
+  - @medusajs/cli@2.25.4
+  - @medusajs/deps@2.25.4
+  - @medusajs/telemetry@2.25.4
+
+## 2.25.3
+
+### Patch Changes
+
+- Updated dependencies [[`71ecb40`](https://github.com/medusajs/medusa/commit/71ecb409c7b0964e9f72f27fd85773eb086ffcfc), [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/utils@2.25.3
+  - @medusajs/types@2.25.3
+  - @medusajs/cli@2.25.3
+  - @medusajs/modules-sdk@2.25.3
+  - @medusajs/orchestration@2.25.3
+  - @medusajs/workflows-sdk@2.25.3
+  - @medusajs/deps@2.25.3
+  - @medusajs/telemetry@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18467](https://github.com/medusajs/medusa/pull/18467) [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - chore(framework,admin-bundler,http-types-generator,cli): update glob to 15.0.9
+
+- [#18375](https://github.com/medusajs/medusa/pull/18375) [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43) Thanks [@sradevski](https://github.com/sradevski)! - chore(utils,framework,workflow-engine,workflows): move the workflow engine's generic dispatch code (SQL client, notifiers, periodic tasks, claiming and polling) into `@medusajs/utils/distributed-dispatcher`, and its dedicated Postgres pool into `ModulesSdkUtils`, shared per database and Redis URL in a process
+
+- [#18473](https://github.com/medusajs/medusa/pull/18473) [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework,medusa,js-sdk): require the MFA challenge for tokens and sessions issued before MFA was enabled
+
+- Updated dependencies [[`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc)]:
+  - @medusajs/utils@2.25.2
+  - @medusajs/cli@2.25.2
+  - @medusajs/types@2.25.2
+  - @medusajs/modules-sdk@2.25.2
+  - @medusajs/orchestration@2.25.2
+  - @medusajs/workflows-sdk@2.25.2
+  - @medusajs/deps@2.25.2
+  - @medusajs/telemetry@2.25.2
+
 ## 2.25.1
 
 ### Patch Changes

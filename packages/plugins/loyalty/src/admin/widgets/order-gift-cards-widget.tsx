@@ -2,6 +2,7 @@ import { defineWidgetConfig } from "@medusajs/admin-sdk";
 import { usePermissions } from "@medusajs/dashboard/hooks";
 import { Gift, TriangleRightMini } from "@medusajs/icons";
 import { Container, StatusBadge } from "@medusajs/ui";
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import { AdminGiftCard } from "../../types";
 import { Header } from "../components/header";
@@ -11,6 +12,7 @@ import { useOrder } from "../hooks/api/order";
 import { formatAmount } from "../utils/format-amount";
 
 const OrderGiftCardsWidget = () => {
+  const { t } = useTranslation();
   const params = useParams();
   const { hasPermission } = usePermissions();
   const canRead = hasPermission("gift_card:read");
@@ -30,16 +32,16 @@ const OrderGiftCardsWidget = () => {
   return (
     <Container className="divide-y p-0">
       <Header
-        title="Gift Cards"
-        subtitle="Gift cards that have been applied to this order"
-        tooltip={`A credit line “refund” will always attempt to apply the credit to the customers store credit account first. If the customers doesn't have a store credit account, a new one will be created.`}
+        title={t("giftCards.domain")}
+        subtitle={t("giftCards.orderWidget.subtitle")}
+        tooltip={t("giftCards.orderWidget.tooltip")}
       />
 
       {order?.gift_cards?.length === 0 && (
         <NoRecords
           className="border-t"
-          title="No gift cards"
-          message="There are no gift cards on this order"
+          title={t("giftCards.orderWidget.emptyHeading")}
+          message={t("giftCards.orderWidget.emptyDescription")}
           icon={null}
         />
       )}
@@ -64,7 +66,9 @@ const OrderGiftCardsWidget = () => {
                 color={hasGiftCardExpired ? "orange" : "green"}
                 className="capitalize"
               >
-                {hasGiftCardExpired ? "Expired" : "Active"}
+                {hasGiftCardExpired
+                  ? t("statuses.expired")
+                  : t("statuses.active")}
               </StatusBadge>
 
               <TriangleRightMini className="text-ui-fg-muted" />

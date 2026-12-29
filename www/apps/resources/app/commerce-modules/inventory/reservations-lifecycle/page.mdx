@@ -116,4 +116,6 @@ The same lifecycle applies to each reservation in the kit: Medusa releases every
 
 Since inventory items can be shared across variants and products, a reservation on a shared inventory item reduces the available quantity for all variants that use that inventory item.
 
+When an order has multiple line items that use the same inventory item, such as two bundles that share a part, Medusa checks the stock against the total quantity that all these line items require from the inventory item in a location. So, the order can't reserve more than the available quantity, even if each line item alone has enough stock.
+
 </Note>

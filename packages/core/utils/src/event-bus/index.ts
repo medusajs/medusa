@@ -78,13 +78,22 @@ export abstract class AbstractEventBusModuleService
     subscriberId,
     subscriber,
     inProcess = false,
+    generatedId = false,
+    source,
   }: {
     event: string | symbol
     subscriberId: string
     subscriber: EventBusTypes.Subscriber
     inProcess?: boolean
+    generatedId?: boolean
+    source?: string
   }) {
-    const newSubscriberDescriptor = { subscriber, id: subscriberId }
+    const newSubscriberDescriptor: EventBusTypes.SubscriberDescriptor = {
+      subscriber,
+      id: subscriberId,
+      ...(generatedId ? { generatedId } : {}),
+      ...(source ? { source } : {}),
+    }
 
     const subscriberAlreadyExists = [
       this.eventToSubscribersMap_,
@@ -125,9 +134,40 @@ export abstract class AbstractEventBusModuleService
       subscriberId,
       subscriber,
       inProcess: this.isInProcessSubscription(context),
+      generatedId: !context?.subscriberId,
+      source: context?.source,
     })
 
     return this
+  }
+
+  /**
+   * The subscribers registered on this instance, one entry for all the events
+   * of a subscriber.
+   */
+  listSubscribers(): EventBusTypes.EventSubscriberDTO[] {
+    const subscribers = new Map<string, EventBusTypes.EventSubscriberDTO>()
+
+    for (const [map, inProcess] of [
+      [this.eventToSubscribersMap_, false],
+      [this.inProcessSubscribers_, true],
+    ] as const) {
+      for (const [event, descriptors] of map) {
+        for (const { id, generatedId, source } of descriptors) {
+          const key = JSON.stringify([id, source, inProcess])
+          const subscriber = subscribers.get(key) ?? {
+            id: generatedId ? null : id,
+            events: [],
+            source: source ?? null,
+            in_process: inProcess,
+          }
+          subscriber.events.push(String(event))
+          subscribers.set(key, subscriber)
+        }
+      }
+    }
+
+    return [...subscribers.values()]
   }
 
   /**

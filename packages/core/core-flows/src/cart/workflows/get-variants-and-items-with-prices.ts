@@ -146,13 +146,24 @@ export const prepareVariantsAndItemsWithPricesStep = createStep(
         isCustomPrice: isCustomPrice,
       }
 
+      const isRepricedCartItem =
+        !inputItems && !!variant && !isCustomPrice && !!calculatedPriceSet
+
       if (variant && !isCustomPrice && calculatedPriceSet) {
         input.unitPrice = calculatedPriceSet.calculated_amount
         input.isTaxInclusive =
           calculatedPriceSet.is_calculated_price_tax_inclusive
       }
 
+      if (isRepricedCartItem) {
+        input.item = { ...item_, compare_at_unit_price: undefined }
+      }
+
       const preparedItem = prepareLineItemData(input)
+
+      if (isRepricedCartItem) {
+        preparedItem.compare_at_unit_price ??= null
+      }
 
       return {
         selector: { id: (item_ as CartLineItemDTO).id },

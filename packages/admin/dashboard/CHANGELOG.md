@@ -1,5 +1,99 @@
 # @medusajs/dashboard
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18625](https://github.com/medusajs/medusa/pull/18625) [`c6bcf8c`](https://github.com/medusajs/medusa/commit/c6bcf8c2fe132e44e9dbe807e69e19f5361fca11) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(dashboard): send an idempotency key with refunds so that retrying doesn't refund twice
+
+- [#18624](https://github.com/medusajs/medusa/pull/18624) [`10f3844`](https://github.com/medusajs/medusa/commit/10f3844f0086cc24b40e4402827d2baf15b07c1a) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - chore(dashboard): update motion to 15.0.3
+
+- [#18565](https://github.com/medusajs/medusa/pull/18565) [`78a5055`](https://github.com/medusajs/medusa/commit/78a50558a35cfa1bbb05323da76057a3a81ae795) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(types,rbac,link-modules,dashboard): govern carts and account holders with RBAC
+
+- [#18546](https://github.com/medusajs/medusa/pull/18546) [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework,dashboard): reject filters on relations the actor's role can't read
+
+- [#18558](https://github.com/medusajs/medusa/pull/18558) [`417bb9d`](https://github.com/medusajs/medusa/commit/417bb9d89b0abb0e440202b5f492d04258fc33a1) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(dashboard,draft-order,loyalty-plugin): translate the admin UI of the draft order and loyalty plugins, and export country helpers from the dashboard
+
+- Updated dependencies []:
+  - @medusajs/js-sdk@2.25.7
+  - @medusajs/admin-shared@2.25.7
+  - @medusajs/icons@2.25.7
+  - @medusajs/ui@4.3.14
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/js-sdk@2.25.6
+  - @medusajs/admin-shared@2.25.6
+  - @medusajs/icons@2.25.6
+  - @medusajs/ui@4.3.13
+
+## 2.25.5
+
+### Patch Changes
+
+- [#18547](https://github.com/medusajs/medusa/pull/18547) [`b92e5a6`](https://github.com/medusajs/medusa/commit/b92e5a6c1e35b091cf663d53bea63500c5761744) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows,dashboard): handle shipping options without a price in order flows
+
+- [#18539](https://github.com/medusajs/medusa/pull/18539) [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,dashboard,admin-shared): add a `deliveredRetentionMinutes` option that keeps delivered events for a number of minutes, a `deleteOnDelivery` emit option, and a list of delivered events in the admin
+
+- Updated dependencies [[`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de)]:
+  - @medusajs/js-sdk@2.25.5
+  - @medusajs/admin-shared@2.25.5
+  - @medusajs/icons@2.25.5
+  - @medusajs/ui@4.3.12
+
+## 2.25.4
+
+### Patch Changes
+
+- [#18513](https://github.com/medusajs/medusa/pull/18513) [`9a243f0`](https://github.com/medusajs/medusa/commit/9a243f00b722849d30b852628e74b20a52db9506) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(dashboard): read amount decimal separators from the admin language
+
+- [#18510](https://github.com/medusajs/medusa/pull/18510) [`fe3f6c0`](https://github.com/medusajs/medusa/commit/fe3f6c02851df71a5ce14d83ba7d5dea755582d0) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show an error toast when deleting a variant or inventory item fails
+
+- [#18476](https://github.com/medusajs/medusa/pull/18476) [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,utils,framework,rbac,dashboard,admin-shared): add an Events page to the admin to view, retry and discard failed events, and to see the queue and subscribers
+
+- [#18511](https://github.com/medusajs/medusa/pull/18511) [`d75885d`](https://github.com/medusajs/medusa/commit/d75885d65c2893703a874af8c8ca71c33244042c) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(ui,dashboard): add translations for hardcoded admin strings and UI accessible labels
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3), [`d75885d`](https://github.com/medusajs/medusa/commit/d75885d65c2893703a874af8c8ca71c33244042c)]:
+  - @medusajs/js-sdk@2.25.4
+  - @medusajs/admin-shared@2.25.4
+  - @medusajs/ui@4.3.11
+  - @medusajs/icons@2.25.4
+
+## 2.25.3
+
+### Patch Changes
+
+- [#16831](https://github.com/medusajs/medusa/pull/16831) [`33ca9c4`](https://github.com/medusajs/medusa/commit/33ca9c417b793915d431f29bde82982892437473) Thanks [@KevinLaucn](https://github.com/KevinLaucn)! - fix(dashboard): refine Simplified Chinese translations
+
+- [#18502](https://github.com/medusajs/medusa/pull/18502) [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard,medusa,js-sdk,workflows,workflow-engine,types): cancel and rerun workflow executions, complete or fail waiting steps, and retry failed reverts from the admin
+
+- [#18478](https://github.com/medusajs/medusa/pull/18478) [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard,medusa,js-sdk,workflows,types): redesign the workflow pages for the v2 workflow engine, with step timings, errors and results
+
+- Updated dependencies [[`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/js-sdk@2.25.3
+  - @medusajs/admin-shared@2.25.3
+  - @medusajs/icons@2.25.3
+  - @medusajs/ui@4.3.10
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18477](https://github.com/medusajs/medusa/pull/18477) [`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows,medusa,dashboard): only authorize payment sessions of the order in the URL
+
+- [#17229](https://github.com/medusajs/medusa/pull/17229) [`5bde1e5`](https://github.com/medusajs/medusa/commit/5bde1e5a531f9928140d423f965378fd3ab3d6b1) Thanks [@RAmPAtel007](https://github.com/RAmPAtel007)! - fix(dashboard): correct reversed date sorting labels in the admin
+
+- [#18474](https://github.com/medusajs/medusa/pull/18474) [`892d53f`](https://github.com/medusajs/medusa/commit/892d53fab481154a34900d2c289a8654e6ce07b9) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,dashboard): require fulfillment_set:update to add a service zone to a fulfillment set
+
+- Updated dependencies [[`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/js-sdk@2.25.2
+  - @medusajs/admin-shared@2.25.2
+  - @medusajs/icons@2.25.2
+  - @medusajs/ui@4.3.9
+
 ## 2.25.1
 
 ### Patch Changes

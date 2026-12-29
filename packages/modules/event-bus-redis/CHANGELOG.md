@@ -1,5 +1,55 @@
 # @medusajs/event-bus-redis
 
+## 2.25.7
+
+### Patch Changes
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e)]:
+  - @medusajs/framework@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- [#18393](https://github.com/medusajs/medusa/pull/18393) [`992afec`](https://github.com/medusajs/medusa/commit/992afec0180cb15b5135a6ff84c0fbb2512736e9) Thanks [@sradevski](https://github.com/sradevski)! - feat(types,core-flows,event-bus-postgres,event-bus-redis): deliver the events of an ordering key one at a time, in order, on the Postgres event bus
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/framework@2.25.4
+
+## 2.25.3
+
+### Patch Changes
+
+- [#18419](https://github.com/medusajs/medusa/pull/18419) [`71ecb40`](https://github.com/medusajs/medusa/commit/71ecb409c7b0964e9f72f27fd85773eb086ffcfc) Thanks [@sradevski](https://github.com/sradevski)! - feat(utils,event-bus-redis): drain the Redis event bus's queue after switching to the Postgres one, and pick the event bus on Medusa Cloud
+
+  The Redis event bus gets a `drainOnly` option: registered under its own key next to another event bus, its worker delivers the events left in its queue with that event bus's subscribers, for 10 minutes after each start by default (`durationMs`), logging how many are left every minute. On Medusa Cloud, `MEDUSA_CLOUD_EVENT_BUS` (`postgres` or `redis`) picks the event bus, and with `MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE=redis`, `defineConfig` registers the Redis event bus in drain mode while `REDIS_URL` is set. The Postgres event bus can now be registered without a `key`.
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18418](https://github.com/medusajs/medusa/pull/18418) [`12084b9`](https://github.com/medusajs/medusa/commit/12084b9ecf3dee4d3767b5ef2e9ffd56c8687f93) Thanks [@sradevski](https://github.com/sradevski)! - docs(event-bus-postgres,event-bus-redis,event-bus-local): document how the event bus providers differ, held by a shared contract test suite
+
+- Updated dependencies [[`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/framework@2.25.2
+
 ## 2.25.1
 
 ### Patch Changes

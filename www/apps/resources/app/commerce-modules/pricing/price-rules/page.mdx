@@ -36,7 +36,13 @@ Each price, represented by the [Price data model](/references/pricing/models/Pri
 - `min_quantity`: The minimum quantity that must be in the cart for the price to be applied.
 - `max_quantity`: The maximum quantity that can be in the cart for the price to be applied.
 
-This is useful to set tiered pricing for resources like product variants and shipping options.
+This is useful to set tiered pricing for product variants.
+
+<Note title="Tiered prices aren't supported for shipping options">
+
+The [createShippingOptionsWorkflow](/references/medusa-workflows/createShippingOptionsWorkflow) ignores the `min_quantity` and `max_quantity` properties, and Medusa doesn't pass a quantity when it calculates a shipping option's price for a cart. To change a shipping option's price based on the cart, use [price rules](#price-rule) instead.
+
+</Note>
 
 For example, you can set a variant's price to:
 
@@ -199,6 +205,23 @@ The `rules_count` property of a `PriceList` indicates how many rules are applied
 
 ![A diagram showcasing the relation between the PriceSet, PriceList, Price, RuleType, and PriceListRuleValue](https://res.cloudinary.com/dza7lstvk/image/upload/v1709641999/Medusa%20Resources/price-list_zd10yd.jpg)
 
+### Supported Rule Operators and Values
+
+A rule compares an attribute in the [price calculation context](../price-calculation/page.mdx) to a single value. Depending on the value's type, pass the rule to the Pricing Module in one of the following formats:
+
+- **Exact match**: Set the attribute's value to a string. The rule matches if the attribute in the context equals the string. For example, `"shipping_address.postal_code": "10557"`.
+- **Numeric comparison**: Set the attribute's value to an array of objects, each having an `operator` and a numeric `value`. The supported operators are `gte`, `lte`, `gt`, `lt`, and `eq`. For example, `item_total: [{ operator: "gte", value: 100 }]`.
+
+There is no `in` operator. To apply the same amount for multiple values of an attribute, create a price for each value.
+
+<Note title="Price rules in shipping option workflows and API routes">
+
+The [createShippingOptionsWorkflow](/references/medusa-workflows/createShippingOptionsWorkflow) and [updateShippingOptionsWorkflow](/references/medusa-workflows/updateShippingOptionsWorkflow) only support numeric comparison rules, which you pass as an array of objects having `attribute`, `operator`, and `value` properties. The Admin API routes only support the `item_total` attribute.
+
+To set exact match rules on a shipping option's price, such as for a postal code, [use the Pricing Module](#shipping-prices-based-on-geographical-rules).
+
+</Note>
+
 ### How to Create Prices with Rules?
 
 When you create prices, you can specify rules for each price. This allows you to create complex pricing strategies based on different contexts.
@@ -275,10 +298,12 @@ const priceSet = await pricingModule.addPrices({
       currency_code: "usd",
       amount: 0,
       rules: {
-        item_total: {
-          operator: "gte",
-          value: 100,
-        },
+        item_total: [
+          {
+            operator: "gte",
+            value: 100,
+          },
+        ],
       },
     },
   ],
@@ -288,7 +313,7 @@ const priceSet = await pricingModule.addPrices({
   </CodeTab>
 </CodeTabs>
 
-In this example, you create a shipping option whose default price is `$10`. When the total of the cart or order using this shipping option is greater than `$100`, the shipping option's price becomes free.
+In this example, you create a shipping option whose default price is `$10`. When the total of the cart or order using this shipping option is greater than or equal to `$100`, the shipping option's price becomes free.
 
 <Note title="Price rules apply to flat-rate options only">
 
@@ -307,10 +332,12 @@ For example, a [cart object](!api!/store/carts/schema) has an `item_total` prope
   "currency_code": "usd",
   "amount": 0,
   "rules": {
-    "item_total": {
-      "operator": "gte",
-      "value": 100,
-    }
+    "item_total": [
+      {
+        "operator": "gte",
+        "value": 100
+      }
+    ]
   }
 }
 ```
@@ -323,28 +350,19 @@ The cart's `item_total` is the sum of its line-item totals after discounts and i
 
 </Note>
 
-You can also apply the rule on nested relations and properties. For example, to apply a shipping option's price based on the customer's group, you can apply a rule on the `customer.group.id` attribute:
+You can also apply the rule on nested relations and properties. For example, to apply a product variant's price based on the customer's group, you can apply a rule on the `customer.groups.id` attribute:
 
 ```json
 {
   "currency_code": "usd",
   "amount": 0,
   "rules": {
-    "customer.group.id": {
-      "operator": "eq",
-      "value": "cusgrp_123"
-    }
+    "customer.groups.id": "cusgrp_123"
   }
 }
 ```
 
 In this example, the price is only applied if a cart's customer belongs to the customer group of ID `cusgrp_123`.
-
-<Note>
-
-These same rules apply to product variant prices as well, or any other resource that has a price.
-
-</Note>
 
 ---
 
@@ -586,361 +604,152 @@ const priceSet = await pricingModule.addPrices({
   </CodeTab>
 </CodeTabs>
 
-### Shipping Prices Based on Customer Groups
+### Shipping Prices Based on Geographical Rules
 
-<CodeTabs group="shipping-customer-example">
-  <CodeTab label="Using Medusa Workflows" value="workflows">
+#### Set Prices by Country, Province, or City
+
+To charge different shipping prices for each country, province, or city, create a [service zone](../../fulfillment/shipping-option/page.mdx#service-zone-restrictions) for each area. Then, create a shipping option with its own price in each service zone. Customers only see the shipping options of the service zone that matches their shipping address.
+
+You can also do this without code in the Medusa Admin's [Locations & Shipping settings](!user-guide!/settings/locations-and-shipping/locations).
+
+For example:
 
 ```ts
+import {
+  createServiceZonesWorkflow,
+  createShippingOptionsWorkflow,
+} from "@medusajs/medusa/core-flows"
+
+// ...
+
+const { result: serviceZones } =
+  await createServiceZonesWorkflow(container)
+    .run({
+      input: {
+        data: [
+          {
+            name: "New York",
+            fulfillment_set_id: "fuset_123",
+            geo_zones: [
+              {
+                type: "province",
+                country_code: "us",
+                province_code: "us-ny",
+              },
+            ],
+          },
+          {
+            name: "California",
+            fulfillment_set_id: "fuset_123",
+            geo_zones: [
+              {
+                type: "province",
+                country_code: "us",
+                province_code: "us-ca",
+              },
+            ],
+          },
+        ],
+      },
+    })
+
+const amounts: Record<string, number> = {
+  "New York": 10,
+  "California": 15,
+}
+
 const { result } = await createShippingOptionsWorkflow(container)
   .run({
-    input: [{
-      name: "Express Shipping",
-      service_zone_id: "serzo_456",
-      shipping_profile_id: "sp_456",
-      provider_id: "prov_456",
+    input: serviceZones.map((serviceZone) => ({
+      name: "Standard Shipping",
+      service_zone_id: serviceZone.id,
+      shipping_profile_id: "sp_123",
+      provider_id: "prov_123",
       type: {
-        label: "Express",
-        description: "Express shipping (1-2 business days)",
-        code: "express",
+        label: "Standard",
+        description: "Standard shipping",
+        code: "standard",
       },
       price_type: "flat",
       prices: [
-        // regular express shipping price
         {
           currency_code: "usd",
-          amount: 20,
-          rules: [],
-        },
-        // discounted express shipping for VIP customers
-        {
-          currency_code: "usd",
-          amount: 15,
-          rules: [
-            {
-              attribute: "customer.groups.id",
-              operator: "in",
-              value: ["cusgrp_vip123"],
-            },
-          ],
-        },
-        // special rate for B2B customers
-        {
-          currency_code: "usd",
-          amount: 13,
-          rules: [
-            {
-              attribute: "customer.groups.id",
-              operator: "in",
-              value: ["cusgrp_b2b789"],
-            },
-          ],
+          amount: amounts[serviceZone.name],
         },
       ],
-    }],
+    })),
   })
 ```
 
-  </CodeTab>
-  <CodeTab label="Using the Pricing Module" value="pricing-module">
+In this example, customers in New York pay `$10` for shipping, and customers in California pay `$15`.
+
+The cart's `shipping_address.province` must match the geo zone's `province_code`, which is in lowercase and in [ISO 3166-2 format](https://en.wikipedia.org/wiki/ISO_3166-2).
+
+#### Set Prices by Postal Code
+
+To change the price of a single shipping option for specific postal codes, add prices with exact match rules to the shipping option's price set using the Pricing Module. Create a price for each postal code:
 
 ```ts
+const { data: [shippingOption] } = await query.graph({
+  entity: "shipping_option",
+  fields: ["price_set_link.price_set_id"],
+  filters: {
+    id: "so_123",
+  },
+})
+
+const postalCodes = ["10001", "10002", "10003"]
+
 const priceSet = await pricingModule.addPrices({
-  priceSetId: "pset_shipping_456",
-  prices: [
-    // regular express shipping
-    {
-      currency_code: "usd",
-      amount: 20,
-      rules: {},
+  priceSetId: shippingOption.price_set_link.price_set_id,
+  prices: postalCodes.map((postalCode) => ({
+    currency_code: "usd",
+    amount: 10,
+    rules: {
+      "shipping_address.postal_code": postalCode,
     },
-    // VIP customer express shipping
-    {
-      currency_code: "usd",
-      amount: 15,
-      rules: {
-        "customer.groups.id": [
-          {
-            operator: "in",
-            value: ["cusgrp_vip123"],
-          },
-        ],
-      },
-    },
-    // B2B customer express shipping
-    {
-      currency_code: "usd",
-      amount: 13,
-      rules: {
-        "customer.groups.id": [
-          {
-            operator: "in",
-            value: ["cusgrp_b2b789"],
-          },
-        ],
-      },
-    },
-  ],
+  })),
 })
 ```
 
-  </CodeTab>
-</CodeTabs>
+In this example, the shipping option's price is `$10` for the specified postal codes. For other postal codes, the shipping option's default price applies.
 
-### Combined Tiered and Rule-Based Shipping Pricing
+You can use the same approach with the following attributes:
 
-<CodeTabs group="shipping-combined-example">
-  <CodeTab label="Using Medusa Workflows" value="workflows">
+- `shipping_address.country_code`
+- `shipping_address.province`
+- `shipping_address.city`
+- `region_id`
 
-```ts
-const { result } = await createShippingOptionsWorkflow(container)
-  .run({
-    input: [{
-      name: "Bulk Shipping",
-      service_zone_id: "serzo_789",
-      shipping_profile_id: "sp_789",
-      provider_id: "prov_789",
-      type: {
-        label: "Bulk",
-        description: "Shipping for bulk orders",
-        code: "bulk",
-      },
-      price_type: "flat",
-      prices: [
-        // base shipping price
-        {
-          currency_code: "usd",
-          amount: 20,
-          rules: [],
-        },
-        // discounted shipping for 5-10 items
-        {
-          currency_code: "usd",
-          amount: 18,
-          min_quantity: 5,
-          max_quantity: 10,
-          rules: [],
-        },
-        // heavily discounted shipping for 10+ items
-        {
-          currency_code: "usd",
-          amount: 15,
-          min_quantity: 11,
-          rules: [],
-        },
-        // free shipping for VIP customers with carts over $200
-        {
-          currency_code: "usd",
-          amount: 0,
-          rules: {
-            "customer.groups.id": [
-              {
-                operator: "in",
-                value: ["cusgrp_vip123"],
-              },
-            ],
-            item_total: [
-              {
-                operator: "gte",
-                value: 200,
-              },
-            ],
-          },
-        },
-      ],
-    }],
-  })
-```
+<Note title="Editing prices removes custom rules" type="warning">
 
-  </CodeTab>
-  <CodeTab label="Using the Pricing Module" value="pricing-module">
+The Medusa Admin only shows a shipping option's default, region, and `item_total` prices. If you edit the shipping option's prices in the Medusa Admin, Medusa replaces all of its prices, which removes the prices you added with the Pricing Module.
+
+</Note>
+
+### Combine Shipping Price Rules
+
+You can set multiple rules on a price. The price applies only if all of its rules match.
+
+For example, to offer free shipping for a postal code when the cart's items total is `$200` or more:
 
 ```ts
 const priceSet = await pricingModule.addPrices({
   priceSetId: "pset_shipping_789",
   prices: [
-    // base shipping price: $20.00
-    {
-      currency_code: "usd",
-      amount: 20,
-      rules: {},
-    },
-    // 5-10 items: $18.00
-    {
-      currency_code: "usd",
-      amount: 18,
-      min_quantity: 5,
-      max_quantity: 10,
-      rules: {},
-    },
-    // 11+ items: $15.00
-    {
-      currency_code: "usd",
-      amount: 15,
-      min_quantity: 11,
-      rules: {},
-    },
-    // VIP customers with orders over $200: FREE
     {
       currency_code: "usd",
       amount: 0,
-      rules: [
-        {
-          attribute: "customer.groups.id",
-          operator: "in",
-          value: ["cusgrp_vip123"],
-        },
-        {
-          attribute: "item_total",
-          operator: "gte",
-          value: 200,
-        },
-      ],
-    },
-  ],
-})
-```
-
-  </CodeTab>
-</CodeTabs>
-
-### Shipping Prices Based on Geographical Rules
-
-<CodeTabs group="shipping-geo-example">
-  <CodeTab label="Using Medusa Workflows" value="workflows">
-
-```ts
-const { result } = await createShippingOptionsWorkflow(container)
-  .run({
-    input: [{
-      name: "Regional Shipping",
-      service_zone_id: "serzo_geo123",
-      shipping_profile_id: "sp_standard",
-      provider_id: "prov_standard",
-      type: {
-        label: "Standard",
-        description: "Standard shipping with regional pricing",
-        code: "standard_regional",
-      },
-      price_type: "flat",
-      prices: [
-        // default shipping price
-        {
-          currency_code: "usd",
-          amount: 15,
-          rules: [],
-        },
-        // special price for specific zip codes (metropolitan areas)
-        {
-          currency_code: "usd",
-          amount: 10,
-          rules: [
-            {
-              attribute: "shipping_address.postal_code",
-              operator: "in",
-              value: ["10001", "10002", "10003", "90001", "90002", "90003"],
-            },
-          ],
-        },
-        // higher price for remote areas
-        {
-          currency_code: "usd",
-          amount: 25,
-          rules: [
-            {
-              attribute: "shipping_address.postal_code",
-              operator: "in",
-              value: ["99501", "99502", "99503", "00601", "00602", "00603"],
-            },
-          ],
-        },
-        // different price for a specific region
-        {
-          currency_code: "usd",
-          amount: 12,
-          rules: [
-            {
-              attribute: "region.id",
-              operator: "eq",
-              value: "reg_123",
-            },
-          ],
-        },
-        // different price for a specific country
-        {
-          currency_code: "usd",
-          amount: 20,
-          rules: [
-            {
-              attribute: "shipping_address.country_code",
-              operator: "eq",
-              value: "ca",
-            },
-          ],
-        },
-      ],
-    }],
-  })
-```
-
-  </CodeTab>
-  <CodeTab label="Using the Pricing Module" value="pricing-module">
-
-```ts
-const priceSet = await pricingModule.addPrices({
-  priceSetId: "pset_shipping_geo",
-  prices: [
-    // default shipping price: $15.00
-    {
-      currency_code: "usd",
-      amount: 15,
-      rules: {},
-    },
-    // metropolitan areas: $10.00
-    {
-      currency_code: "usd",
-      amount: 10,
       rules: {
-        "shipping_address.postal_code": [
+        "shipping_address.postal_code": "10001",
+        item_total: [
           {
-            operator: "in",
-            value: ["10001", "10002", "10003", "90001", "90002", "90003"],
+            operator: "gte",
+            value: 200,
           },
         ],
-      },
-    },
-    // remote areas: $25.00
-    {
-      currency_code: "usd",
-      amount: 25,
-      rules: {
-        "shipping_address.postal_code": [
-          {
-            operator: "in",
-            value: ["99501", "99502", "99503", "00601", "00602", "00603"],
-          },
-        ],
-      },
-    },
-    // Northeast region: $12.00
-    {
-      currency_code: "usd",
-      amount: 12,
-      rules: {
-        "region.id": "reg_123",
-      },
-    },
-    // Canada: $20.00
-    {
-      currency_code: "usd",
-      amount: 20,
-      rules: {
-        "shipping_address.country_code": "ca",
       },
     },
   ],
 })
 ```
-
-  </CodeTab>
-</CodeTabs>

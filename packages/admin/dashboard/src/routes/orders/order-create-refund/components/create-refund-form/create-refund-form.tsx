@@ -17,6 +17,7 @@ import * as zod from "zod"
 import { Form } from "../../../../../components/common/form"
 import { RouteDrawer, useRouteModal } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { useRefundPayment, useRefundReasons } from "../../../../../hooks/api"
 import { currencies } from "../../../../../lib/data/currencies"
 import { formatCurrency } from "../../../../../lib/format-currency"
@@ -26,6 +27,7 @@ import {
 } from "../../../../../lib/money-amount-helpers"
 import { getPaymentsFromOrder } from "../../../../../lib/orders"
 import { useDocumentDirection } from "../../../../../hooks/use-document-direction"
+import { useRefundIdempotencyKey } from "../../../../../hooks/use-refund-idempotency-key"
 import { formatProvider } from "../../../../../lib/format-provider.ts"
 
 type CreateRefundFormProps = {
@@ -42,7 +44,7 @@ const CreateRefundSchema = zod.object({
 })
 
 export const CreateRefundForm = ({ order }: CreateRefundFormProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleSuccess } = useRouteModal()
   const { refund_reasons } = useRefundReasons()
 
@@ -99,6 +101,7 @@ export const CreateRefundForm = ({ order }: CreateRefundFormProps) => {
   }, [payment?.id || ""])
 
   const { mutateAsync, isPending } = useRefundPayment(order.id, payment?.id!)
+  const getIdempotencyKey = useRefundIdempotencyKey()
 
   const handleSubmit = form.handleSubmit(async (data) => {
     await mutateAsync(
@@ -106,6 +109,7 @@ export const CreateRefundForm = ({ order }: CreateRefundFormProps) => {
         amount: data.amount.float!,
         note: data.note,
         refund_reason_id: data.refund_reason_id,
+        idempotency_key: getIdempotencyKey(payment?.id!, data.amount.float!),
       },
       {
         onSuccess: () => {
@@ -214,6 +218,9 @@ export const CreateRefundForm = ({ order }: CreateRefundFormProps) => {
 
                     <Form.Control>
                       <CurrencyInput
+                        intlConfig={{
+                          locale: getCurrencyInputLocale(i18n.language),
+                        }}
                         {...field}
                         min={0}
                         placeholder={formatValue({

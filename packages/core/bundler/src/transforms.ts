@@ -212,6 +212,13 @@ export function createTransforms({
     return count ? LAZY_HELPER + "\n" + out : src
   }
 
+  // `require` as injected code can call it: a file declaring its own (`const
+  // require = createRequire(import.meta.url)`) would read it before it is set
+  const injectedRequire = (src: string, filePath: string) =>
+    SHADOWED_REQUIRE.test(src)
+      ? `globalThis.__medusaRequireFrom(${filePath})`
+      : "require"
+
   /**
    * The bundle is CommonJS, where esbuild compiles `import.meta` to an empty
    * object: `import.meta.url` would be undefined. Resolved from the file's
@@ -225,14 +232,15 @@ export function createTransforms({
     const filePath = `globalThis.__medusaKeyToPath(${JSON.stringify(
       toKey(file)
     )})`
+    const load = injectedRequire(src, filePath)
     return src.replace(
       /\bimport\.meta\.(url|filename|dirname)(?![\w$])/g,
       (_match, property) =>
         property === "url"
-          ? `require("url").pathToFileURL(${filePath}).href`
+          ? `${load}("url").pathToFileURL(${filePath}).href`
           : property === "filename"
             ? filePath
-            : `require("path").dirname(${filePath})`
+            : `${load}("path").dirname(${filePath})`
     )
   }
 
@@ -253,7 +261,7 @@ export function createTransforms({
       `var __filename = globalThis.__medusaKeyToPath(${JSON.stringify(
         toKey(file)
       )});` +
-      ` var __dirname = require("path").dirname(__filename);` +
+      ` var __dirname = ${injectedRequire(src, "__filename")}("path").dirname(__filename);` +
       (ownRequire
         ? ""
         : ` var __medusaReq = globalThis.__medusaRequireFrom(__filename);`) +
@@ -509,6 +517,25 @@ export function createTransforms({
     sources: {
       name: "medusa-sources",
       setup(build: any) {
+        // TypeScript and JSX sources (e.g. a workspace package pointing at
+        // them) are left to esbuild, except the ones that use import.meta
+        build.onLoad({ filter: /\.([cm]?ts|tsx|jsx)$/ }, async (args: any) => {
+          const src = await readFile(args.path, "utf8")
+          if (!src.includes("import.meta")) {
+            return
+          }
+          const extension = path.extname(args.path)
+          return {
+            contents: keepImportMeta(args.path, src),
+            loader:
+              extension === ".tsx"
+                ? "tsx"
+                : extension === ".jsx"
+                  ? "jsx"
+                  : "ts",
+            resolveDir: path.dirname(args.path),
+          }
+        })
         build.onLoad({ filter: /\.(c|m)?js$/ }, async (args: any) => {
           if (args.path === entryFile) {
             return

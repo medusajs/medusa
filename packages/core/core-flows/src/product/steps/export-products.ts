@@ -8,6 +8,7 @@ import { WorkflowTypes } from "@medusajs/framework/types"
 import { normalizeForExport } from "../helpers/normalize-for-export"
 import { appendProductExportKeys } from "../helpers/product-export-keys"
 import { json2csv } from "json-2-csv"
+import { writeToStream } from "../../common/utils/write-to-stream"
 /**
  * The step ID for exporting products.
  */
@@ -135,10 +136,7 @@ export const exportProductsStep = createStep(
         emptyFieldValue: "",
       })
 
-      const ok = writeStream.write((hasHeader ? "\n" : "") + batchCsv)
-      if (!ok) {
-        await new Promise((resolve) => writeStream.once("drain", resolve))
-      }
+      await writeToStream(writeStream, (hasHeader ? "\n" : "") + batchCsv)
 
       hasHeader = true
     }

@@ -68,6 +68,37 @@ properties:
           description: >-
             The date the step timed out, in milliseconds. Only set when the step
             timed out.
+        status:
+          type: string
+          description: >-
+            The status of the step. Only set when the `workflow_engine_v2`
+            feature
+
+            flag is enabled.
+          enum:
+            - succeeded
+            - failed
+            - pending
+            - running
+            - waiting
+            - compensating
+            - compensated
+            - skipped
+            - retry_scheduled
+            - timed_out
+            - compensation_failed
+        finishedAt:
+          type: number
+          title: finishedAt
+          description: >-
+            The date the step's latest attempt finished, in milliseconds. Only
+            set when the `workflow_engine_v2` feature flag is enabled.
+        error_message:
+          type: string
+          title: error_message
+          description: >-
+            The message of the error the step's latest attempt failed with. Only
+            set when the `workflow_engine_v2` feature flag is enabled.
   runId:
     type: string
     title: runId

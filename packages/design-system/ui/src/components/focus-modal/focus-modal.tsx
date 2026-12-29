@@ -112,10 +112,23 @@ FocusModalContent.displayName = "FocusModal.Content"
  * This component is used to wrap the header content of the modal.
  * This component is based on the `div` element and supports all of its props
  */
+interface FocusModalHeaderProps extends React.ComponentPropsWithoutRef<"div"> {
+  /**
+   * An optional object of words to use in the header.
+   * Use this to override the default words, or translate them into another language.
+   */
+  translations?: {
+    /**
+     * The accessible label of the close button.
+     */
+    close?: string
+  }
+}
+
 const FocusModalHeader = React.forwardRef<
   HTMLDivElement,
-  React.ComponentPropsWithoutRef<"div">
->(({ children, className, ...props }, ref) => {
+  FocusModalHeaderProps
+>(({ children, className, translations, ...props }, ref) => {
   return (
     <div
       ref={ref}
@@ -131,7 +144,7 @@ const FocusModalHeader = React.forwardRef<
             size="small"
             type="button"
             variant="transparent"
-            aria-label="Close"
+            aria-label={translations?.close ?? "Close"}
           >
             <XMark />
           </IconButton>

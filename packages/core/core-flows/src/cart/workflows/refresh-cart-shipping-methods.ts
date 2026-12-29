@@ -13,15 +13,16 @@ import { useQueryGraphStep } from "../../common"
 import { acquireLockStep, releaseLockStep } from "../../locking"
 import { removeShippingMethodFromCartStep, validateCartStep } from "../steps"
 import { updateShippingMethodsStep } from "../steps/update-shipping-methods"
-import { cartFieldsForCalculateShippingOptionsPrices } from "../utils/fields"
+import {
+  cartFieldsForCalculateShippingOptionsPrices,
+  cartFieldsForPricingContext,
+} from "../utils/fields"
 import { listShippingOptionsForCartWithPricingWorkflow } from "./list-shipping-options-for-cart-with-pricing"
 
 const cartFields = deduplicate([
   ...cartFieldsForCalculateShippingOptionsPrices,
+  ...cartFieldsForPricingContext,
   "completed_at",
-  "sales_channel_id",
-  "item_total",
-  "total",
   "shipping_methods.*",
   "shipping_methods.shipping_option_id",
   "shipping_methods.data",

@@ -247,6 +247,13 @@ const generatedgeneratedInfrastructureModulesSidebarSidebar = {
               "path": "/infrastructure-modules/event/redis",
               "title": "Redis",
               "children": []
+            },
+            {
+              "loaded": true,
+              "type": "link",
+              "path": "/infrastructure-modules/event/postgres",
+              "title": "Postgres",
+              "children": []
             }
           ]
         },

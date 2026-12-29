@@ -86,10 +86,10 @@ class EventsGenerator extends AbstractGenerator {
   }
 
   /**
-   * This method writes the DML JSON file. If the file already exists, it only updates
+   * This method writes the events JSON file. If the file already exists, it only updates
    * the data model's object in the JSON file.
    *
-   * @param filePath - The path of the file to write the DML JSON to.
+   * @param filePath - The path of the file to write the events JSON to.
    * @param dataModelJson - The DML JSON.
    */
   writeJson(events: Record<string, unknown>[]) {

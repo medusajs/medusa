@@ -22,6 +22,33 @@ export type TransactionStepState =
   | "skipped_failure"
   | "timeout"
 
+/**
+ * The status of a workflow execution. `compensated` executions failed and were
+ * reverted, and a `failed` one couldn't be reverted completely.
+ */
+export type WorkflowExecutionStatus =
+  | "pending"
+  | "running"
+  | "waiting"
+  | "compensating"
+  | "succeeded"
+  | "compensated"
+  | "cancelled"
+  | "failed"
+
+export type WorkflowExecutionStepStatus =
+  | "pending"
+  | "running"
+  | "waiting"
+  | "retry_scheduled"
+  | "succeeded"
+  | "skipped"
+  | "failed"
+  | "timed_out"
+  | "compensating"
+  | "compensated"
+  | "compensation_failed"
+
 export interface AdminWorkflowExecutionExecution {
   /**
    * The details of the workflow execution's steps.
@@ -242,6 +269,21 @@ export interface AdminWorkflowExecutionStep {
    * timed out.
    */
   timedOutAt?: number | null
+  /**
+   * The status of the step. Only set when the `workflow_engine_v2` feature
+   * flag is enabled.
+   */
+  status?: WorkflowExecutionStepStatus
+  /**
+   * The date the step's latest attempt finished, in milliseconds. Only set
+   * when the `workflow_engine_v2` feature flag is enabled.
+   */
+  finishedAt?: number | null
+  /**
+   * The message of the error the step's latest attempt failed with. Only set
+   * when the `workflow_engine_v2` feature flag is enabled.
+   */
+  error_message?: string | null
 }
 
 export interface AdminWorkflowExecution {
@@ -274,6 +316,32 @@ export interface AdminWorkflowExecution {
    * The state of the workflow execution.
    */
   state: TransactionState
+  /**
+   * The status of the workflow execution. Unlike `state`, it tells running from
+   * waiting and reverted from cancelled. Only available when the
+   * `workflow_engine_v2` feature flag is enabled, like the fields below.
+   */
+  status?: WorkflowExecutionStatus
+  /**
+   * What the workflow returned.
+   */
+  result?: unknown
+  /**
+   * The date the workflow execution finished.
+   */
+  finished_at?: Date | string | null
+  /**
+   * The date the finished workflow execution is deleted.
+   */
+  retain_until?: Date | string | null
+  /**
+   * The ID of the workflow execution that started this one.
+   */
+  parent_run_id?: string | null
+  /**
+   * The ID of the step that started this workflow execution.
+   */
+  parent_step_id?: string | null
   /**
    * The date the workflow execution was created.
    */

@@ -26,7 +26,7 @@ const enrollTotpFactor = async (api) => {
     otpauth_url: expect.stringContaining("otpauth://totp/"),
   })
 
-  const code = enrollmentCode(setup.data.secret)
+  const code = await enrollmentCode(setup.data.secret)
   const verified = await api.post(
     `/auth/mfa/factors/${setup.data.mfa_factor.id}/verify`,
     { code },
@@ -39,6 +39,7 @@ const enrollTotpFactor = async (api) => {
   return {
     secret: setup.data.secret as string,
     factorId: setup.data.mfa_factor.id as string,
+    headers: { headers: { authorization: `Bearer ${verified.data.token}` } },
   }
 }
 
@@ -52,9 +53,9 @@ medusaIntegrationTestRunner({
 
     describe("MFA HTTP routes", () => {
       it("enrolls and verifies a TOTP factor", async () => {
-        const { factorId } = await enrollTotpFactor(api)
+        const { factorId, headers } = await enrollTotpFactor(api)
 
-        const factors = await api.get("/auth/mfa/factors", adminHeaders)
+        const factors = await api.get("/auth/mfa/factors", headers)
 
         expect(factors.status).toEqual(200)
         expect(factors.data.mfa_factors).toEqual([
@@ -64,6 +65,34 @@ medusaIntegrationTestRunner({
             status: "enabled",
           }),
         ])
+      })
+
+      it("rejects a token issued before MFA was enabled", async () => {
+        const { headers } = await enrollTotpFactor(api)
+
+        const stale = await api
+          .get("/admin/users/me", adminHeaders)
+          .catch((e) => e.response)
+
+        expect(stale.status).toEqual(401)
+        expect(stale.data.message).toContain("MFA verification is required")
+
+        const fresh = await api.get("/admin/users/me", headers)
+
+        expect(fresh.status).toEqual(200)
+      })
+
+      it("rejects a session created before MFA was enabled", async () => {
+        const session = await api.post("/auth/session", {}, adminHeaders)
+        const [cookie] = session.headers["set-cookie"][0].split(";")
+
+        await enrollTotpFactor(api)
+
+        const stale = await api
+          .get("/admin/users/me", { headers: { Cookie: cookie } })
+          .catch((e) => e.response)
+
+        expect(stale.status).toEqual(401)
       })
 
       it("requires an MFA challenge when logging in with an enabled factor", async () => {

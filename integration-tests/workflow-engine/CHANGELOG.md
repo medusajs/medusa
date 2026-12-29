@@ -1,5 +1,65 @@
 # integration-tests-workflow-engine
 
+## 0.0.10
+
+### Patch Changes
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e), [`772d1c1`](https://github.com/medusajs/medusa/commit/772d1c1aba957c9bc0cd281c683f6592bbc47342)]:
+  - @medusajs/framework@2.25.7
+  - @medusajs/test-utils@2.25.7
+  - @medusajs/workflows@2.25.7
+  - @medusajs/workflow-engine@2.25.7
+
+## 0.0.9
+
+### Patch Changes
+
+- Updated dependencies [[`c4e9ef1`](https://github.com/medusajs/medusa/commit/c4e9ef1a13938cd8eb2f10c4382eff2fc2dbce4a)]:
+  - @medusajs/workflow-engine@2.25.6
+  - @medusajs/workflows@2.25.6
+  - @medusajs/framework@2.25.6
+  - @medusajs/test-utils@2.25.6
+
+## 0.0.8
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.5
+  - @medusajs/workflow-engine@2.25.5
+  - @medusajs/test-utils@2.25.5
+  - @medusajs/workflows@2.25.5
+
+## 0.0.7
+
+### Patch Changes
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/framework@2.25.4
+  - @medusajs/test-utils@2.25.4
+  - @medusajs/workflow-engine@2.25.4
+  - @medusajs/workflows@2.25.4
+
+## 0.0.6
+
+### Patch Changes
+
+- Updated dependencies [[`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/workflow-engine@2.25.3
+  - @medusajs/workflows@2.25.3
+  - @medusajs/framework@2.25.3
+  - @medusajs/test-utils@2.25.3
+
+## 0.0.5
+
+### Patch Changes
+
+- Updated dependencies [[`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174), [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc)]:
+  - @medusajs/workflow-engine@2.25.2
+  - @medusajs/framework@2.25.2
+  - @medusajs/workflows@2.25.2
+  - @medusajs/test-utils@2.25.2
+
 ## 0.0.4
 
 ### Patch Changes

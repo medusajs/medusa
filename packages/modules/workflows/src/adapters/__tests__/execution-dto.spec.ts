@@ -57,6 +57,21 @@ describe("toRunFilter", () => {
     ).toEqual({ statusNot: ["succeeded", "failed"] })
   })
 
+  it("filters by run status, together with the legacy state", () => {
+    expect(toRunFilter({ status: ["waiting", "failed"] })).toEqual({
+      status: ["waiting", "failed"],
+    })
+    expect(
+      toRunFilter({ state: "reverted", status: ["cancelled", "failed"] })
+    ).toEqual({ status: ["cancelled"] })
+  })
+
+  it("filters by the run that started them", () => {
+    expect(toRunFilter({ parent_run_id: "run_1" })).toEqual({
+      parentRunId: "run_1",
+    })
+  })
+
   it("maps created_at ranges", () => {
     expect(
       toRunFilter({

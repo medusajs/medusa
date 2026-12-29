@@ -8,6 +8,7 @@ jest.mock("@medusajs/framework/pg", () => ({
 }))
 
 import { Client } from "@medusajs/framework/pg"
+import { ModulesSdkUtils } from "@medusajs/framework/utils"
 import { dbTestUtilFactory, getDatabaseURL } from "../database"
 
 describe("getDatabaseURL", () => {
@@ -150,4 +151,45 @@ describe("dbTestUtilFactory", () => {
       expect.objectContaining(expectedCredentials)
     )
   })
+
+  it.each(["snapshot", "restore"])(
+    "should replace the pool's free and in-use connections after a %s",
+    async (method) => {
+      const pgConnection: any = ModulesSdkUtils.createPgConnection({
+        clientUrl: "postgres://localhost:5432/test_db",
+        schema: "public",
+        pool: { min: 0, max: 2 },
+      })
+      const { client } = pgConnection
+      client.acquireRawConnection = jest.fn(async () => ({}))
+      client.destroyRawConnection = jest.fn(async () => undefined)
+
+      const dbUtils = dbTestUtilFactory()
+      dbUtils.pgConnection_ = pgConnection
+
+      try {
+        const inUse = await client.acquireConnection()
+        const free = await client.acquireConnection()
+        await client.releaseConnection(free)
+
+        await dbUtils[method]({
+          databaseName: "test_db",
+          templateName: "test_db-template",
+        })
+        await client.releaseConnection(inUse)
+
+        const acquired = [
+          await client.acquireConnection(),
+          await client.acquireConnection(),
+        ]
+        const reused = acquired.filter((c) => c === inUse || c === free)
+        await Promise.all(acquired.map((c) => client.releaseConnection(c)))
+
+        expect(reused).toHaveLength(0)
+        expect(client.acquireRawConnection).toHaveBeenCalledTimes(4)
+      } finally {
+        await pgConnection.destroy()
+      }
+    }
+  )
 })

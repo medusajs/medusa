@@ -42,7 +42,12 @@ medusaIntegrationTestRunner({
         expect(migrationExecuted.rows).toHaveLength(1)
         expect(migrationExecuted.rows[0].name).toBe("MigrationTest")
 
-        await setTimeoutPromise(1000)
+        // The job runs every second, but its first run can take longer on a busy
+        // machine
+        const deadline = Date.now() + 15_000
+        while (!testJobHandler.mock.calls.length && Date.now() < deadline) {
+          await setTimeoutPromise(100)
+        }
 
         expect(testJobHandler).toHaveBeenCalledTimes(1)
       })

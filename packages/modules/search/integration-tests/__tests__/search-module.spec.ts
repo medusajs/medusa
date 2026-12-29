@@ -172,12 +172,12 @@ moduleIntegrationTestRunner<SearchService>({
           expect(ids(result).sort()).toEqual(["prod_1", "prod_2", "prod_3"])
         })
 
-        it("records the startup seed and its catch-up pass in the sync history", async () => {
+        it("records the startup seed and its catch-up passes in the sync history", async () => {
           const syncs = await syncRecords(service, {})
 
-          // The bulk pass, plus the catch-up pass that runs right after it,
-          // sharing its `job_id`.
-          expect(syncs).toHaveLength(2)
+          // The bulk pass, plus the catch-up passes that run before and after
+          // the swap, sharing its `job_id`.
+          expect(syncs).toHaveLength(3)
           expect(syncs.every((sync) => sync.status === "done")).toBe(true)
           expect(new Set(syncs.map((sync) => sync.job_id)).size).toBe(1)
           expect(syncs.find((sync) => sync.documents_synced === 3)).toBeTruthy()
@@ -1383,8 +1383,8 @@ moduleIntegrationTestRunner<SearchService>({
           const syncs = await syncRecords(service, {})
 
           // One run from startup plus the two reindexes above, each made up
-          // of a bulk pass and a catch-up pass sharing its `job_id`.
-          expect(syncs).toHaveLength(6)
+          // of a bulk pass and two catch-up passes sharing its `job_id`.
+          expect(syncs).toHaveLength(9)
           expect(syncs.every((sync) => sync.status === "done")).toBe(true)
           expect(new Set(syncs.map((sync) => sync.job_id)).size).toBe(3)
         })

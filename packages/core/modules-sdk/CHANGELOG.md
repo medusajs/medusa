@@ -1,5 +1,59 @@
 # @medusajs/modules-sdk
 
+## 2.25.7
+
+### Patch Changes
+
+- Updated dependencies [[`c4a6c97`](https://github.com/medusajs/medusa/commit/c4a6c9734e7a6484a380e5cec9420907e930594d), [`f17c114`](https://github.com/medusajs/medusa/commit/f17c114c39508c3ad91db493ee7fe0b865405249)]:
+  - @medusajs/utils@2.25.7
+  - @medusajs/query@2.25.7
+  - @medusajs/deps@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/query@2.25.6
+  - @medusajs/utils@2.25.6
+  - @medusajs/deps@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies [[`611af9c`](https://github.com/medusajs/medusa/commit/611af9c1cb4731ea025bbfd4786d91fc42b49c85)]:
+  - @medusajs/utils@2.25.5
+  - @medusajs/query@2.25.5
+  - @medusajs/deps@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/utils@2.25.4
+  - @medusajs/query@2.25.4
+  - @medusajs/deps@2.25.4
+
+## 2.25.3
+
+### Patch Changes
+
+- Updated dependencies [[`71ecb40`](https://github.com/medusajs/medusa/commit/71ecb409c7b0964e9f72f27fd85773eb086ffcfc)]:
+  - @medusajs/utils@2.25.3
+  - @medusajs/query@2.25.3
+  - @medusajs/deps@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- Updated dependencies [[`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc)]:
+  - @medusajs/utils@2.25.2
+  - @medusajs/query@2.25.2
+  - @medusajs/deps@2.25.2
+
 ## 2.25.1
 
 ### Patch Changes

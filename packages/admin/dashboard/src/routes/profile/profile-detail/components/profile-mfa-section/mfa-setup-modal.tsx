@@ -72,8 +72,8 @@ export const MfaSetupModal = ({ setup, onClose }: MfaSetupModalProps) => {
 
   return (
     <FocusModal open onOpenChange={(open) => !open && onClose()}>
-      <FocusModal.Content className="inset-auto left-1/2 top-1/2 max-h-[calc(100vh-32px)] w-[calc(100vw-32px)] max-w-[560px] -translate-x-1/2 -translate-y-1/2">
-        <FocusModal.Header>
+      <FocusModal.Content className="inset-auto top-1/2 left-1/2 max-h-[calc(100vh-32px)] w-[calc(100vw-32px)] max-w-[560px] -translate-x-1/2 -translate-y-1/2">
+        <FocusModal.Header translations={{ close: t("actions.close") }}>
           <FocusModal.Title asChild>
             <span className="sr-only">
               {step === "verify"
@@ -92,8 +92,8 @@ export const MfaSetupModal = ({ setup, onClose }: MfaSetupModalProps) => {
                 </Text>
               </div>
               {secret && otpauthUrl ? (
-                <div className="flex w-full flex-col items-center gap-y-4 rounded-lg border border-ui-border-base p-4">
-                  <div className="txt-compact-small flex max-w-full items-center gap-x-2 rounded-md border border-ui-border-base bg-ui-bg-subtle px-3 py-2 font-mono text-ui-fg-base">
+                <div className="border-ui-border-base flex w-full flex-col items-center gap-y-4 rounded-lg border p-4">
+                  <div className="txt-compact-small border-ui-border-base bg-ui-bg-subtle text-ui-fg-base flex max-w-full items-center gap-x-2 rounded-md border px-3 py-2 font-mono">
                     <span className="truncate">{secret}</span>
                     <Copy content={secret} variant="mini" />
                   </div>
@@ -127,7 +127,7 @@ export const MfaSetupModal = ({ setup, onClose }: MfaSetupModalProps) => {
                   {t("profile.mfa.recoveryCodesDescription")}
                 </Text>
               </div>
-              <div className="grid grid-cols-2 gap-3 rounded-lg border border-ui-border-base bg-ui-bg-subtle p-4">
+              <div className="border-ui-border-base bg-ui-bg-subtle grid grid-cols-2 gap-3 rounded-lg border p-4">
                 {recoveryCodes.map((recoveryCode) => {
                   return (
                     <Text key={recoveryCode} size="small" className="font-mono">

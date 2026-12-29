@@ -6,7 +6,6 @@ import {
   TestEventUtils,
   medusaIntegrationTestRunner,
 } from "@medusajs/test-utils"
-import path from "path"
 import {
   adminHeaders,
   createAdminUser,
@@ -18,23 +17,8 @@ jest.setTimeout(50000)
 const readExportFile = async (filePath: string) => {
   const asLocalPath = filePath.replace("http://localhost:9000", os.tmpdir())
   const fileContent = await fs.readFile(asLocalPath, { encoding: "utf-8" })
-  await fs.rm(path.dirname(asLocalPath), { recursive: true, force: true })
+  await fs.rm(asLocalPath, { force: true })
   return fileContent
-}
-
-const waitForExportNotification = async (
-  api,
-  eventBus: IEventBusModuleService
-) => {
-  const subscriberExecution = TestEventUtils.waitSubscribersExecution(
-    `${Modules.NOTIFICATION}.notification.${CommonEvents.CREATED}`,
-    eventBus
-  )
-  await subscriberExecution
-  const notifications = (await api.get("/admin/notifications", adminHeaders))
-    .data.notifications
-
-  return notifications
 }
 
 medusaIntegrationTestRunner({
@@ -95,6 +79,11 @@ medusaIntegrationTestRunner({
 
     describe("POST /admin/customers/export", () => {
       it("should export a JSON file with the customer's PII and addresses", async () => {
+        const subscriberExecution = TestEventUtils.waitSubscribersExecution(
+          `${Modules.NOTIFICATION}.notification.${CommonEvents.CREATED}`,
+          eventBus
+        )
+
         const res = await api.post(
           `/admin/customers/export?id=${customer.id}&fields=*addresses`,
           { format: "json" },
@@ -103,7 +92,10 @@ medusaIntegrationTestRunner({
 
         expect(res.data.transaction_id).toBeTruthy()
 
-        const notifications = await waitForExportNotification(api, eventBus)
+        await subscriberExecution
+        const notifications = (
+          await api.get("/admin/notifications", adminHeaders)
+        ).data.notifications
 
         expect(notifications.length).toBe(1)
         expect(notifications[0]).toEqual(
@@ -145,6 +137,11 @@ medusaIntegrationTestRunner({
       })
 
       it("should export a CSV file when the format is csv", async () => {
+        const subscriberExecution = TestEventUtils.waitSubscribersExecution(
+          `${Modules.NOTIFICATION}.notification.${CommonEvents.CREATED}`,
+          eventBus
+        )
+
         const res = await api.post(
           `/admin/customers/export?id=${customer.id}`,
           { format: "csv" },
@@ -153,7 +150,10 @@ medusaIntegrationTestRunner({
 
         expect(res.data.transaction_id).toBeTruthy()
 
-        const notifications = await waitForExportNotification(api, eventBus)
+        await subscriberExecution
+        const notifications = (
+          await api.get("/admin/notifications", adminHeaders)
+        ).data.notifications
 
         expect(notifications[0].data.file.mimeType).toBe("text/csv")
         expect(notifications[0].data.file.url).toContain(
@@ -174,6 +174,11 @@ medusaIntegrationTestRunner({
       })
 
       it("should export a file containing all customers when no id is provided", async () => {
+        const subscriberExecution = TestEventUtils.waitSubscribersExecution(
+          `${Modules.NOTIFICATION}.notification.${CommonEvents.CREATED}`,
+          eventBus
+        )
+
         const res = await api.post(
           `/admin/customers/export`,
           { format: "csv" },
@@ -182,7 +187,10 @@ medusaIntegrationTestRunner({
 
         expect(res.data.transaction_id).toBeTruthy()
 
-        const notifications = await waitForExportNotification(api, eventBus)
+        await subscriberExecution
+        const notifications = (
+          await api.get("/admin/notifications", adminHeaders)
+        ).data.notifications
 
         expect(notifications[0].data.file.mimeType).toBe("text/csv")
         expect(notifications[0].data.file.url).toContain(

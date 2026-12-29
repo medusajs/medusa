@@ -1,5 +1,51 @@
 # @medusajs/promotion
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18583](https://github.com/medusajs/medusa/pull/18583) [`efe98e1`](https://github.com/medusajs/medusa/commit/efe98e1b67498180d21bf1740e6d6c69ee36d9fc) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(promotion): lock promotion and budget rows in revertUsage to prevent lost updates
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e)]:
+  - @medusajs/framework@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/framework@2.25.4
+
+## 2.25.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18469](https://github.com/medusajs/medusa/pull/18469) [`f24952a`](https://github.com/medusajs/medusa/commit/f24952a90793b4730613f0e7daeb0dd980a7036e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(promotion): count fully discounted units against the max_quantity of a once allocation
+
+- Updated dependencies [[`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/framework@2.25.2
+
 ## 2.25.1
 
 ### Patch Changes

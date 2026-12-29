@@ -10,12 +10,17 @@ import {
 import { StoreProductCategoryParamsType } from "../validators"
 import { filterProductsBySalesChannels } from "../../utils/filter-products-by-sales-channels"
 import { publishedProductsContext } from "../../utils/published-products-context"
+import {
+  addNestedCategoryVisibilityFields,
+  removeHiddenNestedCategories,
+} from "../helpers"
 
 export const GET = async (
   req: AuthenticatedMedusaRequest<StoreProductCategoryParamsType>,
   res: MedusaResponse<StoreProductCategoryResponse>
 ) => {
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
+  addNestedCategoryVisibilityFields(req.queryConfig.fields)
 
   const { data: categories } = await query.graph(
     {
@@ -38,6 +43,7 @@ export const GET = async (
     )
   }
 
+  removeHiddenNestedCategories([category])
   await filterProductsBySalesChannels(req, category)
 
   res.json({ product_category: category })

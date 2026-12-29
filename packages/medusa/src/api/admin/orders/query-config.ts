@@ -4,6 +4,7 @@ export enum Entities {
   order_credit_line = "order_credit_line",
   order_change = "order_change",
   order_item = "order_item",
+  payment_collection = "payment_collection",
 }
 
 export const defaultAdminOrderFields = [

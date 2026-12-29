@@ -1,5 +1,67 @@
 # @medusajs/admin-bundler
 
+## 2.25.7
+
+### Patch Changes
+
+- Updated dependencies [[`c6bcf8c`](https://github.com/medusajs/medusa/commit/c6bcf8c2fe132e44e9dbe807e69e19f5361fca11), [`10f3844`](https://github.com/medusajs/medusa/commit/10f3844f0086cc24b40e4402827d2baf15b07c1a), [`78a5055`](https://github.com/medusajs/medusa/commit/78a50558a35cfa1bbb05323da76057a3a81ae795), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e), [`417bb9d`](https://github.com/medusajs/medusa/commit/417bb9d89b0abb0e440202b5f492d04258fc33a1)]:
+  - @medusajs/dashboard@2.25.7
+  - @medusajs/admin-shared@2.25.7
+  - @medusajs/admin-vite-plugin@2.25.7
+  - @medusajs/ui-preset@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/dashboard@2.25.6
+  - @medusajs/admin-shared@2.25.6
+  - @medusajs/admin-vite-plugin@2.25.6
+  - @medusajs/ui-preset@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies [[`b92e5a6`](https://github.com/medusajs/medusa/commit/b92e5a6c1e35b091cf663d53bea63500c5761744), [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de)]:
+  - @medusajs/dashboard@2.25.5
+  - @medusajs/admin-shared@2.25.5
+  - @medusajs/admin-vite-plugin@2.25.5
+  - @medusajs/ui-preset@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`9a243f0`](https://github.com/medusajs/medusa/commit/9a243f00b722849d30b852628e74b20a52db9506), [`fe3f6c0`](https://github.com/medusajs/medusa/commit/fe3f6c02851df71a5ce14d83ba7d5dea755582d0), [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3), [`d75885d`](https://github.com/medusajs/medusa/commit/d75885d65c2893703a874af8c8ca71c33244042c)]:
+  - @medusajs/dashboard@2.25.4
+  - @medusajs/admin-shared@2.25.4
+  - @medusajs/admin-vite-plugin@2.25.4
+  - @medusajs/ui-preset@2.25.4
+
+## 2.25.3
+
+### Patch Changes
+
+- Updated dependencies [[`33ca9c4`](https://github.com/medusajs/medusa/commit/33ca9c417b793915d431f29bde82982892437473), [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/dashboard@2.25.3
+  - @medusajs/admin-shared@2.25.3
+  - @medusajs/admin-vite-plugin@2.25.3
+  - @medusajs/ui-preset@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18467](https://github.com/medusajs/medusa/pull/18467) [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - chore(framework,admin-bundler,http-types-generator,cli): update glob to 15.0.9
+
+- Updated dependencies [[`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee), [`5bde1e5`](https://github.com/medusajs/medusa/commit/5bde1e5a531f9928140d423f965378fd3ab3d6b1), [`892d53f`](https://github.com/medusajs/medusa/commit/892d53fab481154a34900d2c289a8654e6ce07b9)]:
+  - @medusajs/dashboard@2.25.2
+  - @medusajs/admin-shared@2.25.2
+  - @medusajs/admin-vite-plugin@2.25.2
+  - @medusajs/ui-preset@2.25.2
+
 ## 2.25.1
 
 ### Patch Changes

@@ -57,7 +57,16 @@ describe("AbstractEventBusModuleService", () => {
     const subscriber = jest.fn()
     eventBus.subscribe("test", subscriber)
     expect(eventBus.eventToSubscribersMap.get("test")).toEqual([
-      { id: (subscriber as any).subscriberId, subscriber },
+      { id: (subscriber as any).subscriberId, subscriber, generatedId: true },
+    ])
+  })
+
+  it("doesn't mark a subscriber registered with an id as generated", () => {
+    const eventBus = new MockEventBusModuleService()
+    const subscriber = jest.fn()
+    eventBus.subscribe("test", subscriber, { subscriberId: "named" })
+    expect(eventBus.eventToSubscribersMap.get("test")).toEqual([
+      { id: "named", subscriber },
     ])
   })
 
@@ -87,7 +96,7 @@ describe("AbstractEventBusModuleService", () => {
 
       expect(eventBus.eventToSubscribersMap.get("*")).toBeUndefined()
       expect(eventBus.inProcessSubscribers.get("*")).toEqual([
-        { id: (subscriber as any).subscriberId, subscriber },
+        { id: (subscriber as any).subscriberId, subscriber, generatedId: true },
       ])
     })
 
@@ -97,7 +106,7 @@ describe("AbstractEventBusModuleService", () => {
       eventBus.subscribe("*", subscriber, { inProcess: true })
 
       expect(eventBus.eventToSubscribersMap.get("*")).toEqual([
-        { id: (subscriber as any).subscriberId, subscriber },
+        { id: (subscriber as any).subscriberId, subscriber, generatedId: true },
       ])
     })
 
@@ -170,6 +179,35 @@ describe("AbstractEventBusModuleService", () => {
 
       expect(subscriber).not.toHaveBeenCalled()
     })
+  })
+
+  it("lists every subscriber once, with its events and source", () => {
+    const bus = new MockEventBusModuleService()
+    const named = jest.fn()
+    bus.subscribe("order.placed", named, {
+      subscriberId: "named",
+      source: "src/subscribers/named.ts",
+    })
+    bus.subscribe("order.canceled", named, {
+      subscriberId: "named",
+      source: "src/subscribers/named.ts",
+    })
+    bus.subscribe("order.placed", jest.fn())
+
+    expect(bus.listSubscribers()).toEqual([
+      {
+        id: "named",
+        events: ["order.placed", "order.canceled"],
+        source: "src/subscribers/named.ts",
+        in_process: false,
+      },
+      {
+        id: null,
+        events: ["order.placed"],
+        source: null,
+        in_process: false,
+      },
+    ])
   })
 
   describe("event metadata timestamps", () => {

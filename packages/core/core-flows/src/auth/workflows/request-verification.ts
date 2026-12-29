@@ -43,6 +43,8 @@ export const requestVerificationWorkflow = createWorkflow(
     emitEventStep({
       eventName: AuthWorkflowEvents.VERIFICATION_REQUESTED,
       data: eventData,
+      // The payload holds the code.
+      options: { deleteOnDelivery: true },
     })
 
     const verification = transform({ result }, (data) => {

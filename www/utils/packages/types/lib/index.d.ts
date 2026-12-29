@@ -304,22 +304,6 @@ export declare module "typedoc" {
   }
 }
 
-export declare type DmlObject = Record<string, string>
-
-export declare type DmlFile = {
-  [k: string]: {
-    filePath: string
-    properties: DmlObject
-    since?: string
-    deprecated?: {
-      is_deprecated: boolean
-      description?: string
-    }
-    featureFlag?: string
-    example?: string
-  }
-}
-
 export declare type RouteExamples = {
   [k: string]: {
     [k: string]: string

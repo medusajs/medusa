@@ -71,6 +71,13 @@ export const requestOrderTransferValidationStep = createStep(
     customer,
     logged_in_user,
   }: RequestOrderTransferValidationStepInput) {
+    if (order.is_draft_order) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_FOUND,
+        `Order id not found: ${order.id}`
+      )
+    }
+
     throwIfOrderIsCancelled({ order })
 
     if (!customer.has_account) {
@@ -133,6 +140,7 @@ export const requestOrderTransferWorkflow = createWorkflow(
           "email",
           "status",
           "customer_id",
+          "is_draft_order",
           "customer.has_account",
         ],
         variables: { id: input.order_id },

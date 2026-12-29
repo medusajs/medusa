@@ -13,8 +13,9 @@ type ResolveOverrides = {
   jwtSecret?: string
   apiKeyModule?: { authenticate: jest.Mock }
   authModule?: {
-    listProviderIdentities: jest.Mock
-    getCredentialsUpdatedAt: jest.Mock
+    listAuthMfa: jest.Mock
+    listProviderIdentities?: jest.Mock
+    getCredentialsUpdatedAt?: jest.Mock
   }
 }
 
@@ -46,7 +47,11 @@ const createRequest = (
     }
 
     if (key === Modules.AUTH) {
-      return overrides.authModule
+      return (
+        overrides.authModule ?? {
+          listAuthMfa: jest.fn().mockResolvedValue([]),
+        }
+      )
     }
 
     return undefined
@@ -145,6 +150,81 @@ describe("authenticate middleware", () => {
         next
       )
 
+      expect(next).toHaveBeenCalled()
+    })
+
+    it("rejects a token issued before MFA was enabled", async () => {
+      const authModule = {
+        listAuthMfa: jest.fn().mockResolvedValue([{ id: "authmfa_1" }]),
+      }
+      const req = createRequest(
+        {
+          authorization: createBearer({
+            mfa_enabled: false,
+            mfa_challenge_completed_at: null,
+          }),
+        },
+        { authModule }
+      )
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["bearer"])(req, res, next)
+
+      expect(authModule.listAuthMfa).toHaveBeenCalledWith(
+        { auth_identity_id: "authid_1", status: "enabled" },
+        { select: ["id"], take: 1 }
+      )
+      expect(next).not.toHaveBeenCalled()
+      expect(res.status).toHaveBeenCalledWith(401)
+    })
+
+    it("rejects a session issued before MFA was enabled", async () => {
+      const authModule = {
+        listAuthMfa: jest.fn().mockResolvedValue([{ id: "authmfa_1" }]),
+      }
+      const req = createRequest(
+        {
+          session: {
+            auth_context: {
+              actor_id: "user_1",
+              actor_type: "user",
+              auth_identity_id: "authid_1",
+              app_metadata: {},
+              user_metadata: {},
+              mfa_enabled: false,
+            },
+          } as unknown as MedusaRequest["session"],
+        },
+        { authModule }
+      )
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["session"])(req, res, next)
+
+      expect(next).not.toHaveBeenCalled()
+      expect(res.status).toHaveBeenCalledWith(401)
+    })
+
+    it("does not look up MFA when the route doesn't require it", async () => {
+      const authModule = {
+        listAuthMfa: jest.fn().mockResolvedValue([{ id: "authmfa_1" }]),
+      }
+      const req = createRequest(
+        { authorization: createBearer({ mfa_enabled: false }) },
+        { authModule }
+      )
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["bearer"], { requireMfa: false })(
+        req,
+        res,
+        next
+      )
+
+      expect(authModule.listAuthMfa).not.toHaveBeenCalled()
       expect(next).toHaveBeenCalled()
     })
 
@@ -364,6 +444,7 @@ describe("authenticate middleware", () => {
       }) as unknown as MedusaRequest["session"]
 
     const createAuthModule = (credentialsUpdatedAt: Date | null) => ({
+      listAuthMfa: jest.fn().mockResolvedValue([]),
       listProviderIdentities: jest
         .fn()
         .mockResolvedValue([{ id: "provid_1", provider: "emailpass" }]),

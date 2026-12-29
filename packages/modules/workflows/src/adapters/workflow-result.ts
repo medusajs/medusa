@@ -25,18 +25,17 @@ export function toWorkflowResult(
     handle.errors,
     options.compiled
   )
-  // A cancel fails when compensation fails, so it reports those errors.
-  const errors = transaction.getErrors(
-    options.operation === "cancel" ? "compensate" : "invoke"
-  )
+  // These fail when compensation fails, so they report those errors.
+  const reverts =
+    options.operation === "cancel" || options.operation === "retryCompensation"
+  const errors = transaction.getErrors(reverts ? "compensate" : "invoke")
   const state = transaction.getState()
   const failed =
     state === TransactionState.FAILED || state === TransactionState.REVERTED
-  const cancelled =
-    options.operation === "cancel" && state === TransactionState.REVERTED
+  const reverted = reverts && state === TransactionState.REVERTED
 
   let thrownError: unknown
-  if (failed && !cancelled) {
+  if (failed && !reverted) {
     thrownError = errors[0]?.error ?? new Error("Unknown error")
   }
   if (handle.resultError) {
@@ -59,10 +58,7 @@ export function toWorkflowResult(
     parentStepIdempotencyKey: handle.run.context?.parentStepIdempotencyKey as
       string | undefined,
     hasFinished: handle.finished,
-    hasFailed:
-      options.operation === "cancel"
-        ? state === TransactionState.FAILED
-        : failed,
+    hasFailed: reverts ? state === TransactionState.FAILED : failed,
     // Only cancel acknowledgements say whether the run exists.
     ...(options.operation === "cancel" ? { exists: true } : {}),
   }

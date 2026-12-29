@@ -7,13 +7,14 @@ import {
   clearFiltersByKey,
   MiddlewareRoute,
 } from "@medusajs/framework/http"
-import { isPresent, ProductStatus } from "@medusajs/framework/utils"
+import { ProductStatus } from "@medusajs/framework/utils"
 import {
   filterByValidSalesChannels,
   normalizeDataForContext,
   setPricingContext,
   setTaxContext,
 } from "../../utils/middlewares"
+import { restrictToPublicCategories } from "./helpers"
 import * as QueryConfig from "./query-config"
 import { StoreGetProductsParams } from "./validators"
 
@@ -36,18 +37,11 @@ export const storeProductRoutesMiddlewares: MiddlewareRoute[] = [
       }),
       applyDefaultFilters({
         status: ProductStatus.PUBLISHED,
-        // TODO: the type here seems off and the implementation does not take into account $and and $or possible filters. Might be worth re working (original type used here was StoreGetProductsParamsType)
-        categories: (filters: any, fields: string[]) => {
-          const categoryIds = filters.category_id
-          delete filters.category_id
-
-          if (!isPresent(categoryIds)) {
-            return
-          }
-
-          return { id: categoryIds, is_internal: false, is_active: true }
-        },
       }),
+      (req, _, next) => {
+        restrictToPublicCategories(req.filterableFields)
+        next()
+      },
       normalizeDataForContext(),
       setPricingContext(),
       setTaxContext(),

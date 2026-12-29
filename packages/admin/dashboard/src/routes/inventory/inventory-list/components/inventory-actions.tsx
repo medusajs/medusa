@@ -6,7 +6,7 @@ import {
 } from "../../../../components/common/action-menu"
 import { AdminInventoryItem } from "@medusajs/types"
 import { useDeleteInventoryItem } from "../../../../hooks/api/inventory"
-import { usePrompt } from "@medusajs/ui"
+import { toast, usePrompt } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 
 export const InventoryActions = ({
@@ -34,7 +34,11 @@ export const InventoryActions = ({
       return
     }
 
-    await mutateAsync()
+    await mutateAsync(undefined, {
+      onError: (e) => {
+        toast.error(e.message)
+      },
+    })
   }
 
   const groups: ActionGroup[] = []

@@ -1,6 +1,7 @@
 import { Client } from "../client.js"
 import { ApiKey } from "./api-key.js"
 import { AuditLog } from "./audit-log.js"
+import { Event } from "./event.js"
 import { Campaign } from "./campaign.js"
 import { Claim } from "./claim.js"
 import { Currency } from "./currency.js"
@@ -228,6 +229,11 @@ export class Admin {
    */
   public auditLog: AuditLog
   /**
+   * @tags event
+   * @since 2.26.0
+   */
+  public event: Event
+  /**
    * @tags workflow
    */
   public workflowExecution: WorkflowExecution
@@ -335,6 +341,7 @@ export class Admin {
     this.paymentCollection = new PaymentCollection(client)
     this.apiKey = new ApiKey(client)
     this.auditLog = new AuditLog(client)
+    this.event = new Event(client)
     this.workflowExecution = new WorkflowExecution(client)
     this.reservation = new Reservation(client)
     this.customerGroup = new CustomerGroup(client)

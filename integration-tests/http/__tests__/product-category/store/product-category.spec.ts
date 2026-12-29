@@ -193,6 +193,113 @@ medusaIntegrationTestRunner({
       })
     })
 
+    describe("internal and inactive nested categories", () => {
+      let parent
+      let publicChild
+      let internalChild
+      let inactiveChild
+      let internalParent
+      let childOfInternal
+
+      beforeEach(async () => {
+        parent = await createCategory(
+          { name: "parent", is_internal: false, is_active: true },
+          []
+        )
+        publicChild = await createCategory(
+          {
+            name: "public child",
+            is_internal: false,
+            is_active: true,
+            parent_category_id: parent.id,
+          },
+          []
+        )
+        internalChild = await createCategory(
+          {
+            name: "internal child",
+            is_internal: true,
+            is_active: true,
+            parent_category_id: parent.id,
+          },
+          []
+        )
+        inactiveChild = await createCategory(
+          {
+            name: "inactive child",
+            is_internal: false,
+            is_active: false,
+            parent_category_id: parent.id,
+          },
+          []
+        )
+        internalParent = await createCategory(
+          { name: "internal parent", is_internal: true, is_active: true },
+          []
+        )
+        childOfInternal = await createCategory(
+          {
+            name: "child of internal",
+            is_internal: false,
+            is_active: true,
+            parent_category_id: internalParent.id,
+          },
+          []
+        )
+      })
+
+      const childIdsOf = (category) =>
+        (category?.category_children ?? []).map((child) => child.id)
+
+      it("does not return hidden children when listing categories", async () => {
+        const response = await api.get(
+          "/store/product-categories",
+          storeHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        const listed = response.data.product_categories.find(
+          (c) => c.id === parent.id
+        )
+        expect(childIdsOf(listed)).toEqual([publicChild.id])
+      })
+
+      it("does not return a hidden parent when listing categories", async () => {
+        const response = await api.get(
+          "/store/product-categories",
+          storeHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        const listed = response.data.product_categories.find(
+          (c) => c.id === childOfInternal.id
+        )
+        expect(listed.parent_category).toBeFalsy()
+      })
+
+      it("does not return hidden children when retrieving a category", async () => {
+        const response = await api.get(
+          `/store/product-categories/${parent.id}`,
+          storeHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        expect(childIdsOf(response.data.product_category)).toEqual([
+          publicChild.id,
+        ])
+      })
+
+      it("does not return a hidden parent when retrieving a category", async () => {
+        const response = await api.get(
+          `/store/product-categories/${childOfInternal.id}`,
+          storeHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        expect(response.data.product_category.parent_category).toBeFalsy()
+      })
+    })
+
     describe("published products", () => {
       const createProduct = async (
         title,

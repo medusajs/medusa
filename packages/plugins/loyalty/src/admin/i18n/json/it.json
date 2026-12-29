@@ -1,0 +1,154 @@
+{
+  "giftCards": {
+    "createDescription": "Crea una nuova gift card",
+    "viewMore": "Visualizza altro",
+    "notFound": "Gift card non trovata",
+    "giftCardProduct": "Prodotto gift card",
+    "customGiftCard": "Gift card personalizzata",
+    "creationDate": "Data di creazione",
+    "generalDetails": "Dettagli generali",
+    "generalDetailsHint": "Fornisci i dettagli della gift card",
+    "notePlaceholder": "Aggiungi una nota su questa gift card",
+    "searchCurrency": "Cerca una valuta...",
+    "createSuccessToast": "Gift card creata con successo",
+    "orderNumber": "Ordine #{{displayId}}",
+    "expiration": {
+      "label": "Data di scadenza",
+      "expiresAt": "Scade il",
+      "edit": "Modifica data di scadenza",
+      "description": "Modifica la data di scadenza della gift card",
+      "none": "Nessuna data di scadenza",
+      "set": "Imposta data di scadenza",
+      "required": "Seleziona una data e un orario di scadenza",
+      "successToast": "Data di scadenza aggiornata con successo"
+    },
+    "note": {
+      "edit": "Modifica nota",
+      "description": "Modifica la nota della gift card"
+    },
+    "validation": {
+      "currencyRequired": "La valuta è obbligatoria"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nessuna gift card trovata",
+        "description": "Crea una gift card per iniziare."
+      },
+      "filtered": {
+        "description": "Nessuna gift card corrisponde ai criteri di filtro."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Gift card applicate a questo ordine",
+      "tooltip": "Una linea di credito “rimborso” tenterà sempre di applicare il credito prima al conto credito negozio del cliente. Se il cliente non ha un conto credito negozio, ne verrà creato uno nuovo.",
+      "emptyHeading": "Nessuna gift card",
+      "emptyDescription": "Non ci sono gift card su questo ordine"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Prodotti gift card",
+    "create": "Crea prodotto gift card",
+    "createDescription": "Crea un nuovo prodotto gift card",
+    "edit": "Modifica prodotto gift card",
+    "editDescription": "Modifica il prodotto gift card",
+    "generalDetailsHint": "Fornisci i dettagli del prodotto gift card",
+    "titlePlaceholder": "Medusa Gift Card",
+    "subtitlePlaceholder": "Gift card per i tuoi amici e la tua famiglia",
+    "descriptionPlaceholder": "Porta gioia ad amici e familiari in questo periodo di festa con la Medusa Gift Card",
+    "deleteWarning": "Sei sicuro di voler eliminare il prodotto gift card {{title}}?",
+    "removeWarning_one": "Sei sicuro di voler rimuovere {{count}} prodotto gift card da {{salesChannel}}?",
+    "removeWarning_other": "Sei sicuro di voler rimuovere {{count}} prodotti gift card da {{salesChannel}}?",
+    "removeSuccessToast": "Prodotto/i gift card rimosso/i",
+    "section": {
+      "emptyHeading": "Nessun prodotto gift card",
+      "emptyDescription": "Non ci sono prodotti gift card da mostrare. Creane uno per iniziare."
+    },
+    "list": {
+      "empty": {
+        "heading": "Nessun prodotto gift card trovato",
+        "description": "Crea un nuovo prodotto gift card per iniziare."
+      },
+      "filtered": {
+        "description": "Nessun prodotto gift card corrisponde ai criteri di filtro."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Non configurato",
+      "availableIn": "Disponibile in {{available}} su {{total}}"
+    },
+    "media": {
+      "title": "Media del prodotto",
+      "edit": "Modifica media del prodotto",
+      "uploadHint": "Carica le immagini per il prodotto gift card"
+    },
+    "denominations": {
+      "label": "Tagli",
+      "singular": "Taglio",
+      "hint": "I tagli sono i diversi valori selezionabili per il prodotto gift card.",
+      "add": "Aggiungi taglio",
+      "edit": "Modifica tagli",
+      "editDescription": "Modifica i tagli della gift card",
+      "required": "Aggiungi almeno un taglio.",
+      "emptyHeading": "Nessun taglio",
+      "emptyDescription": "Aggiungi un taglio per iniziare",
+      "deleteWarning": "Sei sicuro di voler eliminare il taglio {{title}}?",
+      "missingOption": "Il prodotto non ha un'opzione \"{{option}}\" a cui aggiungere tagli.",
+      "successToast": "Tagli aggiornati con successo",
+      "count_one": "{{count}} taglio",
+      "count_other": "{{count}} tagli"
+    }
+  },
+  "storeCredits": {
+    "domain": "Crediti negozio",
+    "accounts": "Conti credito negozio",
+    "create": "Crea conto credito negozio",
+    "createDescription": "Crea un nuovo conto credito negozio",
+    "createHint": "Crea un nuovo conto credito negozio per un cliente",
+    "createSuccessToast": "Conto credito negozio creato con successo.",
+    "searchCustomer": "Cerca un cliente...",
+    "loadingCustomers": "Caricamento clienti...",
+    "noCustomers": "Nessun cliente trovato",
+    "accountCode": "Codice conto",
+    "credits": "Crediti",
+    "debits": "Addebiti",
+    "currencyAccount": "Conto {{currency}}",
+    "credit": {
+      "title": "Accredita conto credito negozio",
+      "description": "Accredita il conto credito negozio",
+      "action": "Accredita il conto"
+    },
+    "debit": {
+      "title": "Addebita conto credito negozio",
+      "description": "Addebita il conto credito negozio",
+      "action": "Addebita il conto"
+    },
+    "validation": {
+      "currencyRequired": "Seleziona una valuta",
+      "amountPositive": "L'importo deve essere maggiore di 0",
+      "amountExceedsBalance": "L'importo non può essere maggiore del saldo attuale"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nessun conto credito negozio trovato",
+        "description": "Crea un nuovo conto credito negozio per iniziare."
+      },
+      "filtered": {
+        "description": "Nessun conto credito negozio corrisponde ai criteri di filtro."
+      }
+    },
+    "transactions": {
+      "title": "Transazioni",
+      "empty": {
+        "heading": "Nessuna transazione trovata"
+      },
+      "filtered": {
+        "description": "Nessuna transazione corrisponde ai criteri di filtro."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Nessun conto credito negozio",
+      "emptyDescription": "Crea un conto per accreditare questo cliente",
+      "emptyDescriptionReadOnly": "Questo cliente non ha conti credito negozio"
+    }
+  }
+}

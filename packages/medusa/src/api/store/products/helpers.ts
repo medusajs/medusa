@@ -1,4 +1,4 @@
-import { refetchEntity } from "@medusajs/framework/http"
+import { MedusaStoreRequest, refetchEntity } from "@medusajs/framework/http"
 import {
   HttpTypes,
   ItemTaxLineDTO,
@@ -8,8 +8,16 @@ import {
 import {
   applyTranslationsToTaxLines,
   calculateAmountsWithTax,
+  ContainerRegistrationKeys,
+  isPresent,
   Modules,
 } from "@medusajs/framework/utils"
+import { transformAndValidateSalesChannelIds } from "../../utils/middlewares"
+import {
+  addNestedCategoryVisibilityFields,
+  isHiddenCategory,
+  removeHiddenNestedCategories,
+} from "../product-categories/helpers"
 import { StoreRequestWithContext } from "../types"
 
 export type RequestWithContext<
@@ -34,11 +42,29 @@ export const filterOutInternalProductCategories = (
     }
 
     product.categories = product.categories.filter(
-      (category) =>
-        !(category as HttpTypes.StoreProductCategory & { is_internal: boolean })
-          .is_internal
+      (category) => !isHiddenCategory(category)
     )
+    removeHiddenNestedCategories(product.categories)
   })
+}
+
+export const addCategoryVisibilityFields = (fields: string[]) =>
+  addNestedCategoryVisibilityFields(fields, ["categories"])
+
+export const restrictToPublicCategories = (filters: Record<string, any>) => {
+  if (isPresent(filters.categories)) {
+    filters.categories = {
+      ...filters.categories,
+      is_internal: false,
+      is_active: true,
+    }
+  }
+
+  for (const operator of ["$and", "$or"]) {
+    if (Array.isArray(filters[operator])) {
+      filters[operator].forEach(restrictToPublicCategories)
+    }
+  }
 }
 
 export const wrapProductsWithTaxPrices = async <T>(
@@ -130,4 +156,57 @@ const asTaxItem = (product: HttpTypes.StoreProduct): TaxableItemDTO[] => {
       }
     })
     .filter((v) => !!v) as unknown as TaxableItemDTO[]
+}
+
+export const filterVariantsLocationLevelsBySalesChannel = async (
+  req: MedusaStoreRequest<unknown>,
+  variants: VariantWithLocationLevels[]
+) => {
+  const inventories = variants
+    .flatMap((variant) => variant?.inventory_items ?? [])
+    .map((item) => item?.inventory)
+    .filter((inventory) => Array.isArray(inventory?.location_levels))
+
+  if (!inventories.length) {
+    return
+  }
+
+  const salesChannelIds = transformAndValidateSalesChannelIds(req)
+  const locationIds = new Set<string>()
+
+  if (salesChannelIds.length) {
+    const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
+    const { data: channelLocations } = await query.graph(
+      {
+        entity: "sales_channel_locations",
+        fields: ["stock_location_id"],
+        filters: { sales_channel_id: salesChannelIds },
+      },
+      {
+        cache: {
+          tags: ["LinkSalesChannelStockLocation:list:*"],
+        },
+      }
+    )
+
+    channelLocations.forEach((location) =>
+      locationIds.add(location.stock_location_id)
+    )
+  }
+
+  for (const inventory of inventories) {
+    inventory!.location_levels = inventory!.location_levels!.filter((level) =>
+      locationIds.has(level?.location_id)
+    )
+  }
+}
+
+type VariantWithLocationLevels = {
+  inventory_items?:
+    | {
+        inventory?: {
+          location_levels?: { location_id: string }[] | null
+        } | null
+      }[]
+    | null
 }

@@ -121,6 +121,17 @@ export const authenticate = (
 
     const requireMfa = requireMfaOption ?? !allowUnauthenticated
 
+    // The claim is frozen when the token or session is issued, so one issued
+    // before MFA was enabled must be checked against the database.
+    if (
+      requireMfa &&
+      authContext?.auth_identity_id &&
+      !authContext.mfa_enabled &&
+      (await hasEnabledMfa(req, authContext.auth_identity_id))
+    ) {
+      authContext = { ...authContext, mfa_enabled: true }
+    }
+
     if (requireMfa && authContext?.mfa_enabled) {
       const mfaError = getMfaRequirementError(authContext, requireMfa)
 
@@ -271,6 +282,19 @@ const getAuthContextFromSession = (
   }
 
   return null
+}
+
+const hasEnabledMfa = async (
+  req: MedusaRequest,
+  authIdentityId: string
+): Promise<boolean> => {
+  const authService = req.scope.resolve<IAuthModuleService>(Modules.AUTH)
+  const [enabledFactor] = await authService.listAuthMfa(
+    { auth_identity_id: authIdentityId, status: "enabled" },
+    { select: ["id"], take: 1 }
+  )
+
+  return !!enabledFactor
 }
 
 const isSessionIssuedBeforeCredentialsUpdate = async (

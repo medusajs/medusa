@@ -144,6 +144,23 @@ export const specsSitemapData = {
       ]
     },
     {
+      "tagSectionId": "events",
+      "operationSectionIds": [
+        "events_geteventsdelivered",
+        "events_geteventsdeliveredid",
+        "events_geteventsdeliveredidpayload",
+        "events_geteventsfailed",
+        "events_posteventsfaileddiscard",
+        "events_posteventsfailedretry",
+        "events_posteventsfailedretrypreview",
+        "events_geteventsfailedid",
+        "events_geteventsfailedidpayload",
+        "events_geteventsqueue",
+        "events_geteventssubscribers",
+        "events_geteventssummary"
+      ]
+    },
+    {
       "tagSectionId": "exchanges",
       "operationSectionIds": [
         "exchanges_getexchanges",
@@ -723,6 +740,8 @@ export const specsSitemapData = {
       "operationSectionIds": [
         "workflows-executions_getworkflowsexecutions",
         "workflows-executions_getworkflowsexecutionsid",
+        "workflows-executions_postworkflowsexecutionsworkflow_idcancel",
+        "workflows-executions_postworkflowsexecutionsworkflow_idcompensationretry",
         "workflows-executions_postworkflowsexecutionsworkflow_idrun",
         "workflows-executions_postworkflowsexecutionsworkflow_idstepsfailure",
         "workflows-executions_postworkflowsexecutionsworkflow_idstepssuccess",

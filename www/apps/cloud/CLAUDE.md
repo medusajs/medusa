@@ -83,10 +83,17 @@ same PR when you change any of them:
 - CLI commands or JSON fields the prompt uses (`organizations`, `projects`,
   `environments`, `deployments`, `use`, `logs`)
 - Local setup (`setup-locally`) and the AI toolkit (`ai-toolkit/agent-skills`,
-  `ai-toolkit/docs-mcp`, `ai-toolkit/medusa-mcp`)
+  `ai-toolkit/docs-mcp`, `ai-toolkit/medusa-mcp`, `ai-toolkit/agent-environments`)
 
 Also check `www/apps/book/app/start/page.mdx`, the human-facing summary of the
 same flow.
+
+## Agent environments prompt
+
+The `/start` prompt (Step 7) and `app/ai-toolkit/_md-content.mdx` (Step 5) tell
+agents to follow `app/ai-toolkit/agent-environments/_md-content.mdx` from "Step
+2: Load the Medusa Skills" through "Step 6: Hand Off to the User". When you
+rename, add, or renumber steps in that prompt, update both references.
 
 ## Features page
 

@@ -83,6 +83,30 @@ describe("traceFiles", () => {
   })
 })
 
+describe("analyzeInWorkers", () => {
+  // Run from the TypeScript sources there is no compiled worker, so this
+  // traces with the compiled files: CI builds the packages before the unit tests
+  it("traces the same files as the analysis on the main thread", async () => {
+    const compiled: typeof import("../trace") = require("../../dist/trace")
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {})
+    const { input } = createProject()
+    const sorted = (trace: Awaited<ReturnType<typeof traceFiles>>) => ({
+      files: [...trace.files].sort(),
+      dynamic: [...trace.dynamic].sort(),
+      fromApp: [...trace.fromApp].sort(),
+    })
+
+    try {
+      const inWorkers = await compiled.traceFiles(input)
+
+      expect(warn).not.toHaveBeenCalled()
+      expect(sorted(inWorkers)).toEqual(sorted(await traceFiles(input)))
+    } finally {
+      warn.mockRestore()
+    }
+  })
+})
+
 describe("isTraceOutdated", () => {
   const trace = {
     files: [],

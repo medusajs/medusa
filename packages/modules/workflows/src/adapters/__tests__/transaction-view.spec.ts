@@ -248,6 +248,75 @@ describe("execution view", () => {
     expect(steps["_root.b"].timedOutAt).toBeNull()
   })
 
+  it("reports when each step's latest attempt finished", () => {
+    const steps = new TransactionView(
+      run({
+        steps: [
+          {
+            stepId: "a",
+            status: "compensated",
+            attempt: 1,
+            finishedAt: new Date(2500),
+          },
+          {
+            stepId: "e",
+            status: "running",
+            attempt: 2,
+            startedAt: new Date(4000),
+            finishedAt: new Date(3000),
+          },
+          {
+            stepId: "b",
+            status: "failed",
+            attempt: 1,
+            error: { message: "broken" },
+            finishedAt: new Date(3500),
+          },
+        ],
+      }),
+      [],
+      compiled()
+    ).getFlow().steps
+
+    expect(steps["_root.a"]).toEqual(
+      expect.objectContaining({ status: "compensated", finishedAt: 2500 })
+    )
+    expect(steps["_root.e"]).toEqual(
+      expect.objectContaining({ status: "running", finishedAt: null })
+    )
+    expect(steps["_root.b"]).toEqual(
+      expect.objectContaining({ finishedAt: 3500, error_message: "broken" })
+    )
+    expect(steps["_root.f"]).toEqual(
+      expect.objectContaining({ status: "pending", finishedAt: null })
+    )
+  })
+
+  it("reports the run's status, result and parent", () => {
+    const execution = toExecutionDTO(
+      run({
+        status: "cancelled",
+        result: { ok: true },
+        parentRunId: "run_0",
+        parentStepId: "nested",
+        finishedAt: new Date(8000),
+      }),
+      compiled()
+    )
+
+    expect(execution).toEqual(
+      expect.objectContaining({
+        state: "reverted",
+        status: "cancelled",
+        result: { ok: true },
+        parent_run_id: "run_0",
+        parent_step_id: "nested",
+        finished_at: new Date(8000),
+        retain_until: null,
+      })
+    )
+  })
+
   it("keeps the run id as the execution id", () => {
     const execution = toExecutionDTO(run(), compiled())
 

@@ -23,6 +23,10 @@ post:
         schema:
           $ref: ../components/schemas/AdminCreateWorkflowsAsyncResponse.yaml
   x-codeSamples:
+    - lang: JavaScript
+      label: JS SDK
+      source:
+        $ref: ../code_samples/JavaScript/admin_workflows-executions_{workflow_id}_steps_success/post.js
     - lang: Shell
       label: cURL
       source:

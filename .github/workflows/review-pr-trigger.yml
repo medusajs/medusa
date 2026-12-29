@@ -1,0 +1,21 @@
+name: PR Review Trigger
+
+# Does nothing itself. GitHub holds this run on contributor PRs until a
+# maintainer approves it, and review-prs.yml reviews the PR once it succeeds.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, edited, unlabeled]
+
+permissions: {}
+
+jobs:
+  trigger:
+    if: |
+      github.event.pull_request.draft == false &&
+      (github.event.action != 'edited' ||
+       (github.event.sender.type != 'Bot' && contains(github.event.pull_request.labels.*.name, 'requires-rewrite'))) &&
+      (github.event.action != 'unlabeled' || github.event.label.name == 'requires-linked-issue')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Signal that the review can run
+        run: echo "Approved to run."

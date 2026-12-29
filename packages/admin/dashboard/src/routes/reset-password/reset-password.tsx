@@ -175,6 +175,10 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
                           <Input
                             autoComplete="new-password"
                             type="password"
+                            translations={{
+                              showPassword: t("general.showPassword"),
+                              hidePassword: t("general.hidePassword"),
+                            }}
                             {...field}
                             placeholder={t("resetPassword.newPassword")}
                           />
@@ -194,6 +198,10 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
                           <Input
                             autoComplete="off"
                             type="password"
+                            translations={{
+                              showPassword: t("general.showPassword"),
+                              hidePassword: t("general.hidePassword"),
+                            }}
                             {...field}
                             placeholder={t("resetPassword.repeatNewPassword")}
                           />

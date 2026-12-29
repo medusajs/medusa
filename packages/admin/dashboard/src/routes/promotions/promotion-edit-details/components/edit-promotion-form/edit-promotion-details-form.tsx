@@ -18,7 +18,7 @@ import { DeprecatedPercentageInput } from "../../../../../components/inputs/perc
 import { RouteDrawer, useRouteModal } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
 import { useUpdatePromotion } from "../../../../../hooks/api/promotions"
-import { formatLocaleCode } from "../../../../../i18n/config"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { castNumber } from "../../../../../lib/cast-number"
 import {
   currencies,
@@ -337,7 +337,7 @@ export const EditPromotionDetailsForm = ({
                               min={0}
                               onValueChange={(val) => onChange(val)}
                               intlConfig={{
-                                locale: formatLocaleCode(i18n.language),
+                                locale: getCurrencyInputLocale(i18n.language),
                               }}
                               decimalScale={currencyInfo.decimal_digits}
                               decimalsLimit={currencyInfo.decimal_digits}

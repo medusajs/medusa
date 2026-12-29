@@ -1,5 +1,203 @@
 # integration-tests-http
 
+## 1.1.49
+
+### Patch Changes
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`89a4493`](https://github.com/medusajs/medusa/commit/89a4493cdd5efa2b4bfc6cdcaa2bb641e84bbe9d), [`f0a5db3`](https://github.com/medusajs/medusa/commit/f0a5db39fb549e0f110bce41fac7495911eb282d), [`e767715`](https://github.com/medusajs/medusa/commit/e76771566d86ee75611191f6fdd75344788d258a), [`73a0e32`](https://github.com/medusajs/medusa/commit/73a0e328c0c176bb17806051f074f9afcebca78b), [`4b25d0d`](https://github.com/medusajs/medusa/commit/4b25d0d179e4f0cef889d56125e8e9b1b4649cdf), [`efe98e1`](https://github.com/medusajs/medusa/commit/efe98e1b67498180d21bf1740e6d6c69ee36d9fc), [`c4a6c97`](https://github.com/medusajs/medusa/commit/c4a6c9734e7a6484a380e5cec9420907e930594d), [`3c68b63`](https://github.com/medusajs/medusa/commit/3c68b63f7ad04a8108126884470d3ee5d77dfde1), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e), [`89a4493`](https://github.com/medusajs/medusa/commit/89a4493cdd5efa2b4bfc6cdcaa2bb641e84bbe9d), [`6dfb85e`](https://github.com/medusajs/medusa/commit/6dfb85e32daeb185c9bc3ae0bdeccf58673c57b4), [`f17c114`](https://github.com/medusajs/medusa/commit/f17c114c39508c3ad91db493ee7fe0b865405249), [`1c1fab3`](https://github.com/medusajs/medusa/commit/1c1fab34f40ee920195c11a26042c0c03c7b1f62), [`772d1c1`](https://github.com/medusajs/medusa/commit/772d1c1aba957c9bc0cd281c683f6592bbc47342), [`417bb9d`](https://github.com/medusajs/medusa/commit/417bb9d89b0abb0e440202b5f492d04258fc33a1)]:
+  - @medusajs/framework@2.25.7
+  - @medusajs/core-flows@2.25.7
+  - @medusajs/loyalty-plugin@2.25.7
+  - @medusajs/inventory@2.25.7
+  - @medusajs/promotion@2.25.7
+  - @medusajs/utils@2.25.7
+  - @medusajs/product@2.25.7
+  - @medusajs/medusa@2.25.7
+  - @medusajs/test-utils@2.25.7
+  - @medusajs/api-key@2.25.7
+  - @medusajs/auth@2.25.7
+  - @medusajs/cache-inmemory@2.25.7
+  - @medusajs/customer@2.25.7
+  - @medusajs/event-bus-local@2.25.7
+  - @medusajs/event-bus-redis@2.25.7
+  - @medusajs/fulfillment@2.25.7
+  - @medusajs/pricing@2.25.7
+  - @medusajs/fulfillment-manual@2.25.7
+  - @medusajs/region@2.25.7
+  - @medusajs/stock-location@2.25.7
+  - @medusajs/store@2.25.7
+  - @medusajs/tax@2.25.7
+  - @medusajs/translation@2.25.7
+  - @medusajs/user@2.25.7
+  - @medusajs/workflows@2.25.7
+  - @medusajs/cloud@2.25.7
+  - @medusajs/modules-sdk@2.25.7
+
+## 1.1.48
+
+### Patch Changes
+
+- Updated dependencies [[`c4e9ef1`](https://github.com/medusajs/medusa/commit/c4e9ef1a13938cd8eb2f10c4382eff2fc2dbce4a), [`1405d3d`](https://github.com/medusajs/medusa/commit/1405d3df4ba82d04732b9192aeda8a1492996e1b)]:
+  - @medusajs/workflows@2.25.6
+  - @medusajs/core-flows@2.25.6
+  - @medusajs/medusa@2.25.6
+  - @medusajs/framework@2.25.6
+  - @medusajs/modules-sdk@2.25.6
+  - @medusajs/utils@2.25.6
+  - @medusajs/event-bus-redis@2.25.6
+  - @medusajs/cloud@2.25.6
+  - @medusajs/loyalty-plugin@2.25.6
+  - @medusajs/test-utils@2.25.6
+  - @medusajs/api-key@2.25.6
+  - @medusajs/auth@2.25.6
+  - @medusajs/cache-inmemory@2.25.6
+  - @medusajs/customer@2.25.6
+  - @medusajs/event-bus-local@2.25.6
+  - @medusajs/fulfillment@2.25.6
+  - @medusajs/inventory@2.25.6
+  - @medusajs/pricing@2.25.6
+  - @medusajs/product@2.25.6
+  - @medusajs/promotion@2.25.6
+  - @medusajs/fulfillment-manual@2.25.6
+  - @medusajs/region@2.25.6
+  - @medusajs/stock-location@2.25.6
+  - @medusajs/store@2.25.6
+  - @medusajs/tax@2.25.6
+  - @medusajs/translation@2.25.6
+  - @medusajs/user@2.25.6
+
+## 1.1.47
+
+### Patch Changes
+
+- Updated dependencies [[`611af9c`](https://github.com/medusajs/medusa/commit/611af9c1cb4731ea025bbfd4786d91fc42b49c85), [`b92e5a6`](https://github.com/medusajs/medusa/commit/b92e5a6c1e35b091cf663d53bea63500c5761744), [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de), [`74e3675`](https://github.com/medusajs/medusa/commit/74e36757c85b8476d229bedf6aead5a72741cf64), [`b1dc308`](https://github.com/medusajs/medusa/commit/b1dc308fd526e5de708d6e099506a08c1d374dd0), [`42834ae`](https://github.com/medusajs/medusa/commit/42834aea814edd894d6cccb46f61569c0247b9af), [`deacd03`](https://github.com/medusajs/medusa/commit/deacd03ed16af036f2fbc725c4e858f014f85dc0), [`0c7124c`](https://github.com/medusajs/medusa/commit/0c7124c3ac0137b92f3383b8711c944126214bcc)]:
+  - @medusajs/utils@2.25.5
+  - @medusajs/core-flows@2.25.5
+  - @medusajs/medusa@2.25.5
+  - @medusajs/loyalty-plugin@2.25.5
+  - @medusajs/product@2.25.5
+  - @medusajs/framework@2.25.5
+  - @medusajs/modules-sdk@2.25.5
+  - @medusajs/event-bus-redis@2.25.5
+  - @medusajs/test-utils@2.25.5
+  - @medusajs/cloud@2.25.5
+  - @medusajs/api-key@2.25.5
+  - @medusajs/auth@2.25.5
+  - @medusajs/cache-inmemory@2.25.5
+  - @medusajs/customer@2.25.5
+  - @medusajs/event-bus-local@2.25.5
+  - @medusajs/fulfillment@2.25.5
+  - @medusajs/inventory@2.25.5
+  - @medusajs/pricing@2.25.5
+  - @medusajs/promotion@2.25.5
+  - @medusajs/fulfillment-manual@2.25.5
+  - @medusajs/region@2.25.5
+  - @medusajs/stock-location@2.25.5
+  - @medusajs/store@2.25.5
+  - @medusajs/tax@2.25.5
+  - @medusajs/translation@2.25.5
+  - @medusajs/user@2.25.5
+  - @medusajs/workflows@2.25.5
+
+## 1.1.46
+
+### Patch Changes
+
+- Updated dependencies [[`0401f1a`](https://github.com/medusajs/medusa/commit/0401f1af9d6cd7c0965c51dc4092c2ac5bb0a57b), [`db9f905`](https://github.com/medusajs/medusa/commit/db9f90550d738a416c9eb18828b09fce186506d5), [`992afec`](https://github.com/medusajs/medusa/commit/992afec0180cb15b5135a6ff84c0fbb2512736e9), [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3), [`de31b10`](https://github.com/medusajs/medusa/commit/de31b10a45baa3cab3f800af4fc9f3ff4736840c), [`d6d6aa5`](https://github.com/medusajs/medusa/commit/d6d6aa577108bc7ed92dd70b89a83469cb7e5f4c), [`5445b27`](https://github.com/medusajs/medusa/commit/5445b271247d2fe16be8ca747cc4365833ac523e)]:
+  - @medusajs/core-flows@2.25.4
+  - @medusajs/event-bus-redis@2.25.4
+  - @medusajs/medusa@2.25.4
+  - @medusajs/utils@2.25.4
+  - @medusajs/framework@2.25.4
+  - @medusajs/cloud@2.25.4
+  - @medusajs/loyalty-plugin@2.25.4
+  - @medusajs/test-utils@2.25.4
+  - @medusajs/modules-sdk@2.25.4
+  - @medusajs/api-key@2.25.4
+  - @medusajs/auth@2.25.4
+  - @medusajs/cache-inmemory@2.25.4
+  - @medusajs/customer@2.25.4
+  - @medusajs/event-bus-local@2.25.4
+  - @medusajs/fulfillment@2.25.4
+  - @medusajs/inventory@2.25.4
+  - @medusajs/pricing@2.25.4
+  - @medusajs/product@2.25.4
+  - @medusajs/promotion@2.25.4
+  - @medusajs/fulfillment-manual@2.25.4
+  - @medusajs/region@2.25.4
+  - @medusajs/stock-location@2.25.4
+  - @medusajs/store@2.25.4
+  - @medusajs/tax@2.25.4
+  - @medusajs/translation@2.25.4
+  - @medusajs/user@2.25.4
+  - @medusajs/workflows@2.25.4
+
+## 1.1.45
+
+### Patch Changes
+
+- Updated dependencies [[`71ecb40`](https://github.com/medusajs/medusa/commit/71ecb409c7b0964e9f72f27fd85773eb086ffcfc), [`67141f7`](https://github.com/medusajs/medusa/commit/67141f70e9f93537039fa1ef7cf878cad3a28eff), [`d8ffb71`](https://github.com/medusajs/medusa/commit/d8ffb71ee45c03bf5e1f8516ded6604f14891b2c), [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/utils@2.25.3
+  - @medusajs/event-bus-redis@2.25.3
+  - @medusajs/core-flows@2.25.3
+  - @medusajs/workflows@2.25.3
+  - @medusajs/medusa@2.25.3
+  - @medusajs/cloud@2.25.3
+  - @medusajs/loyalty-plugin@2.25.3
+  - @medusajs/framework@2.25.3
+  - @medusajs/modules-sdk@2.25.3
+  - @medusajs/test-utils@2.25.3
+  - @medusajs/api-key@2.25.3
+  - @medusajs/auth@2.25.3
+  - @medusajs/cache-inmemory@2.25.3
+  - @medusajs/customer@2.25.3
+  - @medusajs/event-bus-local@2.25.3
+  - @medusajs/fulfillment@2.25.3
+  - @medusajs/inventory@2.25.3
+  - @medusajs/pricing@2.25.3
+  - @medusajs/product@2.25.3
+  - @medusajs/promotion@2.25.3
+  - @medusajs/fulfillment-manual@2.25.3
+  - @medusajs/region@2.25.3
+  - @medusajs/stock-location@2.25.3
+  - @medusajs/store@2.25.3
+  - @medusajs/tax@2.25.3
+  - @medusajs/translation@2.25.3
+  - @medusajs/user@2.25.3
+
+## 1.1.44
+
+### Patch Changes
+
+- Updated dependencies [[`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174), [`12084b9`](https://github.com/medusajs/medusa/commit/12084b9ecf3dee4d3767b5ef2e9ffd56c8687f93), [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc), [`351590b`](https://github.com/medusajs/medusa/commit/351590bd735c35abdb756cbd0cebb2623de5d074), [`892d53f`](https://github.com/medusajs/medusa/commit/892d53fab481154a34900d2c289a8654e6ce07b9), [`89d2c04`](https://github.com/medusajs/medusa/commit/89d2c04cf40f1aee478f0a1e22a75f46d811a845), [`d8c9d3b`](https://github.com/medusajs/medusa/commit/d8c9d3bb1dc3105dc1b6f44ffa39f8a8311110a9), [`f24952a`](https://github.com/medusajs/medusa/commit/f24952a90793b4730613f0e7daeb0dd980a7036e), [`b159f75`](https://github.com/medusajs/medusa/commit/b159f755c3fae1757bfa6a47a42edf8225c7e0fc)]:
+  - @medusajs/core-flows@2.25.2
+  - @medusajs/medusa@2.25.2
+  - @medusajs/utils@2.25.2
+  - @medusajs/framework@2.25.2
+  - @medusajs/workflows@2.25.2
+  - @medusajs/event-bus-redis@2.25.2
+  - @medusajs/event-bus-local@2.25.2
+  - @medusajs/test-utils@2.25.2
+  - @medusajs/loyalty-plugin@2.25.2
+  - @medusajs/promotion@2.25.2
+  - @medusajs/cloud@2.25.2
+  - @medusajs/modules-sdk@2.25.2
+  - @medusajs/api-key@2.25.2
+  - @medusajs/auth@2.25.2
+  - @medusajs/cache-inmemory@2.25.2
+  - @medusajs/customer@2.25.2
+  - @medusajs/fulfillment@2.25.2
+  - @medusajs/inventory@2.25.2
+  - @medusajs/pricing@2.25.2
+  - @medusajs/product@2.25.2
+  - @medusajs/fulfillment-manual@2.25.2
+  - @medusajs/region@2.25.2
+  - @medusajs/stock-location@2.25.2
+  - @medusajs/store@2.25.2
+  - @medusajs/tax@2.25.2
+  - @medusajs/translation@2.25.2
+  - @medusajs/user@2.25.2
+
 ## 1.1.43
 
 ### Patch Changes

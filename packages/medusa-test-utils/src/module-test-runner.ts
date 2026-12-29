@@ -184,7 +184,9 @@ class ModuleTestRunner<TService = any> {
         options: {
           database: this.dbConfig,
           ...this.moduleOptions,
-          [isSharedConnectionSymbol]: true,
+          // As in the app: a module given its own database opens its own
+          // connection.
+          [isSharedConnectionSymbol]: !this.moduleOptions.database,
         },
       },
     }

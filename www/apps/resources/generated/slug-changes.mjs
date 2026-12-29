@@ -1540,6 +1540,26 @@ export const slugChanges = [
     "filePath": "/www/apps/resources/references/core_flows/Draft_Order/Workflows_Draft_Order/functions/core_flows.Draft_Order.Workflows_Draft_Order.updateDraftOrderWorkflow/page.json"
   },
   {
+    "origSlug": "/references/core_flows/Event/Steps_Event/functions/core_flows.Event.Steps_Event.discardFailedEventsStep",
+    "newSlug": "/references/medusa-workflows/steps/discardFailedEventsStep",
+    "filePath": "/www/apps/resources/references/core_flows/Event/Steps_Event/functions/core_flows.Event.Steps_Event.discardFailedEventsStep/page.json"
+  },
+  {
+    "origSlug": "/references/core_flows/Event/Steps_Event/functions/core_flows.Event.Steps_Event.retryFailedEventsStep",
+    "newSlug": "/references/medusa-workflows/steps/retryFailedEventsStep",
+    "filePath": "/www/apps/resources/references/core_flows/Event/Steps_Event/functions/core_flows.Event.Steps_Event.retryFailedEventsStep/page.json"
+  },
+  {
+    "origSlug": "/references/core_flows/Event/Workflows_Event/functions/core_flows.Event.Workflows_Event.discardFailedEventsWorkflow",
+    "newSlug": "/references/medusa-workflows/discardFailedEventsWorkflow",
+    "filePath": "/www/apps/resources/references/core_flows/Event/Workflows_Event/functions/core_flows.Event.Workflows_Event.discardFailedEventsWorkflow/page.json"
+  },
+  {
+    "origSlug": "/references/core_flows/Event/Workflows_Event/functions/core_flows.Event.Workflows_Event.retryFailedEventsWorkflow",
+    "newSlug": "/references/medusa-workflows/retryFailedEventsWorkflow",
+    "filePath": "/www/apps/resources/references/core_flows/Event/Workflows_Event/functions/core_flows.Event.Workflows_Event.retryFailedEventsWorkflow/page.json"
+  },
+  {
     "origSlug": "/references/core_flows/File/Steps_File/functions/core_flows.File.Steps_File.deleteFilesStep",
     "newSlug": "/references/medusa-workflows/steps/deleteFilesStep",
     "filePath": "/www/apps/resources/references/core_flows/File/Steps_File/functions/core_flows.File.Steps_File.deleteFilesStep/page.json"
@@ -5773,6 +5793,11 @@ export const slugChanges = [
     "origSlug": "/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.draftOrder",
     "newSlug": "/references/js-sdk/admin/draftOrder",
     "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.draftOrder/page.json"
+  },
+  {
+    "origSlug": "/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.event",
+    "newSlug": "/references/js-sdk/admin/event",
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.event/page.json"
   },
   {
     "origSlug": "/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.exchange",

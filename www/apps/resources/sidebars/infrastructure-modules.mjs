@@ -189,6 +189,11 @@ export const infrastructureModulesSidebar = [
             path: "/infrastructure-modules/event/redis",
             title: "Redis",
           },
+          {
+            type: "link",
+            path: "/infrastructure-modules/event/postgres",
+            title: "Postgres",
+          },
         ],
       },
       {

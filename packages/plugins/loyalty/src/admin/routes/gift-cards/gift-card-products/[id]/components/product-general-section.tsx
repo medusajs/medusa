@@ -2,6 +2,7 @@ import { usePermissions } from "@medusajs/dashboard/hooks";
 import { PencilSquare, Trash } from "@medusajs/icons";
 import { HttpTypes } from "@medusajs/types";
 import { Container, Heading, StatusBadge, usePrompt } from "@medusajs/ui";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { ActionMenu } from "../../../../../components/action-menu";
 import { SectionRow } from "../../../../../components/section-row";
@@ -29,6 +30,7 @@ type ProductGeneralSectionProps = {
 export const ProductGeneralSection = ({
   product,
 }: ProductGeneralSectionProps) => {
+  const { t } = useTranslation();
   const prompt = usePrompt();
   const navigate = useNavigate();
   const { hasPermission } = usePermissions();
@@ -39,10 +41,12 @@ export const ProductGeneralSection = ({
 
   const handleDelete = async () => {
     const res = await prompt({
-      title: "Are you sure?",
-      description: `Are you sure you want to delete gift card product ${product.title}?`,
-      confirmText: "Delete",
-      cancelText: "Cancel",
+      title: t("general.areYouSure"),
+      description: t("giftCardProducts.deleteWarning", {
+        title: product.title,
+      }),
+      confirmText: t("actions.delete"),
+      cancelText: t("actions.cancel"),
     });
 
     if (!res) {
@@ -65,7 +69,7 @@ export const ProductGeneralSection = ({
             color={productStatusColor(product.status)}
             className="capitalize"
           >
-            {product.status}
+            {t(`products.productStatus.${product.status}`)}
           </StatusBadge>
 
           {(canUpdate || canDelete) && (
@@ -75,7 +79,7 @@ export const ProductGeneralSection = ({
                   actions: canUpdate
                     ? [
                         {
-                          label: "Edit",
+                          label: t("actions.edit"),
                           to: "edit",
                           icon: <PencilSquare />,
                         },
@@ -86,7 +90,7 @@ export const ProductGeneralSection = ({
                   actions: canDelete
                     ? [
                         {
-                          label: "Delete",
+                          label: t("actions.delete"),
                           onClick: handleDelete,
                           icon: <Trash />,
                         },
@@ -99,9 +103,9 @@ export const ProductGeneralSection = ({
         </div>
       </div>
 
-      <SectionRow title={"Description"} value={product.description} />
-      <SectionRow title={"Subtitle"} value={product.subtitle} />
-      <SectionRow title={"Handle"} value={`/${product.handle}`} />
+      <SectionRow title={t("fields.description")} value={product.description} />
+      <SectionRow title={t("fields.subtitle")} value={product.subtitle} />
+      <SectionRow title={t("fields.handle")} value={`/${product.handle}`} />
     </Container>
   );
 };

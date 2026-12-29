@@ -85,7 +85,7 @@ export const Notifications = () => {
         </IconButton>
       </Drawer.Trigger>
       <Drawer.Content>
-        <Drawer.Header>
+        <Drawer.Header translations={{ close: t("actions.close") }}>
           <Drawer.Title asChild>
             <Heading>{t("notifications.domain")}</Heading>
           </Drawer.Title>
@@ -146,7 +146,7 @@ const Notification = ({
   return (
     <>
       <div className="relative flex items-start justify-center gap-3 border-b p-6">
-        <div className="flex size-5 items-center justify-center text-ui-fg-muted">
+        <div className="text-ui-fg-muted flex size-5 items-center justify-center">
           <InformationCircleSolid />
         </div>
         <div className="flex w-full flex-col gap-y-3">
@@ -171,7 +171,7 @@ const Notification = ({
                 </Text>
                 {unread && (
                   <div
-                    className="h-2 w-2 rounded-sm bg-ui-bg-interactive"
+                    className="bg-ui-bg-interactive h-2 w-2 rounded-sm"
                     role="status"
                   />
                 )}
@@ -179,7 +179,7 @@ const Notification = ({
             </div>
             {!!data.description && (
               <Text
-                className="whitespace-pre-line text-ui-fg-subtle"
+                className="text-ui-fg-subtle whitespace-pre-line"
                 size="small"
               >
                 {data.description}
@@ -208,7 +208,7 @@ const NotificationsEmptyState = ({ t }: { t: TFunction }) => {
       </Text>
       <Text
         size="small"
-        className="mt-1 max-w-[294px] text-center text-ui-fg-muted"
+        className="text-ui-fg-muted mt-1 max-w-[294px] text-center"
       >
         {t("notifications.emptyState.description")}
       </Text>
