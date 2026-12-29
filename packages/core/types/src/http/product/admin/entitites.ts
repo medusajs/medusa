@@ -86,14 +86,13 @@ export interface AdminProductImage extends BaseProductImage {
    */
   variants?: AdminProductVariant[] | null
   /**
-   * The asset that stores the image's file. The list has at most one asset, and it's empty if the
-   * image's URL isn't of an asset.
+   * The asset that stores the image's file. It isn't set if the image's URL isn't of an asset.
    *
    * It's only available when you request it in the `fields` query parameter.
    *
    * @since 2.25.8
    */
-  assets?: AdminAsset[]
+  asset?: AdminAsset | null
 }
 export interface AdminProductOptionValue extends BaseProductOptionValue {
   /**

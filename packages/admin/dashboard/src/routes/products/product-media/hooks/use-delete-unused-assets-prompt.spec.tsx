@@ -48,7 +48,7 @@ const image = (id: string, assetId?: string) =>
   ({
     id,
     url: `https://example.com/${id}.png`,
-    assets: assetId ? [{ id: assetId }] : [],
+    asset: assetId ? { id: assetId } : undefined,
   }) as unknown as HttpTypes.AdminProductImage
 
 const assetResponse = (

@@ -89,9 +89,7 @@ export const useDeleteUnusedAssetsPrompt = () => {
 
   return (removedImages: HttpTypes.AdminProductImage[]): Promise<void> => {
     const assetIds = [
-      ...new Set(
-        removedImages.flatMap(({ assets }) => assets?.map(({ id }) => id) ?? [])
-      ),
+      ...new Set(removedImages.flatMap(({ asset }) => asset?.id ?? [])),
     ]
 
     if (!canDeleteAssets || !assetIds.length) {

@@ -47,12 +47,12 @@ const product = {
     {
       id: "img_1",
       url: "https://example.com/1.png",
-      assets: [{ id: "asset_1" }],
+      asset: { id: "asset_1" },
     },
     {
       id: "img_2",
       url: "https://example.com/2.png",
-      assets: [{ id: "asset_2" }],
+      asset: { id: "asset_2" },
     },
   ],
 } as unknown as HttpTypes.AdminProduct
