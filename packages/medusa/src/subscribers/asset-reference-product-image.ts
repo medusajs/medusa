@@ -2,7 +2,6 @@ import {
   DeletedAssetReference,
   updateProductsWorkflow,
 } from "@medusajs/core-flows"
-import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import { MedusaContainer } from "@medusajs/framework/types"
 import {
   AssetReferenceWorkflowEvents,
@@ -24,10 +23,7 @@ export default async function assetReferenceProductImageHandler({
 }: SubscriberArgs<DeletedAssetReference>) {
   const { reference, reference_id: imageId } = event.data
 
-  if (
-    reference !== PRODUCT_IMAGE_ASSET_REFERENCE ||
-    !MedusaModule.isInstalled(Modules.PRODUCT)
-  ) {
+  if (reference !== PRODUCT_IMAGE_ASSET_REFERENCE) {
     return
   }
 
@@ -39,7 +35,6 @@ export default async function assetReferenceProductImageHandler({
       .error(
         `Failed to remove product image ${imageId} after its asset reference was deleted: ${error.message}`
       )
-    // Rethrown so that event buses configured with multiple attempts retry it.
     throw error
   }
 }
