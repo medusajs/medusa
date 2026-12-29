@@ -1,20 +1,27 @@
-import { refetchEntity } from "@medusajs/framework/http"
+import { refetchEntities } from "@medusajs/framework/http"
 import { MedusaContainer } from "@medusajs/framework/types"
-import { MedusaError, Modules } from "@medusajs/framework/utils"
+import { deduplicate, Modules } from "@medusajs/framework/utils"
 
 export const getActiveProviderId = (scope: MedusaContainer): string =>
   scope.resolve(Modules.FILE).getActiveProviderId()
 
 /**
- * Adds to each asset how many records of each data model use it.
+ * Retrieves assets by ID or filters, each with how many records of each data model use it.
  */
-export const withReferenceCounts = async <T extends { id: string }>(
-  assets: T[],
-  scope: MedusaContainer
-): Promise<(T & { reference_counts: Record<string, number> })[]> => {
-  const counts = await scope
+export const refetchAssets = async ({
+  fields = [],
+  ...config
+}: Omit<Parameters<typeof refetchEntities>[0], "entity">) => {
+  const { data, metadata } = await refetchEntities({
+    ...config,
+    entity: "asset",
+    // The ID is needed to match the assets with their counts.
+    fields: deduplicate([...fields, "id"]),
+  })
+
+  const counts = await config.scope
     .resolve(Modules.FILE)
-    .listAssetReferenceCounts({ asset_id: assets.map((asset) => asset.id) })
+    .listAssetReferenceCounts({ asset_id: data.map((asset) => asset.id) })
 
   const countsByAssetId = new Map<string, Record<string, number>>()
   for (const { asset_id, reference, count } of counts) {
@@ -24,40 +31,11 @@ export const withReferenceCounts = async <T extends { id: string }>(
     })
   }
 
-  return assets.map((asset) => ({
-    ...asset,
-    reference_counts: countsByAssetId.get(asset.id) ?? {},
-  }))
-}
-
-/**
- * The ID is needed to match the assets with other data, so it's always retrieved.
- */
-export const withIdField = (fields: string[]): string[] => [
-  ...new Set([...fields, "id"]),
-]
-
-/**
- * Retrieves an asset, or throws if it doesn't exist.
- */
-export const refetchAsset = async (
-  id: string,
-  scope: MedusaContainer,
-  fields: string[]
-) => {
-  const asset = await refetchEntity({
-    entity: "asset",
-    idOrFilter: id,
-    scope,
-    fields,
-  })
-
-  if (!asset) {
-    throw new MedusaError(
-      MedusaError.Types.NOT_FOUND,
-      `Asset with id: ${id} was not found`
-    )
+  return {
+    assets: data.map((asset) => ({
+      ...asset,
+      reference_counts: countsByAssetId.get(asset.id) ?? {},
+    })),
+    metadata,
   }
-
-  return asset
 }

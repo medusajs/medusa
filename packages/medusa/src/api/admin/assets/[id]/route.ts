@@ -4,12 +4,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { HttpTypes } from "@medusajs/framework/types"
-import {
-  getActiveProviderId,
-  refetchAsset,
-  withIdField,
-  withReferenceCounts,
-} from "../helpers"
+import { getActiveProviderId, refetchAssets } from "../helpers"
 
 /**
  * @since 2.26.0
@@ -18,16 +13,14 @@ export const GET = async (
   req: AuthenticatedMedusaRequest<HttpTypes.AdminAssetParams>,
   res: MedusaResponse<HttpTypes.AdminAssetResponse>
 ) => {
-  const [asset] = await withReferenceCounts(
-    [
-      await refetchAsset(
-        req.params.id,
-        req.scope,
-        withIdField(req.queryConfig.fields)
-      ),
-    ],
-    req.scope
-  )
+  const {
+    assets: [asset],
+  } = await refetchAssets({
+    idOrFilter: req.params.id,
+    scope: req.scope,
+    fields: req.queryConfig.fields,
+    options: { throwIfKeyNotFound: true },
+  })
 
   res.json({ asset, active_provider_id: getActiveProviderId(req.scope) })
 }
@@ -48,10 +41,14 @@ export const POST = async (
     input: { assets: [{ ...req.validatedBody, id }] },
   })
 
-  const [asset] = await withReferenceCounts(
-    [await refetchAsset(id, req.scope, withIdField(req.queryConfig.fields))],
-    req.scope
-  )
+  const {
+    assets: [asset],
+  } = await refetchAssets({
+    idOrFilter: id,
+    scope: req.scope,
+    fields: req.queryConfig.fields,
+    options: { throwIfKeyNotFound: true },
+  })
 
   res.json({ asset, active_provider_id: getActiveProviderId(req.scope) })
 }

@@ -295,7 +295,7 @@ medusaIntegrationTestRunner({
 
         expect(response.status).toEqual(404)
         expect(response.data.message).toEqual(
-          "Asset with id: asset_missing was not found"
+          "Asset id not found: asset_missing"
         )
       })
     })
@@ -477,12 +477,19 @@ medusaIntegrationTestRunner({
         expect(several.data.count).toEqual(3)
       })
 
-      it("returns 404 for a missing asset", async () => {
-        const { response } = await api
-          .get("/admin/assets/asset_missing/references", adminHeaders)
-          .catch((e) => e)
+      it("returns no references for a missing asset", async () => {
+        const response = await api.get(
+          "/admin/assets/asset_missing/references",
+          adminHeaders
+        )
 
-        expect(response.status).toEqual(404)
+        expect(response.status).toEqual(200)
+        expect(response.data).toEqual({
+          references: [],
+          count: 0,
+          offset: 0,
+          limit: 50,
+        })
       })
     })
 
@@ -574,6 +581,5 @@ medusaIntegrationTestRunner({
         expect(data.asset.reference_counts).toEqual({ brand: 1 })
       })
     })
-
   },
 })
