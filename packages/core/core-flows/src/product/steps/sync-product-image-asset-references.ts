@@ -3,10 +3,10 @@ import type { IFileModuleService } from "@medusajs/framework/types"
 import {
   ContainerRegistrationKeys,
   Modules,
+  PRODUCT_IMAGE_ASSET_REFERENCE,
   promiseAll,
 } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import { PRODUCT_IMAGE_ASSET_REFERENCE } from "../utils/product-image-assets"
 
 /**
  * The products whose images should reference their assets.
@@ -82,19 +82,17 @@ export const syncProductImageAssetReferencesStep = createStep(
       filters: { product_id: data.product_ids },
     })
 
-    const imageIds = [
-      ...new Set([
+    const imageIds = deduplicate(
         ...images.map((image) => image.id),
         ...(data.previous_image_ids ?? []),
-      ]),
-    ]
+    )
 
     if (!imageIds.length) {
       return new StepResponse(void 0)
     }
 
     const [assetIdsByUrl, currentReferences] = await promiseAll([
-      getAssetIdsByUrl(service, [...new Set(images.map((image) => image.url))]),
+      getAssetIdsByUrl(service, deduplicate(images.map((image) => image.url))),
       service.listAssetReferences(
         { reference: PRODUCT_IMAGE_ASSET_REFERENCE, reference_id: imageIds },
         { take: null }

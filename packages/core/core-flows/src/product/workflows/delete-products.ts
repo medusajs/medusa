@@ -1,4 +1,8 @@
-import { Modules, ProductWorkflowEvents } from "@medusajs/framework/utils"
+import {
+  Modules,
+  PRODUCT_IMAGE_ASSET_REFERENCE,
+  ProductWorkflowEvents,
+} from "@medusajs/framework/utils"
 import {
   WorkflowData,
   WorkflowResponse,
@@ -15,7 +19,6 @@ import {
 import { deleteAssetReferencesStep } from "../../file"
 import { deleteInventoryItemWorkflow } from "../../inventory"
 import { deleteProductsStep } from "../steps/delete-products"
-import { PRODUCT_IMAGE_ASSET_REFERENCE } from "../utils/product-image-assets"
 import { deleteProductOptionsWorkflow } from "./delete-product-options"
 
 /**
@@ -121,7 +124,10 @@ export const deleteProductsWorkflow = createWorkflow(
           if (variant.manage_inventory) {
             variant.inventory.forEach((inventoryItem) => {
               // only if every variant that is linked to the inventory item is being deleted, we can remove the item
-              if (!!inventoryItem && inventoryItem.variants.every((v) => variantsMap.has(v.id))) {
+              if (
+                !!inventoryItem &&
+                inventoryItem.variants.every((v) => variantsMap.has(v.id))
+              ) {
                 toDeleteIds.add(inventoryItem.id)
               }
             })

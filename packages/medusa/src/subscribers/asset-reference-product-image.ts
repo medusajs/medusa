@@ -1,6 +1,5 @@
 import {
   DeletedAssetReference,
-  PRODUCT_IMAGE_ASSET_REFERENCE,
   updateProductsWorkflow,
 } from "@medusajs/core-flows"
 import { MedusaModule } from "@medusajs/framework/modules-sdk"
@@ -9,6 +8,7 @@ import {
   AssetReferenceWorkflowEvents,
   ContainerRegistrationKeys,
   Modules,
+  PRODUCT_IMAGE_ASSET_REFERENCE,
 } from "@medusajs/framework/utils"
 import { SubscriberArgs, SubscriberConfig } from "../types/subscribers"
 
