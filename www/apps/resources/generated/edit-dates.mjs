@@ -429,7 +429,7 @@ export const generatedEditDates = {
   "app/commerce-modules/order/secure-order-retrieval/page.mdx": "2026-09-24T14:56:28.873Z",
   "app/commerce-modules/order/secure-return-creation/page.mdx": "2026-11-30T07:40:04.471Z",
   "app/commerce-modules/loyalty/gift-cards/page.mdx": "2026-12-28T12:38:27.290Z",
-  "app/commerce-modules/loyalty/workflows/page.mdx": "2026-12-28T13:03:32.411Z",
+  "app/commerce-modules/loyalty/workflows/page.mdx": "2026-12-29T13:13:28.445Z",
   "app/lint/rules/when-block-must-have-name/page.mdx": "2026-09-01T19:21:07.718Z",
   "app/lint/rules/no-nested-when-in-workflow/page.mdx": "2026-09-02T09:46:03.888Z",
   "app/admin-components/hooks/page.mdx": "2026-09-11T07:43:18.395Z",
