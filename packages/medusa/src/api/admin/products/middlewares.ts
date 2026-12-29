@@ -423,6 +423,16 @@ export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
     method: ["GET"],
     matcher: "/admin/products/:id/variants/:variant_id/images",
     middlewares: [
+      authorize([
+        {
+          resource: Entities.product_variant,
+          operation: PolicyOperation.read,
+        },
+        {
+          resource: Entities.product,
+          operation: PolicyOperation.read,
+        },
+      ]),
       validateAndTransformQuery(
         AdminGetProductVariantImagesParams,
         QueryConfig.listVariantImageConfig
