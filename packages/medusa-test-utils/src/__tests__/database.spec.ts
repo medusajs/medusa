@@ -152,41 +152,44 @@ describe("dbTestUtilFactory", () => {
     )
   })
 
-  it("should replace the pool's free and in-use connections after a restore", async () => {
-    const pgConnection: any = ModulesSdkUtils.createPgConnection({
-      clientUrl: "postgres://localhost:5432/test_db",
-      schema: "public",
-      pool: { min: 0, max: 2 },
-    })
-    const { client } = pgConnection
-    client.acquireRawConnection = jest.fn(async () => ({}))
-    client.destroyRawConnection = jest.fn(async () => undefined)
-
-    const dbUtils = dbTestUtilFactory()
-    dbUtils.pgConnection_ = pgConnection
-
-    try {
-      const inUse = await client.acquireConnection()
-      const free = await client.acquireConnection()
-      await client.releaseConnection(free)
-
-      await dbUtils.restore({
-        databaseName: "test_db",
-        templateName: "test_db-template",
+  it.each(["snapshot", "restore"])(
+    "should replace the pool's free and in-use connections after a %s",
+    async (method) => {
+      const pgConnection: any = ModulesSdkUtils.createPgConnection({
+        clientUrl: "postgres://localhost:5432/test_db",
+        schema: "public",
+        pool: { min: 0, max: 2 },
       })
-      await client.releaseConnection(inUse)
+      const { client } = pgConnection
+      client.acquireRawConnection = jest.fn(async () => ({}))
+      client.destroyRawConnection = jest.fn(async () => undefined)
 
-      const acquired = [
-        await client.acquireConnection(),
-        await client.acquireConnection(),
-      ]
-      const reused = acquired.filter((c) => c === inUse || c === free)
-      await Promise.all(acquired.map((c) => client.releaseConnection(c)))
+      const dbUtils = dbTestUtilFactory()
+      dbUtils.pgConnection_ = pgConnection
 
-      expect(reused).toHaveLength(0)
-      expect(client.acquireRawConnection).toHaveBeenCalledTimes(4)
-    } finally {
-      await pgConnection.destroy()
+      try {
+        const inUse = await client.acquireConnection()
+        const free = await client.acquireConnection()
+        await client.releaseConnection(free)
+
+        await dbUtils[method]({
+          databaseName: "test_db",
+          templateName: "test_db-template",
+        })
+        await client.releaseConnection(inUse)
+
+        const acquired = [
+          await client.acquireConnection(),
+          await client.acquireConnection(),
+        ]
+        const reused = acquired.filter((c) => c === inUse || c === free)
+        await Promise.all(acquired.map((c) => client.releaseConnection(c)))
+
+        expect(reused).toHaveLength(0)
+        expect(client.acquireRawConnection).toHaveBeenCalledTimes(4)
+      } finally {
+        await pgConnection.destroy()
+      }
     }
-  })
+  )
 })
