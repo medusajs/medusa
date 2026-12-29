@@ -1,3 +1,6 @@
+import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "fs"
+import { tmpdir } from "os"
+import { join } from "path"
 import { WORKFLOW_ENGINE_V2_FLAG } from "@medusajs/utils"
 import { hashDefinition } from "@medusajs/workflow-engine"
 import { getWorkflowDefinition, getWorkflowRunOptions } from "../../brand"
@@ -277,6 +280,42 @@ describe("workflow recorder", () => {
       expect(() => workflow.hooks.created(() => void 0)).toThrow(
         "Cannot define multiple hook handlers for the created hook"
       )
+    })
+
+    it("names the workflow and both files when a hook gets a second handler", () => {
+      const dir = mkdtempSync(join(realpathSync(tmpdir()), "hook-conflict-"))
+      const write = (name: string) => {
+        const file = join(dir, name)
+        writeFileSync(
+          file,
+          "module.exports = (workflow) => workflow.hooks.created(() => {})"
+        )
+        return file
+      }
+      const pluginFile = write("plugin-hook.js")
+      const appFile = write("app-hook.js")
+
+      try {
+        const id = nextId()
+        const workflow = createWorkflow(id, () => {
+          const created = createHook("created", {})
+          return new WorkflowResponse(undefined, { hooks: [created] })
+        })
+
+        require(pluginFile)(workflow)
+
+        let message = ""
+        try {
+          require(appFile)(workflow)
+        } catch (error) {
+          message = error.message
+        }
+
+        expect(message).toContain(`"${id}" workflow`)
+        expect(message).toContain(`registered in: ${pluginFile}, ${appFile}`)
+      } finally {
+        rmSync(dir, { recursive: true, force: true })
+      }
     })
   })
 
