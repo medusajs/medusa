@@ -37,6 +37,30 @@ export const listVariantConfig = {
 }
 
 /**
+ * Default fields for admin product images.
+ */
+export const defaultAdminProductImageFields = [
+  "id",
+  "url",
+  "rank",
+  "metadata",
+  "created_at",
+  "updated_at",
+]
+
+/**
+ * Query configuration for listing the images linked to a product variant.
+ */
+export const listVariantImageConfig = {
+  defaults: defaultAdminProductImageFields,
+  defaultLimit: 50,
+  isList: true,
+  // Images have no RBAC policies of their own, so they're not in `Entities`.
+  // The route is guarded by the product and variant policies.
+  entity: "product_image",
+}
+
+/**
  * Default fields for admin product options.
  */
 export const defaultAdminProductsOptionFields = ["id", "title"]
