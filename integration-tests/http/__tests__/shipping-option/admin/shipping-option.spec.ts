@@ -1360,7 +1360,7 @@ medusaIntegrationTestRunner({
           })
         })
 
-        it.skip("should add rules to a shipping option successfully", async () => {
+        it("should add rules to a shipping option successfully", async () => {
           const shippingOptionPayload = {
             name: "Test shipping option",
             service_zone_id: fulfillmentSet.service_zones[0].id,
