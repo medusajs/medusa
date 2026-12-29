@@ -27,7 +27,7 @@ export const updateShippingOptionRulesStep = createStep(
     { container }
   ) => {
     if (!input.data?.length) {
-      return
+      return new StepResponse([], [])
     }
 
     const { data } = input
