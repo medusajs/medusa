@@ -25,7 +25,8 @@
   "scripts": {
     "build": "yarn clean && yarn run -T tsc",
     "clean": "rimraf dist",
-    "watch": "yarn run -T tsc --watch"
+    "watch": "yarn run -T tsc --watch",
+    "test": "vitest"
   },
   "dependencies": {
     "@cloudinary/url-gen": "^1.17.0",
@@ -41,7 +42,8 @@
     "rimraf": "^5.0.5",
     "tsconfig": "*",
     "types": "*",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^2.1.8"
   },
   "engines": {
     "node": ">=18.17.0"
