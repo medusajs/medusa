@@ -18,6 +18,7 @@ import {
   createWorkflow,
   transform,
   createStep,
+  when,
 } from "@medusajs/framework/workflows-sdk"
 import { createRemoteLinkStep, emitEventStep } from "../../common"
 import { associateProductsWithSalesChannelsStep } from "../../sales-channel"
@@ -191,8 +192,14 @@ export const createProductsWorkflow = createWorkflow(
         .map((product) => product.id)
     )
 
-    syncProductImageAssetReferencesWorkflow.runAsStep({
-      input: { product_ids: productIdsWithImages },
+    when(
+      "products-have-images",
+      { productIdsWithImages },
+      (data) => data.productIdsWithImages.length > 0
+    ).then(() => {
+      syncProductImageAssetReferencesWorkflow.runAsStep({
+        input: { product_ids: productIdsWithImages },
+      })
     })
 
     const salesChannelLinks = transform({ input, createdProducts }, (data) => {

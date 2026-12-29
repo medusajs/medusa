@@ -10,6 +10,7 @@ import {
   createWorkflow,
   parallelize,
   transform,
+  when,
 } from "@medusajs/framework/workflows-sdk"
 import {
   emitEventStep,
@@ -157,10 +158,16 @@ export const deleteProductsWorkflow = createWorkflow(
         },
       }).config({ name: "remove-product-variant-link-step" }),
       deleteProductsStep(input.ids),
-      deleteAssetReferencesStep({
-        reference: PRODUCT_IMAGE_ASSET_REFERENCE,
-        reference_id: imageIds,
-      })
+      when(
+        "products-have-images",
+        { imageIds },
+        (data) => data.imageIds.length > 0
+      ).then(() =>
+        deleteAssetReferencesStep({
+          reference: PRODUCT_IMAGE_ASSET_REFERENCE,
+          reference_id: imageIds,
+        })
+      )
     )
 
     deleteProductOptionsWorkflow.runAsStep({

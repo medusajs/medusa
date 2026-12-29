@@ -2689,6 +2689,26 @@ medusaIntegrationTestRunner({
             ])
           })
 
+          it("doesn't query assets or references when no images are involved", async () => {
+            const fileModule = getContainer().resolve(Modules.FILE)
+            const spies = [
+              jest.spyOn(fileModule, "listAssets"),
+              jest.spyOn(fileModule, "listAssetReferences"),
+            ]
+
+            const product = await createProductWithImages([])
+            await api.post(
+              `/admin/products/${product.id}`,
+              { title: "Renamed" },
+              adminHeaders
+            )
+            await api.delete(`/admin/products/${product.id}`, adminHeaders)
+            const calls = spies.map((spy) => spy.mock.calls.length)
+            spies.forEach((spy) => spy.mockRestore())
+
+            expect(calls).toEqual([0, 0])
+          })
+
           it("keeps referencing assets when images are sent again by URL without IDs", async () => {
             const product = await createProductWithImages([
               { url: asset.url },

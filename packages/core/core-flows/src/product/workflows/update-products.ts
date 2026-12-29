@@ -19,6 +19,7 @@ import {
   createWorkflow,
   parallelize,
   transform,
+  when,
 } from "@medusajs/framework/workflows-sdk"
 import {
   createRemoteLinkStep,
@@ -461,26 +462,41 @@ export const updateProductsWorkflow = createWorkflow(
     const imagesSelector = transform({ input }, (data) =>
       prepareProductsSelector(data.input, "images")
     )
-    const previousProductsWithImages = useRemoteQueryStep({
-      entry_point: "product",
-      fields: ["id", "images.id"],
-      variables: imagesSelector,
-    }).config({ name: "get-previous-products-images-step" })
+    const previousProductsWithImages = when(
+      "images-are-updated",
+      { input },
+      ({ input }) =>
+        "products" in input
+          ? input.products.some((product) => !!product.images)
+          : !!input.update?.images
+    ).then(() =>
+      useRemoteQueryStep({
+        entry_point: "product",
+        fields: ["id", "images.id"],
+        variables: imagesSelector,
+      }).config({ name: "get-previous-products-images-step" })
+    )
 
     const toUpdateInput = transform({ input }, prepareUpdateProductInput)
     const updatedProducts = updateProductsStep(toUpdateInput)
 
-    const imageAssetReferencesSync = transform(
+    when(
+      "sync-updated-images",
       { previousProductsWithImages },
-      (data) => ({
-        product_ids: data.previousProductsWithImages.map((p) => p.id),
-        previous_image_ids: data.previousProductsWithImages.flatMap((p) =>
-          p.images.map((image) => image.id)
-        ),
+      (data) => !!data.previousProductsWithImages?.length
+    ).then(() => {
+      const imageAssetReferencesSync = transform(
+        { previousProductsWithImages },
+        (data) => ({
+          product_ids: data.previousProductsWithImages.map((p) => p.id),
+          previous_image_ids: data.previousProductsWithImages.flatMap((p) =>
+            p.images.map((image) => image.id)
+          ),
+        })
+      )
+      syncProductImageAssetReferencesWorkflow.runAsStep({
+        input: imageAssetReferencesSync,
       })
-    )
-    syncProductImageAssetReferencesWorkflow.runAsStep({
-      input: imageAssetReferencesSync,
     })
 
     const { variantsToDismissInventory, variantsToCreateInventory } = transform(
