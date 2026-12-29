@@ -5,7 +5,7 @@ export const generatedEditDates = {
   "app/learn/page.mdx": "2026-11-26T13:09:50.829Z",
   "app/learn/fundamentals/modules/commerce-modules/page.mdx": "2025-04-17T08:51:32.723Z",
   "app/learn/fundamentals/workflows/retry-failed-steps/page.mdx": "2026-10-26T09:28:41.655Z",
-  "app/learn/fundamentals/workflows/workflow-hooks/page.mdx": "2026-06-12T06:14:13.449Z",
+  "app/learn/fundamentals/workflows/workflow-hooks/page.mdx": "2026-12-29T14:46:18.858Z",
   "app/learn/debugging-and-testing/logging/page.mdx": "2026-12-04T22:59:06.973Z",
   "app/learn/fundamentals/workflows/workflow-timeout/page.mdx": "2025-04-24T13:15:14.472Z",
   "app/learn/fundamentals/workflows/parallel-steps/page.mdx": "2025-03-24T06:53:36.918Z",
