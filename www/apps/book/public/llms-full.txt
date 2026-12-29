@@ -39054,7 +39054,7 @@ In this document, you’ll learn about the concepts related to item fulfillment.
 
 A fulfillment is the shipping and delivery of one or more items to the customer. It’s represented by the [Fulfillment data model](https://docs.medusajs.com/resources/references/fulfillment/models/Fulfillment/index.html.md).
 
-A fulfillment can be created to fulfill orders, [returns](../../order/return/), [exchanges](https://docs.medusajs.com/resources/commerce-modules/order/exchange/index.html.md), and [claims](https://docs.medusajs.com/resources/commerce-modules/order/claim/index.html.md).
+A fulfillment can be created to fulfill orders, [returns](https://docs.medusajs.com/resources/commerce-modules/order/return/index.html.md), [exchanges](https://docs.medusajs.com/resources/commerce-modules/order/exchange/index.html.md), and [claims](https://docs.medusajs.com/resources/commerce-modules/order/claim/index.html.md).
 
 ***
 
@@ -45681,7 +45681,7 @@ The Adyen Module Provider accepts the following properties in the payment sessio
 
 - `payment_method`: The `paymentMethod` object from Drop-in's state data.
 - `browser_info`: The `browserInfo` object from Drop-in's state data, which Adyen uses for 3D Secure authentication.
-- `details`: The `details` object that Drop-in returns after the customer completes an additional action.
+- `details`: The `details` object that Drop-in returns after the customer completes an additional action. The provider rejects the details with a `not_allowed` error if they belong to another payment, or if their amount or currency doesn't match the payment session's.
 - `origin`: (Optional) The origin URL of the storefront, used for native 3D Secure authentication.
 - `return_url`: (Optional) The URL to return the customer to after a redirect. If not passed, the provider uses the `returnUrl` module option.
 - `store_payment_method`: (Optional) Whether to save the customer's card for future payments, from Drop-in's `storePaymentMethod` state data. This only applies to customers with an account.
@@ -163869,7 +163869,7 @@ Medusa has a ready-to-use B2B starter that you can install and use. Refer to the
 
 In a B2B store, you provide different types of customers with relevant pricing, products, shopping experience, and more.
 
-Medusa’s Commerce Modules, including [Sales Channel](https://docs.medusajs.com/resources/commerce-modules/sales-channel/index.html.md), [Customer](../../commerce-modules/), and [Pricing](https://docs.medusajs.com/resources/commerce-modules/pricing/index.html.md) modules enable this setup out-of-the-box:
+Medusa’s Commerce Modules, including [Sales Channel](https://docs.medusajs.com/resources/commerce-modules/sales-channel/index.html.md), [Customer](https://docs.medusajs.com/resources/commerce-modules/customer/index.html.md), and [Pricing](https://docs.medusajs.com/resources/commerce-modules/pricing/index.html.md) modules enable this setup out-of-the-box:
 
 - **Sales Channel**: Use sales channels to set product availability per channel. In this case, create a B2B sales channel that includes only B2B products.
 - **Customer**: Use customer groups to organize your customers into different groups. Then, you can apply different prices for each group.

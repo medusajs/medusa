@@ -502,7 +502,7 @@ export const generatedEditDates = {
   "app/infrastructure-modules/search/store-search/page.mdx": "2026-09-22T14:46:48.291Z",
   "app/infrastructure-modules/search/product-index-examples/page.mdx": "2026-09-22T14:47:38.498Z",
   "app/troubleshooting/query/not-assignable-type/page.mdx": "2026-10-09T07:56:42.960Z",
-  "app/commerce-modules/payment/payment-provider/adyen/page.mdx": "2026-10-30T12:26:02.502Z",
+  "app/commerce-modules/payment/payment-provider/adyen/page.mdx": "2026-12-29T09:05:50.187Z",
   "app/enterprise/sso/page.mdx": "2026-12-15T12:08:06.540Z",
   "app/enterprise/rbac/concepts/page.mdx": "2026-12-25T09:26:11.074Z",
   "app/commerce-modules/product/guides/manage-with-admin-api/page.mdx": "2026-12-28T18:28:28.181Z",
