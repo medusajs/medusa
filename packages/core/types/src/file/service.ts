@@ -374,8 +374,8 @@ export interface IFileModuleService extends IModuleService {
   updateAssets(data: UpdateAssetDTO, sharedContext?: Context): Promise<AssetDTO>
 
   /**
-   * This method records that other records use assets, which prevents the assets from being deleted. If a reference already exists,
-   * the existing one is returned.
+   * This method records that other records use assets, which prevents the assets from being deleted. It throws if a reference
+   * already exists.
    *
    * The module doesn't know when the record that uses an asset is deleted. So, delete the record's references yourself
    * using {@link deleteAssetReferences}.
@@ -399,8 +399,8 @@ export interface IFileModuleService extends IModuleService {
   ): Promise<AssetReferenceDTO[]>
 
   /**
-   * This method records that another record uses an asset, which prevents the asset from being deleted. If the reference already exists,
-   * the existing one is returned.
+   * This method records that another record uses an asset, which prevents the asset from being deleted. It throws if the reference
+   * already exists.
    *
    * The module doesn't know when the record that uses the asset is deleted. So, delete the record's references yourself
    * using {@link deleteAssetReferences}.

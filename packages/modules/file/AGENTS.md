@@ -68,7 +68,7 @@ Asset methods:
 
 Asset reference methods (which records use an asset):
 
-- `createAssetReferences({ asset_id, reference, reference_id } | [])`: idempotent, an existing reference is returned. Throws `NOT_FOUND` if an asset doesn't exist
+- `createAssetReferences({ asset_id, reference, reference_id } | [])`: throws `INVALID_DATA` if a reference already exists, and `NOT_FOUND` if an asset doesn't
 - `listAssetReferences(filters)`, `listAndCountAssetReferences(filters)`: filter by `id`, `asset_id`, `reference`, `reference_id`
 - `listAssetReferenceCounts({ asset_id })` -> `{ asset_id, reference, count }[]`, in one grouped query. Assets without references have no entry
 - `deleteAssetReferences(ids | filters)`: for example, `{ reference: "brand", reference_id: "brand_123" }`. Hard-deletes
@@ -99,7 +99,7 @@ In workflows, use `createAssetReferencesStep` and `deleteAssetReferencesStep` fr
 - `src/services/file-provider-service.ts`: picks the single container key starting with `fs_` and forwards every call to it. `getIdentifier()` returns that key without the prefix.
 - `src/joiner-config.ts`: declares the virtual `File` entity next to the `Asset` and `AssetReference` models.
 - The provider is never called inside a transaction. `createFiles` uploads, then records the assets in `createFiles_` (`@InjectTransactionManager`). `deleteFiles` validates, calls the provider, then deletes the assets in `deleteFiles_`, so a provider failure changes nothing and the call can be retried.
-- `deleteFiles_` and `createAssetReferences_` lock the asset rows (`FOR UPDATE`, waiting 3 seconds at most), like the Payment Module does for captures. A reference created while the provider deletes the file is deleted with the asset; afterwards, creating one throws `NOT_FOUND`.
+- `deleteFiles_` locks the asset rows (`FOR UPDATE`, waiting 3 seconds at most), like the Payment Module does for captures. The foreign key of a new reference waits for that lock, so a reference created while the provider deletes the file is deleted with the asset, and creating one afterwards throws `NOT_FOUND`.
 
 ## Development
 

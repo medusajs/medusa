@@ -12,6 +12,7 @@ import {
 } from "@medusajs/test-utils"
 import { FileModuleService } from "@services"
 import { resolve } from "path"
+import { setTimeout as sleep } from "timers/promises"
 
 jest.setTimeout(100000)
 
@@ -574,39 +575,21 @@ moduleIntegrationTestRunner<IFileModuleService>({
             ])
           })
 
-          it("returns the existing reference instead of duplicating it", async () => {
-            const existing = await service.createAssetReferences(
-              reference(shirt.id, "brand", "brand_1")
-            )
-
-            const result = await service.createAssetReferences([
-              reference(shirt.id, "brand", "brand_2"),
-              reference(shirt.id, "brand", "brand_1"),
-              reference(shirt.id, "brand", "brand_2"),
-              reference(hat.id, "brand", "brand_1"),
-            ])
-
-            expect(result.map((r) => [r.asset_id, r.reference_id])).toEqual([
-              [shirt.id, "brand_2"],
-              [shirt.id, "brand_1"],
-              [shirt.id, "brand_2"],
-              [hat.id, "brand_1"],
-            ])
-            expect(result[1].id).toEqual(existing.id)
-            expect(result[2].id).toEqual(result[0].id)
-            expect(await listTriples()).toHaveLength(3)
-          })
-
-          it("creates a single reference when called concurrently", async () => {
+          it("throws if the reference already exists", async () => {
             const data = reference(shirt.id, "brand", "brand_1")
+            await service.createAssetReferences(data)
 
-            const results = await Promise.all(
-              Array.from({ length: 5 }, () =>
-                service.createAssetReferences(data)
-              )
+            const err = await service
+              .createAssetReferences([
+                reference(hat.id, "brand", "brand_1"),
+                data,
+              ])
+              .catch((e) => e)
+
+            expect(err.type).toEqual(MedusaError.Types.INVALID_DATA)
+            expect(err.message).toEqual(
+              `Asset reference with asset_id: ${shirt.id}, reference: brand, reference_id: brand_1, already exists.`
             )
-
-            expect(new Set(results.map((r) => r.id)).size).toEqual(1)
             expect(await listTriples()).toEqual([data])
           })
 
@@ -620,7 +603,7 @@ moduleIntegrationTestRunner<IFileModuleService>({
 
             expect(err.type).toEqual(MedusaError.Types.NOT_FOUND)
             expect(err.message).toEqual(
-              "Assets with ids: asset_missing were not found"
+              "You tried to set relationship asset_id: asset_missing, but such entity does not exist"
             )
             expect(await listTriples()).toEqual([])
           })
@@ -824,6 +807,30 @@ moduleIntegrationTestRunner<IFileModuleService>({
               [shirt.file_id],
               `The file "shirt.png" can't be deleted because it's used by 1 product. Remove it from them first.`
             )
+          })
+
+          it("makes a reference that is created while the assets are deleted fail", async () => {
+            const references = (service as any).assetReferenceService_
+            const deleteReferences = references.delete.bind(references)
+            let creation!: Promise<any>
+            jest
+              .spyOn(references, "delete")
+              .mockImplementation(async (...args) => {
+                // The assets are locked at this point, so the creation waits for the deletion.
+                creation = service
+                  .createAssetReferences(
+                    reference(shirt.id, "brand", "brand_1")
+                  )
+                  .catch((e) => e)
+                await sleep(200)
+                return await deleteReferences(...args)
+              })
+
+            await service.deleteFiles(shirt.file_id)
+
+            expect((await creation).type).toEqual(MedusaError.Types.NOT_FOUND)
+            expect(await service.listAssetReferences()).toEqual([])
+            expect(await service.listAssets({ id: shirt.id })).toEqual([])
           })
 
           it("deletes a reference that was created while the provider deleted the file", async () => {

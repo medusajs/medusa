@@ -17,8 +17,6 @@ import { SqlEntityManager } from "@medusajs/framework/mikro-orm/postgresql"
 import type { Readable, Writable } from "stream"
 
 import {
-  arrayDifference,
-  deduplicate,
   EmitEvents,
   InjectManager,
   InjectTransactionManager,
@@ -55,9 +53,6 @@ const getContentSize = ({ content, mimeType }: CreateFileDTO): number => {
 
   return Buffer.byteLength(content, isText ? "utf8" : "latin1")
 }
-
-const getReferenceKey = (data: FileTypes.CreateAssetReferenceDTO): string =>
-  JSON.stringify([data.asset_id, data.reference, data.reference_id])
 
 export default class FileModuleService
   extends MedusaService<{
@@ -287,8 +282,26 @@ export default class FileModuleService
     assetIds: string[],
     @MedusaContext() sharedContext: Context = {}
   ): Promise<void> {
-    // No reference to the assets can be created until they're deleted.
-    await this.lockAssets_(assetIds, sharedContext)
+    // Outside of a transaction, the lock would be released immediately.
+    const knex = (
+      sharedContext.transactionManager as SqlEntityManager | undefined
+    )?.getTransactionContext()
+
+    if (!knex) {
+      throw new MedusaError(
+        MedusaError.Types.UNEXPECTED_STATE,
+        "deleteFiles_ must run inside a transaction to lock the assets"
+      )
+    }
+
+    // No reference to the assets can be created until they're deleted: the foreign key of a new
+    // reference waits for this lock. The wait is bounded, and the order stable to avoid deadlocks.
+    await knex.raw("SET LOCAL lock_timeout = '3s'")
+    await knex("asset")
+      .whereIn("id", assetIds)
+      .orderBy("id")
+      .forUpdate()
+      .select("id")
 
     await this.assetReferenceService_.delete(
       { asset_id: assetIds },
@@ -456,87 +469,6 @@ export default class FileModuleService
     return Array.isArray(data) ? serialized : serialized[0]
   }
 
-  // @ts-expect-error
-  createAssetReferences(
-    data: FileTypes.CreateAssetReferenceDTO[],
-    sharedContext?: Context
-  ): Promise<FileTypes.AssetReferenceDTO[]>
-  // @ts-expect-error
-  createAssetReferences(
-    data: FileTypes.CreateAssetReferenceDTO,
-    sharedContext?: Context
-  ): Promise<FileTypes.AssetReferenceDTO>
-
-  @InjectManager()
-  @EmitEvents()
-  // @ts-expect-error
-  async createAssetReferences(
-    data:
-      FileTypes.CreateAssetReferenceDTO | FileTypes.CreateAssetReferenceDTO[],
-    @MedusaContext() sharedContext: Context = {}
-  ): Promise<FileTypes.AssetReferenceDTO | FileTypes.AssetReferenceDTO[]> {
-    const input = Array.isArray(data) ? data : [data]
-
-    const references = await this.createAssetReferences_(input, sharedContext)
-    const serialized =
-      await this.baseRepository_.serialize<FileTypes.AssetReferenceDTO[]>(
-        references
-      )
-
-    return Array.isArray(data) ? serialized : serialized[0]
-  }
-
-  @InjectTransactionManager()
-  protected async createAssetReferences_(
-    data: FileTypes.CreateAssetReferenceDTO[],
-    @MedusaContext() sharedContext: Context = {}
-  ): Promise<InferEntityType<typeof AssetReference>[]> {
-    if (!data.length) {
-      return []
-    }
-
-    const assetIds = deduplicate(data.map((reference) => reference.asset_id))
-    const missingIds = arrayDifference(
-      assetIds,
-      await this.lockAssets_(assetIds, sharedContext)
-    )
-
-    if (missingIds.length) {
-      throw new MedusaError(
-        MedusaError.Types.NOT_FOUND,
-        `Assets with ids: ${missingIds.join(", ")} were not found`
-      )
-    }
-
-    const references = await this.assetReferenceService_.list(
-      {
-        asset_id: assetIds,
-        reference: deduplicate(data.map(({ reference }) => reference)),
-        reference_id: deduplicate(data.map((r) => r.reference_id)),
-      },
-      {},
-      sharedContext
-    )
-    const existingKeys = new Set(references.map(getReferenceKey))
-    const toCreate = new Map(
-      data
-        .map((reference) => [getReferenceKey(reference), reference] as const)
-        .filter(([key]) => !existingKeys.has(key))
-    )
-
-    const created = toCreate.size
-      ? await this.assetReferenceService_.create(
-          [...toCreate.values()],
-          sharedContext
-        )
-      : []
-    const referencesByKey = new Map(
-      [...references, ...created].map((r) => [getReferenceKey(r), r])
-    )
-
-    return data.map((r) => referencesByKey.get(getReferenceKey(r))!)
-  }
-
   @InjectManager()
   async listAssetReferenceCounts(
     filters: FileTypes.AssetReferenceCountFilters,
@@ -562,39 +494,6 @@ export default class FileModuleService
        ORDER BY asset_id, count DESC, reference`,
       assetIds
     )
-  }
-
-  /**
-   * Locks assets until the end of the transaction, and returns the IDs of those that exist. It serializes
-   * the creation of references to an asset with its deletion, whose assets are no longer found afterwards.
-   */
-  protected async lockAssets_(
-    ids: string[],
-    sharedContext: Context
-  ): Promise<string[]> {
-    // Outside of a transaction, the lock would be released immediately.
-    const knex = (
-      sharedContext.transactionManager as SqlEntityManager | undefined
-    )?.getTransactionContext()
-
-    if (!knex) {
-      throw new MedusaError(
-        MedusaError.Types.UNEXPECTED_STATE,
-        "Assets can only be locked inside a transaction"
-      )
-    }
-
-    // Bounds the wait, so that a contended call fails fast instead of hanging.
-    await knex.raw("SET LOCAL lock_timeout = '3s'")
-    // The order is stable to avoid deadlocks.
-    const rows = await knex("asset")
-      .whereIn("id", ids)
-      .whereNull("deleted_at")
-      .orderBy("id")
-      .forUpdate()
-      .select("id")
-
-    return rows.map((row) => row.id)
   }
 
   /**
