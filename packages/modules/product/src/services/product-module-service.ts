@@ -4134,8 +4134,10 @@ export default class ProductModuleService
         context
       )
 
+    const linkedImageIds = new Set<string>()
     const imageIdsByVariantId = new Map<string, Set<string>>()
     for (const { variant_id, image_id } of variantImageLinks) {
+      linkedImageIds.add(image_id)
       if (!imageIdsByVariantId.has(variant_id)) {
         imageIdsByVariantId.set(variant_id, new Set())
       }
@@ -4146,7 +4148,6 @@ export default class ProductModuleService
     const generalImageIds = new Set(
       await this.productRepository_.getGeneralImageIds(productIds, context)
     )
-    const linkedImageIds = variantImageLinks.map((link) => link.image_id)
 
     const images = (await this.listProductImages(
       {
