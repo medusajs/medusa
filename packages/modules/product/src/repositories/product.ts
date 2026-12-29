@@ -48,11 +48,36 @@ export class ProductRepository extends DALUtils.mikroOrmBaseRepositoryFactory(
       }
       if (productToUpdate.tags) relationsToLoad.add("tags")
       if (productToUpdate.categories) relationsToLoad.add("categories")
-      if (productToUpdate.images) relationsToLoad.add("images")
+      if (productToUpdate.images) {
+        relationsToLoad.add("images")
+        relationsToLoad.add("variants")
+      }
       if (productToUpdate.collection) relationsToLoad.add("collection")
       if (productToUpdate.type) relationsToLoad.add("type")
     })
     return Array.from(relationsToLoad)
+  }
+
+  /**
+   * Clears the thumbnail of the product and its variants when it's an image that the update removes.
+   * It must run before the update is assigned, so that thumbnails set in the update are kept.
+   */
+  static #clearRemovedImageThumbnails(
+    product: InferEntityType<typeof Product>,
+    updatedImages: { id?: string; url?: string }[]
+  ) {
+    const urlsById = new Map(product.images.map(({ id, url }) => [id, url]))
+    // Existing images can be kept by passing only their ID
+    const keptUrls = updatedImages.map(
+      ({ id, url }) => url ?? urlsById.get(id!)
+    )
+    const removedUrls = arrayDifference([...urlsById.values()], keptUrls)
+
+    for (const entity of [product, ...product.variants]) {
+      if (entity.thumbnail && removedUrls.includes(entity.thumbnail)) {
+        entity.thumbnail = null
+      }
+    }
   }
 
   async deepUpdate(
@@ -156,6 +181,11 @@ export class ProductRepository extends DALUtils.mikroOrmBaseRepositoryFactory(
         )
       }
       if (productToUpdate.images) {
+        ProductRepository.#clearRemovedImageThumbnails(
+          product,
+          productToUpdate.images
+        )
+
         productToUpdate.images = productToUpdate.images.map(
           (image: any, index: number) => ({
             ...image,

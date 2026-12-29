@@ -38,6 +38,10 @@ function buildProductRestoreData(
 ) {
   return {
     ...buildRestoreData(product, update),
+    // Updating images can clear the thumbnails of the product and its variants
+    ...(update.images
+      ? { thumbnail: product.thumbnail, variants: product.variants }
+      : {}),
     // Always needed to restore the option links
     options: product.options,
   }
@@ -100,7 +104,14 @@ export const updateProductsStep = createStep(
         {
           id: data.products.map((p) => p.id) as string[],
         },
-        { relations: ["options.values"] }
+        {
+          relations: [
+            "options.values",
+            ...(data.products.some((p) => p.images)
+              ? ["images", "variants"]
+              : []),
+          ],
+        }
       )
 
       const targetOptionIdsByProductId: Record<string, string[]> = {}
@@ -127,6 +138,11 @@ export const updateProductsStep = createStep(
       [data.update],
       { objectFields: ["metadata"] }
     )
+
+    if (data.update.images) {
+      selects.push("thumbnail", "variants.id", "variants.thumbnail")
+      relations.push("variants")
+    }
 
     const prevProducts = await service.listProducts(data.selector, {
       select: selects,

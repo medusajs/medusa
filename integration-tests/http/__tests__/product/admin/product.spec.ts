@@ -2433,6 +2433,36 @@ medusaIntegrationTestRunner({
             )
           })
 
+          it("clears thumbnails only on the products losing theirs when updating by a selector", async () => {
+            const customThumbnail = "https://test.com/custom.png"
+            const other = await createProductWithThumbnails("other")
+            await api.post(
+              `/admin/products/${other.id}`,
+              { thumbnail: customThumbnail },
+              adminHeaders
+            )
+
+            const { result } = await updateProductsWorkflow(getContainer()).run(
+              {
+                input: {
+                  selector: { id: [product.id, other.id] },
+                  update: { images: [{ url: urls.second }] },
+                },
+              }
+            )
+
+            expect(
+              Object.fromEntries(result.map((p) => [p.id, p.thumbnail]))
+            ).toEqual({ [product.id]: null, [other.id]: customThumbnail })
+            expect(await retrieveThumbnails(product.id)).toEqual(
+              clearedThumbnails
+            )
+            expect(await retrieveThumbnails(other.id)).toEqual({
+              ...clearedThumbnails,
+              product: customThumbnail,
+            })
+          })
+
           it("clears thumbnails per product in a batch update", async () => {
             const untouched = await createProductWithThumbnails("untouched")
             const withVariants = await createProductWithThumbnails("variants")
@@ -2607,7 +2637,19 @@ medusaIntegrationTestRunner({
             expect(pricesAfter).toEqual(expect.arrayContaining(pricesBefore))
           })
 
-          it("restores the thumbnails cleared with a removed image", async () => {
+          it.each([
+            [
+              "a single update",
+              (id, update) => [`/admin/products/${id}`, update],
+            ],
+            [
+              "a batch update",
+              (id, update) => [
+                "/admin/products/batch",
+                { update: [{ id, ...update }] },
+              ],
+            ],
+          ])("restores the images and thumbnails of %s", async (_, request) => {
             const variantId = baseProduct.variants[0].id
             const thumbnail = baseProduct.images[0].url
 
@@ -2624,12 +2666,11 @@ medusaIntegrationTestRunner({
 
             rejectUpdates = true
 
+            const [url, body] = request(baseProduct.id, {
+              images: [{ url: "https://test.com/other.png" }],
+            })
             const error = await api
-              .post(
-                `/admin/products/${baseProduct.id}`,
-                { images: [{ url: "https://test.com/other.png" }] },
-                adminHeaders
-              )
+              .post(url, body, adminHeaders)
               .catch((e) => e)
 
             expect(error.response.data.message).toEqual(
@@ -2638,12 +2679,15 @@ medusaIntegrationTestRunner({
 
             const { product } = (
               await api.get(
-                `/admin/products/${baseProduct.id}?fields=thumbnail,variants.id,variants.thumbnail`,
+                `/admin/products/${baseProduct.id}?fields=thumbnail,images.url,variants.id,variants.thumbnail`,
                 adminHeaders
               )
             ).data
 
             expect(product.thumbnail).toEqual(thumbnail)
+            expect(product.images.map((image) => image.url)).toEqual(
+              baseProduct.images.map((image) => image.url)
+            )
             expect(product.variants).toEqual([
               expect.objectContaining({ id: variantId, thumbnail }),
             ])
