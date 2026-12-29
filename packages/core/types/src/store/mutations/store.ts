@@ -1,3 +1,5 @@
+import { FilterableStoreProps } from "../common"
+
 export interface CreateStoreCurrencyDTO {
   /**
    * The currency code of the store currency.
@@ -104,4 +106,39 @@ export interface UpdateStoreDTO {
    * Holds custom data in key-value pairs.
    */
   metadata?: Record<string, any> | null
+}
+
+/**
+ * The attributes to update in the store with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateStoreWithIdDTO extends UpdateStoreDTO {
+  /**
+   * The ID of the store to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the stores matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateStoreWithSelectorDTO {
+  /**
+   * The filters specifying which stores to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableStoreProps
+
+  /**
+   * The attributes to update in the stores.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateStoreDTO
 }

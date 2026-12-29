@@ -27,7 +27,7 @@ const [store] = await storeModuleService.listStores(
 
 ### Service methods (`src/services/store-module-service.ts`)
 
-Generated CRUD for the three models, with `createStores`, `updateStores` (by id or selector), and `upsertStores` overridden to validate and replace nested currencies and locales.
+Generated CRUD for the three models, with `createStores`, `updateStores` (`(id, data)`, `(selector, data)`, `{ id, ...data }`, `{ selector, data }`, or an array of either object), and `upsertStores` overridden to validate and replace nested currencies and locales.
 
 ### Events and links
 
