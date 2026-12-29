@@ -39,4 +39,5 @@ export const defaultAdminPaymentPaymentProviderFields = ["id", "is_enabled"]
 export const listTransformPaymentProvidersQueryConfig = {
   defaults: defaultAdminPaymentPaymentProviderFields,
   isList: true,
+  entity: "payment_provider",
 }

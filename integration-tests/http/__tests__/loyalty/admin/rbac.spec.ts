@@ -16,10 +16,12 @@ const runPolicyScript = async (container) => {
   const pluginRoot = path.dirname(
     require.resolve("@medusajs/loyalty-plugin/package.json")
   )
-  const script = require(path.join(
-    pluginRoot,
-    ".medusa/server/src/migration-scripts/create-loyalty-rbac-policies.js"
-  ))
+  const script = require(
+    path.join(
+      pluginRoot,
+      ".medusa/server/src/migration-scripts/create-loyalty-rbac-policies.js"
+    )
+  )
   await script.default({ container })
 }
 
@@ -125,6 +127,35 @@ medusaIntegrationTestRunner({
       expect(error.response.data.message).toContain(
         "store_credit_account:create"
       )
+    })
+
+    it("removes customers the role can't read from store credit accounts", async () => {
+      const customer = (
+        await api.post(
+          `/admin/customers`,
+          { email: "shopper@medusa.js" },
+          adminHeaders
+        )
+      ).data.customer
+      await api.post(
+        `/admin/store-credit-accounts`,
+        { customer_id: customer.id, currency_code: "usd" },
+        adminHeaders
+      )
+
+      const full = await api.get(`/admin/store-credit-accounts`, adminHeaders)
+      expect(full.data.store_credit_accounts[0].customer.email).toEqual(
+        "shopper@medusa.js"
+      )
+
+      const restricted = await api.get(
+        `/admin/store-credit-accounts`,
+        readerHeaders
+      )
+      expect(restricted.data.store_credit_accounts[0].customer_id).toEqual(
+        customer.id
+      )
+      expect(restricted.data.store_credit_accounts[0].customer).toBeUndefined()
     })
 
     it("lets a super admin create a store credit account", async () => {
