@@ -1,1 +1,152 @@
-{}
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Selectați regiunea",
+      "chooseSalesChannelHint": "Alegeți canalul de vânzare",
+      "selectSalesChannel": "Selectați canalul de vânzare",
+      "emailHint": "Introduceți un e-mail pentru a fi asociat cu comanda",
+      "emailDisabledTooltip": "Nu puteți modifica e-mailul când este selectat un client",
+      "customerHint": "Alegeți un client existent",
+      "selectCustomer": "Selectați clientul"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Trebuie furnizat fie un client, fie un e-mail",
+      "shippingAddressRequired": "Adresa de livrare este obligatorie",
+      "billingAddressRequired": "Adresa de facturare este obligatorie"
+    },
+    "header": "Ciornă comandă #{{displayId}}",
+    "total": "Total",
+    "deleteDraftOrder": "Ștergeți ciorna de comandă",
+    "convertToOrder": "Convertiți în comandă",
+    "convertWarning": "Urmează să convertiți această ciornă de comandă într-o comandă. Această acțiune nu poate fi anulată.",
+    "convertSuccessToast": "Ciorna de comandă a fost convertită în comandă",
+    "jsonDescription": "Vizualizați reprezentarea JSON a ciornei de comandă.",
+    "loading": "Se încarcă datele pentru ciorna de comandă, vă rugăm așteptați...",
+    "numberInput": {
+      "decrease": "Scădere cu {{step}}",
+      "increase": "Creștere cu {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "Există o editare în așteptare pe această ciornă de comandă, fără modificări. Faceți clic mai jos pentru a o anula sau deschideți unul dintre meniuri pentru a începe modificările.",
+      "withChanges": "Există o editare în așteptare pe această ciornă de comandă, cu modificări. Faceți clic mai jos pentru a o anula sau continuați pentru a finaliza editarea."
+    },
+    "edit": {
+      "requestError": "Nu s-a putut solicita editarea comenzii: {{message}}",
+      "confirmError": "Nu s-a putut confirma editarea comenzii: {{message}}"
+    },
+    "activity": {
+      "created": "Ciornă de comandă creată",
+      "transferred": "Transferată",
+      "transferredDescription": "Ciornă de comandă transferată",
+      "customerUpdated": "Client actualizat",
+      "salesChannelUpdated": "Canal de vânzare actualizat",
+      "items": {
+        "updated": "Articole actualizate",
+        "added": "Articole adăugate",
+        "removed": "Articole eliminate",
+        "addedCount_one": "Adăugat {{count}} articol",
+        "addedCount_few": "Adăugate {{count}} articole",
+        "addedCount_other": "Adăugate {{count}} de articole",
+        "removedCount_one": "Eliminat {{count}} articol",
+        "removedCount_few": "Eliminate {{count}} articole",
+        "removedCount_other": "Eliminate {{count}} de articole"
+      },
+      "shipping": {
+        "updated": "Metode de expediere actualizate",
+        "added": "Metode de expediere adăugate",
+        "removed": "Metode de expediere eliminate",
+        "addedCount_one": "Adăugată {{count}} metodă de expediere",
+        "addedCount_few": "Adăugate {{count}} metode de expediere",
+        "addedCount_other": "Adăugate {{count}} de metode de expediere",
+        "removedCount_one": "Eliminată {{count}} metodă de expediere",
+        "removedCount_few": "Eliminate {{count}} metode de expediere",
+        "removedCount_other": "Eliminate {{count}} de metode de expediere"
+      },
+      "promotions": {
+        "updated": "Promoții actualizate",
+        "added": "Promoții adăugate",
+        "removed": "Promoții eliminate",
+        "addedCount_one": "Adăugată {{count}} promoție",
+        "addedCount_few": "Adăugate {{count}} promoții",
+        "addedCount_other": "Adăugate {{count}} de promoții",
+        "removedCount_one": "Eliminată {{count}} promoție",
+        "removedCount_few": "Eliminate {{count}} promoții",
+        "removedCount_other": "Eliminate {{count}} de promoții"
+      }
+    },
+    "addresses": {
+      "billing": "Facturare",
+      "shippingHint": "Adresă utilizată pentru livrare",
+      "billingHint": "Adresă utilizată pentru facturare",
+      "sameAsShippingHint": "Utilizați aceeași adresă pentru facturare și livrare",
+      "savedAddressesLabel": "Adrese salvate",
+      "savedAddressesHint": "Alegeți una dintre adresele salvate ale clientului.",
+      "selectShippingAddress": "Selectați adresa de livrare",
+      "selectBillingAddress": "Selectați adresa de facturare",
+      "editShippingDescription": "Editați adresa de livrare pentru ciorna de comandă",
+      "editBillingDescription": "Editați adresa de facturare pentru ciorna de comandă"
+    },
+    "email": {
+      "description": "Editați e-mailul pentru ciorna de comandă"
+    },
+    "metadata": {
+      "description": "Adăugați metadate la ciorna de comandă."
+    },
+    "salesChannel": {
+      "description": "Actualizați canalul de vânzare asociat cu ciorna de comandă"
+    },
+    "transferOwnership": {
+      "description": "Transferați proprietatea acestei ciorne de comandă către un client nou",
+      "currentOwnerHint": "Clientul care este asociat în prezent cu această ciornă de comandă.",
+      "newCustomerLabel": "Client nou",
+      "newCustomerHint": "Clientul către care să transferați această ciornă de comandă."
+    },
+    "promotions": {
+      "edit": "Editați promoțiile",
+      "applyLabel": "Aplicați promoțiile",
+      "applyHint": "Gestionați promoțiile care ar trebui aplicate comenzii."
+    },
+    "items": {
+      "edit": "Editați articolele",
+      "editCustomItems": "Editați articolele personalizate",
+      "description": "Editați articolele din ciorna de comandă",
+      "hint": "Alegeți articole din catalogul de produse.",
+      "search": "Căutați articole",
+      "emptyHeading": "Nu există articole în această comandă",
+      "emptyDescription": "Adăugați articole la comandă pentru a începe.",
+      "notFoundHeading": "Nu s-au găsit articole",
+      "notFoundDescription": "Nu s-au găsit articole pentru „{{query}}”.",
+      "addVariantsHint": "Alegeți variantele de produs de adăugat la comandă.",
+      "update": "Actualizați articolele",
+      "stock": "Stoc",
+      "available": "{{quantity}} disponibile",
+      "customItemDescription": "Adăugați un articol personalizat la comandă. Aceasta va adăuga o nouă linie de articol care nu este asociată cu un produs existent.",
+      "titleHint": "Introduceți titlul articolului",
+      "unitPriceHint": "Introduceți prețul unitar al articolului",
+      "quantityHint": "Introduceți cantitatea articolului",
+      "add": "Adăugați articol"
+    },
+    "shipping": {
+      "edit": "Editați expedierea",
+      "add": "Adăugați expedierea",
+      "noItems": "Această ciornă de comandă nu are momentan articole. Adăugați articole la comandă înainte de a adăuga expedierea.",
+      "hint": "Alegeți metoda (metodele) de expediere pentru articolele din comandă.",
+      "action": "Acțiune",
+      "addOption": "Adăugați opțiune de expediere",
+      "removeOption": "Eliminați opțiunea de expediere",
+      "update": "Actualizați",
+      "methodHint": "Adăugați o metodă de expediere pentru profilul de expediere selectat. Puteți vedea articolele care vor fi expediate folosind această metodă în previzualizarea de mai jos.",
+      "itemsToShipLabel": "Articole de expediat",
+      "itemsToShipHint": "Articole cu profilul de expediere selectat.",
+      "locationHint": "Alegeți de unde doriți să expediați articolele.",
+      "selectLocation": "Selectați locația",
+      "chooseLocationAndProfileFirst": "Mai întâi alegeți o locație și un profil de expediere.",
+      "chooseLocationFirst": "Mai întâi alegeți o locație.",
+      "chooseProfileFirst": "Mai întâi alegeți un profil de expediere.",
+      "optionHint": "Alegeți opțiunea de expediere de utilizat.",
+      "selectOption": "Selectați opțiunea de expediere",
+      "customAmountLabel": "Sumă personalizată",
+      "customAmountHint": "Setați o sumă personalizată pentru opțiunea de expediere."
+    }
+  }
+}

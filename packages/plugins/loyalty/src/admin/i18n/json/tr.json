@@ -1,1 +1,154 @@
-{}
+{
+  "giftCards": {
+    "createDescription": "Yeni bir hediye kartı oluşturun",
+    "viewMore": "Daha fazla görüntüle",
+    "notFound": "Hediye kartı bulunamadı",
+    "giftCardProduct": "Hediye kartı ürünü",
+    "customGiftCard": "Özel Hediye Kartı",
+    "creationDate": "Oluşturulma tarihi",
+    "generalDetails": "Genel detaylar",
+    "generalDetailsHint": "Hediye kartı hakkında detayları girin",
+    "notePlaceholder": "Bu hediye kartı hakkında bir not ekleyin",
+    "searchCurrency": "Para birimi ara...",
+    "createSuccessToast": "Hediye kartı başarıyla oluşturuldu",
+    "orderNumber": "Sipariş #{{displayId}}",
+    "expiration": {
+      "label": "Son kullanma tarihi",
+      "expiresAt": "Şu tarihte sona erer",
+      "edit": "Son kullanma tarihini düzenle",
+      "description": "Hediye kartının son kullanma tarihini düzenleyin",
+      "none": "Son kullanma tarihi yok",
+      "set": "Son kullanma tarihi belirle",
+      "required": "Lütfen bir son kullanma tarihi ve saati seçin",
+      "successToast": "Son kullanma tarihi başarıyla güncellendi"
+    },
+    "note": {
+      "edit": "Notu düzenle",
+      "description": "Hediye kartının notunu düzenleyin"
+    },
+    "validation": {
+      "currencyRequired": "Para birimi zorunludur"
+    },
+    "list": {
+      "empty": {
+        "heading": "Hediye kartı bulunamadı",
+        "description": "Başlamak için bir hediye kartı oluşturun."
+      },
+      "filtered": {
+        "description": "Hiçbir hediye kartı filtre kriterlerinizle eşleşmiyor."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Bu siparişe uygulanan hediye kartları",
+      "tooltip": "“İade” tipindeki bir kredi satırı, krediyi her zaman önce müşterinin mağaza kredisi hesabına uygulamayı dener. Müşterinin mağaza kredisi hesabı yoksa yeni bir hesap oluşturulur.",
+      "emptyHeading": "Hediye kartı yok",
+      "emptyDescription": "Bu siparişte hediye kartı yok"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Hediye Kartı Ürünleri",
+    "create": "Hediye kartı ürünü oluştur",
+    "createDescription": "Yeni bir hediye kartı ürünü oluşturun",
+    "edit": "Hediye kartı ürününü düzenle",
+    "editDescription": "Hediye kartı ürününü düzenleyin",
+    "generalDetailsHint": "Hediye kartı ürünü hakkında detayları girin",
+    "titlePlaceholder": "Medusa Hediye Kartı",
+    "subtitlePlaceholder": "Arkadaşlarınız ve aileniz için Hediye Kartı",
+    "descriptionPlaceholder": "Bu tatil sezonunda Medusa Hediye Kartı ile arkadaşlarınıza ve ailenize mutluluk verin",
+    "deleteWarning": "{{title}} hediye kartı ürününü silmek istediğinizden emin misiniz?",
+    "removeWarning_one": "{{salesChannel}} satış kanalından {{count}} hediye kartı ürününü kaldırmak istediğinizden emin misiniz?",
+    "removeWarning_other": "{{salesChannel}} satış kanalından {{count}} hediye kartı ürününü kaldırmak istediğinizden emin misiniz?",
+    "removeSuccessToast": "Hediye kartı ürünleri kaldırıldı",
+    "section": {
+      "emptyHeading": "Hediye kartı ürünü yok",
+      "emptyDescription": "Gösterilecek hediye kartı ürünü yok. Başlamak için bir tane oluşturun."
+    },
+    "list": {
+      "empty": {
+        "heading": "Hediye kartı ürünü bulunamadı",
+        "description": "Başlamak için yeni bir hediye kartı ürünü oluşturun."
+      },
+      "filtered": {
+        "description": "Hiçbir hediye kartı ürünü filtre kriterlerinizle eşleşmiyor."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Yapılandırılmadı",
+      "availableIn": "{{total}} satış kanalından {{available}} tanesinde mevcut"
+    },
+    "media": {
+      "title": "Ürün medyası",
+      "edit": "Ürün medyasını düzenle",
+      "uploadHint": "Hediye kartı ürünü için görseller yükleyin"
+    },
+    "denominations": {
+      "label": "Değerler",
+      "singular": "Değer",
+      "hint": "Değerler, hediye kartı ürünü için seçilebilen farklı tutarlardır.",
+      "add": "Değer ekle",
+      "edit": "Değerleri düzenle",
+      "editDescription": "Hediye kartı değerlerini düzenleyin",
+      "required": "Lütfen en az bir değer ekleyin.",
+      "emptyHeading": "Değer yok",
+      "emptyDescription": "Başlamak için bir değer ekleyin",
+      "deleteWarning": "{{title}} değerini silmek istediğinizden emin misiniz?",
+      "missingOption": "Ürünün, değer ekleyebileceğiniz bir \"{{option}}\" seçeneği yok.",
+      "successToast": "Değerler başarıyla güncellendi",
+      "count_one": "{{count}} değer",
+      "count_other": "{{count}} değer"
+    }
+  },
+  "storeCredits": {
+    "domain": "Mağaza Kredileri",
+    "accounts": "Mağaza Kredisi Hesapları",
+    "create": "Mağaza kredisi hesabı oluştur",
+    "createDescription": "Yeni bir mağaza kredisi hesabı oluşturun",
+    "createHint": "Bir müşteri için yeni bir mağaza kredisi hesabı oluşturun",
+    "createSuccessToast": "Mağaza kredisi hesabı başarıyla oluşturuldu.",
+    "searchCustomer": "Müşteri ara...",
+    "loadingCustomers": "Müşteriler yükleniyor...",
+    "noCustomers": "Müşteri bulunamadı",
+    "accountCode": "Hesap kodu",
+    "credits": "Krediler",
+    "debits": "Borçlar",
+    "currencyAccount": "{{currency}} Hesabı",
+    "credit": {
+      "title": "Mağaza kredisi hesabına kredi ekle",
+      "description": "Mağaza kredisi hesabına kredi ekleyin",
+      "action": "Hesaba kredi ekle"
+    },
+    "debit": {
+      "title": "Mağaza kredisi hesabından düş",
+      "description": "Mağaza kredisi hesabından düşün",
+      "action": "Hesaptan düş"
+    },
+    "validation": {
+      "currencyRequired": "Lütfen bir para birimi seçin",
+      "amountPositive": "Tutar 0'dan büyük olmalıdır",
+      "amountExceedsBalance": "Tutar mevcut bakiyeden büyük olamaz"
+    },
+    "list": {
+      "empty": {
+        "heading": "Mağaza kredisi hesabı bulunamadı",
+        "description": "Başlamak için yeni bir mağaza kredisi hesabı oluşturun."
+      },
+      "filtered": {
+        "description": "Hiçbir mağaza kredisi hesabı filtre kriterlerinizle eşleşmiyor."
+      }
+    },
+    "transactions": {
+      "title": "İşlemler",
+      "empty": {
+        "heading": "İşlem bulunamadı"
+      },
+      "filtered": {
+        "description": "Hiçbir işlem filtre kriterlerinizle eşleşmiyor."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Mağaza kredisi hesabı yok",
+      "emptyDescription": "Bu müşteriye kredi eklemek için bir hesap oluşturun",
+      "emptyDescriptionReadOnly": "Bu müşterinin mağaza kredisi hesabı yok"
+    }
+  }
+}

@@ -1,1 +1,154 @@
-{}
+{
+  "giftCards": {
+    "createDescription": "Crear una nueva tarjeta de regalo",
+    "viewMore": "Ver más",
+    "notFound": "Tarjeta de regalo no encontrada",
+    "giftCardProduct": "Producto de tarjeta de regalo",
+    "customGiftCard": "Tarjeta de regalo personalizada",
+    "creationDate": "Fecha de creación",
+    "generalDetails": "Detalles generales",
+    "generalDetailsHint": "Proporciona los detalles de la tarjeta de regalo",
+    "notePlaceholder": "Agrega una nota sobre esta tarjeta de regalo",
+    "searchCurrency": "Buscar una moneda...",
+    "createSuccessToast": "La tarjeta de regalo se creó correctamente",
+    "orderNumber": "Pedido #{{displayId}}",
+    "expiration": {
+      "label": "Fecha de vencimiento",
+      "expiresAt": "Vence el",
+      "edit": "Editar fecha de vencimiento",
+      "description": "Editar la fecha de vencimiento de la tarjeta de regalo",
+      "none": "Sin fecha de vencimiento",
+      "set": "Establecer fecha de vencimiento",
+      "required": "Selecciona una fecha y hora de vencimiento",
+      "successToast": "Fecha de vencimiento actualizada correctamente"
+    },
+    "note": {
+      "edit": "Editar nota",
+      "description": "Editar la nota de la tarjeta de regalo"
+    },
+    "validation": {
+      "currencyRequired": "La moneda es obligatoria"
+    },
+    "list": {
+      "empty": {
+        "heading": "No se encontraron tarjetas de regalo",
+        "description": "Crea una tarjeta de regalo para empezar."
+      },
+      "filtered": {
+        "description": "Ninguna tarjeta de regalo coincide con tus criterios de filtro."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Tarjetas de regalo aplicadas a este pedido",
+      "tooltip": "Una línea de crédito de “reembolso” siempre intentará aplicar el crédito primero a la cuenta de crédito de tienda del cliente. Si el cliente no tiene una cuenta de crédito de tienda, se creará una nueva.",
+      "emptyHeading": "Sin tarjetas de regalo",
+      "emptyDescription": "No hay tarjetas de regalo en este pedido"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Productos de tarjetas de regalo",
+    "create": "Crear producto de tarjeta de regalo",
+    "createDescription": "Crear un nuevo producto de tarjeta de regalo",
+    "edit": "Editar producto de tarjeta de regalo",
+    "editDescription": "Editar el producto de tarjeta de regalo",
+    "generalDetailsHint": "Proporciona los detalles del producto de tarjeta de regalo",
+    "titlePlaceholder": "Tarjeta de regalo Medusa",
+    "subtitlePlaceholder": "Tarjeta de regalo para tus amigos y familia",
+    "descriptionPlaceholder": "Lleva alegría a tus amigos y familia esta temporada festiva con la Tarjeta de regalo Medusa",
+    "deleteWarning": "¿Estás seguro de que quieres eliminar el producto de tarjeta de regalo {{title}}?",
+    "removeWarning_one": "¿Estás seguro de que quieres quitar {{count}} producto de tarjeta de regalo de {{salesChannel}}?",
+    "removeWarning_other": "¿Estás seguro de que quieres quitar {{count}} productos de tarjeta de regalo de {{salesChannel}}?",
+    "removeSuccessToast": "Producto(s) de tarjeta de regalo eliminado(s)",
+    "section": {
+      "emptyHeading": "Sin productos de tarjeta de regalo",
+      "emptyDescription": "No hay productos de tarjeta de regalo para mostrar. Crea uno para empezar."
+    },
+    "list": {
+      "empty": {
+        "heading": "No se encontraron productos de tarjeta de regalo",
+        "description": "Crea un nuevo producto de tarjeta de regalo para empezar."
+      },
+      "filtered": {
+        "description": "Ningún producto de tarjeta de regalo coincide con tus criterios de filtro."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "No configurado",
+      "availableIn": "Disponible en {{available}} de {{total}}"
+    },
+    "media": {
+      "title": "Medios del producto",
+      "edit": "Editar medios del producto",
+      "uploadHint": "Sube imágenes para el producto de tarjeta de regalo"
+    },
+    "denominations": {
+      "label": "Denominaciones",
+      "singular": "Denominación",
+      "hint": "Las denominaciones son los distintos valores que se pueden seleccionar para el producto de tarjeta de regalo.",
+      "add": "Agregar denominación",
+      "edit": "Editar denominaciones",
+      "editDescription": "Editar las denominaciones de la tarjeta de regalo",
+      "required": "Agrega al menos una denominación.",
+      "emptyHeading": "Sin denominaciones",
+      "emptyDescription": "Agrega una denominación para empezar",
+      "deleteWarning": "¿Estás seguro de que quieres eliminar la denominación {{title}}?",
+      "missingOption": "El producto no tiene una opción \"{{option}}\" a la que agregar denominaciones.",
+      "successToast": "Denominaciones actualizadas correctamente",
+      "count_one": "{{count}} denominación",
+      "count_other": "{{count}} denominaciones"
+    }
+  },
+  "storeCredits": {
+    "domain": "Créditos de tienda",
+    "accounts": "Cuentas de crédito de tienda",
+    "create": "Crear cuenta de crédito de tienda",
+    "createDescription": "Crear una nueva cuenta de crédito de tienda",
+    "createHint": "Crea una nueva cuenta de crédito de tienda para un cliente",
+    "createSuccessToast": "La cuenta de crédito de tienda se creó correctamente.",
+    "searchCustomer": "Buscar un cliente...",
+    "loadingCustomers": "Cargando clientes...",
+    "noCustomers": "No se encontraron clientes",
+    "accountCode": "Código de cuenta",
+    "credits": "Créditos",
+    "debits": "Débitos",
+    "currencyAccount": "Cuenta en {{currency}}",
+    "credit": {
+      "title": "Acreditar cuenta de crédito de tienda",
+      "description": "Acreditar la cuenta de crédito de tienda",
+      "action": "Acreditar la cuenta"
+    },
+    "debit": {
+      "title": "Debitar cuenta de crédito de tienda",
+      "description": "Debitar la cuenta de crédito de tienda",
+      "action": "Debitar la cuenta"
+    },
+    "validation": {
+      "currencyRequired": "Selecciona una moneda",
+      "amountPositive": "El monto debe ser mayor que 0",
+      "amountExceedsBalance": "El monto no puede ser mayor que el saldo actual"
+    },
+    "list": {
+      "empty": {
+        "heading": "No se encontraron cuentas de crédito de tienda",
+        "description": "Crea una nueva cuenta de crédito de tienda para empezar."
+      },
+      "filtered": {
+        "description": "Ninguna cuenta de crédito de tienda coincide con tus criterios de filtro."
+      }
+    },
+    "transactions": {
+      "title": "Transacciones",
+      "empty": {
+        "heading": "No se encontraron transacciones"
+      },
+      "filtered": {
+        "description": "Ninguna transacción coincide con tus criterios de filtro."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Sin cuentas de crédito de tienda",
+      "emptyDescription": "Crea una cuenta para acreditar a este cliente",
+      "emptyDescriptionReadOnly": "Este cliente no tiene cuentas de crédito de tienda"
+    }
+  }
+}

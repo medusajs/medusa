@@ -1,1 +1,154 @@
-{}
+{
+  "giftCards": {
+    "createDescription": "Maak een nieuwe cadeaubon aan",
+    "viewMore": "Meer weergeven",
+    "notFound": "Cadeaubon niet gevonden",
+    "giftCardProduct": "Cadeaubonproduct",
+    "customGiftCard": "Aangepaste cadeaubon",
+    "creationDate": "Aanmaakdatum",
+    "generalDetails": "Algemene gegevens",
+    "generalDetailsHint": "Geef gegevens over de cadeaubon op",
+    "notePlaceholder": "Voeg een notitie toe over deze cadeaubon",
+    "searchCurrency": "Zoek naar een valuta...",
+    "createSuccessToast": "Cadeaubon is succesvol aangemaakt",
+    "orderNumber": "Bestelling #{{displayId}}",
+    "expiration": {
+      "label": "Vervaldatum",
+      "expiresAt": "Vervalt op",
+      "edit": "Vervaldatum bewerken",
+      "description": "Bewerk de vervaldatum van de cadeaubon",
+      "none": "Geen vervaldatum",
+      "set": "Vervaldatum instellen",
+      "required": "Selecteer een vervaldatum en -tijd",
+      "successToast": "Vervaldatum is succesvol bijgewerkt"
+    },
+    "note": {
+      "edit": "Notitie bewerken",
+      "description": "Bewerk de notitie voor de cadeaubon"
+    },
+    "validation": {
+      "currencyRequired": "Valuta is verplicht"
+    },
+    "list": {
+      "empty": {
+        "heading": "Geen cadeaubonnen gevonden",
+        "description": "Maak een cadeaubon aan om te beginnen."
+      },
+      "filtered": {
+        "description": "Geen cadeaubonnen voldoen aan uw filtercriteria."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Cadeaubonnen die op deze bestelling zijn toegepast",
+      "tooltip": "Een kredietregel “terugbetaling” wordt altijd eerst toegepast op het winkelkredietaccount van de klant. Als de klant geen winkelkredietaccount heeft, wordt er een nieuw account aangemaakt.",
+      "emptyHeading": "Geen cadeaubonnen",
+      "emptyDescription": "Er zijn geen cadeaubonnen op deze bestelling"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Cadeaubonproducten",
+    "create": "Cadeaubonproduct aanmaken",
+    "createDescription": "Maak een nieuw cadeaubonproduct aan",
+    "edit": "Cadeaubonproduct bewerken",
+    "editDescription": "Bewerk het cadeaubonproduct",
+    "generalDetailsHint": "Geef gegevens over het cadeaubonproduct op",
+    "titlePlaceholder": "Medusa-cadeaubon",
+    "subtitlePlaceholder": "Cadeaubon voor uw vrienden en familie",
+    "descriptionPlaceholder": "Breng vreugde aan uw vrienden en familie deze feestdagen met de Medusa-cadeaubon",
+    "deleteWarning": "Weet u zeker dat u cadeaubonproduct {{title}} wilt verwijderen?",
+    "removeWarning_one": "Weet u zeker dat u {{count}} cadeaubonproduct wilt verwijderen uit {{salesChannel}}?",
+    "removeWarning_other": "Weet u zeker dat u {{count}} cadeaubonproducten wilt verwijderen uit {{salesChannel}}?",
+    "removeSuccessToast": "Cadeaubonproduct(en) verwijderd",
+    "section": {
+      "emptyHeading": "Geen cadeaubonproducten",
+      "emptyDescription": "Er zijn geen cadeaubonproducten om te tonen. Maak er een aan om te beginnen."
+    },
+    "list": {
+      "empty": {
+        "heading": "Geen cadeaubonproducten gevonden",
+        "description": "Maak een nieuw cadeaubonproduct aan om te beginnen."
+      },
+      "filtered": {
+        "description": "Geen cadeaubonproducten voldoen aan uw filtercriteria."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Niet geconfigureerd",
+      "availableIn": "Beschikbaar in {{available}} van de {{total}}"
+    },
+    "media": {
+      "title": "Productmedia",
+      "edit": "Productmedia bewerken",
+      "uploadHint": "Upload afbeeldingen voor het cadeaubonproduct"
+    },
+    "denominations": {
+      "label": "Waarden",
+      "singular": "Waarde",
+      "hint": "Waarden zijn de verschillende bedragen die kunnen worden geselecteerd voor het cadeaubonproduct.",
+      "add": "Waarde toevoegen",
+      "edit": "Waarden bewerken",
+      "editDescription": "Bewerk de waarden van de cadeaubon",
+      "required": "Voeg ten minste één waarde toe.",
+      "emptyHeading": "Geen waarden",
+      "emptyDescription": "Voeg een waarde toe om te beginnen",
+      "deleteWarning": "Weet u zeker dat u waarde {{title}} wilt verwijderen?",
+      "missingOption": "Het product heeft geen optie \"{{option}}\" om waarden aan toe te voegen.",
+      "successToast": "Waarden zijn succesvol bijgewerkt",
+      "count_one": "{{count}} waarde",
+      "count_other": "{{count}} waarden"
+    }
+  },
+  "storeCredits": {
+    "domain": "Winkelkredieten",
+    "accounts": "Winkelkredietaccounts",
+    "create": "Winkelkredietaccount aanmaken",
+    "createDescription": "Maak een nieuw winkelkredietaccount aan",
+    "createHint": "Maak een nieuw winkelkredietaccount aan voor een klant",
+    "createSuccessToast": "Winkelkredietaccount is succesvol aangemaakt.",
+    "searchCustomer": "Zoek naar een klant...",
+    "loadingCustomers": "Klanten laden...",
+    "noCustomers": "Geen klanten gevonden",
+    "accountCode": "Accountcode",
+    "credits": "Credits",
+    "debits": "Debets",
+    "currencyAccount": "{{currency}}-account",
+    "credit": {
+      "title": "Winkelkredietaccount crediteren",
+      "description": "Crediteer het winkelkredietaccount",
+      "action": "Account crediteren"
+    },
+    "debit": {
+      "title": "Winkelkredietaccount debiteren",
+      "description": "Debiteer het winkelkredietaccount",
+      "action": "Account debiteren"
+    },
+    "validation": {
+      "currencyRequired": "Selecteer een valuta",
+      "amountPositive": "Het bedrag moet groter zijn dan 0",
+      "amountExceedsBalance": "Het bedrag kan niet groter zijn dan het huidige saldo"
+    },
+    "list": {
+      "empty": {
+        "heading": "Geen winkelkredietaccounts gevonden",
+        "description": "Maak een nieuw winkelkredietaccount aan om te beginnen."
+      },
+      "filtered": {
+        "description": "Geen winkelkredietaccounts voldoen aan uw filtercriteria."
+      }
+    },
+    "transactions": {
+      "title": "Transacties",
+      "empty": {
+        "heading": "Geen transacties gevonden"
+      },
+      "filtered": {
+        "description": "Geen transacties voldoen aan uw filtercriteria."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Geen winkelkredietaccounts",
+      "emptyDescription": "Maak een account aan om deze klant te crediteren",
+      "emptyDescriptionReadOnly": "Deze klant heeft geen winkelkredietaccounts"
+    }
+  }
+}

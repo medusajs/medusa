@@ -1,1 +1,140 @@
-{}
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Chọn khu vực",
+      "chooseSalesChannelHint": "Chọn kênh bán hàng",
+      "selectSalesChannel": "Chọn kênh bán hàng",
+      "emailHint": "Nhập email để liên kết với đơn hàng",
+      "emailDisabledTooltip": "Bạn không thể thay đổi email khi đã chọn khách hàng",
+      "customerHint": "Chọn một khách hàng hiện có",
+      "selectCustomer": "Chọn khách hàng"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Cần cung cấp khách hàng hoặc email",
+      "shippingAddressRequired": "Yêu cầu địa chỉ giao hàng",
+      "billingAddressRequired": "Yêu cầu địa chỉ thanh toán"
+    },
+    "header": "Đơn hàng nháp #{{displayId}}",
+    "total": "Tổng",
+    "deleteDraftOrder": "Xóa đơn hàng nháp",
+    "convertToOrder": "Chuyển thành đơn hàng",
+    "convertWarning": "Bạn sắp chuyển đơn hàng nháp này thành đơn hàng. Hành động này không thể hoàn tác.",
+    "convertSuccessToast": "Đã chuyển đơn hàng nháp thành đơn hàng",
+    "jsonDescription": "Xem biểu diễn JSON của đơn hàng nháp.",
+    "loading": "Đang tải dữ liệu đơn hàng nháp, vui lòng chờ...",
+    "numberInput": {
+      "decrease": "Giảm {{step}}",
+      "increase": "Tăng {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "Đơn hàng nháp này đang có một chỉnh sửa chưa hoàn tất nhưng chưa có thay đổi nào. Nhấn bên dưới để hủy, hoặc mở một trong các menu để bắt đầu thay đổi.",
+      "withChanges": "Đơn hàng nháp này đang có một chỉnh sửa chưa hoàn tất với các thay đổi. Nhấn bên dưới để hủy, hoặc tiếp tục để hoàn tất chỉnh sửa."
+    },
+    "edit": {
+      "requestError": "Không thể yêu cầu chỉnh sửa đơn hàng: {{message}}",
+      "confirmError": "Không thể xác nhận chỉnh sửa đơn hàng: {{message}}"
+    },
+    "activity": {
+      "created": "Đã tạo đơn hàng nháp",
+      "transferred": "Đã chuyển",
+      "transferredDescription": "Đã chuyển đơn hàng nháp",
+      "customerUpdated": "Đã cập nhật khách hàng",
+      "salesChannelUpdated": "Đã cập nhật kênh bán hàng",
+      "items": {
+        "updated": "Đã cập nhật mục hàng",
+        "added": "Đã thêm mục hàng",
+        "removed": "Đã xóa mục hàng",
+        "addedCount_other": "Đã thêm {{count}} mục hàng",
+        "removedCount_other": "Đã xóa {{count}} mục hàng"
+      },
+      "shipping": {
+        "updated": "Đã cập nhật phương thức vận chuyển",
+        "added": "Đã thêm phương thức vận chuyển",
+        "removed": "Đã xóa phương thức vận chuyển",
+        "addedCount_other": "Đã thêm {{count}} phương thức vận chuyển",
+        "removedCount_other": "Đã xóa {{count}} phương thức vận chuyển"
+      },
+      "promotions": {
+        "updated": "Đã cập nhật khuyến mãi",
+        "added": "Đã thêm khuyến mãi",
+        "removed": "Đã xóa khuyến mãi",
+        "addedCount_other": "Đã thêm {{count}} khuyến mãi",
+        "removedCount_other": "Đã xóa {{count}} khuyến mãi"
+      }
+    },
+    "addresses": {
+      "billing": "Thanh toán",
+      "shippingHint": "Địa chỉ dùng để giao hàng",
+      "billingHint": "Địa chỉ dùng để thanh toán",
+      "sameAsShippingHint": "Sử dụng cùng một địa chỉ để thanh toán và giao hàng",
+      "savedAddressesLabel": "Địa chỉ đã lưu",
+      "savedAddressesHint": "Chọn một trong các địa chỉ đã lưu của khách hàng.",
+      "selectShippingAddress": "Chọn địa chỉ giao hàng",
+      "selectBillingAddress": "Chọn địa chỉ thanh toán",
+      "editShippingDescription": "Chỉnh sửa địa chỉ giao hàng của đơn hàng nháp",
+      "editBillingDescription": "Chỉnh sửa địa chỉ thanh toán của đơn hàng nháp"
+    },
+    "email": {
+      "description": "Chỉnh sửa email của đơn hàng nháp"
+    },
+    "metadata": {
+      "description": "Thêm siêu dữ liệu vào đơn hàng nháp."
+    },
+    "salesChannel": {
+      "description": "Cập nhật kênh bán hàng liên kết với đơn hàng nháp"
+    },
+    "transferOwnership": {
+      "description": "Chuyển quyền sở hữu đơn hàng nháp này cho một khách hàng mới",
+      "currentOwnerHint": "Khách hàng hiện đang được liên kết với đơn hàng nháp này.",
+      "newCustomerLabel": "Khách hàng mới",
+      "newCustomerHint": "Khách hàng sẽ nhận quyền sở hữu đơn hàng nháp này."
+    },
+    "promotions": {
+      "edit": "Chỉnh sửa khuyến mãi",
+      "applyLabel": "Áp dụng khuyến mãi",
+      "applyHint": "Quản lý các khuyến mãi cần được áp dụng cho đơn hàng."
+    },
+    "items": {
+      "edit": "Chỉnh sửa mục hàng",
+      "editCustomItems": "Chỉnh sửa mục hàng tùy chỉnh",
+      "description": "Chỉnh sửa các mục hàng trong đơn hàng nháp",
+      "hint": "Chọn mục hàng từ danh mục sản phẩm.",
+      "search": "Tìm kiếm mục hàng",
+      "emptyHeading": "Đơn hàng này chưa có mục hàng nào",
+      "emptyDescription": "Thêm mục hàng vào đơn hàng để bắt đầu.",
+      "notFoundHeading": "Không tìm thấy mục hàng",
+      "notFoundDescription": "Không tìm thấy mục hàng nào cho \"{{query}}\".",
+      "addVariantsHint": "Chọn biến thể sản phẩm để thêm vào đơn hàng.",
+      "update": "Cập nhật mục hàng",
+      "stock": "Tồn kho",
+      "available": "{{quantity}} có sẵn",
+      "customItemDescription": "Thêm một mục hàng tùy chỉnh vào đơn hàng. Thao tác này sẽ thêm một dòng mục hàng mới không liên kết với sản phẩm hiện có.",
+      "titleHint": "Nhập tên của mục hàng",
+      "unitPriceHint": "Nhập đơn giá của mục hàng",
+      "quantityHint": "Nhập số lượng của mục hàng",
+      "add": "Thêm mục hàng"
+    },
+    "shipping": {
+      "edit": "Chỉnh sửa vận chuyển",
+      "add": "Thêm vận chuyển",
+      "noItems": "Đơn hàng nháp này hiện chưa có mục hàng nào. Hãy thêm mục hàng vào đơn hàng trước khi thêm vận chuyển.",
+      "hint": "Chọn phương thức vận chuyển để sử dụng cho các mục hàng trong đơn hàng.",
+      "action": "Thao tác",
+      "addOption": "Thêm tùy chọn vận chuyển",
+      "removeOption": "Xóa tùy chọn vận chuyển",
+      "update": "Cập nhật",
+      "methodHint": "Thêm phương thức vận chuyển cho hồ sơ vận chuyển đã chọn. Bạn có thể xem các mục hàng sẽ được giao bằng phương thức này trong phần xem trước bên dưới.",
+      "itemsToShipLabel": "Mục hàng cần giao",
+      "itemsToShipHint": "Các mục hàng thuộc hồ sơ vận chuyển đã chọn.",
+      "locationHint": "Chọn vị trí bạn muốn gửi các mục hàng đi.",
+      "selectLocation": "Chọn vị trí",
+      "chooseLocationAndProfileFirst": "Hãy chọn vị trí và hồ sơ vận chuyển trước.",
+      "chooseLocationFirst": "Hãy chọn vị trí trước.",
+      "chooseProfileFirst": "Hãy chọn hồ sơ vận chuyển trước.",
+      "optionHint": "Chọn tùy chọn vận chuyển để sử dụng.",
+      "selectOption": "Chọn tùy chọn vận chuyển",
+      "customAmountLabel": "Số tiền tùy chỉnh",
+      "customAmountHint": "Đặt số tiền tùy chỉnh cho tùy chọn vận chuyển."
+    }
+  }
+}

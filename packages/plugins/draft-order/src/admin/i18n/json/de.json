@@ -1,1 +1,146 @@
-{}
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Region auswählen",
+      "chooseSalesChannelHint": "Vertriebskanal auswählen",
+      "selectSalesChannel": "Vertriebskanal auswählen",
+      "emailHint": "Geben Sie eine E-Mail-Adresse ein, die mit der Bestellung verknüpft werden soll",
+      "emailDisabledTooltip": "Die E-Mail-Adresse kann nicht geändert werden, wenn ein Kunde ausgewählt ist",
+      "customerHint": "Wählen Sie einen bestehenden Kunden aus",
+      "selectCustomer": "Kunden auswählen"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Entweder ein Kunde oder eine E-Mail-Adresse muss angegeben werden",
+      "shippingAddressRequired": "Versandadresse ist erforderlich",
+      "billingAddressRequired": "Rechnungsadresse ist erforderlich"
+    },
+    "header": "Entwurfsbestellung #{{displayId}}",
+    "total": "Gesamtsumme",
+    "deleteDraftOrder": "Entwurfsbestellung löschen",
+    "convertToOrder": "In Bestellung umwandeln",
+    "convertWarning": "Sie sind dabei, diese Entwurfsbestellung in eine Bestellung umzuwandeln. Diese Aktion kann nicht rückgängig gemacht werden.",
+    "convertSuccessToast": "Entwurfsbestellung wurde in eine Bestellung umgewandelt",
+    "jsonDescription": "Zeigen Sie die JSON-Darstellung der Entwurfsbestellung an.",
+    "loading": "Daten für die Entwurfsbestellung werden geladen, bitte warten ...",
+    "numberInput": {
+      "decrease": "Um {{step}} verringern",
+      "increase": "Um {{step}} erhöhen"
+    },
+    "pendingEdit": {
+      "noChanges": "Für diese Entwurfsbestellung gibt es eine ausstehende Bearbeitung ohne Änderungen. Klicken Sie unten, um sie abzubrechen, oder öffnen Sie eines der Menüs, um Änderungen vorzunehmen.",
+      "withChanges": "Für diese Entwurfsbestellung gibt es eine ausstehende Bearbeitung mit Änderungen. Klicken Sie unten, um sie abzubrechen, oder fahren Sie fort, um die Bearbeitung abzuschließen."
+    },
+    "edit": {
+      "requestError": "Bestellbearbeitung konnte nicht angefordert werden: {{message}}",
+      "confirmError": "Bestellbearbeitung konnte nicht bestätigt werden: {{message}}"
+    },
+    "activity": {
+      "created": "Entwurfsbestellung erstellt",
+      "transferred": "Übertragen",
+      "transferredDescription": "Entwurfsbestellung übertragen",
+      "customerUpdated": "Kunde aktualisiert",
+      "salesChannelUpdated": "Vertriebskanal aktualisiert",
+      "items": {
+        "updated": "Artikel aktualisiert",
+        "added": "Artikel hinzugefügt",
+        "removed": "Artikel entfernt",
+        "addedCount_one": "{{count}} Artikel hinzugefügt",
+        "addedCount_other": "{{count}} Artikel hinzugefügt",
+        "removedCount_one": "{{count}} Artikel entfernt",
+        "removedCount_other": "{{count}} Artikel entfernt"
+      },
+      "shipping": {
+        "updated": "Versandmethoden aktualisiert",
+        "added": "Versandmethoden hinzugefügt",
+        "removed": "Versandmethoden entfernt",
+        "addedCount_one": "{{count}} Versandmethode hinzugefügt",
+        "addedCount_other": "{{count}} Versandmethoden hinzugefügt",
+        "removedCount_one": "{{count}} Versandmethode entfernt",
+        "removedCount_other": "{{count}} Versandmethoden entfernt"
+      },
+      "promotions": {
+        "updated": "Werbeaktionen aktualisiert",
+        "added": "Werbeaktionen hinzugefügt",
+        "removed": "Werbeaktionen entfernt",
+        "addedCount_one": "{{count}} Werbeaktion hinzugefügt",
+        "addedCount_other": "{{count}} Werbeaktionen hinzugefügt",
+        "removedCount_one": "{{count}} Werbeaktion entfernt",
+        "removedCount_other": "{{count}} Werbeaktionen entfernt"
+      }
+    },
+    "addresses": {
+      "billing": "Rechnungsadresse",
+      "shippingHint": "Adresse für den Versand",
+      "billingHint": "Adresse für die Rechnung",
+      "sameAsShippingHint": "Dieselbe Adresse für Rechnung und Versand verwenden",
+      "savedAddressesLabel": "Gespeicherte Adressen",
+      "savedAddressesHint": "Wählen Sie eine der gespeicherten Adressen des Kunden aus.",
+      "selectShippingAddress": "Versandadresse auswählen",
+      "selectBillingAddress": "Rechnungsadresse auswählen",
+      "editShippingDescription": "Bearbeiten Sie die Versandadresse der Entwurfsbestellung",
+      "editBillingDescription": "Bearbeiten Sie die Rechnungsadresse der Entwurfsbestellung"
+    },
+    "email": {
+      "description": "Bearbeiten Sie die E-Mail-Adresse der Entwurfsbestellung"
+    },
+    "metadata": {
+      "description": "Fügen Sie der Entwurfsbestellung Metadaten hinzu."
+    },
+    "salesChannel": {
+      "description": "Aktualisieren Sie, mit welchem Vertriebskanal die Entwurfsbestellung verknüpft ist"
+    },
+    "transferOwnership": {
+      "description": "Übertragen Sie die Inhaberschaft dieser Entwurfsbestellung auf einen neuen Kunden",
+      "currentOwnerHint": "Der Kunde, der derzeit mit dieser Entwurfsbestellung verknüpft ist.",
+      "newCustomerLabel": "Neuer Kunde",
+      "newCustomerHint": "Der Kunde, auf den diese Entwurfsbestellung übertragen werden soll."
+    },
+    "promotions": {
+      "edit": "Werbeaktionen bearbeiten",
+      "applyLabel": "Werbeaktionen anwenden",
+      "applyHint": "Verwalten Sie Werbeaktionen, die auf die Bestellung angewendet werden sollen."
+    },
+    "items": {
+      "edit": "Artikel bearbeiten",
+      "editCustomItems": "Benutzerdefinierte Artikel bearbeiten",
+      "description": "Bearbeiten Sie die Artikel der Entwurfsbestellung",
+      "hint": "Wählen Sie Artikel aus dem Produktkatalog aus.",
+      "search": "Artikel suchen",
+      "emptyHeading": "Diese Bestellung enthält keine Artikel",
+      "emptyDescription": "Fügen Sie Artikel zur Bestellung hinzu, um loszulegen.",
+      "notFoundHeading": "Keine Artikel gefunden",
+      "notFoundDescription": "Keine Artikel für „{{query}}“ gefunden.",
+      "addVariantsHint": "Wählen Sie Produktvarianten aus, die der Bestellung hinzugefügt werden sollen.",
+      "update": "Artikel aktualisieren",
+      "stock": "Bestand",
+      "available": "{{quantity}} verfügbar",
+      "customItemDescription": "Fügen Sie der Bestellung einen benutzerdefinierten Artikel hinzu. Dadurch wird eine neue Position hinzugefügt, die keinem bestehenden Produkt zugeordnet ist.",
+      "titleHint": "Geben Sie den Titel des Artikels ein",
+      "unitPriceHint": "Geben Sie den Stückpreis des Artikels ein",
+      "quantityHint": "Geben Sie die Menge des Artikels ein",
+      "add": "Artikel hinzufügen"
+    },
+    "shipping": {
+      "edit": "Versand bearbeiten",
+      "add": "Versand hinzufügen",
+      "noItems": "Diese Entwurfsbestellung enthält derzeit keine Artikel. Fügen Sie Artikel zur Bestellung hinzu, bevor Sie Versand hinzufügen.",
+      "hint": "Wählen Sie aus, welche Versandmethode(n) für die Artikel der Bestellung verwendet werden sollen.",
+      "action": "Aktion",
+      "addOption": "Versandoption hinzufügen",
+      "removeOption": "Versandoption entfernen",
+      "update": "Aktualisieren",
+      "methodHint": "Fügen Sie eine Versandmethode für das ausgewählte Versandprofil hinzu. Die Artikel, die mit dieser Methode versendet werden, sehen Sie in der Vorschau unten.",
+      "itemsToShipLabel": "Zu versendende Artikel",
+      "itemsToShipHint": "Artikel mit dem ausgewählten Versandprofil.",
+      "locationHint": "Wählen Sie aus, von wo aus die Artikel versendet werden sollen.",
+      "selectLocation": "Standort auswählen",
+      "chooseLocationAndProfileFirst": "Wählen Sie zuerst einen Standort und ein Versandprofil aus.",
+      "chooseLocationFirst": "Wählen Sie zuerst einen Standort aus.",
+      "chooseProfileFirst": "Wählen Sie zuerst ein Versandprofil aus.",
+      "optionHint": "Wählen Sie die zu verwendende Versandoption aus.",
+      "selectOption": "Versandoption auswählen",
+      "customAmountLabel": "Benutzerdefinierter Betrag",
+      "customAmountHint": "Legen Sie einen benutzerdefinierten Betrag für die Versandoption fest."
+    }
+  }
+}

@@ -1,1 +1,154 @@
-{}
+{
+  "giftCards": {
+    "createDescription": "Criar um novo cartão-oferta",
+    "viewMore": "Ver mais",
+    "notFound": "Cartão-oferta não encontrado",
+    "giftCardProduct": "Produto cartão-oferta",
+    "customGiftCard": "Cartão-oferta personalizado",
+    "creationDate": "Data de criação",
+    "generalDetails": "Detalhes gerais",
+    "generalDetailsHint": "Indica os detalhes do cartão-oferta",
+    "notePlaceholder": "Adicionar uma nota sobre este cartão-oferta",
+    "searchCurrency": "Pesquisar moeda...",
+    "createSuccessToast": "Cartão-oferta criado com sucesso",
+    "orderNumber": "Encomenda #{{displayId}}",
+    "expiration": {
+      "label": "Data de expiração",
+      "expiresAt": "Expira em",
+      "edit": "Editar data de expiração",
+      "description": "Editar a data de expiração do cartão-oferta",
+      "none": "Sem data de expiração",
+      "set": "Definir data de expiração",
+      "required": "Seleciona uma data e hora de expiração",
+      "successToast": "Data de expiração atualizada com sucesso"
+    },
+    "note": {
+      "edit": "Editar nota",
+      "description": "Editar a nota do cartão-oferta"
+    },
+    "validation": {
+      "currencyRequired": "A moeda é obrigatória"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nenhum cartão-oferta encontrado",
+        "description": "Cria um cartão-oferta para começar."
+      },
+      "filtered": {
+        "description": "Nenhum cartão-oferta corresponde aos critérios de filtro."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Cartões-oferta aplicados a esta encomenda",
+      "tooltip": "Uma linha de crédito “reembolso” tentará sempre aplicar o crédito primeiro à conta de crédito de loja do cliente. Se o cliente não tiver uma conta de crédito de loja, será criada uma nova.",
+      "emptyHeading": "Nenhum cartão-oferta",
+      "emptyDescription": "Não há cartões-oferta nesta encomenda"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Produtos cartão-oferta",
+    "create": "Criar produto cartão-oferta",
+    "createDescription": "Criar um novo produto cartão-oferta",
+    "edit": "Editar produto cartão-oferta",
+    "editDescription": "Editar o produto cartão-oferta",
+    "generalDetailsHint": "Indica os detalhes do produto cartão-oferta",
+    "titlePlaceholder": "Cartão-oferta Medusa",
+    "subtitlePlaceholder": "Cartão-oferta para os teus amigos e família",
+    "descriptionPlaceholder": "Leva alegria aos teus amigos e família nesta época festiva com o Cartão-oferta Medusa",
+    "deleteWarning": "Tens a certeza que queres eliminar o produto cartão-oferta {{title}}?",
+    "removeWarning_one": "Tens a certeza que queres remover {{count}} produto cartão-oferta de {{salesChannel}}?",
+    "removeWarning_other": "Tens a certeza que queres remover {{count}} produtos cartão-oferta de {{salesChannel}}?",
+    "removeSuccessToast": "Produto(s) cartão-oferta removido(s)",
+    "section": {
+      "emptyHeading": "Nenhum produto cartão-oferta",
+      "emptyDescription": "Não há produtos cartão-oferta para mostrar. Cria um para começar."
+    },
+    "list": {
+      "empty": {
+        "heading": "Nenhum produto cartão-oferta encontrado",
+        "description": "Cria um novo produto cartão-oferta para começar."
+      },
+      "filtered": {
+        "description": "Nenhum produto cartão-oferta corresponde aos critérios de filtro."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Não configurado",
+      "availableIn": "Disponível em {{available}} de {{total}}"
+    },
+    "media": {
+      "title": "Multimédia do produto",
+      "edit": "Editar multimédia do produto",
+      "uploadHint": "Carrega imagens para o produto cartão-oferta"
+    },
+    "denominations": {
+      "label": "Denominações",
+      "singular": "Denominação",
+      "hint": "As denominações são os diferentes valores que podem ser selecionados para o produto cartão-oferta.",
+      "add": "Adicionar denominação",
+      "edit": "Editar denominações",
+      "editDescription": "Editar as denominações do cartão-oferta",
+      "required": "Adiciona pelo menos uma denominação.",
+      "emptyHeading": "Nenhuma denominação",
+      "emptyDescription": "Adiciona uma denominação para começar",
+      "deleteWarning": "Tens a certeza que queres eliminar a denominação {{title}}?",
+      "missingOption": "O produto não tem a opção \"{{option}}\" à qual adicionar denominações.",
+      "successToast": "Denominações atualizadas com sucesso",
+      "count_one": "{{count}} denominação",
+      "count_other": "{{count}} denominações"
+    }
+  },
+  "storeCredits": {
+    "domain": "Créditos de loja",
+    "accounts": "Contas de crédito de loja",
+    "create": "Criar conta de crédito de loja",
+    "createDescription": "Criar uma nova conta de crédito de loja",
+    "createHint": "Cria uma nova conta de crédito de loja para um cliente",
+    "createSuccessToast": "Conta de crédito de loja criada com sucesso.",
+    "searchCustomer": "Pesquisar cliente...",
+    "loadingCustomers": "A carregar clientes...",
+    "noCustomers": "Nenhum cliente encontrado",
+    "accountCode": "Código da conta",
+    "credits": "Créditos",
+    "debits": "Débitos",
+    "currencyAccount": "Conta {{currency}}",
+    "credit": {
+      "title": "Creditar conta de crédito de loja",
+      "description": "Creditar a conta de crédito de loja",
+      "action": "Creditar a conta"
+    },
+    "debit": {
+      "title": "Debitar conta de crédito de loja",
+      "description": "Debitar a conta de crédito de loja",
+      "action": "Debitar a conta"
+    },
+    "validation": {
+      "currencyRequired": "Seleciona uma moeda",
+      "amountPositive": "O montante deve ser superior a 0",
+      "amountExceedsBalance": "O montante não pode ser superior ao saldo atual"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nenhuma conta de crédito de loja encontrada",
+        "description": "Cria uma nova conta de crédito de loja para começar."
+      },
+      "filtered": {
+        "description": "Nenhuma conta de crédito de loja corresponde aos critérios de filtro."
+      }
+    },
+    "transactions": {
+      "title": "Transações",
+      "empty": {
+        "heading": "Nenhuma transação encontrada"
+      },
+      "filtered": {
+        "description": "Nenhuma transação corresponde aos critérios de filtro."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Nenhuma conta de crédito de loja",
+      "emptyDescription": "Cria uma conta para creditar este cliente",
+      "emptyDescriptionReadOnly": "Este cliente não tem contas de crédito de loja"
+    }
+  }
+}

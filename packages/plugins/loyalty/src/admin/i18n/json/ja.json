@@ -1,1 +1,152 @@
-{}
+{
+  "giftCards": {
+    "createDescription": "新しいギフトカードを作成します",
+    "viewMore": "さらに表示",
+    "notFound": "ギフトカードが見つかりません",
+    "giftCardProduct": "ギフトカード商品",
+    "customGiftCard": "カスタムギフトカード",
+    "creationDate": "作成日",
+    "generalDetails": "基本情報",
+    "generalDetailsHint": "ギフトカードの詳細を入力してください",
+    "notePlaceholder": "このギフトカードに関するメモを追加",
+    "searchCurrency": "通貨を検索...",
+    "createSuccessToast": "ギフトカードが正常に作成されました",
+    "orderNumber": "注文 #{{displayId}}",
+    "expiration": {
+      "label": "有効期限",
+      "expiresAt": "有効期限",
+      "edit": "有効期限を編集",
+      "description": "ギフトカードの有効期限を編集",
+      "none": "有効期限なし",
+      "set": "有効期限を設定",
+      "required": "有効期限の日付と時刻を選択してください",
+      "successToast": "有効期限が正常に更新されました"
+    },
+    "note": {
+      "edit": "メモを編集",
+      "description": "ギフトカードのメモを編集"
+    },
+    "validation": {
+      "currencyRequired": "通貨は必須です"
+    },
+    "list": {
+      "empty": {
+        "heading": "ギフトカードが見つかりません",
+        "description": "ギフトカードを作成して開始してください。"
+      },
+      "filtered": {
+        "description": "フィルター条件に一致するギフトカードはありません。"
+      }
+    },
+    "orderWidget": {
+      "subtitle": "この注文に適用されたギフトカード",
+      "tooltip": "クレジットライン「返金」は、常にまず顧客のストアクレジットアカウントへのクレジット適用を試みます。顧客がストアクレジットアカウントを持っていない場合は、新しいアカウントが作成されます。",
+      "emptyHeading": "ギフトカードはありません",
+      "emptyDescription": "この注文にはギフトカードがありません"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "ギフトカード商品",
+    "create": "ギフトカード商品を作成",
+    "createDescription": "新しいギフトカード商品を作成します",
+    "edit": "ギフトカード商品を編集",
+    "editDescription": "ギフトカード商品を編集します",
+    "generalDetailsHint": "ギフトカード商品の詳細を入力してください",
+    "titlePlaceholder": "Medusaギフトカード",
+    "subtitlePlaceholder": "大切な友人や家族へのギフトカード",
+    "descriptionPlaceholder": "今年のホリデーシーズンは、Medusaギフトカードで大切な友人や家族に喜びを届けましょう",
+    "deleteWarning": "ギフトカード商品「{{title}}」を削除してもよろしいですか？",
+    "removeWarning_other": "{{salesChannel}}から{{count}}件のギフトカード商品を削除してもよろしいですか？",
+    "removeSuccessToast": "ギフトカード商品を削除しました",
+    "section": {
+      "emptyHeading": "ギフトカード商品はありません",
+      "emptyDescription": "表示するギフトカード商品がありません。作成して開始してください。"
+    },
+    "list": {
+      "empty": {
+        "heading": "ギフトカード商品が見つかりません",
+        "description": "新しいギフトカード商品を作成して開始してください。"
+      },
+      "filtered": {
+        "description": "フィルター条件に一致するギフトカード商品はありません。"
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "未設定",
+      "availableIn": "{{total}}件の販売チャネルのうち{{available}}件で利用可能"
+    },
+    "media": {
+      "title": "商品メディア",
+      "edit": "商品メディアを編集",
+      "uploadHint": "ギフトカード商品の画像をアップロードしてください"
+    },
+    "denominations": {
+      "label": "額面",
+      "singular": "額面",
+      "hint": "額面は、ギフトカード商品で選択できる金額の種類です。",
+      "add": "額面を追加",
+      "edit": "額面を編集",
+      "editDescription": "ギフトカードの額面を編集します",
+      "required": "額面を少なくとも1つ追加してください。",
+      "emptyHeading": "額面がありません",
+      "emptyDescription": "額面を追加して開始してください",
+      "deleteWarning": "額面「{{title}}」を削除してもよろしいですか？",
+      "missingOption": "この商品には、額面を追加できる「{{option}}」オプションがありません。",
+      "successToast": "額面が正常に更新されました",
+      "count_other": "{{count}}件の額面"
+    }
+  },
+  "storeCredits": {
+    "domain": "ストアクレジット",
+    "accounts": "ストアクレジットアカウント",
+    "create": "ストアクレジットアカウントを作成",
+    "createDescription": "新しいストアクレジットアカウントを作成します",
+    "createHint": "顧客向けに新しいストアクレジットアカウントを作成します",
+    "createSuccessToast": "ストアクレジットアカウントが正常に作成されました。",
+    "searchCustomer": "顧客を検索...",
+    "loadingCustomers": "顧客を読み込んでいます...",
+    "noCustomers": "顧客が見つかりません",
+    "accountCode": "アカウントコード",
+    "credits": "クレジット",
+    "debits": "デビット",
+    "currencyAccount": "{{currency}}アカウント",
+    "credit": {
+      "title": "ストアクレジットアカウントにクレジットを付与",
+      "description": "ストアクレジットアカウントにクレジットを付与します",
+      "action": "アカウントにクレジットを付与"
+    },
+    "debit": {
+      "title": "ストアクレジットアカウントからデビット",
+      "description": "ストアクレジットアカウントからデビットします",
+      "action": "アカウントからデビット"
+    },
+    "validation": {
+      "currencyRequired": "通貨を選択してください",
+      "amountPositive": "金額は0より大きい必要があります",
+      "amountExceedsBalance": "金額は現在の残高を超えることはできません"
+    },
+    "list": {
+      "empty": {
+        "heading": "ストアクレジットアカウントが見つかりません",
+        "description": "新しいストアクレジットアカウントを作成して開始してください。"
+      },
+      "filtered": {
+        "description": "フィルター条件に一致するストアクレジットアカウントはありません。"
+      }
+    },
+    "transactions": {
+      "title": "取引",
+      "empty": {
+        "heading": "取引が見つかりません"
+      },
+      "filtered": {
+        "description": "フィルター条件に一致する取引はありません。"
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "ストアクレジットアカウントはありません",
+      "emptyDescription": "この顧客にクレジットを付与するにはアカウントを作成してください",
+      "emptyDescriptionReadOnly": "この顧客にはストアクレジットアカウントがありません"
+    }
+  }
+}

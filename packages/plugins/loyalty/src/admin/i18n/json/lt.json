@@ -1,1 +1,158 @@
-{}
+{
+  "giftCards": {
+    "createDescription": "Sukurkite naują dovanų kortelę",
+    "viewMore": "Peržiūrėti daugiau",
+    "notFound": "Dovanų kortelė nerasta",
+    "giftCardProduct": "Dovanų kortelės produktas",
+    "customGiftCard": "Individuali dovanų kortelė",
+    "creationDate": "Sukūrimo data",
+    "generalDetails": "Bendra informacija",
+    "generalDetailsHint": "Pateikite informaciją apie dovanų kortelę",
+    "notePlaceholder": "Pridėkite pastabą apie šią dovanų kortelę",
+    "searchCurrency": "Ieškoti valiutos...",
+    "createSuccessToast": "Dovanų kortelė sėkmingai sukurta",
+    "orderNumber": "Užsakymas #{{displayId}}",
+    "expiration": {
+      "label": "Galiojimo data",
+      "expiresAt": "Galioja iki",
+      "edit": "Redaguoti galiojimo datą",
+      "description": "Redaguokite dovanų kortelės galiojimo datą",
+      "none": "Galiojimo data nenustatyta",
+      "set": "Nustatyti galiojimo datą",
+      "required": "Pasirinkite galiojimo datą ir laiką",
+      "successToast": "Galiojimo data sėkmingai atnaujinta"
+    },
+    "note": {
+      "edit": "Redaguoti pastabą",
+      "description": "Redaguokite dovanų kortelės pastabą"
+    },
+    "validation": {
+      "currencyRequired": "Valiuta privaloma"
+    },
+    "list": {
+      "empty": {
+        "heading": "Dovanų kortelių nerasta",
+        "description": "Sukurkite dovanų kortelę, kad pradėtumėte."
+      },
+      "filtered": {
+        "description": "Nė viena dovanų kortelė neatitinka jūsų filtro kriterijų."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Šiam užsakymui pritaikytos dovanų kortelės",
+      "tooltip": "Kredito eilutė „grąžinimas“ visada pirmiausia bandys pritaikyti kreditą kliento parduotuvės kredito sąskaitai. Jei klientas neturi parduotuvės kredito sąskaitos, bus sukurta nauja.",
+      "emptyHeading": "Dovanų kortelių nėra",
+      "emptyDescription": "Šiame užsakyme dovanų kortelių nėra"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Dovanų kortelių produktai",
+    "create": "Sukurti dovanų kortelės produktą",
+    "createDescription": "Sukurkite naują dovanų kortelės produktą",
+    "edit": "Redaguoti dovanų kortelės produktą",
+    "editDescription": "Redaguokite dovanų kortelės produktą",
+    "generalDetailsHint": "Pateikite informaciją apie dovanų kortelės produktą",
+    "titlePlaceholder": "Medusa dovanų kortelė",
+    "subtitlePlaceholder": "Dovanų kortelė jūsų draugams ir šeimai",
+    "descriptionPlaceholder": "Pradžiuginkite draugus ir šeimą šią šventinį sezoną su Medusa dovanų kortele",
+    "deleteWarning": "Ar tikrai norite pašalinti dovanų kortelės produktą {{title}}?",
+    "removeWarning_one": "Ar tikrai norite pašalinti {{count}} dovanų kortelės produktą iš {{salesChannel}}?",
+    "removeWarning_few": "Ar tikrai norite pašalinti {{count}} dovanų kortelės produktus iš {{salesChannel}}?",
+    "removeWarning_many": "Ar tikrai norite pašalinti {{count}} dovanų kortelės produkto iš {{salesChannel}}?",
+    "removeWarning_other": "Ar tikrai norite pašalinti {{count}} dovanų kortelės produktų iš {{salesChannel}}?",
+    "removeSuccessToast": "Dovanų kortelės produktai pašalinti",
+    "section": {
+      "emptyHeading": "Dovanų kortelių produktų nėra",
+      "emptyDescription": "Dovanų kortelių produktų nėra. Sukurkite vieną, kad pradėtumėte."
+    },
+    "list": {
+      "empty": {
+        "heading": "Dovanų kortelių produktų nerasta",
+        "description": "Sukurkite naują dovanų kortelės produktą, kad pradėtumėte."
+      },
+      "filtered": {
+        "description": "Nė vienas dovanų kortelės produktas neatitinka jūsų filtro kriterijų."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Nesukonfigūruota",
+      "availableIn": "Galima {{available}} iš {{total}}"
+    },
+    "media": {
+      "title": "Produkto medija",
+      "edit": "Redaguoti produkto mediją",
+      "uploadHint": "Įkelkite dovanų kortelės produkto nuotraukas"
+    },
+    "denominations": {
+      "label": "Nominalai",
+      "singular": "Nominalas",
+      "hint": "Nominalai – tai skirtingos vertės, kurias galima pasirinkti dovanų kortelės produktui.",
+      "add": "Pridėti nominalą",
+      "edit": "Redaguoti nominalus",
+      "editDescription": "Redaguokite dovanų kortelės nominalus",
+      "required": "Pridėkite bent vieną nominalą.",
+      "emptyHeading": "Nominalų nėra",
+      "emptyDescription": "Pridėkite nominalą, kad pradėtumėte",
+      "deleteWarning": "Ar tikrai norite pašalinti nominalą {{title}}?",
+      "missingOption": "Produktas neturi \"{{option}}\" parinkties, prie kurios būtų galima pridėti nominalų.",
+      "successToast": "Nominalai sėkmingai atnaujinti",
+      "count_one": "{{count}} nominalas",
+      "count_few": "{{count}} nominalai",
+      "count_many": "{{count}} nominalo",
+      "count_other": "{{count}} nominalų"
+    }
+  },
+  "storeCredits": {
+    "domain": "Parduotuvės kreditai",
+    "accounts": "Parduotuvės kredito sąskaitos",
+    "create": "Sukurti parduotuvės kredito sąskaitą",
+    "createDescription": "Sukurkite naują parduotuvės kredito sąskaitą",
+    "createHint": "Sukurkite naują parduotuvės kredito sąskaitą klientui",
+    "createSuccessToast": "Parduotuvės kredito sąskaita sėkmingai sukurta.",
+    "searchCustomer": "Ieškoti kliento...",
+    "loadingCustomers": "Kraunami klientai...",
+    "noCustomers": "Klientų nerasta",
+    "accountCode": "Sąskaitos kodas",
+    "credits": "Kreditai",
+    "debits": "Debetai",
+    "currencyAccount": "{{currency}} sąskaita",
+    "credit": {
+      "title": "Kredituoti parduotuvės kredito sąskaitą",
+      "description": "Kredituokite parduotuvės kredito sąskaitą",
+      "action": "Kredituoti sąskaitą"
+    },
+    "debit": {
+      "title": "Debetuoti parduotuvės kredito sąskaitą",
+      "description": "Debetuokite parduotuvės kredito sąskaitą",
+      "action": "Debetuoti sąskaitą"
+    },
+    "validation": {
+      "currencyRequired": "Pasirinkite valiutą",
+      "amountPositive": "Suma turi būti didesnė nei 0",
+      "amountExceedsBalance": "Suma negali būti didesnė nei dabartinis likutis"
+    },
+    "list": {
+      "empty": {
+        "heading": "Parduotuvės kredito sąskaitų nerasta",
+        "description": "Sukurkite naują parduotuvės kredito sąskaitą, kad pradėtumėte."
+      },
+      "filtered": {
+        "description": "Nė viena parduotuvės kredito sąskaita neatitinka jūsų filtro kriterijų."
+      }
+    },
+    "transactions": {
+      "title": "Transakcijos",
+      "empty": {
+        "heading": "Transakcijų nerasta"
+      },
+      "filtered": {
+        "description": "Nė viena transakcija neatitinka jūsų filtro kriterijų."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Parduotuvės kredito sąskaitų nėra",
+      "emptyDescription": "Sukurkite sąskaitą, kad galėtumėte kredituoti šį klientą",
+      "emptyDescriptionReadOnly": "Šis klientas neturi parduotuvės kredito sąskaitų"
+    }
+  }
+}
