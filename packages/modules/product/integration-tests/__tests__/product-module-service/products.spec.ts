@@ -1937,6 +1937,51 @@ moduleIntegrationTestRunner<IProductModuleService>({
             expect(await retrieveThumbnails()).toEqual([null, null, "image-2"])
           })
 
+          it("should not load the variants, since a product can have thousands", async () => {
+            const updated = await service.updateProducts(product.id, {
+              images: [{ url: "image-2" }],
+            })
+
+            expect(updated.variants).toBeUndefined()
+          })
+
+          it("should keep the thumbnails of an image that only another product of the batch removes", async () => {
+            const other = await service.createProducts({
+              title: "other",
+              images: [{ url: "image-1" }, { url: "image-3" }],
+              options: [{ title: "size", values: ["one", "two"] }],
+              variants: [
+                {
+                  title: "one",
+                  thumbnail: "image-1",
+                  options: { size: "one" },
+                },
+                {
+                  title: "two",
+                  thumbnail: "image-3",
+                  options: { size: "two" },
+                },
+              ],
+            })
+
+            await service.upsertProducts([
+              { id: product.id, images: [{ url: "image-1" }] },
+              { id: other.id, images: [{ url: "image-3" }] },
+            ])
+
+            expect(await retrieveThumbnails()).toEqual([
+              "image-1",
+              "image-1",
+              null,
+            ])
+            const { variants } = await service.retrieveProduct(other.id, {
+              relations: ["variants"],
+            })
+            expect(
+              Object.fromEntries(variants.map((v) => [v.title, v.thumbnail]))
+            ).toEqual({ one: null, two: "image-3" })
+          })
+
           it("should keep the thumbnails of images kept by ID", async () => {
             const [{ id }] = product.images
 

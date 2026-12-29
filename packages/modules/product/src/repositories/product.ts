@@ -1,4 +1,4 @@
-import { Product, ProductOption } from "@models"
+import { Product, ProductOption, ProductVariant } from "@models"
 
 import { Context, DAL, InferEntityType } from "@medusajs/framework/types"
 import {
@@ -48,10 +48,7 @@ export class ProductRepository extends DALUtils.mikroOrmBaseRepositoryFactory(
       }
       if (productToUpdate.tags) relationsToLoad.add("tags")
       if (productToUpdate.categories) relationsToLoad.add("categories")
-      if (productToUpdate.images) {
-        relationsToLoad.add("images")
-        relationsToLoad.add("variants")
-      }
+      if (productToUpdate.images) relationsToLoad.add("images")
       if (productToUpdate.collection) relationsToLoad.add("collection")
       if (productToUpdate.type) relationsToLoad.add("type")
     })
@@ -59,23 +56,68 @@ export class ProductRepository extends DALUtils.mikroOrmBaseRepositoryFactory(
   }
 
   /**
-   * Clears the thumbnail of the product and its variants when it's an image that the update removes.
-   * It must run before the update is assigned, so that thumbnails set in the update are kept.
+   * Clears the thumbnails of the products and their variants that are images the updates remove.
+   * It must run before the updates are assigned, so that thumbnails set in the updates are kept.
+   *
+   * Products can have thousands of variants, so it only loads the ones to clear.
    */
-  static #clearRemovedImageThumbnails(
-    product: InferEntityType<typeof Product>,
-    updatedImages: { id?: string; url?: string }[]
+  static async #clearRemovedImageThumbnails(
+    productsToUpdate: {
+      id: string
+      images?: { id?: string; url?: string }[]
+    }[],
+    productsMap: Map<string, InferEntityType<typeof Product>>,
+    manager: SqlEntityManager
   ) {
-    const urlsById = new Map(product.images.map(({ id, url }) => [id, url]))
-    // Existing images can be kept by passing only their ID
-    const keptUrls = updatedImages.map(
-      ({ id, url }) => url ?? urlsById.get(id!)
-    )
-    const removedUrls = arrayDifference([...urlsById.values()], keptUrls)
+    const removedUrlsByProductId = new Map<string, string[]>()
 
-    for (const entity of [product, ...product.variants]) {
-      if (entity.thumbnail && removedUrls.includes(entity.thumbnail)) {
-        entity.thumbnail = null
+    for (const { id: productId, images } of productsToUpdate) {
+      if (!images) {
+        continue
+      }
+
+      const product = productsMap.get(productId)!
+      const urlsById = new Map(product.images.map(({ id, url }) => [id, url]))
+      // Existing images can be kept by passing only their ID
+      const keptUrls = new Set(
+        images.map(({ id, url }) => url ?? urlsById.get(id!))
+      )
+      const removedUrls = [...urlsById.values()].filter(
+        (url) => !keptUrls.has(url)
+      )
+
+      if (!removedUrls.length) {
+        continue
+      }
+
+      removedUrlsByProductId.set(productId, removedUrls)
+
+      if (removedUrls.includes(product.thumbnail!)) {
+        product.thumbnail = null
+      }
+    }
+
+    if (!removedUrlsByProductId.size) {
+      return
+    }
+
+    const variants = await manager.find<InferEntityType<typeof ProductVariant>>(
+      ProductVariant.name,
+      {
+        product_id: [...removedUrlsByProductId.keys()],
+        thumbnail: [...new Set([...removedUrlsByProductId.values()].flat())],
+      },
+      { fields: ["id", "product_id", "thumbnail"] } as any
+    )
+
+    for (const variant of variants) {
+      // The query matches the removed images of all products
+      if (
+        removedUrlsByProductId
+          .get(variant.product_id!)!
+          .includes(variant.thumbnail!)
+      ) {
+        variant.thumbnail = null
       }
     }
   }
@@ -121,6 +163,12 @@ export class ProductRepository extends DALUtils.mikroOrmBaseRepositoryFactory(
         `Unable to update the products with ids: ${productsNotFound.join(", ")}`
       )
     }
+
+    await ProductRepository.#clearRemovedImageThumbnails(
+      productsToUpdate_,
+      productsMap,
+      super.getActiveManager<SqlEntityManager>(context)
+    )
 
     for (const productToUpdate of productsToUpdate_) {
       const product = productsMap.get(productToUpdate.id)!
@@ -181,11 +229,6 @@ export class ProductRepository extends DALUtils.mikroOrmBaseRepositoryFactory(
         )
       }
       if (productToUpdate.images) {
-        ProductRepository.#clearRemovedImageThumbnails(
-          product,
-          productToUpdate.images
-        )
-
         productToUpdate.images = productToUpdate.images.map(
           (image: any, index: number) => ({
             ...image,
