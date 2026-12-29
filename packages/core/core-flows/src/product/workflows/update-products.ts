@@ -1,3 +1,4 @@
+import { updateProductVariantsStep } from "../steps/update-product-variants"
 import { updateProductsStep } from "../steps/update-products"
 
 import {
@@ -8,6 +9,7 @@ import {
 } from "@medusajs/framework/types"
 import {
   Modules,
+  ProductVariantWorkflowEvents,
   ProductWorkflowEvents,
   arrayDifference,
   isDefined,
@@ -19,6 +21,7 @@ import {
   createWorkflow,
   parallelize,
   transform,
+  when,
 } from "@medusajs/framework/workflows-sdk"
 import {
   createRemoteLinkStep,
@@ -123,6 +126,160 @@ function prepareUpdateProductInput({
       })),
     },
   }
+}
+
+type ProductUpdate =
+  | UpdateProductsWorkflowInputSelector["update"]
+  | UpdateProductsWorkflowInputProducts["products"][number]
+
+function getProductUpdateResolver(
+  input: UpdateProductWorkflowInput
+): (productId: string) => ProductUpdate | undefined {
+  if ("products" in input) {
+    const updatesById = new Map(input.products.map((p) => [p.id, p]))
+    return (productId) => updatesById.get(productId)
+  }
+
+  return () => input.update
+}
+
+// The previous state is only needed for products that are updating their variants or images.
+function preparePreviousProductsQuery({
+  input,
+}: {
+  input: UpdateProductWorkflowInput
+}) {
+  const updates: ProductUpdate[] =
+    "products" in input ? input.products : [input.update ?? {}]
+  const hasImages = updates.some((update) => !!update.images)
+
+  const fields = hasImages
+    ? ["id", "thumbnail", "images.url", "variants.id", "variants.thumbnail"]
+    : ["id", "variants.id"]
+
+  if ("products" in input) {
+    return {
+      fields,
+      variables: {
+        filters: {
+          id: input.products
+            .filter((p) => !!p.variants || !!p.images)
+            .map((p) => p.id),
+        },
+      },
+    }
+  }
+
+  return {
+    fields,
+    variables: {
+      filters:
+        input.update?.variants || hasImages ? input.selector : { id: [] },
+    },
+  }
+}
+
+// This helper finds, for each product updating its images, the URLs that are no longer on any of its images.
+function findRemovedImageUrls({
+  input,
+  previousProducts,
+  updatedProducts,
+}: {
+  input: UpdateProductWorkflowInput
+  previousProducts: ProductTypes.ProductDTO[]
+  updatedProducts: ProductTypes.ProductDTO[]
+}): { product_id: string; urls: string[] }[] {
+  const getProductUpdate = getProductUpdateResolver(input)
+  const updatedProductsById = new Map(updatedProducts.map((p) => [p.id, p]))
+
+  return previousProducts.flatMap((previousProduct) => {
+    const updatedProduct = updatedProductsById.get(previousProduct.id)
+
+    if (!updatedProduct || !getProductUpdate(previousProduct.id)?.images) {
+      return []
+    }
+
+    const urls = arrayDifference(
+      (previousProduct.images ?? []).map((image) => image.url),
+      (updatedProduct.images ?? []).map((image) => image.url)
+    )
+
+    return urls.length ? [{ product_id: previousProduct.id, urls }] : []
+  })
+}
+
+// This helper finds the products and variants whose thumbnail is a removed image, unless the update sets the thumbnail.
+function findThumbnailsToClear({
+  input,
+  previousProducts,
+  removedImageUrls,
+}: {
+  input: UpdateProductWorkflowInput
+  previousProducts: ProductTypes.ProductDTO[]
+  removedImageUrls: { product_id: string; urls: string[] }[]
+}): { productIds: string[]; variantIds: string[] } {
+  const getProductUpdate = getProductUpdateResolver(input)
+  const previousProductsById = new Map(previousProducts.map((p) => [p.id, p]))
+
+  const productIds: string[] = []
+  const variantIds: string[] = []
+
+  for (const { product_id, urls } of removedImageUrls) {
+    const removedUrls = new Set<string | null>(urls)
+    const product = previousProductsById.get(product_id)!
+    const update = getProductUpdate(product_id)
+
+    if (removedUrls.has(product.thumbnail) && !isDefined(update?.thumbnail)) {
+      productIds.push(product_id)
+    }
+
+    const variantUpdatesById = new Map(update?.variants?.map((v) => [v.id, v]))
+
+    for (const variant of product.variants ?? []) {
+      // Variants missing from the update's variants were deleted by it.
+      const isDeleted =
+        !!update?.variants && !variantUpdatesById.has(variant.id)
+
+      if (
+        removedUrls.has(variant.thumbnail) &&
+        !isDeleted &&
+        !isDefined(variantUpdatesById.get(variant.id)?.thumbnail)
+      ) {
+        variantIds.push(variant.id)
+      }
+    }
+  }
+
+  return { productIds, variantIds }
+}
+
+function applyClearedThumbnails({
+  updatedProducts,
+  thumbnailsToClear,
+}: {
+  updatedProducts: ProductTypes.ProductDTO[]
+  thumbnailsToClear: { productIds: string[]; variantIds: string[] }
+}): ProductTypes.ProductDTO[] {
+  const productIds = new Set(thumbnailsToClear.productIds)
+  const variantIds = new Set(thumbnailsToClear.variantIds)
+
+  if (!productIds.size && !variantIds.size) {
+    return updatedProducts
+  }
+
+  return updatedProducts.map((product) => ({
+    ...product,
+    ...(productIds.has(product.id) ? { thumbnail: null } : {}),
+    ...(product.variants
+      ? {
+          variants: product.variants.map((variant) =>
+            variantIds.has(variant.id)
+              ? { ...variant, thumbnail: null }
+              : variant
+          ),
+        }
+      : {}),
+  }))
 }
 
 // This helper finds the IDs of products that have associated sales channels.
@@ -421,39 +578,76 @@ export const updateProductsWorkflowId = "update-products"
 export const updateProductsWorkflow = createWorkflow(
   updateProductsWorkflowId,
   (input: WorkflowData<UpdateProductWorkflowInput>) => {
-    // We only get the variant ids of products that are updating the variants and prices.
-    const variantIdsSelector = transform({ input }, (data) => {
-      if ("products" in data.input) {
-        return {
-          filters: {
-            id: data.input.products
-              .filter((p) => !!p.variants)
-              .map((p) => p.id),
-          },
-        }
-      }
-
-      return {
-        filters: data.input.update?.variants ? data.input.selector : { id: [] },
-      }
-    })
-    const previousProductsWithVariants = useRemoteQueryStep({
+    const previousProductsQuery = transform(
+      { input },
+      preparePreviousProductsQuery
+    )
+    const previousProducts = useRemoteQueryStep({
       entry_point: "product",
-      fields: ["variants.id"],
-      variables: variantIdsSelector,
+      fields: previousProductsQuery.fields,
+      variables: previousProductsQuery.variables,
     }).config({ name: "get-previous-products-variants-step" })
 
+    // We only get the variant ids of products that are updating the variants and prices.
     const previousVariantIds = transform(
-      { previousProductsWithVariants },
-      (data) => {
-        return data.previousProductsWithVariants.flatMap((p) =>
-          p.variants?.map((v) => v.id)
-        )
+      { input, previousProducts },
+      (data): string[] => {
+        const getProductUpdate = getProductUpdateResolver(data.input)
+
+        return data.previousProducts
+          .filter((p) => !!getProductUpdate(p.id)?.variants)
+          .flatMap((p) => p.variants?.map((v) => v.id))
       }
     )
 
     const toUpdateInput = transform({ input }, prepareUpdateProductInput)
-    const updatedProducts = updateProductsStep(toUpdateInput)
+    const productsAfterUpdate = updateProductsStep(toUpdateInput)
+
+    const removedImageUrls = transform(
+      { input, previousProducts, updatedProducts: productsAfterUpdate },
+      findRemovedImageUrls
+    )
+
+    const thumbnailsToClear = transform(
+      { input, previousProducts, removedImageUrls },
+      findThumbnailsToClear
+    )
+
+    when(
+      "should-clear-product-thumbnails",
+      { thumbnailsToClear },
+      (data) => data.thumbnailsToClear.productIds.length > 0
+    ).then(() =>
+      updateProductsStep({
+        selector: { id: thumbnailsToClear.productIds },
+        update: { thumbnail: null },
+      }).config({ name: "clear-product-thumbnails-step" })
+    )
+
+    when(
+      "should-clear-variant-thumbnails",
+      { thumbnailsToClear },
+      (data) => data.thumbnailsToClear.variantIds.length > 0
+    ).then(() => {
+      updateProductVariantsStep({
+        selector: { id: thumbnailsToClear.variantIds },
+        update: { thumbnail: null },
+      }).config({ name: "clear-variant-thumbnails-step" })
+
+      const variantIdEvents = transform({ thumbnailsToClear }, (data) =>
+        data.thumbnailsToClear.variantIds.map((id) => ({ id }))
+      )
+
+      emitEventStep({
+        eventName: ProductVariantWorkflowEvents.UPDATED,
+        data: variantIdEvents,
+      }).config({ name: "emit-cleared-variant-thumbnails-step" })
+    })
+
+    const updatedProducts = transform(
+      { updatedProducts: productsAfterUpdate, thumbnailsToClear },
+      applyClearedThumbnails
+    )
 
     const { variantsToDismissInventory, variantsToCreateInventory } = transform(
       { input, updatedProducts },

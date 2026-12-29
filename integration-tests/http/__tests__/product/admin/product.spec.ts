@@ -2252,6 +2252,218 @@ medusaIntegrationTestRunner({
           expect(response.data.product.images.length).toEqual(0)
         })
 
+        describe("when the updated images affect thumbnails", () => {
+          const urls = {
+            first: "https://test.com/first.png",
+            second: "https://test.com/second.png",
+            third: "https://test.com/third.png",
+          }
+
+          const createProductWithThumbnails = async (title: string) => {
+            const { product } = (
+              await api.post(
+                "/admin/products",
+                {
+                  title,
+                  shipping_profile_id: shippingProfile.id,
+                  thumbnail: urls.first,
+                  images: Object.values(urls).map((url) => ({ url })),
+                  options: [{ title: "size", values: ["large", "small"] }],
+                  variants: [
+                    {
+                      title: "first image",
+                      options: { size: "large" },
+                      prices: [{ currency_code: "usd", amount: 100 }],
+                    },
+                    {
+                      title: "second image",
+                      options: { size: "small" },
+                      prices: [{ currency_code: "usd", amount: 200 }],
+                    },
+                  ],
+                },
+                adminHeaders
+              )
+            ).data
+
+            for (const variant of product.variants) {
+              await api.post(
+                `/admin/products/${product.id}/variants/${variant.id}`,
+                {
+                  thumbnail:
+                    variant.title === "first image" ? urls.first : urls.second,
+                },
+                adminHeaders
+              )
+            }
+
+            return product
+          }
+
+          const retrieveThumbnails = async (productId: string) => {
+            const { thumbnail, variants } = (
+              await api.get(
+                `/admin/products/${productId}?fields=thumbnail,variants.title,variants.thumbnail,*variants.prices`,
+                adminHeaders
+              )
+            ).data.product
+
+            // Updating only images must never drop the variants' prices
+            variants.forEach((v) => expect(v.prices).toHaveLength(1))
+
+            return {
+              product: thumbnail,
+              variants: Object.fromEntries(
+                variants.map((v) => [v.title, v.thumbnail])
+              ),
+            }
+          }
+
+          const initialThumbnails = {
+            product: urls.first,
+            variants: {
+              "first image": urls.first,
+              "second image": urls.second,
+            },
+          }
+
+          const clearedThumbnails = {
+            product: null,
+            variants: { "first image": null, "second image": urls.second },
+          }
+
+          let product
+
+          beforeEach(async () => {
+            product = await createProductWithThumbnails("thumbnails product")
+          })
+
+          it("clears the product and variant thumbnails of a removed image", async () => {
+            const response = await api.post(
+              `/admin/products/${product.id}`,
+              { images: [{ url: urls.second }, { url: urls.third }] },
+              adminHeaders
+            )
+
+            expect(response.data.product.thumbnail).toBeNull()
+            expect(await retrieveThumbnails(product.id)).toEqual(
+              clearedThumbnails
+            )
+          })
+
+          it("clears the thumbnails when all images are removed", async () => {
+            await api.post(
+              `/admin/products/${product.id}`,
+              { images: [] },
+              adminHeaders
+            )
+
+            expect(await retrieveThumbnails(product.id)).toEqual({
+              product: null,
+              variants: { "first image": null, "second image": null },
+            })
+          })
+
+          it("keeps thumbnails set explicitly in the same update", async () => {
+            const [firstVariant, secondVariant] = [
+              "first image",
+              "second image",
+            ].map((title) => product.variants.find((v) => v.title === title))
+
+            await api.post(
+              `/admin/products/${product.id}`,
+              {
+                thumbnail: urls.first,
+                images: [{ url: urls.third }],
+                variants: [
+                  { id: firstVariant.id, thumbnail: urls.first },
+                  { id: secondVariant.id },
+                ],
+              },
+              adminHeaders
+            )
+
+            expect(await retrieveThumbnails(product.id)).toEqual({
+              product: urls.first,
+              variants: { "first image": urls.first, "second image": null },
+            })
+          })
+
+          it("removes an image along with the variant using it as thumbnail", async () => {
+            const secondVariant = product.variants.find(
+              (v) => v.title === "second image"
+            )
+
+            await api.post(
+              `/admin/products/${product.id}`,
+              {
+                images: [{ url: urls.second }],
+                variants: [{ id: secondVariant.id }],
+              },
+              adminHeaders
+            )
+
+            expect(await retrieveThumbnails(product.id)).toEqual({
+              product: null,
+              variants: { "second image": urls.second },
+            })
+          })
+
+          it("keeps the thumbnails when the removed image is not a thumbnail", async () => {
+            await api.post(
+              `/admin/products/${product.id}`,
+              { images: [{ url: urls.second }, { url: urls.first }] },
+              adminHeaders
+            )
+
+            expect(await retrieveThumbnails(product.id)).toEqual(
+              initialThumbnails
+            )
+          })
+
+          it("keeps the thumbnails when the update has no images", async () => {
+            await api.post(
+              `/admin/products/${product.id}`,
+              { title: "renamed product" },
+              adminHeaders
+            )
+
+            expect(await retrieveThumbnails(product.id)).toEqual(
+              initialThumbnails
+            )
+          })
+
+          it("clears thumbnails per product in a batch update", async () => {
+            const untouched = await createProductWithThumbnails("untouched")
+            const withVariants = await createProductWithThumbnails("variants")
+
+            await api.post(
+              "/admin/products/batch",
+              {
+                update: [
+                  { id: product.id, images: [{ url: urls.second }] },
+                  { id: untouched.id, title: "untouched renamed" },
+                  {
+                    id: withVariants.id,
+                    variants: withVariants.variants.map(({ id }) => ({ id })),
+                  },
+                ],
+              },
+              adminHeaders
+            )
+
+            expect(await retrieveThumbnails(product.id)).toEqual(
+              clearedThumbnails
+            )
+            expect(await retrieveThumbnails(untouched.id)).toEqual(
+              initialThumbnails
+            )
+            expect(await retrieveThumbnails(withVariants.id)).toEqual(
+              initialThumbnails
+            )
+          })
+        })
+
         it("updating the product without variants keeps the variants and prices intact", async () => {
           const payload = {
             title: "Test an update",
@@ -2393,6 +2605,48 @@ medusaIntegrationTestRunner({
             const pricesAfter = await retrievePrices(variantId)
             expect(pricesAfter).toHaveLength(pricesBefore.length)
             expect(pricesAfter).toEqual(expect.arrayContaining(pricesBefore))
+          })
+
+          it("restores the thumbnails cleared with a removed image", async () => {
+            const variantId = baseProduct.variants[0].id
+            const thumbnail = baseProduct.images[0].url
+
+            await api.post(
+              `/admin/products/${baseProduct.id}`,
+              { thumbnail },
+              adminHeaders
+            )
+            await api.post(
+              `/admin/products/${baseProduct.id}/variants/${variantId}`,
+              { thumbnail },
+              adminHeaders
+            )
+
+            rejectUpdates = true
+
+            const error = await api
+              .post(
+                `/admin/products/${baseProduct.id}`,
+                { images: [{ url: "https://test.com/other.png" }] },
+                adminHeaders
+              )
+              .catch((e) => e)
+
+            expect(error.response.data.message).toEqual(
+              "Product update rejected"
+            )
+
+            const { product } = (
+              await api.get(
+                `/admin/products/${baseProduct.id}?fields=thumbnail,variants.id,variants.thumbnail`,
+                adminHeaders
+              )
+            ).data
+
+            expect(product.thumbnail).toEqual(thumbnail)
+            expect(product.variants).toEqual([
+              expect.objectContaining({ id: variantId, thumbnail }),
+            ])
           })
         })
 
