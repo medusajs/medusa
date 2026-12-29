@@ -678,6 +678,11 @@ export const sidebar = [
                 title: "Data Protection",
                 path: "/security/data-protection",
               },
+              {
+                type: "link",
+                title: "Troubleshooting",
+                path: "/security/troubleshooting",
+              },
             ],
           },
         ],

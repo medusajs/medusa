@@ -888,6 +888,13 @@ export const generatedSidebars = [
                 "title": "Data Protection",
                 "path": "/security/data-protection",
                 "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Troubleshooting",
+                "path": "/security/troubleshooting",
+                "children": []
               }
             ]
           }

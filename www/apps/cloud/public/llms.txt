@@ -120,6 +120,7 @@
 - [Medusa Security](http://localhost:3000/cloud/security)
 - [Security Analytics](http://localhost:3000/cloud/security/analytics)
 - [Data Protection](http://localhost:3000/cloud/security/data-protection)
+- [Troubleshooting Medusa Security](http://localhost:3000/cloud/security/troubleshooting)
 - [Set Up Medusa Locally](http://localhost:3000/cloud/setup-locally)
 - [Set Up Medusa Locally with Docker](http://localhost:3000/cloud/setup-locally/docker)
 - [Cloud Status Page](http://localhost:3000/cloud/status)
