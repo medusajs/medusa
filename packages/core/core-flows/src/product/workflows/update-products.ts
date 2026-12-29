@@ -29,6 +29,7 @@ import {
 import { upsertVariantPricesWorkflow } from "./upsert-variant-prices"
 import { createProductVariantsDefaultInventoryStep } from "../steps/create-product-variants-default-inventory"
 import { dismissProductVariantsInventoryStep } from "../steps/dismiss-product-variants-inventory"
+import { syncProductImageAssetReferencesStep } from "../steps/sync-product-image-asset-references"
 
 /**
  * Update products that match a specified selector, along with custom data that's passed to the workflow's hooks.
@@ -123,6 +124,22 @@ function prepareUpdateProductInput({
       })),
     },
   }
+}
+
+// This helper selects only the products whose given relation is being updated.
+function prepareProductsSelector(
+  input: UpdateProductWorkflowInput,
+  relation: "variants" | "images"
+) {
+  if ("products" in input) {
+    return {
+      filters: {
+        id: input.products.filter((p) => !!p[relation]).map((p) => p.id),
+      },
+    }
+  }
+
+  return { filters: input.update?.[relation] ? input.selector : { id: [] } }
 }
 
 // This helper finds the IDs of products that have associated sales channels.
@@ -422,21 +439,9 @@ export const updateProductsWorkflow = createWorkflow(
   updateProductsWorkflowId,
   (input: WorkflowData<UpdateProductWorkflowInput>) => {
     // We only get the variant ids of products that are updating the variants and prices.
-    const variantIdsSelector = transform({ input }, (data) => {
-      if ("products" in data.input) {
-        return {
-          filters: {
-            id: data.input.products
-              .filter((p) => !!p.variants)
-              .map((p) => p.id),
-          },
-        }
-      }
-
-      return {
-        filters: data.input.update?.variants ? data.input.selector : { id: [] },
-      }
-    })
+    const variantIdsSelector = transform({ input }, (data) =>
+      prepareProductsSelector(data.input, "variants")
+    )
     const previousProductsWithVariants = useRemoteQueryStep({
       entry_point: "product",
       fields: ["variants.id"],
@@ -452,8 +457,29 @@ export const updateProductsWorkflow = createWorkflow(
       }
     )
 
+    // The references of removed images are deleted, so we get the images before the update.
+    const imagesSelector = transform({ input }, (data) =>
+      prepareProductsSelector(data.input, "images")
+    )
+    const previousProductsWithImages = useRemoteQueryStep({
+      entry_point: "product",
+      fields: ["id", "images.id"],
+      variables: imagesSelector,
+    }).config({ name: "get-previous-products-images-step" })
+
     const toUpdateInput = transform({ input }, prepareUpdateProductInput)
     const updatedProducts = updateProductsStep(toUpdateInput)
+
+    const imageAssetReferencesSync = transform(
+      { previousProductsWithImages },
+      (data) => ({
+        product_ids: data.previousProductsWithImages.map((p) => p.id),
+        previous_image_ids: data.previousProductsWithImages.flatMap((p) =>
+          p.images.map((image) => image.id)
+        ),
+      })
+    )
+    syncProductImageAssetReferencesStep(imageAssetReferencesSync)
 
     const { variantsToDismissInventory, variantsToCreateInventory } = transform(
       { input, updatedProducts },
