@@ -1,4 +1,5 @@
 import { MetadataStorage } from "@medusajs/deps/mikro-orm/core"
+import { setBuildManifest } from "../../../common"
 import { DmlEntity } from "../../entity"
 import { model } from "../../entity-builder"
 import { mikroORMEntityBuilder } from "../../helpers/create-mikro-orm-entity"
@@ -156,6 +157,60 @@ describe("Translatable", () => {
 
       expect(translatables1).not.toBe(translatables2)
       expect(translatables1).toEqual(translatables2)
+    })
+
+    describe("with a build manifest", () => {
+      afterEach(() => {
+        setBuildManifest(undefined)
+      })
+
+      it("should include the translatable entities of modules that load lazily", () => {
+        setBuildManifest({
+          translatableEntities: [
+            { entity: "Product", fields: ["title", "description"] },
+            { entity: "ProductCategory", fields: ["name"] },
+          ],
+        })
+
+        model.define("store", {
+          id: model.id().primaryKey(),
+          name: model.text().translatable(),
+        })
+
+        const translatables = DmlEntity.getTranslatableEntities()
+
+        expect(translatables).toHaveLength(3)
+        expect(translatables).toContainEqual({
+          entity: "Store",
+          fields: ["name"],
+        })
+        expect(translatables).toContainEqual({
+          entity: "Product",
+          fields: ["title", "description"],
+        })
+        expect(translatables).toContainEqual({
+          entity: "ProductCategory",
+          fields: ["name"],
+        })
+      })
+
+      it("should prefer the registered fields once the entity's module has loaded", () => {
+        setBuildManifest({
+          translatableEntities: [{ entity: "Product", fields: ["title"] }],
+        })
+
+        model.define("product", {
+          id: model.id().primaryKey(),
+          title: model.text().translatable(),
+          subtitle: model.text().translatable(),
+        })
+
+        const translatables = DmlEntity.getTranslatableEntities()
+
+        expect(translatables).toEqual([
+          { entity: "Product", fields: ["title", "subtitle"] },
+        ])
+      })
     })
   })
 })

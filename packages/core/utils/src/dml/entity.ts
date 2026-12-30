@@ -10,7 +10,13 @@ import {
   PropertyType,
   QueryCondition,
 } from "@medusajs/types"
-import { isObject, isString, toCamelCase, upperCaseFirst } from "../common"
+import {
+  getBuildManifest,
+  isObject,
+  isString,
+  toCamelCase,
+  upperCaseFirst,
+} from "../common"
 import { transformIndexWhere } from "./helpers/entity-builder/build-indexes"
 import { DMLSchemaWithBigNumber } from "./helpers/entity-builder/create-big-number-properties"
 import { DMLSchemaDefaults } from "./helpers/entity-builder/create-default-properties"
@@ -166,12 +172,21 @@ export class DmlEntity<
    * @customNamespace Model Methods
    */
   static getTranslatableEntities(): TranslatableEntityEntry[] {
-    return Array.from(TRANSLATABLE_ENTITIES.entries()).map(
+    const entities = Array.from(TRANSLATABLE_ENTITIES.entries()).map(
       ([entity, fields]) => ({
         entity,
         fields: Array.from(fields),
       })
     )
+
+    // Entities of modules that load lazily aren't defined until first use
+    for (const entry of getBuildManifest()?.translatableEntities ?? []) {
+      if (!TRANSLATABLE_ENTITIES.has(entry.entity)) {
+        entities.push({ entity: entry.entity, fields: [...entry.fields] })
+      }
+    }
+
+    return entities
   }
 
   /**
