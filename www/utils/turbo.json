@@ -16,6 +16,9 @@
         "^build"
       ]
     },
+    "typedoc-config#test": {
+      "cache": false
+    },
     "watch": { },
     "generate:references": {
       "dependsOn": [

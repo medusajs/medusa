@@ -15137,7 +15137,10 @@ __metadata:
   resolution: "typedoc-config@workspace:packages/typedoc-config"
   dependencies:
     glob: "npm:15.0.9"
+    typedoc: "npm:^0.28.20"
     types: "npm:*"
+    typescript: "npm:^6.0.3"
+    vitest: "npm:^2.1.8"
   peerDependencies:
     typedoc: 0.28.x
   languageName: unknown
