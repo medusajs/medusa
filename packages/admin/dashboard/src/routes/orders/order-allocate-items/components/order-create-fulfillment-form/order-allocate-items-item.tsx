@@ -77,7 +77,7 @@ export function OrderAllocateItemsItem({
 
   const hasQuantityError =
     !hasInventoryKit &&
-    availableQuantity &&
+    availableQuantity != null &&
     quantityField[`${item.id}-${item.variant?.inventory?.[0].id}`] &&
     ((quantityField[
       `${item.id}-${item.variant?.inventory?.[0].id}`
@@ -93,7 +93,7 @@ export function OrderAllocateItemsItem({
 
   const maxValue = Math.min(
     getFulfillableQuantity(item),
-    availableQuantity
+    availableQuantity != null
       ? Math.floor(divideDecimal(availableQuantity, rootRequiredQuantity))
       : Number.MAX_SAFE_INTEGER
   )
@@ -145,8 +145,8 @@ export function OrderAllocateItemsItem({
                     {t("labels.available")}
                   </span>
                   <span className="text-ui-fg-muted">
-                    {availableQuantity || "-"}
-                    {availableQuantity &&
+                    {availableQuantity ?? "-"}
+                    {availableQuantity != null &&
                       !hasInventoryKit &&
                       quantityField[
                         `${item.id}-${item.variant?.inventory?.[0].id}`
@@ -172,7 +172,7 @@ export function OrderAllocateItemsItem({
                     {t("labels.inStock")}
                   </span>
                   <span className="text-ui-fg-muted">
-                    {inStockQuantity || "-"}
+                    {inStockQuantity ?? "-"}
                   </span>
                 </div>
               </div>
@@ -289,8 +289,8 @@ export function OrderAllocateItemsItem({
                       {t("labels.available")}
                     </span>
                     <span className="text-ui-fg-muted">
-                      {location?.available_quantity || "-"}
-                      {location?.available_quantity &&
+                      {location?.available_quantity ?? "-"}
+                      {location?.available_quantity != null &&
                         quantityField[`${item.id}-${i.id}`] && (
                           <span className="txt-small ml-1 text-ui-fg-error">
                             -{quantityField[`${item.id}-${i.id}`]}
@@ -308,7 +308,7 @@ export function OrderAllocateItemsItem({
                       {t("labels.inStock")}
                     </span>
                     <span className="text-ui-fg-muted">
-                      {location?.stocked_quantity || "-"}
+                      {location?.stocked_quantity ?? "-"}
                     </span>
                   </div>
                 </div>
