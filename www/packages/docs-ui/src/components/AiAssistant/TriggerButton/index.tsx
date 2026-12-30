@@ -4,16 +4,15 @@ import React from "react"
 import { Button } from "../../Button"
 import { Tooltip } from "../../Tooltip"
 import { Kbd } from "../../Kbd"
-import { getOsShortcut } from "../../../utils/os-browser-utils"
 import { useAiAssistant } from "../../../providers/AiAssistant"
-import { useKeyboardShortcut } from "../../../hooks"
+import { useKeyboardShortcut, useOsShortcut } from "../../../hooks"
 import { useSearch } from "../../../providers/Search"
 import { DocsAssistantIcon } from "../../Icons"
 
 export const AiAssistantTriggerButton = () => {
   const { setChatOpened } = useAiAssistant()
   const { setIsOpen } = useSearch()
-  const osShortcut = getOsShortcut()
+  const osShortcut = useOsShortcut()
 
   useKeyboardShortcut({
     metakey: true,
