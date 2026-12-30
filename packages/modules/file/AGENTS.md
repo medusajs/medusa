@@ -83,6 +83,8 @@ await fileModule.createAssetReferences({
 
 In workflows, use `createAssetReferencesStep` and `deleteAssetReferencesStep` from `@medusajs/medusa/core-flows`.
 
+`updateAssetsWorkflow` emits `asset.updated` (`AssetWorkflowEvents.UPDATED`) with `{ id }` for each updated asset.
+
 Admin users can unlink any reference from a file (`DELETE /admin/assets/:id/references/:reference_id`, which runs `deleteAssetReferencesWorkflow`). It only deletes the reference, then emits `asset-reference.deleted` (`AssetReferenceWorkflowEvents.DELETED`) with `{ id, asset_id, reference, reference_id }`. Subscribe to it to clean up your own record, such as clearing a brand's logo. The steps don't emit it.
 
 ### Data models, links, and events

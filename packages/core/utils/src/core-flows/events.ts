@@ -1282,6 +1282,25 @@ export const TranslationWorkflowEvents = {
 } as const
 
 /**
+ * @category Asset
+ * @customNamespace File
+ */
+export const AssetWorkflowEvents = {
+  /**
+   * Emitted when the details of assets, such as their filename or alternative text, are updated.
+   *
+   * @since 2.25.8
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the asset
+   * }
+   * ```
+   */
+  UPDATED: "asset.updated",
+} as const
+
+/**
  * @category Asset Reference
  * @customNamespace File
  */

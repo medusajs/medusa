@@ -30,6 +30,7 @@ import {
 } from "@medusajs/types"
 import {
   AssetReferenceWorkflowEvents,
+  AssetWorkflowEvents,
   ContainerRegistrationKeys,
   defineLink,
   MedusaError,
@@ -159,6 +160,22 @@ medusaIntegrationTestRunner({
         return result.map((file) => file.asset!)
       }
 
+      // Events are grouped until the workflow finishes, so the released ones are what subscribers receive.
+      const collectEvents = (eventName: string) => {
+        const eventBus = container.resolve(Modules.EVENT_BUS)
+        const received: unknown[] = []
+        const subscriber = async ({ data }) => {
+          received.push(data)
+        }
+        const context = { subscriberId: `${eventName}-test` }
+        eventBus.subscribe(eventName, subscriber, context)
+
+        return {
+          received,
+          stop: () => eventBus.unsubscribe(eventName, subscriber, context),
+        }
+      }
+
       describe("uploadFilesWorkflow", () => {
         it("uploads the files and records the tracked ones as assets", async () => {
           const { result } = await uploadFilesWorkflow(container).run({
@@ -208,8 +225,12 @@ medusaIntegrationTestRunner({
       })
 
       describe("updateAssetsWorkflow", () => {
-        it("updates the assets", async () => {
-          const [asset] = await createAssets(buildFile())
+        it("updates the assets and emits an event for each", async () => {
+          const [asset, otherAsset] = await createAssets(
+            buildFile(),
+            buildFile({ filename: "hat.png" })
+          )
+          const { received, stop } = collectEvents(AssetWorkflowEvents.UPDATED)
 
           const { result } = await updateAssetsWorkflow(container).run({
             input: {
@@ -220,9 +241,12 @@ medusaIntegrationTestRunner({
                   alt_text: "A red shirt",
                   metadata: { color: "red" },
                 },
+                { id: otherAsset.id, alt_text: "A hat" },
               ],
             },
           })
+          await setTimeout(100)
+          stop()
 
           const expected = expect.objectContaining({
             id: asset.id,
@@ -230,11 +254,21 @@ medusaIntegrationTestRunner({
             alt_text: "A red shirt",
             metadata: { color: "red" },
           })
-          expect(result).toEqual([expected])
+          expect(result).toHaveLength(2)
+          expect(result).toEqual(
+            expect.arrayContaining([
+              expected,
+              expect.objectContaining({ id: otherAsset.id, alt_text: "A hat" }),
+            ])
+          )
           expect(await service.retrieveAsset(asset.id)).toEqual(expected)
+          expect(received).toHaveLength(2)
+          expect(received).toEqual(
+            expect.arrayContaining([{ id: asset.id }, { id: otherAsset.id }])
+          )
         })
 
-        it("restores the previous values when a later step fails", async () => {
+        it("restores the previous values and emits nothing when a later step fails", async () => {
           const [withValues, withoutValues] = await createAssets(
             buildFile({ alt_text: "A shirt", metadata: { color: "blue" } }),
             buildFile({ filename: "hat.png" })
@@ -246,6 +280,7 @@ medusaIntegrationTestRunner({
             metadata: { color: "red", size: "S" },
           }
           const updateSpy = jest.spyOn(service, "updateAssets")
+          const { received, stop } = collectEvents(AssetWorkflowEvents.UPDATED)
 
           const { errors } = await updateAssetsThenFailWorkflow(container).run({
             input: {
@@ -256,11 +291,14 @@ medusaIntegrationTestRunner({
             },
             throwOnError: false,
           })
+          await setTimeout(100)
+          stop()
 
           expect(errors).toHaveLength(1)
           expect(errors[0].error.message).toContain("Failed on purpose")
           // The update and its compensation.
           expect(updateSpy).toHaveBeenCalledTimes(2)
+          expect(received).toEqual([])
 
           expect(await service.retrieveAsset(withValues.id)).toEqual(
             expect.objectContaining({
@@ -452,31 +490,6 @@ medusaIntegrationTestRunner({
             reference_id,
           }))
 
-        // Events are grouped until the workflow finishes, so the released ones are what subscribers receive.
-        const collectEvents = () => {
-          const eventBus = container.resolve(Modules.EVENT_BUS)
-          const received: unknown[] = []
-          const subscriber = async ({ data }) => {
-            received.push(data)
-          }
-          const context = { subscriberId: "asset-reference-deleted-test" }
-          eventBus.subscribe(
-            AssetReferenceWorkflowEvents.DELETED,
-            subscriber,
-            context
-          )
-
-          return {
-            received,
-            stop: () =>
-              eventBus.unsubscribe(
-                AssetReferenceWorkflowEvents.DELETED,
-                subscriber,
-                context
-              ),
-          }
-        }
-
         const createReferences = async () => {
           const [asset] = await createAssets(buildFile())
           await service.createAssetReferences(
@@ -491,7 +504,9 @@ medusaIntegrationTestRunner({
 
         it("deletes the references and emits an event for each", async () => {
           const [first, second, third] = await createReferences()
-          const { received, stop } = collectEvents()
+          const { received, stop } = collectEvents(
+            AssetReferenceWorkflowEvents.DELETED
+          )
 
           await deleteAssetReferencesWorkflow(container).run({
             input: { ids: [first.id, second.id] },
@@ -506,7 +521,9 @@ medusaIntegrationTestRunner({
 
         it("emits nothing when no reference was deleted", async () => {
           const before = await createReferences()
-          const { received, stop } = collectEvents()
+          const { received, stop } = collectEvents(
+            AssetReferenceWorkflowEvents.DELETED
+          )
 
           await deleteAssetReferencesWorkflow(container).run({
             input: { ids: ["assetref_missing"] },
@@ -520,7 +537,9 @@ medusaIntegrationTestRunner({
 
         it("restores the references and emits nothing when a later step fails", async () => {
           const before = await createReferences()
-          const { received, stop } = collectEvents()
+          const { received, stop } = collectEvents(
+            AssetReferenceWorkflowEvents.DELETED
+          )
 
           const { errors } = await deleteReferencesThenFailWorkflow(
             container

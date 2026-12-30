@@ -1,9 +1,12 @@
 import type { FileTypes } from "@medusajs/framework/types"
+import { AssetWorkflowEvents } from "@medusajs/framework/utils"
 import {
   createWorkflow,
+  transform,
   WorkflowData,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
+import { emitEventStep } from "../../common"
 import { updateAssetsStep } from "../steps"
 
 /**
@@ -19,7 +22,7 @@ export type UpdateAssetsWorkflowInput = {
 export const updateAssetsWorkflowId = "update-assets"
 /**
  * This workflow updates the filename, alternative text, or metadata of one or more assets. It
- * doesn't change the stored files.
+ * doesn't change the stored files. It emits the `asset.updated` event for each updated asset.
  *
  * You can use this workflow within your customizations or your own custom workflows, allowing you to
  * update assets within your custom flows.
@@ -48,6 +51,17 @@ export const updateAssetsWorkflow = createWorkflow(
   (
     input: WorkflowData<UpdateAssetsWorkflowInput>
   ): WorkflowResponse<FileTypes.AssetDTO[]> => {
-    return new WorkflowResponse(updateAssetsStep(input))
+    const updatedAssets = updateAssetsStep(input)
+
+    const assetIdEvents = transform({ updatedAssets }, ({ updatedAssets }) =>
+      updatedAssets.map(({ id }) => ({ id }))
+    )
+
+    emitEventStep({
+      eventName: AssetWorkflowEvents.UPDATED,
+      data: assetIdEvents,
+    })
+
+    return new WorkflowResponse(updatedAssets)
   }
 )
