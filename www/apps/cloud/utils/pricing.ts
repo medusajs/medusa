@@ -17,19 +17,19 @@ type PricingData = {
 export const featureLinks: Record<string, string> = {
   orders: "/resources/commerce-modules/order",
   products: "/resources/commerce-modules/product",
-  "sales channels": "/resources/commerce-modules/sales-channels",
+  "sales channels": "/resources/commerce-modules/sales-channel",
   "regions & currencies": "/resources/commerce-modules/region",
   "github integration":
     "/cloud/projects#2-create-project-from-an-existing-application",
   "push-to-deploy flow": "/cloud/deployments#how-are-deployments-created",
   previews: "/cloud/environments/preview",
   "auto configuration:":
-    "/cloud/projects#prerequisite-medusa-application-configurations",
+    "/cloud/projects/prerequisites#configurations-managed-in-cloud",
   postgres: "/cloud/database",
   redis: "/cloud/redis",
   s3: "/cloud/s3",
   "environment variables": "/cloud/environments/environment-variables",
-  "data import/export": "/cloud/database#importexport-database-dumps",
+  "data import/export": "/cloud/database#importexport-cloud-database-dumps",
   "advanced logs": "/cloud/logs",
   "unlimited long-lived environments": "/cloud/environments/long-lived",
   "long-lived environments (lle)": "/cloud/environments/long-lived",
