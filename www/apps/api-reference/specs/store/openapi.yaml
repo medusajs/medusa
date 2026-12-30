@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.25.7
+  version: 2.25.8
   title: Medusa Storefront API
   license:
     name: MIT
