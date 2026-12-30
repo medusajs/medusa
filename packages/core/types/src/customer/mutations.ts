@@ -1,4 +1,9 @@
 import { MetadataType } from "../common"
+import {
+  FilterableCustomerAddressProps,
+  FilterableCustomerGroupProps,
+  FilterableCustomerProps,
+} from "./common"
 
 /**
  * The customer address to be created.
@@ -369,4 +374,109 @@ export interface UpdateCustomerGroupDTO {
    * Holds custom data in key-value pairs.
    */
   metadata?: MetadataType
+}
+
+/**
+ * The attributes to update in the customer with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateCustomerWithIdDTO extends CustomerUpdatableFields {
+  /**
+   * The ID of the customer to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the customers matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateCustomerWithSelectorDTO {
+  /**
+   * The filters specifying which customers to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableCustomerProps
+
+  /**
+   * The attributes to update in the customers.
+   *
+   * @since 2.25.8
+   */
+  data: CustomerUpdatableFields
+}
+
+/**
+ * The attributes to update in the customer group with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateCustomerGroupWithIdDTO extends CustomerGroupUpdatableFields {
+  /**
+   * The ID of the customer group to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the customer groups matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateCustomerGroupWithSelectorDTO {
+  /**
+   * The filters specifying which customer groups to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableCustomerGroupProps
+
+  /**
+   * The attributes to update in the customer groups.
+   *
+   * @since 2.25.8
+   */
+  data: CustomerGroupUpdatableFields
+}
+
+/**
+ * The attributes to update in the customer address with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateCustomerAddressWithIdDTO extends UpdateCustomerAddressDTO {
+  /**
+   * The ID of the customer address to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the customer addresses matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateCustomerAddressWithSelectorDTO {
+  /**
+   * The filters specifying which customer addresses to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableCustomerAddressProps
+
+  /**
+   * The attributes to update in the customer addresses.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateCustomerAddressDTO
 }

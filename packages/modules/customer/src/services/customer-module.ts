@@ -17,9 +17,12 @@ import {
   EmitEvents,
   InjectManager,
   InjectTransactionManager,
+  isObject,
   isString,
   MedusaContext,
   MedusaService,
+  normalizeBulkUpdateInput,
+  NormalizeUpdateArgs,
 } from "@medusajs/framework/utils"
 import {
   Customer,
@@ -173,17 +176,43 @@ export default class CustomerModuleService
     data: CustomerTypes.CustomerUpdatableFields,
     sharedContext?: Context
   ): Promise<CustomerTypes.CustomerDTO[]>
+  // @ts-expect-error
+  updateCustomers(
+    data: CustomerTypes.UpdateCustomerWithIdDTO,
+    sharedContext?: Context
+  ): Promise<CustomerTypes.CustomerDTO>
+  // @ts-expect-error
+  updateCustomers(
+    data: CustomerTypes.UpdateCustomerWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<CustomerTypes.CustomerDTO[]>
+  // @ts-expect-error
+  updateCustomers(
+    data: (
+      | CustomerTypes.UpdateCustomerWithIdDTO
+      | CustomerTypes.UpdateCustomerWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<CustomerTypes.CustomerDTO[]>
 
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateCustomers(
-    idsOrSelector: string | string[] | CustomerTypes.FilterableCustomerProps,
+    idsOrSelectorOrData:
+      | string
+      | string[]
+      | CustomerTypes.FilterableCustomerProps
+      | (
+          | CustomerTypes.UpdateCustomerWithIdDTO
+          | CustomerTypes.UpdateCustomerWithSelectorDTO
+        )[],
     data: CustomerTypes.CustomerUpdatableFields,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<CustomerTypes.CustomerDTO | CustomerTypes.CustomerDTO[]> {
     const customers = await this.updateCustomers_(
-      idsOrSelector,
+      idsOrSelectorOrData,
       data,
       sharedContext
     )
@@ -195,7 +224,14 @@ export default class CustomerModuleService
 
   @InjectTransactionManager()
   protected async updateCustomers_(
-    idsOrSelector: string | string[] | CustomerTypes.FilterableCustomerProps,
+    idsOrSelectorOrData:
+      | string
+      | string[]
+      | CustomerTypes.FilterableCustomerProps
+      | (
+          | CustomerTypes.UpdateCustomerWithIdDTO
+          | CustomerTypes.UpdateCustomerWithSelectorDTO
+        )[],
     data: CustomerTypes.CustomerUpdatableFields,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
@@ -209,19 +245,33 @@ export default class CustomerModuleService
           data: CustomerTypes.CustomerUpdatableFields
         }
 
-    if (isString(idsOrSelector)) {
+    if (isString(idsOrSelectorOrData)) {
       updateData = {
-        id: idsOrSelector,
+        id: idsOrSelectorOrData,
         ...data,
       }
-    } else if (Array.isArray(idsOrSelector)) {
-      updateData = idsOrSelector.map((id) => ({
+    } else if (
+      !data &&
+      Array.isArray(idsOrSelectorOrData) &&
+      idsOrSelectorOrData.some(isObject)
+    ) {
+      updateData =
+        await normalizeBulkUpdateInput<CustomerTypes.CustomerUpdatableFields>(
+          idsOrSelectorOrData as (
+            | CustomerTypes.UpdateCustomerWithIdDTO
+            | CustomerTypes.UpdateCustomerWithSelectorDTO
+          )[],
+          this.customerService_,
+          sharedContext
+        )
+    } else if (Array.isArray(idsOrSelectorOrData)) {
+      updateData = (idsOrSelectorOrData as string[]).map((id) => ({
         id,
         ...data,
       }))
     } else {
       updateData = {
-        selector: idsOrSelector,
+        selector: idsOrSelectorOrData as CustomerTypes.FilterableCustomerProps,
         data: data,
       }
     }
@@ -303,20 +353,45 @@ export default class CustomerModuleService
     data: CustomerTypes.CustomerGroupUpdatableFields,
     sharedContext?: Context
   ): Promise<CustomerTypes.CustomerGroupDTO[]>
+  // @ts-expect-error
+  async updateCustomerGroups(
+    data: CustomerTypes.UpdateCustomerGroupWithIdDTO,
+    sharedContext?: Context
+  ): Promise<CustomerTypes.CustomerGroupDTO>
+  // @ts-expect-error
+  async updateCustomerGroups(
+    data: CustomerTypes.UpdateCustomerGroupWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<CustomerTypes.CustomerGroupDTO[]>
+  // @ts-expect-error
+  async updateCustomerGroups(
+    data: (
+      | CustomerTypes.UpdateCustomerGroupWithIdDTO
+      | CustomerTypes.UpdateCustomerGroupWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<CustomerTypes.CustomerGroupDTO[]>
 
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateCustomerGroups(
-    groupIdOrSelector:
-      string | string[] | CustomerTypes.FilterableCustomerGroupProps,
+    groupIdOrSelectorOrData:
+      | string
+      | string[]
+      | CustomerTypes.FilterableCustomerGroupProps
+      | (
+          | CustomerTypes.UpdateCustomerGroupWithIdDTO
+          | CustomerTypes.UpdateCustomerGroupWithSelectorDTO
+        )[],
     data: CustomerTypes.CustomerGroupUpdatableFields,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
     CustomerTypes.CustomerGroupDTO | CustomerTypes.CustomerGroupDTO[]
   > {
     const groups = await this.updateCustomerGroups_(
-      groupIdOrSelector,
+      groupIdOrSelectorOrData,
       data,
       sharedContext
     )
@@ -328,8 +403,14 @@ export default class CustomerModuleService
 
   @InjectTransactionManager()
   protected async updateCustomerGroups_(
-    groupIdOrSelector:
-      string | string[] | CustomerTypes.FilterableCustomerGroupProps,
+    groupIdOrSelectorOrData:
+      | string
+      | string[]
+      | CustomerTypes.FilterableCustomerGroupProps
+      | (
+          | CustomerTypes.UpdateCustomerGroupWithIdDTO
+          | CustomerTypes.UpdateCustomerGroupWithSelectorDTO
+        )[],
     data: CustomerTypes.CustomerGroupUpdatableFields,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
@@ -344,17 +425,35 @@ export default class CustomerModuleService
           data: CustomerTypes.CustomerGroupUpdatableFields
         }
 
-    if (isString(groupIdOrSelector) || Array.isArray(groupIdOrSelector)) {
-      const groupIdOrSelectorArray = Array.isArray(groupIdOrSelector)
-        ? groupIdOrSelector
-        : [groupIdOrSelector]
-      updateData = groupIdOrSelectorArray.map((id) => ({
+    if (
+      !data &&
+      Array.isArray(groupIdOrSelectorOrData) &&
+      groupIdOrSelectorOrData.some(isObject)
+    ) {
+      updateData =
+        await normalizeBulkUpdateInput<CustomerTypes.CustomerGroupUpdatableFields>(
+          groupIdOrSelectorOrData as (
+            | CustomerTypes.UpdateCustomerGroupWithIdDTO
+            | CustomerTypes.UpdateCustomerGroupWithSelectorDTO
+          )[],
+          this.customerGroupService_,
+          sharedContext
+        )
+    } else if (
+      isString(groupIdOrSelectorOrData) ||
+      Array.isArray(groupIdOrSelectorOrData)
+    ) {
+      const groupIds = Array.isArray(groupIdOrSelectorOrData)
+        ? (groupIdOrSelectorOrData as string[])
+        : [groupIdOrSelectorOrData]
+      updateData = groupIds.map((id) => ({
         id,
         ...data,
       }))
     } else {
       updateData = {
-        selector: groupIdOrSelector,
+        selector:
+          groupIdOrSelectorOrData as CustomerTypes.FilterableCustomerGroupProps,
         data: data,
       }
     }
@@ -364,7 +463,7 @@ export default class CustomerModuleService
       sharedContext
     )
 
-    if (isString(groupIdOrSelector)) {
+    if (isString(groupIdOrSelectorOrData)) {
       return groups[0]
     }
 
@@ -479,20 +578,45 @@ export default class CustomerModuleService
     data: CustomerTypes.UpdateCustomerAddressDTO,
     sharedContext?: Context
   ): Promise<CustomerTypes.CustomerAddressDTO[]>
+  // @ts-expect-error
+  async updateCustomerAddresses(
+    data: CustomerTypes.UpdateCustomerAddressWithIdDTO,
+    sharedContext?: Context
+  ): Promise<CustomerTypes.CustomerAddressDTO>
+  // @ts-expect-error
+  async updateCustomerAddresses(
+    data: CustomerTypes.UpdateCustomerAddressWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<CustomerTypes.CustomerAddressDTO[]>
+  // @ts-expect-error
+  async updateCustomerAddresses(
+    data: (
+      | CustomerTypes.UpdateCustomerAddressWithIdDTO
+      | CustomerTypes.UpdateCustomerAddressWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<CustomerTypes.CustomerAddressDTO[]>
 
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateCustomerAddresses(
-    addressIdOrSelector:
-      string | string[] | CustomerTypes.FilterableCustomerAddressProps,
+    addressIdOrSelectorOrData:
+      | string
+      | string[]
+      | CustomerTypes.FilterableCustomerAddressProps
+      | (
+          | CustomerTypes.UpdateCustomerAddressWithIdDTO
+          | CustomerTypes.UpdateCustomerAddressWithSelectorDTO
+        )[],
     data: CustomerTypes.UpdateCustomerAddressDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
     CustomerTypes.CustomerAddressDTO | CustomerTypes.CustomerAddressDTO[]
   > {
     const addresses = await this.updateCustomerAddresses_(
-      addressIdOrSelector,
+      addressIdOrSelectorOrData,
       data,
       sharedContext
     )
@@ -504,8 +628,14 @@ export default class CustomerModuleService
 
   @InjectTransactionManager()
   protected async updateCustomerAddresses_(
-    addressIdOrSelector:
-      string | string[] | CustomerTypes.FilterableCustomerAddressProps,
+    addressIdOrSelectorOrData:
+      | string
+      | string[]
+      | CustomerTypes.FilterableCustomerAddressProps
+      | (
+          | CustomerTypes.UpdateCustomerAddressWithIdDTO
+          | CustomerTypes.UpdateCustomerAddressWithSelectorDTO
+        )[],
     data: CustomerTypes.UpdateCustomerAddressDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
@@ -518,21 +648,36 @@ export default class CustomerModuleService
           selector: CustomerTypes.FilterableCustomerAddressProps
           data: CustomerTypes.UpdateCustomerAddressDTO
         }
-    if (isString(addressIdOrSelector)) {
+    if (isString(addressIdOrSelectorOrData)) {
       updateData = [
         {
-          id: addressIdOrSelector,
+          id: addressIdOrSelectorOrData,
           ...data,
         },
       ]
-    } else if (Array.isArray(addressIdOrSelector)) {
-      updateData = addressIdOrSelector.map((id) => ({
+    } else if (
+      !data &&
+      Array.isArray(addressIdOrSelectorOrData) &&
+      addressIdOrSelectorOrData.some(isObject)
+    ) {
+      updateData =
+        await normalizeBulkUpdateInput<CustomerTypes.UpdateCustomerAddressDTO>(
+          addressIdOrSelectorOrData as (
+            | CustomerTypes.UpdateCustomerAddressWithIdDTO
+            | CustomerTypes.UpdateCustomerAddressWithSelectorDTO
+          )[],
+          this.customerAddressService_,
+          sharedContext
+        )
+    } else if (Array.isArray(addressIdOrSelectorOrData)) {
+      updateData = (addressIdOrSelectorOrData as string[]).map((id) => ({
         id,
         ...data,
       }))
     } else {
       updateData = {
-        selector: addressIdOrSelector,
+        selector:
+          addressIdOrSelectorOrData as CustomerTypes.FilterableCustomerAddressProps,
         data,
       }
     }
@@ -542,7 +687,7 @@ export default class CustomerModuleService
       sharedContext
     )
 
-    if (isString(addressIdOrSelector)) {
+    if (isString(addressIdOrSelectorOrData)) {
       return addresses[0]
     }
 
