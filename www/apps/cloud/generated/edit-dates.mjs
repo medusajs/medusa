@@ -1,6 +1,6 @@
 export const generatedEditDates = {
   "app/page.mdx": "2026-11-13T12:38:57.611Z",
-  "app/projects/page.mdx": "2026-12-30T12:14:48.770Z",
+  "app/projects/page.mdx": "2026-12-30T14:32:05.260Z",
   "app/environments/page.mdx": "2026-12-30T12:14:48.768Z",
   "app/deployments/page.mdx": "2026-12-30T12:14:48.781Z",
   "app/organizations/page.mdx": "2026-12-30T12:14:48.760Z",

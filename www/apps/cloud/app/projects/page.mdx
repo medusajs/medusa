@@ -44,6 +44,7 @@ You can also start the project creation flow from the [command palette](../comma
 1. Make sure you're viewing the [correct organization's dashboard in Cloud](../organizations/page.mdx#switch-organization).
 2. Click on the **Create Project** button in your organization's dashboard.
     - If your organization has no projects yet, the projects list instead shows a **Browse starters** card to [create a project from a starter](#1-create-project-from-a-starter), and an **Import repository** card to [create a project from an existing application](#2-create-project-from-an-existing-application).
+    - If your [role](../organizations/roles/page.mdx) doesn't allow creating projects, the dashboard doesn't show the **Create Project** button. When the organization has no projects, the projects list shows a "no results" message instead of the project creation cards.
 
 In the project-creation page, you can either [create from a starter](#1-create-project-from-a-starter) or [create from an existing application](#2-create-project-from-an-existing-application).
 
@@ -223,6 +224,12 @@ To open a project's dashboard:
 2. Click **Projects** in the sidebar and select the project. This will open the project's dashboard.
 
 When you open a project's dashboard, its name will be shown at the top left next to the [organization switcher](../organizations/page.mdx#switch-organization).
+
+<Note>
+
+If your [role](../organizations/roles/page.mdx) can't view environments, such as the Billing role, each card in the projects list only shows the project's name and a link to its GitHub repository. Members who can view environments also find the environments' health status, domains, and other environment details on the card.
+
+</Note>
 
 ### Find Project Details
 
