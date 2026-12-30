@@ -294,12 +294,24 @@ export class S3FileService extends AbstractFileProviderService {
   async delete(
     files: FileTypes.ProviderDeleteFileDTO | FileTypes.ProviderDeleteFileDTO[]
   ): Promise<void> {
+    const isNotFoundError = (error: any) => {
+      const statusCode = error?.$metadata?.httpStatusCode
+      const code = error?.Code ?? error?.code ?? error?.name
+
+      return (
+        statusCode === 404 ||
+        code === "404" ||
+        code === "NoSuchKey" ||
+        code === "NotFound"
+      )
+    }
+
     try {
       /**
        * Bulk delete files
        */
       if (Array.isArray(files)) {
-        await this.client_.send(
+        const result = await this.client_.send(
           new DeleteObjectsCommand({
             Bucket: this.config_.bucket,
             Delete: {
@@ -310,6 +322,26 @@ export class S3FileService extends AbstractFileProviderService {
             },
           })
         )
+
+        // S3 answers a bulk delete with HTTP 200 even when individual
+        // objects fail, so the per-object Errors list has to be checked.
+        // A missing object counts as deleted, any other failure does not.
+        const errors = (result.Errors ?? []).filter(
+          (error) => !isNotFoundError(error)
+        )
+
+        if (errors.length) {
+          throw new Error(
+            `Failed to delete files from S3: ${errors
+              .map(
+                (error) =>
+                  `${error.Key} (${error.Code ?? "Unknown"}: ${
+                    error.Message ?? "unknown error"
+                  })`
+              )
+              .join(", ")}`
+          )
+        }
       } else {
         await this.client_.send(
           new DeleteObjectCommand({
@@ -319,8 +351,15 @@ export class S3FileService extends AbstractFileProviderService {
         )
       }
     } catch (e) {
-      // TODO: Rethrow depending on the error (eg. a file not found error is fine, but a failed request should be rethrown)
+      // A file that is already gone counts as deleted, so not-found
+      // errors are fine. Every other failed request is rethrown so the
+      // caller does not get a success answer for a file that still exists.
+      if (isNotFoundError(e)) {
+        return
+      }
+
       this.logger_.error(e)
+      throw e
     }
   }
 
