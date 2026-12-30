@@ -2,6 +2,7 @@ import {
   FilterableStockLocationProps,
   IStockLocationService,
   UpdateStockLocationInput,
+  UpdateStockLocationWithIdInput,
 } from "@medusajs/framework/types"
 import {
   Modules,
@@ -37,35 +38,56 @@ export const updateStockLocationsStepId = "update-stock-locations-step"
  *     name: "European Warehouse"
  *   }
  * })
+ *
+ * @example
+ * To update each stock location with different data, pass an array:
+ *
+ * const data = updateStockLocationsStep([
+ *   {
+ *     id: "sloc_123",
+ *     name: "European Warehouse"
+ *   }
+ * ])
  */
 export const updateStockLocationsStep = createStep(
   updateStockLocationsStepId,
-  async (input: StepInput, { container }) => {
+  async (
+    input: StepInput | UpdateStockLocationWithIdInput[],
+    { container }
+  ) => {
     const stockLocationService = container.resolve<IStockLocationService>(
       Modules.STOCK_LOCATION
     )
     const { selects, relations } = getSelectsAndRelationsFromObjectArray(
-      [input.update],
+      Array.isArray(input) ? input : [input.update],
       { objectFields: ["metadata"] }
     )
 
     const dataBeforeUpdate = await stockLocationService.listStockLocations(
-      input.selector,
+      Array.isArray(input) ? { id: input.map((i) => i.id) } : input.selector,
       {
         select: selects,
         relations,
       }
     )
 
-    const updatedStockLocations =
-      await stockLocationService.updateStockLocations(
-        input.selector,
-        input.update
-      )
+    const updatedStockLocations = Array.isArray(input)
+      ? await stockLocationService.updateStockLocations(input)
+      : await stockLocationService.updateStockLocations(
+          input.selector,
+          input.update
+        )
 
     return new StepResponse(
       updatedStockLocations,
-      dataBeforeUpdate.map((prev) => buildRestoreData(prev, input.update))
+      dataBeforeUpdate.map((prev) =>
+        buildRestoreData(
+          prev,
+          Array.isArray(input)
+            ? input.find((i) => i.id === prev.id)!
+            : input.update
+        )
+      )
     )
   },
   async (revertInput, { container }) => {
