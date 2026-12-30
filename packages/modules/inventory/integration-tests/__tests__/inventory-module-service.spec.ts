@@ -1212,6 +1212,85 @@ moduleIntegrationTestRunner<IInventoryService>({
           )
           expect(level.stocked_quantity).toEqual(2)
         })
+
+        describe("with multiple levels", () => {
+          const adjust = (...adjustments: [string, number][]) =>
+            service.adjustInventory(
+              adjustments.map(([locationId, adjustment]) => ({
+                inventoryItemId: inventoryItem.id,
+                locationId,
+                adjustment,
+              }))
+            )
+
+          const stockedQuantities = async () =>
+            (
+              await service.listInventoryLevels(
+                { inventory_item_id: inventoryItem.id },
+                { order: { location_id: "ASC" } }
+              )
+            ).map((level) => level.stocked_quantity)
+
+          beforeEach(async () => {
+            await service.createInventoryLevels([
+              {
+                inventory_item_id: inventoryItem.id,
+                location_id: "location-2",
+                stocked_quantity: 5,
+              },
+            ])
+          })
+
+          it("should not adjust any level when one of them is locked", async () => {
+            await MikroOrmWrapper.forkManager().transactional(
+              async (manager) => {
+                await manager.execute(
+                  "SELECT id FROM inventory_level WHERE inventory_item_id = ? AND location_id = 'location-2' FOR UPDATE",
+                  [inventoryItem.id]
+                )
+
+                await expect(
+                  adjust(["location-1", -1], ["location-2", -1])
+                ).rejects.toThrow("lock timeout")
+              }
+            )
+
+            expect(await stockedQuantities()).toEqual([2, 5])
+          })
+
+          it("should return the levels in the order they were passed", async () => {
+            const levels = await adjust(["location-2", 1], ["location-1", 1])
+
+            expect(
+              levels.map((l) => [l.location_id, l.stocked_quantity])
+            ).toEqual([
+              ["location-2", 6],
+              ["location-1", 3],
+            ])
+          })
+
+          it("should apply every adjustment to a level passed more than once", async () => {
+            await adjust(
+              ["location-1", 1],
+              ["location-2", 1],
+              ["location-1", 2]
+            )
+
+            expect(await stockedQuantities()).toEqual([5, 6])
+          })
+
+          it("should not deadlock when levels are adjusted in opposite orders", async () => {
+            await Promise.all(
+              Array.from({ length: 10 }, (_, i) =>
+                i % 2 === 0
+                  ? adjust(["location-1", 1], ["location-2", 1])
+                  : adjust(["location-2", 1], ["location-1", 1])
+              )
+            )
+
+            expect(await stockedQuantities()).toEqual([12, 15])
+          })
+        })
       })
 
       describe("retrieveInventoryLevelByItemAndLocation", () => {
