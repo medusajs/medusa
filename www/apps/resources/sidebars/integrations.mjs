@@ -1,8 +1,8 @@
 /** @type {import('types').Sidebar.SidebarItem[]} */
 export const integrationsSidebar = [
   {
-    type: "link",
-    path: "/integrations",
+    type: "external",
+    path: "https://docs.medusajs.com/cloud/integrations",
     title: "Overview",
   },
   {
@@ -175,6 +175,11 @@ export const integrationsSidebar = [
         type: "ref",
         path: "/commerce-modules/payment/payment-provider/stripe",
         title: "Stripe",
+      },
+      {
+        type: "ref",
+        path: "/commerce-modules/payment/payment-provider/adyen",
+        title: "Adyen",
       },
       {
         type: "link",

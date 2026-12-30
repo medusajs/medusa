@@ -3,7 +3,13 @@ import { RestoreReturn, SoftDeleteReturn } from "../dal"
 import { IModuleService } from "../modules-sdk"
 import { Context } from "../shared-context"
 import { FilterableStoreProps, StoreDTO } from "./common"
-import { CreateStoreDTO, UpdateStoreDTO, UpsertStoreDTO } from "./mutations"
+import {
+  CreateStoreDTO,
+  UpdateStoreDTO,
+  UpdateStoreWithIdDTO,
+  UpdateStoreWithSelectorDTO,
+  UpsertStoreDTO,
+} from "./mutations"
 
 /**
  * The main service interface for the Store Module.
@@ -126,6 +132,76 @@ export interface IStoreModuleService extends IModuleService {
   updateStores(
     selector: FilterableStoreProps,
     data: UpdateStoreDTO,
+    sharedContext?: Context
+  ): Promise<StoreDTO[]>
+
+  /**
+   * This method updates an existing store, identified by the ID in the passed object.
+   *
+   * @param {UpdateStoreWithIdDTO} data - The ID of the store and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<StoreDTO>} The updated store.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const store = await storeModuleService.updateStores({
+   *   id: "store_123",
+   *   name: "Acme",
+   * })
+   */
+  updateStores(
+    data: UpdateStoreWithIdDTO,
+    sharedContext?: Context
+  ): Promise<StoreDTO>
+
+  /**
+   * This method updates existing stores matching the filters in the passed object.
+   *
+   * @param {UpdateStoreWithSelectorDTO} data - The filters specifying which stores to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<StoreDTO[]>} The updated stores.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const stores = await storeModuleService.updateStores({
+   *   selector: {
+   *     name: "Acme",
+   *   },
+   *   data: {
+   *     name: "Acme Inc.",
+   *   },
+   * })
+   */
+  updateStores(
+    data: UpdateStoreWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<StoreDTO[]>
+
+  /**
+   * This method updates multiple stores, each with its own attributes.
+   *
+   * @param {(UpdateStoreWithIdDTO | UpdateStoreWithSelectorDTO)[]} data - The updates to perform. Each identifies stores either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<StoreDTO[]>} The updated stores.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const stores = await storeModuleService.updateStores([
+   *   {
+   *     id: "store_123",
+   *     name: "Acme",
+   *   },
+   *   {
+   *     id: "store_321",
+   *     name: "Acme 2",
+   *   },
+   * ])
+   */
+  updateStores(
+    data: (UpdateStoreWithIdDTO | UpdateStoreWithSelectorDTO)[],
     sharedContext?: Context
   ): Promise<StoreDTO[]>
 

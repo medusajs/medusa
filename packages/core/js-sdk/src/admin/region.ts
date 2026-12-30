@@ -79,7 +79,7 @@ export class Region {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRegionResponse>(
-      `/admin/regions/${id}`,
+      `/admin/regions/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -184,7 +184,7 @@ export class Region {
    */
   async retrieve(id: string, query?: SelectParams, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminRegionResponse>(
-      `/admin/regions/${id}`,
+      `/admin/regions/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -209,7 +209,7 @@ export class Region {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminRegionDeleteResponse>(
-      `/admin/regions/${id}`,
+      `/admin/regions/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,

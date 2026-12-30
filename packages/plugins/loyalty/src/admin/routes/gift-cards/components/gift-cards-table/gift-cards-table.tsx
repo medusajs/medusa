@@ -1,5 +1,7 @@
+import { usePermissions } from "@medusajs/dashboard/hooks";
 import { Container } from "@medusajs/ui";
 import { Fragment } from "react";
+import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router-dom";
 
 import { AdminGiftCard } from "../../../../../types";
@@ -12,6 +14,7 @@ import { useGiftCardTableQuery } from "./query";
 const PAGE_SIZE = 10;
 
 export function GiftCardsTable() {
+  const { t } = useTranslation();
   const queryParams = useGiftCardTableQuery({
     pageSize: PAGE_SIZE,
   });
@@ -28,6 +31,8 @@ export function GiftCardsTable() {
 
   const columns = useGiftCardTableColumns();
   const filters = useGiftCardFilters();
+  const { hasPermission } = usePermissions();
+  const canCreate = hasPermission("gift_card:create");
 
   return (
     <Fragment>
@@ -40,24 +45,28 @@ export function GiftCardsTable() {
           isLoading={isPending}
           pageSize={PAGE_SIZE}
           rowCount={count}
-          heading="Gift Cards"
+          heading={t("giftCards.domain")}
           rowHref={(row: AdminGiftCard) => `${row.id}`}
           emptyState={{
             empty: {
-              heading: "No gift cards found",
-              description: "Create a gift card to get started.",
+              heading: t("giftCards.list.empty.heading"),
+              description: t("giftCards.list.empty.description"),
             },
             filtered: {
-              heading: "No results found",
-              description: "No gift cards match your filter criteria.",
+              heading: t("general.noResultsTitle"),
+              description: t("giftCards.list.filtered.description"),
             },
           }}
-          actions={[
-            {
-              label: "Create",
-              to: "create",
-            },
-          ]}
+          actions={
+            canCreate
+              ? [
+                  {
+                    label: t("actions.create"),
+                    to: "create",
+                  },
+                ]
+              : []
+          }
         />
       </Container>
 

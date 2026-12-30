@@ -12,9 +12,12 @@ import {
 import {
   getRuleAttributesMap,
   operatorsMap,
+  getRuleValueFields,
+  getRuleValueLabel,
   ruleQueryConfigurations,
   validateRuleType,
 } from "../../utils"
+import { filterReadableEntities } from "../../../utils/filter-readable-entities"
 
 export const GET = async (
   req: AuthenticatedMedusaRequest<HttpTypes.AdminGetPromotionRuleTypeParams>,
@@ -106,6 +109,14 @@ export const GET = async (
       continue
     }
 
+    if (
+      queryConfig.readPolicyResource &&
+      !(await filterReadableEntities(req, [queryConfig.readPolicyResource]))
+        .length
+    ) {
+      continue
+    }
+
     const rows = await remoteQuery(
       remoteQueryObjectFromString({
         entryPoint: queryConfig.entryPoint,
@@ -114,14 +125,14 @@ export const GET = async (
             [queryConfig.valueAttr]: promotionRule.values?.map((v) => v.value),
           },
         },
-        fields: [queryConfig.labelAttr, queryConfig.valueAttr],
+        fields: getRuleValueFields(queryConfig),
       })
     )
 
     const valueLabelMap = new Map<string, string>(
       rows.map((row) => [
         row[queryConfig.valueAttr],
-        row[queryConfig.labelAttr],
+        getRuleValueLabel(queryConfig, row),
       ])
     )
 

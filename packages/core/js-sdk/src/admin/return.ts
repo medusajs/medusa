@@ -107,7 +107,7 @@ export class Return {
    */
   async retrieve(id: string, query?: SelectParams, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}`,
+      `/admin/returns/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -171,7 +171,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/cancel`,
+      `/admin/returns/${encodeURIComponent(id)}/cancel`,
       {
         method: "POST",
         headers,
@@ -202,7 +202,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/request`,
+      `/admin/returns/${encodeURIComponent(id)}/request`,
       {
         method: "DELETE",
         headers,
@@ -238,7 +238,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/request-items`,
+      `/admin/returns/${encodeURIComponent(id)}/request-items`,
       {
         method: "POST",
         headers,
@@ -281,7 +281,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/request-items/${actionId}`,
+      `/admin/returns/${encodeURIComponent(id)}/request-items/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -321,7 +321,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/request-items/${actionId}`,
+      `/admin/returns/${encodeURIComponent(id)}/request-items/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -356,7 +356,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/shipping-method`,
+      `/admin/returns/${encodeURIComponent(id)}/shipping-method`,
       {
         method: "POST",
         headers,
@@ -402,7 +402,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/shipping-method/${actionId}`,
+      `/admin/returns/${encodeURIComponent(id)}/shipping-method/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -444,7 +444,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/shipping-method/${actionId}`,
+      `/admin/returns/${encodeURIComponent(id)}/shipping-method/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -479,7 +479,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}`,
+      `/admin/returns/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -520,7 +520,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/request`,
+      `/admin/returns/${encodeURIComponent(id)}/request`,
       {
         method: "POST",
         headers,
@@ -556,7 +556,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/receive`,
+      `/admin/returns/${encodeURIComponent(id)}/receive`,
       {
         method: "POST",
         headers,
@@ -596,7 +596,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/receive-items`,
+      `/admin/returns/${encodeURIComponent(id)}/receive-items`,
       {
         method: "POST",
         headers,
@@ -642,7 +642,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/receive-items/${actionId}`,
+      `/admin/returns/${encodeURIComponent(id)}/receive-items/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -684,7 +684,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/receive-items/${actionId}`,
+      `/admin/returns/${encodeURIComponent(id)}/receive-items/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -726,7 +726,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/dismiss-items`,
+      `/admin/returns/${encodeURIComponent(id)}/dismiss-items`,
       {
         method: "POST",
         headers,
@@ -772,7 +772,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/dismiss-items/${actionId}`,
+      `/admin/returns/${encodeURIComponent(id)}/dismiss-items/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -814,7 +814,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/dismiss-items/${actionId}`,
+      `/admin/returns/${encodeURIComponent(id)}/dismiss-items/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -849,7 +849,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/receive/confirm`,
+      `/admin/returns/${encodeURIComponent(id)}/receive/confirm`,
       {
         method: "POST",
         headers,
@@ -881,7 +881,7 @@ export class Return {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnResponse>(
-      `/admin/returns/${id}/receive`,
+      `/admin/returns/${encodeURIComponent(id)}/receive`,
       {
         method: "DELETE",
         headers,

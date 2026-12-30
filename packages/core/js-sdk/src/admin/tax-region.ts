@@ -90,7 +90,7 @@ export class TaxRegion {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminTaxRegionResponse>(
-      `${taxRegionUrl}/${id}`,
+      `${taxRegionUrl}/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -117,7 +117,7 @@ export class TaxRegion {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminTaxRegionDeleteResponse>(
-      `${taxRegionUrl}/${id}`,
+      `${taxRegionUrl}/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -164,7 +164,7 @@ export class TaxRegion {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminTaxRegionResponse>(
-      `${taxRegionUrl}/${id}`,
+      `${taxRegionUrl}/${encodeURIComponent(id)}`,
       {
         method: "GET",
         headers,

@@ -87,6 +87,8 @@ import {
   UpdateOrderLineItemTaxLineDTO,
   UpdateOrderLineItemWithSelectorDTO,
   UpdateOrderReturnReasonDTO,
+  UpdateOrderReturnReasonWithIdDTO,
+  UpdateOrderReturnReasonWithSelectorDTO,
   UpdateOrderReturnWithSelectorDTO,
   UpdateOrderShippingMethodAdjustmentDTO,
   UpdateOrderShippingMethodDTO,
@@ -1389,9 +1391,7 @@ export interface IOrderModuleService extends IModuleService {
    */
   updateOrderItem(
     orderItemIdOrDataOrSelector:
-      | string
-      | UpdateOrderItemWithSelectorDTO[]
-      | Partial<OrderItemDTO>,
+      string | UpdateOrderItemWithSelectorDTO[] | Partial<OrderItemDTO>,
     data?: UpdateOrderItemDTO | Partial<UpdateOrderItemDTO>,
     sharedContext?: Context
   ): Promise<OrderItemDTO[] | OrderItemDTO>
@@ -2431,8 +2431,7 @@ export interface IOrderModuleService extends IModuleService {
    */
   upsertOrderShippingMethodTaxLines(
     taxLines: (
-      | CreateOrderShippingMethodTaxLineDTO
-      | UpdateOrderShippingMethodTaxLineDTO
+      CreateOrderShippingMethodTaxLineDTO | UpdateOrderShippingMethodTaxLineDTO
     )[],
     sharedContext?: Context
   ): Promise<OrderShippingMethodTaxLineDTO[]>
@@ -2474,8 +2473,7 @@ export interface IOrderModuleService extends IModuleService {
   setOrderShippingMethodTaxLines(
     orderId: string,
     taxLines: (
-      | CreateOrderShippingMethodTaxLineDTO
-      | UpdateOrderShippingMethodTaxLineDTO
+      CreateOrderShippingMethodTaxLineDTO | UpdateOrderShippingMethodTaxLineDTO
     )[],
     sharedContext?: Context
   ): Promise<OrderShippingMethodTaxLineDTO[]>
@@ -3482,7 +3480,7 @@ export interface IOrderModuleService extends IModuleService {
    * ])
    */
   softDeleteOrderShippingMethods<
-    TReturnableLinkableKeys extends string = string
+    TReturnableLinkableKeys extends string = string,
   >(
     ids: string[],
     config?: SoftDeleteReturn<TReturnableLinkableKeys>,
@@ -3531,7 +3529,7 @@ export interface IOrderModuleService extends IModuleService {
    * ])
    */
   softDeleteOrderLineItemAdjustments<
-    TReturnableLinkableKeys extends string = string
+    TReturnableLinkableKeys extends string = string,
   >(
     ids: string[],
     config?: SoftDeleteReturn<TReturnableLinkableKeys>,
@@ -3557,7 +3555,7 @@ export interface IOrderModuleService extends IModuleService {
    * ])
    */
   restoreOrderLineItemAdjustments<
-    TReturnableLinkableKeys extends string = string
+    TReturnableLinkableKeys extends string = string,
   >(
     ids: string[],
     config?: RestoreReturn<TReturnableLinkableKeys>,
@@ -3582,7 +3580,7 @@ export interface IOrderModuleService extends IModuleService {
    * ])
    */
   softDeleteOrderShippingMethodAdjustments<
-    TReturnableLinkableKeys extends string = string
+    TReturnableLinkableKeys extends string = string,
   >(
     ids: string[],
     config?: SoftDeleteReturn<TReturnableLinkableKeys>,
@@ -3608,7 +3606,7 @@ export interface IOrderModuleService extends IModuleService {
    * ])
    */
   restoreOrderShippingMethodAdjustments<
-    TReturnableLinkableKeys extends string = string
+    TReturnableLinkableKeys extends string = string,
   >(
     ids: string[],
     config?: RestoreReturn<TReturnableLinkableKeys>,
@@ -3633,7 +3631,7 @@ export interface IOrderModuleService extends IModuleService {
    * ])
    */
   softDeleteOrderLineItemTaxLines<
-    TReturnableLinkableKeys extends string = string
+    TReturnableLinkableKeys extends string = string,
   >(
     ids: string[],
     config?: SoftDeleteReturn<TReturnableLinkableKeys>,
@@ -3682,7 +3680,7 @@ export interface IOrderModuleService extends IModuleService {
    * ])
    */
   softDeleteOrderShippingMethodTaxLines<
-    TReturnableLinkableKeys extends string = string
+    TReturnableLinkableKeys extends string = string,
   >(
     ids: string[],
     config?: SoftDeleteReturn<TReturnableLinkableKeys>,
@@ -3708,7 +3706,7 @@ export interface IOrderModuleService extends IModuleService {
    * ])
    */
   restoreOrderShippingMethodTaxLines<
-    TReturnableLinkableKeys extends string = string
+    TReturnableLinkableKeys extends string = string,
   >(
     ids: string[],
     config?: RestoreReturn<TReturnableLinkableKeys>,
@@ -4076,6 +4074,78 @@ export interface IOrderModuleService extends IModuleService {
     data: Partial<UpdateOrderReturnReasonDTO>,
     sharedContext?: Context
   ): Promise<OrderReturnReasonDTO>
+
+  /**
+   * This method updates an existing return reason, identified by the ID in the passed object.
+   *
+   * @param {UpdateOrderReturnReasonWithIdDTO} data - The ID of the return reason and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<OrderReturnReasonDTO>} The updated return reason.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const returnReason = await orderModuleService.updateReturnReasons({
+   *   id: "rr_123",
+   *   label: "New name",
+   * })
+   */
+  updateReturnReasons(
+    data: UpdateOrderReturnReasonWithIdDTO,
+    sharedContext?: Context
+  ): Promise<OrderReturnReasonDTO>
+
+  /**
+   * This method updates existing return reasons matching the filters in the passed object.
+   *
+   * @param {UpdateOrderReturnReasonWithSelectorDTO} data - The filters specifying which return reasons to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<OrderReturnReasonDTO[]>} The updated return reasons.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const returnReasons = await orderModuleService.updateReturnReasons({
+   *   selector: {
+   *     value: "damaged",
+   *   },
+   *   data: {
+   *     label: "New name",
+   *   },
+   * })
+   */
+  updateReturnReasons(
+    data: UpdateOrderReturnReasonWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<OrderReturnReasonDTO[]>
+
+  /**
+   * This method updates multiple return reasons, each with its own attributes.
+   *
+   * @param {(UpdateOrderReturnReasonWithIdDTO | UpdateOrderReturnReasonWithSelectorDTO)[]} data - The updates to perform. Each identifies return reasons either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<OrderReturnReasonDTO[]>} The updated return reasons.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const returnReasons = await orderModuleService.updateReturnReasons([
+   *   {
+   *     id: "rr_123",
+   *     label: "New name",
+   *   },
+   *   {
+   *     id: "rr_321",
+   *     label: "Another name",
+   *   },
+   * ])
+   */
+  updateReturnReasons(
+    data: (
+      UpdateOrderReturnReasonWithIdDTO | UpdateOrderReturnReasonWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<OrderReturnReasonDTO[]>
 
   /**
    * This method deletes return reasons by their IDs.

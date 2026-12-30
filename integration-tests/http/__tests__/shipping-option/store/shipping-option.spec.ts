@@ -4,7 +4,8 @@ import {
   generatePublishableKey,
   generateStoreHeaders,
 } from "../../../../helpers/create-admin-user"
-import { ProductStatus } from "@medusajs/utils"
+import { createAuthenticatedCustomer } from "../../../../modules/helpers/create-authenticated-customer"
+import { Modules, ProductStatus } from "@medusajs/utils"
 
 jest.setTimeout(50000)
 
@@ -318,6 +319,137 @@ medusaIntegrationTestRunner({
               price_type: "flat",
             })
           )
+        })
+
+        it("should charge the listed price when it has a customer rule", async () => {
+          const { customer, jwt } = await createAuthenticatedCustomer(
+            api,
+            storeHeaders
+          )
+
+          const customerGroup = (
+            await api.post(
+              "/admin/customer-groups",
+              { name: "VIP" },
+              adminHeaders
+            )
+          ).data.customer_group
+
+          await api.post(
+            `/admin/customer-groups/${customerGroup.id}/customers`,
+            { add: [customer.id] },
+            adminHeaders
+          )
+
+          const createShippingOption = async (
+            name: string,
+            rules: Record<string, string>
+          ) => {
+            const option = (
+              await api.post(
+                `/admin/shipping-options`,
+                {
+                  name,
+                  service_zone_id: fulfillmentSet.service_zones[0].id,
+                  shipping_profile_id: shippingProfile.id,
+                  provider_id: "manual_test-provider",
+                  price_type: "flat",
+                  type: {
+                    label: "Test type",
+                    description: "Test description",
+                    code: "test-code",
+                  },
+                  prices: [{ currency_code: "usd", amount: 20 }],
+                },
+                adminHeaders
+              )
+            ).data.shipping_option
+
+            const {
+              data: [{ price_set_link }],
+            } = await appContainer.resolve("query").graph({
+              entity: "shipping_option",
+              fields: ["price_set_link.price_set_id"],
+              filters: { id: option.id },
+            })
+
+            await appContainer.resolve(Modules.PRICING).addPrices({
+              priceSetId: price_set_link.price_set_id,
+              prices: [{ currency_code: "usd", amount: 18, rules }],
+            })
+
+            return option
+          }
+
+          const options = [
+            await createShippingOption("Group", {
+              "customer.groups.id": customerGroup.id,
+            }),
+            await createShippingOption("Customer", {
+              "customer.id": customer.id,
+            }),
+            await createShippingOption("Email", { email: customer.email }),
+          ]
+
+          const customerHeaders = {
+            headers: {
+              ...storeHeaders.headers,
+              authorization: `Bearer ${jwt}`,
+            },
+          }
+
+          const amounts: Record<string, Record<string, number>> = {}
+
+          for (const option of options) {
+            const { id: cartId } = (
+              await api.post(
+                `/store/carts`,
+                {
+                  region_id: region.id,
+                  sales_channel_id: salesChannel.id,
+                  items: [{ variant_id: product.variants[0].id, quantity: 1 }],
+                },
+                customerHeaders
+              )
+            ).data.cart
+
+            const listed = (
+              await api.get(
+                `/store/shipping-options?cart_id=${cartId}`,
+                storeHeaders
+              )
+            ).data.shipping_options.find(({ id }) => id === option.id)
+
+            const added = (
+              await api.post(
+                `/store/carts/${cartId}/shipping-methods`,
+                { option_id: option.id },
+                customerHeaders
+              )
+            ).data.cart
+
+            const refreshed = (
+              await api.post(
+                `/store/carts/${cartId}/line-items`,
+                { variant_id: product.variants[0].id, quantity: 1 },
+                customerHeaders
+              )
+            ).data.cart
+
+            amounts[option.name] = {
+              listed: listed.amount,
+              added: added.shipping_methods[0].amount,
+              refreshed: refreshed.shipping_methods[0].amount,
+            }
+          }
+
+          const expected = { listed: 18, added: 18, refreshed: 18 }
+
+          expect(amounts).toEqual({
+            Group: expected,
+            Customer: expected,
+            Email: expected,
+          })
         })
 
         it("should throw error when cart_id is not passed as a parameter", async () => {

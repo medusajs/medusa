@@ -1,16 +1,19 @@
+import { useDate } from "@medusajs/dashboard/hooks";
 import { Badge, createDataTableColumnHelper } from "@medusajs/ui";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { AdminStoreCreditAccount } from "../../../../../types";
 import { formatAmount } from "../../../../utils/format-amount";
-import { getRelativeDate } from "../../../../utils/format-date";
 
 const columnHelper = createDataTableColumnHelper<AdminStoreCreditAccount>();
 
 export const useStoreCreditAccountTableColumns = () => {
+  const { getRelativeDate } = useDate();
+  const { t } = useTranslation();
   return useMemo(() => {
     return [
       columnHelper.accessor("currency_code", {
-        header: "Currency",
+        header: t("fields.currency"),
         cell: ({ row }) => {
           return (
             <Badge size="2xsmall">
@@ -21,14 +24,14 @@ export const useStoreCreditAccountTableColumns = () => {
       }),
 
       columnHelper.accessor("customer.email", {
-        header: "Customer",
+        header: t("fields.customer"),
         cell: ({ row }) => {
           return row.original.customer?.email ?? "N/A";
         },
       }),
 
       columnHelper.accessor("balance", {
-        header: "Balance",
+        header: t("giftCards.balance"),
         cell: ({ row }) => {
           return formatAmount(
             row.original.balance as number,
@@ -38,7 +41,7 @@ export const useStoreCreditAccountTableColumns = () => {
       }),
 
       columnHelper.accessor("credits", {
-        header: "Credits",
+        header: t("storeCredits.credits"),
         cell: ({ row }) => {
           return formatAmount(
             row.original.credits as number,
@@ -48,7 +51,7 @@ export const useStoreCreditAccountTableColumns = () => {
       }),
 
       columnHelper.accessor("debits", {
-        header: "Debits",
+        header: t("storeCredits.debits"),
         cell: ({ row }) => {
           return formatAmount(
             row.original.debits as number,
@@ -58,9 +61,9 @@ export const useStoreCreditAccountTableColumns = () => {
       }),
 
       columnHelper.accessor("created_at", {
-        header: "Created at",
+        header: t("fields.createdAt"),
         cell: ({ row }) => getRelativeDate(row.original.created_at),
       }),
     ];
-  }, []);
+  }, [t, getRelativeDate]);
 };

@@ -1,4 +1,15 @@
-import { getDatabaseURL } from "../database"
+jest.mock("@medusajs/framework/pg", () => ({
+  Client: jest.fn(() => ({
+    connect: jest.fn().mockResolvedValue(undefined),
+    query: jest.fn().mockResolvedValue({ rows: [], rowCount: 0 }),
+    end: jest.fn().mockResolvedValue(undefined),
+    on: jest.fn(),
+  })),
+}))
+
+import { Client } from "@medusajs/framework/pg"
+import { ModulesSdkUtils } from "@medusajs/framework/utils"
+import { dbTestUtilFactory, getDatabaseURL } from "../database"
 
 describe("getDatabaseURL", () => {
   const originalEnv = process.env
@@ -98,4 +109,87 @@ describe("getDatabaseURL", () => {
     expect(url).toContain("/my_custom_db")
     expect(() => new URL(url)).not.toThrow()
   })
+})
+
+describe("dbTestUtilFactory", () => {
+  const originalEnv = process.env
+
+  beforeEach(() => {
+    jest.clearAllMocks()
+    process.env = {
+      ...originalEnv,
+      DB_HOST: "runner-host",
+      DB_PORT: "6543",
+      DB_USERNAME: "runner-user",
+      DB_PASSWORD: "runner-secret",
+    }
+  })
+
+  afterEach(() => {
+    process.env = originalEnv
+  })
+
+  const expectedCredentials = {
+    host: "runner-host",
+    port: 6543,
+    user: "runner-user",
+    password: "runner-secret",
+  }
+
+  it("should create the database with the DB env vars set after the module was loaded", async () => {
+    await dbTestUtilFactory().create("test_db")
+
+    expect(Client).toHaveBeenCalledWith(
+      expect.objectContaining(expectedCredentials)
+    )
+  })
+
+  it("should drop the database with the DB env vars set after the module was loaded", async () => {
+    await dbTestUtilFactory().shutdown("test_db")
+
+    expect(Client).toHaveBeenCalledWith(
+      expect.objectContaining(expectedCredentials)
+    )
+  })
+
+  it.each(["snapshot", "restore"])(
+    "should replace the pool's free and in-use connections after a %s",
+    async (method) => {
+      const pgConnection: any = ModulesSdkUtils.createPgConnection({
+        clientUrl: "postgres://localhost:5432/test_db",
+        schema: "public",
+        pool: { min: 0, max: 2 },
+      })
+      const { client } = pgConnection
+      client.acquireRawConnection = jest.fn(async () => ({}))
+      client.destroyRawConnection = jest.fn(async () => undefined)
+
+      const dbUtils = dbTestUtilFactory()
+      dbUtils.pgConnection_ = pgConnection
+
+      try {
+        const inUse = await client.acquireConnection()
+        const free = await client.acquireConnection()
+        await client.releaseConnection(free)
+
+        await dbUtils[method]({
+          databaseName: "test_db",
+          templateName: "test_db-template",
+        })
+        await client.releaseConnection(inUse)
+
+        const acquired = [
+          await client.acquireConnection(),
+          await client.acquireConnection(),
+        ]
+        const reused = acquired.filter((c) => c === inUse || c === free)
+        await Promise.all(acquired.map((c) => client.releaseConnection(c)))
+
+        expect(reused).toHaveLength(0)
+        expect(client.acquireRawConnection).toHaveBeenCalledTimes(4)
+      } finally {
+        await pgConnection.destroy()
+      }
+    }
+  )
 })

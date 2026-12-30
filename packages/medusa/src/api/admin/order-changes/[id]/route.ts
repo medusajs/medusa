@@ -5,6 +5,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import { stripOrderTransferTokens } from "../../utils/strip-order-transfer-tokens"
 
 /**
  * @since 2.12.0
@@ -40,5 +41,12 @@ export const POST = async (
     fields: req.queryConfig.fields,
   })
 
-  res.status(200).json({ order_change: result.data[0] })
+  const orderChange = result.data[0]
+
+  res.status(200).json({
+    order_change: {
+      ...orderChange,
+      actions: stripOrderTransferTokens(orderChange.actions),
+    },
+  })
 }

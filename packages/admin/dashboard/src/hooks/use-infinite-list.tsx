@@ -37,7 +37,7 @@ export const useInfiniteList = <
     limit?: number
   },
   TError = FetchError,
-  TQueryKey extends QueryKey = QueryKey
+  TQueryKey extends QueryKey = QueryKey,
 >({
   queryKey,
   queryFn,
@@ -52,7 +52,6 @@ export const useInfiniteList = <
       TResponse,
       TError,
       InfiniteData<TResponse, number>,
-      TResponse,
       TQueryKey,
       number
     >,

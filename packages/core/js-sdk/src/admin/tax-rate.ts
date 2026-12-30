@@ -77,7 +77,7 @@ export class TaxRate {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminTaxRateResponse>(
-      `${taxRateUrl}/${id}`,
+      `${taxRateUrl}/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -104,7 +104,7 @@ export class TaxRate {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminTaxRateDeleteResponse>(
-      `${taxRateUrl}/${id}`,
+      `${taxRateUrl}/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -151,7 +151,7 @@ export class TaxRate {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminTaxRateResponse>(
-      `${taxRateUrl}/${id}`,
+      `${taxRateUrl}/${encodeURIComponent(id)}`,
       {
         method: "GET",
         headers,

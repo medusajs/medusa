@@ -16,7 +16,9 @@ import {
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
+import { usePermissions } from "@medusajs/dashboard/hooks";
 import { HttpTypes } from "@medusajs/types";
+import { useTranslation } from "react-i18next";
 import { RouteFocusModal } from "../../../../../../../components/modals";
 import { useUpdateProduct } from "../../../../../../../hooks/api/products";
 
@@ -25,11 +27,14 @@ type ProductMediaGalleryProps = {
 };
 
 export const ProductMediaGallery = ({ product }: ProductMediaGalleryProps) => {
+  const { t } = useTranslation();
   const { state } = useLocation();
   const [curr, setCurr] = useState<number>(state?.curr || 0);
 
   const prompt = usePrompt();
   const { mutateAsync, isPending } = useUpdateProduct(product.id);
+  const { hasPermission } = usePermissions();
+  const canUpdate = hasPermission("product:update");
 
   const media = getMedia(product.images, product.thumbnail);
 
@@ -80,12 +85,12 @@ export const ProductMediaGallery = ({ product }: ProductMediaGalleryProps) => {
     const current = media[curr];
 
     const res = await prompt({
-      title: "Are you sure?",
+      title: t("general.areYouSure"),
       description: current.isThumbnail
-        ? "This will delete the thumbnail"
-        : "This will delete the image",
-      confirmText: "Delete",
-      cancelText: "Cancel",
+        ? t("products.media.deleteWarningWithThumbnail", { count: 1 })
+        : t("products.media.deleteWarning", { count: 1 }),
+      confirmText: t("actions.delete"),
+      cancelText: t("actions.cancel"),
     });
 
     if (!res) {
@@ -129,15 +134,19 @@ export const ProductMediaGallery = ({ product }: ProductMediaGalleryProps) => {
     <div className="flex size-full flex-col overflow-hidden">
       <RouteFocusModal.Header>
         <div className="flex items-center justify-end gap-x-2">
-          <IconButton
-            size="small"
-            type="button"
-            onClick={handleDeleteCurrent}
-            disabled={noMedia}
-          >
-            <Trash />
-            <span className="sr-only">Delete image</span>
-          </IconButton>
+          {canUpdate && (
+            <IconButton
+              size="small"
+              type="button"
+              onClick={handleDeleteCurrent}
+              disabled={noMedia}
+            >
+              <Trash />
+              <span className="sr-only">
+                {t("products.media.deleteImageLabel")}
+              </span>
+            </IconButton>
+          )}
           <IconButton
             size="small"
             type="button"
@@ -145,15 +154,21 @@ export const ProductMediaGallery = ({ product }: ProductMediaGalleryProps) => {
             disabled={noMedia}
           >
             <ArrowDownTray />
-            <span className="sr-only">Download image</span>
+            <span className="sr-only">
+              {t("products.media.downloadImageLabel")}
+            </span>
           </IconButton>
-          <Button variant="secondary" size="small" asChild>
-            <Link to={{ pathname: ".", search: "view=edit" }}>Edit</Link>
-          </Button>
+          {canUpdate && (
+            <Button variant="secondary" size="small" asChild>
+              <Link to={{ pathname: ".", search: "view=edit" }}>
+                {t("actions.edit")}
+              </Link>
+            </Button>
+          )}
         </div>
       </RouteFocusModal.Header>
       <RouteFocusModal.Body className="flex flex-col overflow-hidden">
-        <Canvas curr={curr} media={media} />
+        <Canvas curr={curr} media={media} canUpdate={canUpdate} />
         <Preview
           curr={curr}
           media={media}
@@ -166,7 +181,16 @@ export const ProductMediaGallery = ({ product }: ProductMediaGalleryProps) => {
   );
 };
 
-const Canvas = ({ media, curr }: { media: Media[]; curr: number }) => {
+const Canvas = ({
+  media,
+  curr,
+  canUpdate,
+}: {
+  media: Media[];
+  curr: number;
+  canUpdate: boolean;
+}) => {
+  const { t } = useTranslation();
   if (media.length === 0) {
     return (
       <div className="bg-ui-bg-subtle flex size-full flex-col items-center justify-center gap-y-4 pb-8 pt-6">
@@ -177,15 +201,17 @@ const Canvas = ({ media, curr }: { media: Media[]; curr: number }) => {
             weight="plus"
             className="text-ui-fg-subtle"
           >
-            No images
+            {t("products.media.emptyState.header")}
           </Text>
           <Text size="small" className="text-ui-fg-muted">
-            Add images to your product
+            {t("products.media.emptyState.description")}
           </Text>
         </div>
-        <Button size="small" variant="secondary" asChild>
-          <Link to="?view=edit">Add images</Link>
-        </Button>
+        {canUpdate && (
+          <Button size="small" variant="secondary" asChild>
+            <Link to="?view=edit">{t("products.media.emptyState.action")}</Link>
+          </Button>
+        )}
       </div>
     );
   }
@@ -196,7 +222,7 @@ const Canvas = ({ media, curr }: { media: Media[]; curr: number }) => {
         <div className="relative inline-block max-h-full max-w-full">
           {media[curr].isThumbnail && (
             <div className="absolute left-2 top-2">
-              <Tooltip content="Thumbnail">
+              <Tooltip content={t("products.media.thumbnailTooltip")}>
                 <ThumbnailBadge />
               </Tooltip>
             </div>
@@ -270,7 +296,7 @@ const Preview = ({
               type="button"
               onClick={() => goTo(originalIndex)}
               className={clx(
-                "transition-fg size-7 overflow-hidden rounded-[4px] outline-none",
+                "transition-fg size-7 overflow-hidden rounded-[4px] outline-hidden",
                 {
                   "shadow-borders-focus": isCurrentImage,
                 }

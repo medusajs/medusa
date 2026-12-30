@@ -138,6 +138,72 @@ In this example, you retrieve the products that belong to a category by passing 
 
 The response has a `products` field, which is an array of [products](!api!/store/products/schema).
 
+---
+
+## Which Products Does the Category Filter Return?
+
+The `category_id` filter only matches products that you assigned directly to the category. It doesn't return products of the category's child categories. For example, if you filter by a "Shoes" category, the response doesn't include products that are only in its "Running Shoes" child category.
+
+The `category_id` filter also has the following behavior:
+
+- It accepts a single category ID or an array of category IDs. When you pass an array, the response includes products in any of the categories, and each product appears once even if it belongs to more than one of them.
+- It ignores inactive and internal categories. Products that belong only to those categories aren't in the response.
+
+The [List Products API route](!api!/store/products/list-products) has no option to include products of child categories. To show them, retrieve the category's descendant IDs first, as explained in the next section.
+
+---
+
+## Include Products of Child Categories
+
+To retrieve the products of a category and all its child categories:
+
+1. Retrieve the category with its nested categories using the `include_descendants_tree` query parameter of the [Get a Category API Route](!api!/store/product-categories/get-a-product-category). Learn more in the [Retrieve Nested Categories](../nested-categories/page.mdx) guide.
+2. Collect the IDs of the category and its nested categories.
+3. Pass the IDs as an array in the `category_id` query parameter of the [List Products API route](!api!/store/products/list-products).
+
+For example:
+
+export const descendantsHighlights = [
+  ["2", "include_descendants_tree", "Retrieve nested categories at all levels."],
+  ["6", "collectIds", "Collect the IDs of the category and its nested categories."],
+  ["18", "category_id", "Pass the category IDs as an array."],
+]
+
+```ts highlights={descendantsHighlights}
+sdk.store.category.retrieve(categoryId, {
+  include_descendants_tree: true,
+  fields: "id,*category_children",
+})
+.then(({ product_category }) => {
+  const collectIds = (
+    category: HttpTypes.StoreProductCategory
+  ): string[] => [
+    category.id,
+    ...(category.category_children || []).flatMap(
+      collectIds
+    ),
+  ]
+
+  const categoryIds = collectIds(product_category)
+
+  return sdk.store.product.list({
+    category_id: categoryIds,
+  })
+})
+.then(({ products, count }) => {
+  // use products...
+  console.log(products)
+})
+```
+
+In this example, you retrieve the category with its nested categories at all levels. The Get a Category API route only returns active and non-internal categories, including in `category_children`.
+
+Then, you collect the IDs of the category and its nested categories recursively, and pass them to the List Products API route in the `category_id` query parameter. The response includes the products of the category and all its nested categories.
+
+---
+
+## Next Steps
+
 To learn more about displaying the products and their variants, refer to the following guides:
 
 - [Show Products in Storefront](../../list/page.mdx)

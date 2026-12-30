@@ -114,7 +114,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangeResponse>(
-      `/admin/exchanges/${id}`,
+      `/admin/exchanges/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -176,7 +176,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangeResponse>(
-      `/admin/exchanges/${id}/cancel`,
+      `/admin/exchanges/${encodeURIComponent(id)}/cancel`,
       {
         method: "POST",
         headers,
@@ -216,7 +216,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangeReturnResponse>(
-      `/admin/exchanges/${id}/inbound/items`,
+      `/admin/exchanges/${encodeURIComponent(id)}/inbound/items`,
       {
         method: "POST",
         headers,
@@ -263,7 +263,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangeReturnResponse>(
-      `/admin/exchanges/${id}/inbound/items/${actionId}`,
+      `/admin/exchanges/${encodeURIComponent(id)}/inbound/items/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -305,7 +305,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangeReturnResponse>(
-      `/admin/exchanges/${id}/inbound/items/${actionId}`,
+      `/admin/exchanges/${encodeURIComponent(id)}/inbound/items/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -345,7 +345,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangeReturnResponse>(
-      `/admin/exchanges/${id}/inbound/shipping-method`,
+      `/admin/exchanges/${encodeURIComponent(id)}/inbound/shipping-method`,
       {
         method: "POST",
         headers,
@@ -392,7 +392,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangeReturnResponse>(
-      `/admin/exchanges/${id}/inbound/shipping-method/${actionId}`,
+      `/admin/exchanges/${encodeURIComponent(id)}/inbound/shipping-method/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -434,7 +434,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangeReturnResponse>(
-      `/admin/exchanges/${id}/inbound/shipping-method/${actionId}`,
+      `/admin/exchanges/${encodeURIComponent(id)}/inbound/shipping-method/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -474,7 +474,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangePreviewResponse>(
-      `/admin/exchanges/${id}/outbound/items`,
+      `/admin/exchanges/${encodeURIComponent(id)}/outbound/items`,
       {
         method: "POST",
         headers,
@@ -521,7 +521,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangePreviewResponse>(
-      `/admin/exchanges/${id}/outbound/items/${actionId}`,
+      `/admin/exchanges/${encodeURIComponent(id)}/outbound/items/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -563,7 +563,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangePreviewResponse>(
-      `/admin/exchanges/${id}/outbound/items/${actionId}`,
+      `/admin/exchanges/${encodeURIComponent(id)}/outbound/items/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -600,7 +600,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangePreviewResponse>(
-      `/admin/exchanges/${id}/outbound/shipping-method`,
+      `/admin/exchanges/${encodeURIComponent(id)}/outbound/shipping-method`,
       {
         method: "POST",
         headers,
@@ -647,7 +647,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangePreviewResponse>(
-      `/admin/exchanges/${id}/outbound/shipping-method/${actionId}`,
+      `/admin/exchanges/${encodeURIComponent(id)}/outbound/shipping-method/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -689,7 +689,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangePreviewResponse>(
-      `/admin/exchanges/${id}/outbound/shipping-method/${actionId}`,
+      `/admin/exchanges/${encodeURIComponent(id)}/outbound/shipping-method/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -723,7 +723,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangeRequestResponse>(
-      `/admin/exchanges/${id}/request`,
+      `/admin/exchanges/${encodeURIComponent(id)}/request`,
       {
         method: "POST",
         headers,
@@ -755,7 +755,7 @@ export class Exchange {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminExchangeDeleteResponse>(
-      `/admin/exchanges/${id}/request`,
+      `/admin/exchanges/${encodeURIComponent(id)}/request`,
       {
         method: "DELETE",
         headers,

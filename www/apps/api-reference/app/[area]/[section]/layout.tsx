@@ -8,6 +8,7 @@ import PageTitleProvider from "@/providers/page-title"
 import { getBaseSpecs } from "../../../lib"
 import BaseSpecsProvider from "../../../providers/base-specs"
 import ScrollToSection from "@/components/ScrollToSection"
+import ActiveIntroSectionProvider from "@/providers/active-intro-section"
 import { notFound } from "next/navigation"
 import { getIntroSection, getTagBySlug, isArea } from "@/utils/area"
 
@@ -45,11 +46,11 @@ const SectionLayout = async ({ children, params }: SectionLayoutProps) => {
       <AreaProvider area={area}>
         <PageTitleProvider>
           {introSection ? (
-            <>
+            <ActiveIntroSectionProvider slug={introSection.slug}>
               <ScrollToSection slug={introSection.slug} />
               {/* @ts-ignore React v19 doesn't see MDX as valid component */}
               <Content />
-            </>
+            </ActiveIntroSectionProvider>
           ) : (
             <Tags tags={tag ? [tag] : []} />
           )}

@@ -48,13 +48,27 @@ This guide provides an example of an approach to implement digital products. You
   },
 ]} />
 
+<Note title="Agent Hand-off">
+
+After you create a Cloud project, your AI agent can perform the rest of the steps in this guide, including setting up the project locally. Run the following prompt in your agent from the directory where you want to set up the project, or from the project's directory if you already set it up:
+
+```bash title="Prompt"
+Fetch https://docs.medusajs.com/resources/recipes/digital-products/examples/standard.md and implement digital products in my Medusa project
+```
+
+</Note>
+
 ---
 
-## Step 1: Install a Medusa Application
+## Step 1: Create a Cloud Project and Set It Up Locally
 
 <Prerequisites items={[
   {
-    text: "Node.js v20.19.0+ or v22.12.0+",
+    text: "A Medusa account",
+    link: "!cloud!/first-project"
+  },
+  {
+    text: "Node.js v22.22.0+",
     link: "https://nodejs.org/en/download"
   },
   {
@@ -67,23 +81,11 @@ This guide provides an example of an approach to implement digital products. You
   }
 ]} />
 
-Start by installing the Medusa application on your machine with the following command:
+Start by creating a Cloud project from the DTC starter, which includes the Medusa application and the [Next.js Starter Storefront](../../../../nextjs-starter/page.mdx). Follow the [Create Your First Project](!cloud!/first-project#option-1-choose-a-starter) guide to create the project.
 
-```bash npx2yarnExec
-npx create-medusa-app@latest
-```
+Cloud clones the starter into a GitHub repository in your account or organization. Then, set up the project on your machine by following the [Set Up Medusa Locally](!cloud!/setup-locally) guide. You build and test the customizations in this guide locally, then publish them to Cloud at the end.
 
-You'll first be asked for the project's name. Then, when asked whether you want to install the [Next.js Starter Storefront](../../../../nextjs-starter/page.mdx), choose Yes.
-
-the installation process will start, which will install the Medusa application as a monorepository in a directory with your project's name. The backend is installed in the `apps/backend` directory, and the Next.js Starter Storefront is installed in the `apps/storefront` directory.
-
-Once the installation finishes successfully, the Medusa Admin dashboard will open with a form to create a new user. Enter the user's credential and submit the form. Afterwards, you can login with the new user and explore the dashboard.
-
-<Note title="Ran into Errors?">
-
-Check out the [troubleshooting guides](../../../../troubleshooting/create-medusa-app-errors/page.mdx) for help.
-
-</Note>
+The project is a monorepository. The Medusa application is in the `apps/backend` directory, and the Next.js Starter Storefront is in the `apps/storefront` directory.
 
 <Note>
 
@@ -290,7 +292,7 @@ export default defineLink(
 
 This defines a link between `DigitalProduct` and the Product Module’s `ProductVariant`. This allows product variants that customers purchase to be digital products.
 
-`deleteCascades` is enabled on the `digitalProduct` so that when a product variant is deleted, its linked digital product is also deleted.
+`deleteCascade` is enabled on the `digitalProduct` so that when a product variant is deleted, its linked digital product is also deleted.
 
 Next, create the file `src/links/digital-product-order.ts` with the following content:
 
@@ -315,7 +317,7 @@ export default defineLink(
 
 This defines a link between `DigitalProductOrder` and the Order Module’s `Order`. This keeps track of orders that include purchases of digital products.
 
-`deleteCascades` is enabled on the `digitalProductOrder` so that when a Medusa order is deleted, its linked digital product order is also deleted.
+`deleteCascade` is enabled on the `digitalProductOrder` so that when a Medusa order is deleted, its linked digital product order is also deleted.
 
 ### Further Read
 
@@ -453,7 +455,7 @@ Make sure to replace `{token}` with the JWT token you retrieved.
 ### Further Reads
 
 - [How to Create an API Route](!docs!/learn/fundamentals/api-routes)
-- [Learn more about Query](!docs!/learn/fundamentals/module-links/query)
+- [Learn more about Query](!docs!/learn/fundamentals/query)
 
 ---
 
@@ -866,7 +868,7 @@ npm install --save-dev @types/multer
 Then, create the file `src/api/admin/digital-products/upload/[type]/route.ts` with the following content:
 
 export const uploadHighlights = [
-  ["12", "access", "If the media type is `main`, upload the file with `private` access. Otherwise, upload it publically."],
+  ["12", "access", "If the media type is `main`, upload the file with `private` access. Otherwise, upload it publicly."],
 ]
 
 ```ts title="src/api/admin/digital-products/upload/[type]/route.ts" highlights={uploadHighlights} collapsibleLines="1-7" expandMoreLabel="Show Imports"
@@ -2114,7 +2116,7 @@ const createDigitalProductOrderWorkflow = createWorkflow(
       const { 
         digital_product_order,
       } = createDigitalProductOrderStep({
-        items: orders[0].items,
+        items: itemsWithDigitalProducts,
       } as unknown as CreateDigitalProductOrderStepInput)
   
       createRemoteLinkStep([{
@@ -2264,6 +2266,14 @@ Then, go through the checkout process. Make sure to choose the shipping option y
 
 Once you place the order, the cart completion route you added above will run, creating the order and digital product order, if the order has digital products.
 
+<Note title="Carts with digital and physical products">
+
+If your digital and physical products have different shipping profiles, a cart with both must have a shipping method for each profile. Otherwise, completing the cart fails.
+
+The `createOrderFulfillmentWorkflow` uses the order's first shipping method by default. So, for these carts, also pass the ID of the digital products' shipping option in the workflow's `shipping_option_id` input.
+
+</Note>
+
 In a later step, you’ll add an API route to allow customers to view and download their purchased digital products.
 
 ### Further Read
@@ -2392,6 +2402,14 @@ const notificationData = await promiseAll(
 
 In this snippet, you put together the data to send in the notification. You loop over the digital products in the order and retrieve the URL of their main files using the File Module.
 
+<Note>
+
+If you use the [S3 File Module Provider](../../../../infrastructure-modules/file/s3/page.mdx), these are presigned URLs that expire after an hour by default, so the links in the email stop working afterward. You can change the expiry time with the provider's `download_file_duration` option.
+
+Registered customers can always download their files from the storefront page that you'll [create later](#add-digital-purchases-page). So, consider linking to that page in your email template.
+
+</Note>
+
 Finally, replace the new `TODO` with the following:
 
 ```ts title="src/workflows/fulfill-digital-order/steps/send-digital-order-notification.ts"
@@ -2495,7 +2513,7 @@ In the workflow, you:
 
 In the `sendDigitalOrderNotificationStep`, you use a notification provider configured for the `email` channel to send the notification.
 
-Check out the [Integrations page](../../../../integrations/page.mdx) to find Notification Module Providers.
+Check out the [Integrations page](!cloud!/integrations) to find Notification Module Providers.
 
 For testing purposes, add to `medusa-config.ts` the following to use the Local Notification Module Provider:
 
@@ -2703,10 +2721,10 @@ Create the file `src/api/store/customers/me/digital-products/[mediaId]/download/
 
 export const downloadUrlHighlights = [
   ["20", "query.graph", "Get the customer's orders and linked digital orders."],
-  ["34", "query.graph", "Get the digital product orders of the customer and associated products and media."],
-  ["55", "foundMedia", "Set `foundMedia` if the media's ID is equal to the ID passed as a route parameter."],
-  ["61", "!foundMedia", "If `foundMedia` isn't set, throw an error."],
-  ["68", "retrieveFile", "Retrieve the details of the media's file."]
+  ["41", "query.graph", "Get the digital product orders of the customer and associated products and media."],
+  ["51", "foundMedia", "Find the media whose ID is equal to the ID passed as a route parameter."],
+  ["56", "!foundMedia", "If `foundMedia` isn't set, throw an error."],
+  ["63", "retrieveFile", "Retrieve the details of the media's file."]
 ]
 
 ```ts title="src/api/store/customers/me/digital-products/[mediaId]/download/route.ts" highlights={downloadUrlHighlights} collapsibleLines="1-10" expandMoreLabel="Show Imports"
@@ -2743,6 +2761,13 @@ export const POST = async (
     (order) => order?.digital_product_order !== undefined
   ).map((order) => order!.digital_product_order!.id)
 
+  if (!customerDigitalOrderIds?.length) {
+    throw new MedusaError(
+      MedusaError.Types.NOT_ALLOWED,
+      "Customer didn't purchase digital product."
+    )
+  }
+
   const { data: dpoResult } = await query.graph({
     entity: "digital_product_order",
     fields: [
@@ -2753,22 +2778,10 @@ export const POST = async (
     },
   })
 
-  if (!dpoResult.length) {
-    throw new MedusaError(
-      MedusaError.Types.NOT_ALLOWED,
-      "Customer didn't purchase digital product."
-    )
-  }
-
-  let foundMedia: any | undefined = undefined
-
-  dpoResult[0].products.some((product) => {
-    return product?.medias.some((media) => {
-      foundMedia = media?.id === req.params.mediaId ? media : undefined
-
-      return foundMedia !== undefined
-    })
-  })
+  const foundMedia = dpoResult
+    .flatMap((digitalOrder) => digitalOrder.products)
+    .flatMap((product) => product?.medias ?? [])
+    .find((media) => media?.id === req.params.mediaId)
 
   if (!foundMedia) {
     throw new MedusaError(
@@ -2787,7 +2800,7 @@ export const POST = async (
 
 This adds a `POST` API route at `/store/customers/me/digital-products/[mediaId]`, where `[mediaId]` is the ID of the digital product media to download.
 
-In the route handler, you retrieve the customer’s orders and linked digital orders, then check if the digital orders have the required media file. If not, an error is thrown.
+In the route handler, you retrieve the customer’s orders and linked digital orders, then check if any of the digital orders have the required media file. If not, an error is thrown.
 
 If the media is found in th customer's previous purchases, you use the File Module’s service to retrieve the download URL of the media and return it in the response.
 
@@ -3299,6 +3312,59 @@ Finally, add an `onClick` handler to the digital product medias’ link in the r
 ### Test Download Purchased Digital Product Media
 
 To test the latest changes out, open the purchased digital products page and click on the Download link of any media in the table. The media’s download link will open in a new page.
+
+---
+
+## Step 18: Publish to Cloud
+
+After you test the digital products feature locally, publish it to your Cloud project.
+
+On Cloud, Medusa configures [Medusa Emails](!cloud!/emails) for the `email` channel, unless you configure another provider for it. So, before you publish, change the Local Notification Module Provider in `medusa-config.ts` to use the `email` channel only in development:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  modules: [
+    // ...
+    {
+      resolve: "@medusajs/medusa/notification",
+      options: {
+        providers: [
+          {
+            resolve: "@medusajs/medusa/notification-local",
+            id: "local",
+            options: {
+              name: "Local Notification Provider",
+              channels: [
+                process.env.NODE_ENV === "development"
+                  ? "email"
+                  : "feed",
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+})
+```
+
+Then, create the `digital-order-template` email template as explained in the [Set Up React Email Templates](!cloud!/emails/react-email) guide.
+
+Create a new branch, commit your changes, and push them to the project's repository:
+
+```bash
+git checkout -b feat/digital-products
+git add .
+git commit -m "Add digital products"
+git push origin feat/digital-products
+```
+
+Then, on GitHub, open a pull request from the `feat/digital-products` branch to your production branch. Cloud deploys the changes to a [preview environment](!cloud!/environments/preview), where you can test them before you merge the pull request. Once you merge it, Cloud deploys the changes to your production environment.
+
+Your local database and the environment's database are separate, so after the deployment, create the digital products again from the deployed environment's Medusa Admin.
+
+Learn more in the [Publish Customizations to Cloud](!docs!/learn/customization/publish) chapter.
 
 ---
 

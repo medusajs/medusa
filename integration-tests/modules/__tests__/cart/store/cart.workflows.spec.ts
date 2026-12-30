@@ -5,19 +5,20 @@ import {
   createCartWorkflow,
   createPaymentCollectionForCartWorkflow,
   deleteCartCreditLinesWorkflow,
-  deleteLineItemsStepId,
   deleteLineItemsWorkflow,
-  findOrCreateCustomerStepId,
   listShippingOptionsForCartWithPricingWorkflow,
   listShippingOptionsForCartWorkflow,
   refreshPaymentCollectionForCartWorkflow,
   updateCartWorkflow,
   updateLineItemInCartWorkflow,
-  updateLineItemsStepId,
-  updatePaymentCollectionStepId,
   updateTaxLinesWorkflow,
 } from "@medusajs/core-flows"
-import { StepResponse } from "@medusajs/framework/workflows-sdk"
+import {
+  createStep,
+  createWorkflow,
+  StepResponse,
+  WorkflowResponse,
+} from "@medusajs/framework/workflows-sdk"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import {
   ICartModuleService,
@@ -38,6 +39,7 @@ import {
   PriceListType,
   ProductStatus,
   RuleOperator,
+  TransactionState,
 } from "@medusajs/utils"
 import {
   adminHeaders,
@@ -78,6 +80,29 @@ medusaIntegrationTestRunner({
       let storeHeadersWithCustomer
       let setPricingContextHook: any
       let setShippingOptionsContextHook: any
+
+      /**
+       * Wraps a workflow in a registered workflow that fails with `message`
+       * after the wrapped workflow finishes, so its compensation runs.
+       */
+      const failAfterWorkflow = async (
+        workflow: any,
+        workflowId: string,
+        message: string
+      ) => {
+        const failStep = createStep("throw", async () => {
+          throw new Error(message)
+        })
+        const failingWorkflow = createWorkflow(workflowId, (input: any) => {
+          const result = workflow.runAsStep({ input })
+          failStep(result)
+          return new WorkflowResponse(result)
+        })
+        await appContainer
+          .resolve(Modules.WORKFLOW_ENGINE)
+          .registerWorkflows([failingWorkflow])
+        return failingWorkflow(appContainer)
+      }
 
       beforeAll(async () => {
         appContainer = getContainer()
@@ -513,18 +538,10 @@ medusaIntegrationTestRunner({
             },
           ])
 
-          const workflow = createCartWorkflow(appContainer)
-
-          workflow.addAction(
-            "throw",
-            {
-              invoke: async function failStep() {
-                throw new Error(`Failed to create cart`)
-              },
-            },
-            {
-              noCompensation: true,
-            }
+          const workflow = await failAfterWorkflow(
+            createCartWorkflow,
+            "test-create-cart-then-fail",
+            `Failed to create cart`
           )
 
           const { transaction } = await workflow.run({
@@ -543,8 +560,7 @@ medusaIntegrationTestRunner({
             },
           })
 
-          // TODO: the state must be "reverted" when runAsStep of sync flows can be reverted
-          expect(transaction.flow.state).toEqual("failed")
+          expect(transaction.getState()).toEqual(TransactionState.REVERTED)
         })
 
         it("should throw when no regions exist", async () => {
@@ -1312,13 +1328,11 @@ medusaIntegrationTestRunner({
         describe("compensation", () => {
           it("should delete created customer if cart-creation fails", async () => {
             expect.assertions(2)
-            const workflow = createCartWorkflow(appContainer)
-
-            workflow.appendAction("throw", findOrCreateCustomerStepId, {
-              invoke: async function failStep() {
-                throw new Error(`Failed to create cart`)
-              },
-            })
+            const workflow = await failAfterWorkflow(
+              createCartWorkflow,
+              "test-create-cart-new-customer-then-fail",
+              `Failed to create cart`
+            )
 
             const { errors } = await workflow.run({
               input: {
@@ -1346,13 +1360,11 @@ medusaIntegrationTestRunner({
 
           it("should not delete existing customer if cart-creation fails", async () => {
             expect.assertions(2)
-            const workflow = createCartWorkflow(appContainer)
-
-            workflow.appendAction("throw", findOrCreateCustomerStepId, {
-              invoke: async function failStep() {
-                throw new Error(`Failed to create cart`)
-              },
-            })
+            const workflow = await failAfterWorkflow(
+              createCartWorkflow,
+              "test-create-cart-existing-customer-then-fail",
+              `Failed to create cart`
+            )
 
             const customer = await customerModule.createCustomers({
               email: "tony@stark-industries.com",
@@ -1806,6 +1818,66 @@ medusaIntegrationTestRunner({
           )
         })
 
+        it("should not copy the customer of an address that belongs to another cart", async () => {
+          const salesChannel = await scModuleService.createSalesChannels({
+            name: "Webshop",
+          })
+
+          const region = await regionModuleService.createRegions({
+            name: "US",
+            currency_code: "usd",
+            countries: ["us"],
+          })
+
+          const [otherCart, cart] = await cartModuleService.createCarts([
+            {
+              currency_code: "usd",
+              sales_channel_id: salesChannel.id,
+              region_id: region.id,
+              shipping_address: {
+                customer_id: "cus_other",
+                address_1: "123 Main St",
+                country_code: "us",
+              },
+            },
+            {
+              currency_code: "usd",
+              sales_channel_id: salesChannel.id,
+              region_id: region.id,
+            },
+          ])
+          const addressId = otherCart.shipping_address!.id
+
+          await updateCartWorkflow(appContainer).run({
+            input: { id: cart.id, shipping_address: { id: addressId } },
+          })
+
+          const { result: createdCart } = await createCartWorkflow(
+            appContainer
+          ).run({
+            input: {
+              sales_channel_id: salesChannel.id,
+              region_id: region.id,
+              shipping_address: addressId,
+            },
+          })
+
+          const carts = await cartModuleService.listCarts(
+            { id: [cart.id, createdCart.id] },
+            { relations: ["shipping_address"] }
+          )
+
+          expect(carts).toHaveLength(2)
+          for (const { shipping_address } of carts) {
+            expect(shipping_address).toEqual(
+              expect.objectContaining({
+                address_1: "123 Main St",
+                customer_id: null,
+              })
+            )
+          }
+        })
+
         it("should rollback address updates on workflow failure", async () => {
           const salesChannel = await scModuleService.createSalesChannels({
             name: "Webshop",
@@ -1836,13 +1908,11 @@ medusaIntegrationTestRunner({
           const originalShippingAddress = { ...cart.shipping_address }
           const shippingAddressId = cart.shipping_address?.id
 
-          const workflow = updateCartWorkflow(appContainer)
-
-          workflow.appendAction("throw", "update-carts", {
-            invoke: async function failStep() {
-              throw new Error("Simulated failure")
-            },
-          })
+          const workflow = await failAfterWorkflow(
+            updateCartWorkflow,
+            "test-update-cart-then-fail",
+            "Simulated failure"
+          )
 
           const { errors } = await workflow.run({
             input: {
@@ -1875,6 +1945,129 @@ medusaIntegrationTestRunner({
               address_1: originalShippingAddress.address_1,
               city: originalShippingAddress.city,
               postal_code: originalShippingAddress.postal_code,
+            })
+          )
+        })
+
+        it("should restore the cart's addresses when an update with new addresses fails", async () => {
+          const salesChannel = await scModuleService.createSalesChannels({
+            name: "Webshop",
+          })
+
+          const regions = await regionModuleService.createRegions([
+            {
+              name: "US",
+              currency_code: "usd",
+              countries: ["us"],
+            },
+          ])
+
+          let cart = await cartModuleService.createCarts({
+            currency_code: "usd",
+            sales_channel_id: salesChannel.id,
+            region_id: regions[0].id,
+            email: "before@test.com",
+            shipping_address: {
+              address_1: "123 Main St",
+              country_code: "us",
+            },
+          })
+
+          const shippingAddressId = cart.shipping_address?.id
+
+          const workflow = await failAfterWorkflow(
+            updateCartWorkflow,
+            "test-update-cart-new-addresses-then-fail",
+            "Simulated failure"
+          )
+
+          const { errors } = await workflow.run({
+            input: {
+              id: cart.id,
+              email: "after@test.com",
+              shipping_address: {
+                address_1: "456 Oak Ave",
+                country_code: "us",
+              },
+              billing_address: {
+                address_1: "789 Business Blvd",
+                country_code: "us",
+              },
+            },
+            throwOnError: false,
+          })
+
+          expect(errors?.length).toBeGreaterThan(0)
+
+          cart = await cartModuleService.retrieveCart(cart.id, {
+            relations: ["shipping_address", "billing_address"],
+          })
+
+          expect(cart.email).toEqual("before@test.com")
+          expect(cart.shipping_address).toEqual(
+            expect.objectContaining({
+              id: shippingAddressId,
+              address_1: "123 Main St",
+            })
+          )
+          expect(cart.billing_address).toBeNull()
+        })
+
+        it("should restore the cart's shipping address when a region update fails", async () => {
+          const salesChannel = await scModuleService.createSalesChannels({
+            name: "Webshop",
+          })
+
+          const [usRegion, euRegion] = await regionModuleService.createRegions([
+            {
+              name: "US",
+              currency_code: "usd",
+              countries: ["us"],
+            },
+            {
+              name: "EU",
+              currency_code: "eur",
+              countries: ["de", "fr"],
+            },
+          ])
+
+          let cart = await cartModuleService.createCarts({
+            currency_code: "usd",
+            sales_channel_id: salesChannel.id,
+            region_id: usRegion.id,
+            shipping_address: {
+              address_1: "123 Main St",
+              country_code: "us",
+            },
+          })
+
+          const shippingAddressId = cart.shipping_address?.id
+
+          const workflow = await failAfterWorkflow(
+            updateCartWorkflow,
+            "test-update-cart-region-then-fail",
+            "Simulated failure"
+          )
+
+          const { errors } = await workflow.run({
+            input: {
+              id: cart.id,
+              region_id: euRegion.id,
+            },
+            throwOnError: false,
+          })
+
+          expect(errors?.length).toBeGreaterThan(0)
+
+          cart = await cartModuleService.retrieveCart(cart.id, {
+            relations: ["shipping_address"],
+          })
+
+          expect(cart.region_id).toEqual(usRegion.id)
+          expect(cart.shipping_address).toEqual(
+            expect.objectContaining({
+              id: shippingAddressId,
+              address_1: "123 Main St",
             })
           )
         })
@@ -3715,13 +3908,11 @@ medusaIntegrationTestRunner({
         describe("compensation", () => {
           it("should revert line item update to original state", async () => {
             expect.assertions(2)
-            const workflow = updateLineItemInCartWorkflow(appContainer)
-
-            workflow.appendAction("throw", updateLineItemsStepId, {
-              invoke: async function failStep() {
-                throw new Error(`Failed to update something after line items`)
-              },
-            })
+            const workflow = await failAfterWorkflow(
+              updateLineItemInCartWorkflow,
+              "test-update-line-item-then-fail",
+              `Failed to update something after line items`
+            )
 
             const salesChannel = await scModuleService.createSalesChannels({
               name: "Webshop",
@@ -3885,15 +4076,11 @@ medusaIntegrationTestRunner({
 
         describe("compensation", () => {
           it("should restore line item if delete fails", async () => {
-            const workflow = deleteLineItemsWorkflow(appContainer)
-
-            workflow.appendAction("throw", deleteLineItemsStepId, {
-              invoke: async function failStep() {
-                throw new Error(
-                  `Failed to do something after deleting line items`
-                )
-              },
-            })
+            const workflow = await failAfterWorkflow(
+              deleteLineItemsWorkflow,
+              "test-delete-line-items-then-fail",
+              `Failed to do something after deleting line items`
+            )
 
             const cart = await cartModuleService.createCarts({
               currency_code: "usd",
@@ -3987,16 +4174,11 @@ medusaIntegrationTestRunner({
 
         describe("compensation", () => {
           it("should dismiss cart <> payment collection link and delete created payment collection", async () => {
-            const workflow =
-              createPaymentCollectionForCartWorkflow(appContainer)
-
-            workflow.addAction("throw", {
-              invoke: async function failStep() {
-                throw new Error(
-                  `Failed to do something after linking cart and payment collection`
-                )
-              },
-            })
+            const workflow = await failAfterWorkflow(
+              createPaymentCollectionForCartWorkflow,
+              "test-create-payment-collection-then-fail",
+              `Failed to do something after linking cart and payment collection`
+            )
 
             const region = await regionModuleService.createRegions({
               name: "US",
@@ -4177,16 +4359,11 @@ medusaIntegrationTestRunner({
               },
             ])
 
-            const workflow =
-              refreshPaymentCollectionForCartWorkflow(appContainer)
-
-            workflow.appendAction("throw", updatePaymentCollectionStepId, {
-              invoke: async function failStep() {
-                throw new Error(
-                  `Failed to do something after updating payment collections`
-                )
-              },
-            })
+            const workflow = await failAfterWorkflow(
+              refreshPaymentCollectionForCartWorkflow,
+              "test-refresh-payment-collection-then-fail",
+              `Failed to do something after updating payment collections`
+            )
 
             const { errors } = await workflow.run({
               input: {
@@ -5292,9 +5469,8 @@ medusaIntegrationTestRunner({
           })
 
           expect(
-            // @ts-expect-error - transaction.context.invoke is private but we can still access it at runtime
-            transaction.context.invoke["fetch-cart"].output.output.data
-              .shipping_address.metadata
+            (transaction.getContext().invoke["fetch-cart"].output.output as any)
+              .data.shipping_address.metadata
           ).toEqual({
             testing_tax: true,
           })
@@ -5333,9 +5509,9 @@ medusaIntegrationTestRunner({
             throwOnError: false,
           })
 
-          const fetchedCart =
-            // @ts-expect-error - transaction.context.invoke is private but we can still access it at runtime
-            transaction.context.invoke["fetch-cart"].output.output.data
+          const fetchedCart = (
+            transaction.getContext().invoke["fetch-cart"].output.output as any
+          ).data
 
           expect(fetchedCart.shipping_methods).toHaveLength(1)
           expect(fetchedCart.shipping_methods[0].id).toBeDefined()
@@ -5343,6 +5519,121 @@ medusaIntegrationTestRunner({
           expect(fetchedCart.shipping_methods[0].name).toEqual(
             "Standard Shipping"
           )
+        })
+
+        describe("compensation", () => {
+          let cartId: string
+
+          beforeEach(async () => {
+            const taxModule = appContainer.resolve(Modules.TAX)
+
+            const region = await regionModuleService.createRegions({
+              name: "North America",
+              currency_code: "usd",
+              countries: ["us", "ca"],
+            })
+
+            await taxModule.createTaxRegions({
+              country_code: "us",
+              provider_id: "tp_system",
+              default_tax_rate: { name: "US tax", code: "us-tax", rate: 10 },
+            })
+
+            const cart = await cartModuleService.createCarts({
+              currency_code: "usd",
+              region_id: region.id,
+              sales_channel_id: salesChannel.id,
+              shipping_address: { country_code: "us" },
+              items: [
+                { quantity: 1, unit_price: 5000, title: "First item" },
+                { quantity: 1, unit_price: 3000, title: "Second item" },
+              ],
+            })
+
+            await cartModuleService.addShippingMethods(cart.id, [
+              {
+                name: "Standard Shipping",
+                amount: 1000,
+                shipping_option_id: "so_test_option",
+              },
+            ])
+
+            cartId = cart.id
+          })
+
+          const retrieveTaxLineRates = async () => {
+            const cart = await cartModuleService.retrieveCart(cartId, {
+              relations: ["items.tax_lines", "shipping_methods.tax_lines"],
+            })
+
+            return {
+              items: cart.items!.map((item) =>
+                item.tax_lines!.map((taxLine) => taxLine.rate)
+              ),
+              shipping_methods: cart.shipping_methods!.map((method) =>
+                method.tax_lines!.map((taxLine) => taxLine.rate)
+              ),
+            }
+          }
+
+          it("should restore the tax lines when the failed update removed all of them", async () => {
+            await updateTaxLinesWorkflow(appContainer).run({
+              input: { cart_id: cartId },
+            })
+
+            const expectedRates = {
+              items: [[10], [10]],
+              shipping_methods: [[10]],
+            }
+            expect(await retrieveTaxLineRates()).toEqual(expectedRates)
+
+            await cartModuleService.updateCarts(cartId, {
+              shipping_address: { country_code: "ca" },
+            })
+
+            const workflow = await failAfterWorkflow(
+              updateTaxLinesWorkflow,
+              "test-update-tax-lines-then-fail",
+              "Simulated failure"
+            )
+
+            const { errors } = await workflow.run({
+              input: { cart_id: cartId },
+              throwOnError: false,
+            })
+
+            expect(errors?.[0].error.message).toEqual("Simulated failure")
+            expect(await retrieveTaxLineRates()).toEqual(expectedRates)
+          })
+
+          it("should restore the item tax lines when a cart update to an untaxed country fails", async () => {
+            await updateTaxLinesWorkflow(appContainer).run({
+              input: { cart_id: cartId },
+            })
+
+            const workflow = await failAfterWorkflow(
+              updateCartWorkflow,
+              "test-update-cart-untaxed-country-then-fail",
+              "Simulated failure"
+            )
+
+            const { errors } = await workflow.run({
+              input: {
+                id: cartId,
+                shipping_address: { country_code: "ca" },
+              },
+              throwOnError: false,
+            })
+
+            expect(errors?.[0].error.message).toEqual("Simulated failure")
+
+            const cart = await cartModuleService.retrieveCart(cartId, {
+              relations: ["shipping_address"],
+            })
+
+            expect(cart.shipping_address!.country_code).toEqual("us")
+            expect((await retrieveTaxLineRates()).items).toEqual([[10], [10]])
+          })
         })
       })
 

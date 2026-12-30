@@ -42,7 +42,7 @@ For earlier versions, you can install the plugin manually.
   items={[
     {
       text: "Medusa application >= v2.4.0",
-      link: "!docs!/learn/installation"
+      link: "!cloud!/setup-locally"
     }
   ]}
 />
@@ -81,9 +81,9 @@ If you open the Medusa Admin at `localhost:9000/app` and log in, you'll find an 
 
 ---
 
-## Draft Orders User Guides
+## Draft Orders Merchant Guides
 
-To learn how to use the draft order features in the Medusa Admin, refer to the [Draft Orders](!user-guide!/orders/draft-orders) user guides.
+To learn how to use the draft order features in the Medusa Admin, refer to the [Draft Orders](!user-guide!/orders/draft-orders) Merchant Guides.
 
 ---
 
@@ -119,12 +119,31 @@ Medusa automatically keeps calculated shipping prices up to date during the edit
 
 Shipping methods with a custom amount (`is_custom_amount: true`) and flat-rate methods are never repriced automatically.
 
+When you pass an `amount` to `updateDraftOrderShippingMethodWorkflow` to override a shipping method's price, Medusa sets the method's `is_custom_amount` property to `true`. So, Medusa keeps the amount you set and doesn't reprice the method later.
+
 The `fetchShippingOptionForDraftOrderWorkflow` exposes two hooks you can use to inject additional context before the fulfillment provider calculates the price:
 
 - `setPricingContext`: inject additional pricing context (for example, a `location_id`) used when resolving flat-rate prices from the Pricing Module. The context is merged with the order's `currency_code`.
 - `setCalculatedShippingPricingContext`: inject custom context that is forwarded to the fulfillment provider's `calculatePrice` method when pricing a calculated shipping option. The returned object is merged into the `context` parameter of `calculatePrice`; framework-provided properties take precedence on any naming conflict.
 
 The `refreshConfirmedDraftOrderShippingMethodsWorkflow` and `refreshPendingDraftOrderShippingMethodsWorkflow` workflows also expose a `setCalculatedShippingPricingContext` hook for the same purpose when repricing already-applied or pending calculated shipping methods.
+
+### Promotions in Draft Orders
+
+<Note>
+
+This behavior is available since Medusa [v2.25.4](https://github.com/medusajs/medusa/releases/tag/v2.25.4).
+
+</Note>
+
+Draft orders support both promotions applied with a code and automatic promotions. Whenever you change a draft order's items or shipping methods during an edit, Medusa runs the `computeDraftOrderAdjustmentsWorkflow` to recompute the item and shipping method adjustments.
+
+The following workflows recompute the adjustments:
+
+- `addDraftOrderItemsWorkflow`, `updateDraftOrderItemWorkflow`, `updateDraftOrderActionItemWorkflow`, and `removeDraftOrderActionItemWorkflow`.
+- `addDraftOrderShippingMethodsWorkflow`, `updateDraftOrderShippingMethodWorkflow`, `updateDraftOrderActionShippingMethodWorkflow`, `removeDraftOrderShippingMethodWorkflow`, and `removeDraftOrderActionShippingMethodWorkflow`.
+
+Medusa recomputes the adjustments even if the draft order has no promotion codes. So, an automatic promotion applies to the draft order as soon as its rules match the draft order, for example, after you add an item that the promotion targets. If no promotion applies anymore, Medusa removes the existing adjustments.
 
 ### Draft Order Locale
 

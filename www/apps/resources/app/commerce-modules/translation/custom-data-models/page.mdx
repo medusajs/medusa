@@ -162,7 +162,7 @@ Then, open the Medusa Admin and go to Settings -> Translations. You should see y
 
 Click the Edit button for your custom data model to manage translations for its resources. You can manage translations for the configured locales and fields.
 
-Learn more in the [Translations User Guide](!user-guide!/settings/translations).
+Learn more in the [Translations Merchant Guide](!user-guide!/settings/translations).
 
 ---
 
@@ -220,7 +220,7 @@ This allows you to pass the locale in the query parameter or request header for 
 
 ### Handle Translations in API Routes
 
-In your custom API routes, you can retrieve the request's locale from the `locale` property of the `MedusaRequest` object. Pass that property to [Query](!docs!/learn/fundamentals/module-links/query) to retrieve your data models with translated fields.
+In your custom API routes, you can retrieve the request's locale from the `locale` property of the `MedusaRequest` object. Pass that property to [Query](!docs!/learn/fundamentals/query) to retrieve your data models with translated fields.
 
 For example, to retrieve blog posts with translated titles in the `/store/posts` API route:
 

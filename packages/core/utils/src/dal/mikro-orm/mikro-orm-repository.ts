@@ -33,6 +33,7 @@ import {
 import { toMikroORMEntity } from "../../dml"
 import { buildQuery } from "../../modules-sdk/build-query"
 import { transactionWrapper } from "../utils"
+import { assertSafeQueryKeys } from "./assert-safe-query-keys"
 import { augmentFindOptionsWithCrossModuleJoins } from "./cross-module-query"
 import { dbErrorMapper } from "./db-error-mapper"
 import { mikroOrmSerializer } from "./mikro-orm-serializer"
@@ -106,9 +107,22 @@ export class MikroOrmBaseRepository<const T extends object = object>
   }
 
   static retrievePrimaryKeys(entity: EntityClass<any> | EntitySchema) {
+    const schemaMeta = (entity as EntitySchema).meta
+    if (schemaMeta?.primaryKeys?.length) {
+      return schemaMeta.primaryKeys
+    }
+
+    // An EntitySchema that was never initialized has an empty primaryKeys list,
+    // so read the keys from the properties flagged as primary instead
+    const schemaPrimaryKeys = Object.entries(schemaMeta?.properties ?? {})
+      .filter(([, property]) => (property as { primary?: boolean })?.primary)
+      .map(([key]) => key)
+    if (schemaPrimaryKeys.length) {
+      return schemaPrimaryKeys
+    }
+
     return (
-      (entity as EntitySchema).meta?.primaryKeys ??
-      (entity as EntityClass<any>).prototype.__meta.primaryKeys ?? ["id"]
+      (entity as EntityClass<any>).prototype?.__meta?.primaryKeys ?? ["id"]
     )
   }
 
@@ -209,6 +223,8 @@ export class MikroOrmBaseRepository<const T extends object = object>
       | DAL.FindOptions<T>["where"][],
     sharedContext: Context = {}
   ): Promise<[InferRepositoryReturnType<T>[], Record<string, unknown[]>]> {
+    assertSafeQueryKeys(filters)
+
     const entities = await this.find({ where: filters as any }, sharedContext)
     const date = new Date()
 
@@ -244,7 +260,7 @@ export class MikroOrmBaseRepository<const T extends object = object>
 }
 
 export class MikroOrmBaseTreeRepository<
-  const T extends object = object
+  const T extends object = object,
 > extends MikroOrmBase {
   constructor() {
     // @ts-ignore
@@ -435,6 +451,15 @@ export function mikroOrmBaseRepositoryFactory<const T extends object>(
       filters: FindOptions<T>["where"],
       context?: Context
     ): Promise<string[] | Record<string, any>[]> {
+      if (isString(filters)) {
+        throw new MedusaError(
+          MedusaError.Types.INVALID_DATA,
+          "Delete filters can't be a string, as it's added to the query as raw SQL"
+        )
+      }
+
+      assertSafeQueryKeys(filters)
+
       const manager = this.getActiveManager<SqlEntityManager>(context)
 
       // Resolve the model's real primary key(s) so the RETURNING clause and the
@@ -479,10 +504,13 @@ export function mikroOrmBaseRepositoryFactory<const T extends object>(
           }
 
           return rows.map((row) =>
-            primaryKeys.reduce((acc, key, index) => {
-              acc[key] = row[primaryKeyColumns[index]]
-              return acc
-            }, {} as Record<string, any>)
+            primaryKeys.reduce(
+              (acc, key, index) => {
+                acc[key] = row[primaryKeyColumns[index]]
+                return acc
+              },
+              {} as Record<string, any>
+            )
           )
         })
     }

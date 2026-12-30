@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.21.0
+  version: 2.25.8
   title: Medusa Storefront API
   license:
     name: MIT
@@ -179,6 +179,11 @@ tags:
       These API routes allows customers to create a return.
     x-associatedSchema:
       $ref: '#/components/schemas/StoreReturn'
+  - name: Search
+    description: |
+      Search the indexes that your application exposes to the storefront.
+
+      An index is only searchable through these API routes once it's allowed with the `configureStoreSearch` middleware.
   - name: Shipping Options
     description: |
       A shipping option is a way of shipping an item to or from the customer.
@@ -6841,6 +6846,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -7041,6 +7047,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -8776,7 +8783,6 @@ paths:
         '500':
           $ref: '#/components/responses/500_error'
       x-since: 2.12.3
-      x-featureFlag: translation
   /store/orders:
     get:
       operationId: GetOrders
@@ -10930,7 +10936,7 @@ paths:
         Initialize and add a payment session to a payment collection. This is used during checkout, where you create a payment collection for the cart, then initialize a payment session for the payment provider that the customer chooses.
         It's highly recommended to have an amount greater than `0` in the payment collection, as some payment providers, such as Stripe, require a non-zero amount to create a payment session. Otherwise, an error will be thrown on the payment provider's side.
         In cases where you want to create a payment session for a payment collection with an amount of `0`, you can use the Manual System Payment Provider instead of third-party payment providers. The Manual System Payment Provider is built into Medusa and allows you to create payment sessions without interacting with an external payment provider.
-        Make sure to configure the Manual System Payment Provider in your store's region. Learn more in the [Manage Region](https://docs.medusajs.com/user-guide/settings/regions#edit-region-details) user guide.
+        Make sure to configure the Manual System Payment Provider in your store's region. Learn more in the [Manage Region](https://docs.medusajs.com/user-guide/settings/regions#edit-region-details) Merchant Guide.
       externalDocs:
         url: https://docs.medusajs.com/resources/storefront-development/checkout/payment
         description: 'Storefront guide: How to implement payment during checkout.'
@@ -11017,6 +11023,144 @@ paths:
         '500':
           $ref: '#/components/responses/500_error'
       x-workflow: createPaymentSessionsWorkflow
+      x-events: []
+      x-allowed:
+        - id
+        - currency_code
+        - amount
+        - payment_sessions
+        - status
+        - payment_providers
+        - payment_providers.id
+        - payment_sessions.id
+        - payment_sessions.amount
+        - payment_sessions.currency_code
+        - payment_sessions.provider_id
+        - payment_sessions.data
+        - payment_sessions.status
+  /store/payment-collections/{id}/payment-sessions/{session_id}:
+    post:
+      operationId: PostPaymentCollectionsIdPaymentSessionsSession_id
+      summary: Update Payment Session
+      description: Update a payment session's client data, such as payment details collected by the payment provider's checkout component. The data is merged into the session's `data.client`.
+      x-authenticated: false
+      parameters:
+        - name: id
+          in: path
+          description: The payment collection's ID.
+          required: true
+          schema:
+            type: string
+        - name: session_id
+          in: path
+          description: The payment session's ID.
+          required: true
+          schema:
+            type: string
+        - name: x-publishable-api-key
+          in: header
+          description: Publishable API Key created in the Medusa Admin.
+          required: true
+          schema:
+            type: string
+            externalDocs:
+              url: https://docs.medusajs.com/api/store/publishable-api-key
+        - name: x-medusa-locale
+          in: header
+          description: The locale in BCP 47 format to retrieve localized content.
+          required: false
+          schema:
+            type: string
+            example: en-US
+            externalDocs:
+              url: https://docs.medusajs.com/resources/commerce-modules/translation/storefront
+              description: Learn more in the Serve Translations in Storefront guide.
+        - name: locale
+          in: query
+          description: The locale in BCP 47 format to retrieve localized content.
+          required: false
+          schema:
+            type: string
+            example: en-US
+            externalDocs:
+              url: https://docs.medusajs.com/resources/commerce-modules/translation/storefront
+              description: Learn more in the Serve Translations in Storefront guide.
+        - name: fields
+          in: query
+          description: Comma-separated fields that should be included in the returned data. If a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. Without prefix it will replace the entire default fields.
+          required: false
+          schema:
+            type: string
+            title: fields
+            description: Comma-separated fields that should be included in the returned data. If a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default fields. Without prefix it will replace the entire default fields.
+            externalDocs:
+              url: '#select-fields-and-relations'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreUpdatePaymentSession'
+      x-codeSamples:
+        - lang: JavaScript
+          label: JS SDK
+          source: |-
+            import Medusa from "@medusajs/js-sdk"
+
+            let MEDUSA_BACKEND_URL = "http://localhost:9000"
+
+            if (process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL) {
+              MEDUSA_BACKEND_URL = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL
+            }
+
+            export const sdk = new Medusa({
+              baseUrl: MEDUSA_BACKEND_URL,
+              debug: process.env.NODE_ENV === "development",
+              publishableKey: process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY,
+            })
+
+            sdk.store.payment.updatePaymentSession(
+              "paycol_123",
+              "payses_123",
+              {
+                client_data: {
+                  // any data relevant for the provider.
+                }
+              }
+            )
+            .then(({ payment_collection }) => {
+              console.log(payment_collection)
+            })
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl -X POST '{backend_url}/store/payment-collections/{id}/payment-sessions/{session_id}' \
+            -H 'x-publishable-api-key: {your_publishable_api_key}' \
+            -H 'Content-Type: application/json' \
+            --data-raw '{
+              "client_data": {}
+            }'
+      tags:
+        - Payment Collections
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StorePaymentCollectionResponse'
+        '400':
+          $ref: '#/components/responses/400_error'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not_found_error'
+        '409':
+          $ref: '#/components/responses/invalid_state_error'
+        '422':
+          $ref: '#/components/responses/invalid_request_error'
+        '500':
+          $ref: '#/components/responses/500_error'
+      x-workflow: updatePaymentSessionClientDataWorkflow
       x-events: []
       x-allowed:
         - id
@@ -12990,6 +13134,7 @@ paths:
         - metadata
         - values.id
         - values.value
+        - values.rank
   /store/product-options/{id}:
     get:
       operationId: GetProductOptionsId
@@ -13100,6 +13245,7 @@ paths:
         - metadata
         - values.id
         - values.value
+        - values.rank
   /store/product-tags:
     get:
       operationId: GetProductTags
@@ -13825,6 +13971,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -14002,6 +14149,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -14745,6 +14893,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -14922,6 +15071,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -15714,14 +15864,20 @@ paths:
           description: Filter by a collection's ID to retrieve the products in it.
           required: false
           schema:
+            oneOf:
+              - type: string
+                title: collection_id
+                description: Filter by a collection's ID.
+              - type: array
+                description: Filter by collection IDs.
+                items:
+                  type: string
+                  title: collection_id
+                  description: A collection's ID.
             description: Filter by a collection's ID to retrieve the products in it.
             externalDocs:
               url: https://docs.medusajs.com/resources/storefront-development/products/collections/products
               description: 'Storefront guide: Retrieve a collection''s products.'
-            items:
-              type: string
-              title: collection_id
-              description: A collection's ID.
         - name: tag_id
           in: query
           description: Filter by a tag's ID to retrieve the products in it.
@@ -16932,6 +17088,7 @@ paths:
         - options.is_exclusive
         - options.values.id
         - options.values.value
+        - options.values.rank
         - images.id
         - images.url
         - images.rank
@@ -17167,6 +17324,7 @@ paths:
         - options.is_exclusive
         - options.values.id
         - options.values.value
+        - options.values.rank
         - images.id
         - images.url
         - images.rank
@@ -17273,6 +17431,113 @@ paths:
                   type: string
                   title: id
                   description: A region's ID.
+              - type: object
+                properties:
+                  $and:
+                    type: array
+                    description: Join query parameters with an AND condition. Each object's content is the same type as the expected query parameters.
+                    items:
+                      type: object
+                  $or:
+                    type: array
+                    description: Join query parameters with an OR condition. Each object's content is the same type as the expected query parameters.
+                    items:
+                      type: object
+                  $eq:
+                    oneOf:
+                      - type: string
+                        title: $eq
+                        description: Filter by exact value.
+                      - type: array
+                        title: $eq
+                        description: Filter by exact value.
+                        items:
+                          type: string
+                  $ne:
+                    type: string
+                    title: $ne
+                    description: Filter by not equal to the given value.
+                  $in:
+                    type: array
+                    title: $in
+                    description: Filter by values included in the given array.
+                    items:
+                      type: string
+                  $nin:
+                    type: array
+                    title: $nin
+                    description: Filter by values not included in the given array.
+                    items:
+                      type: string
+                  $not:
+                    oneOf:
+                      - type: string
+                        title: $not
+                        description: Filter by not equal to the given value.
+                      - type: object
+                        title: $not
+                        description: Filter by values not matching the conditions in this parameter.
+                      - type: array
+                        title: $not
+                        description: Filter by values not matching the conditions in this parameter.
+                        items:
+                          type: string
+                  $gt:
+                    type: string
+                    title: $gt
+                    description: Filter by values greater than the given value.
+                  $gte:
+                    type: string
+                    title: $gte
+                    description: Filter by values greater than or equal to the given value.
+                  $lt:
+                    type: string
+                    title: $lt
+                    description: Filter by values less than the given value.
+                  $lte:
+                    type: string
+                    title: $lte
+                    description: Filter by values less than or equal to the given value.
+                  $like:
+                    type: string
+                    title: $like
+                    description: Apply a `like` filter. Useful for strings only.
+                  $re:
+                    type: string
+                    title: $re
+                    description: Apply a regex filter. Useful for strings only.
+                  $ilike:
+                    type: string
+                    title: $ilike
+                    description: Apply a case-insensitive `like` filter. Useful for strings only.
+                  $fulltext:
+                    type: string
+                    title: $fulltext
+                    description: Filter to apply on full-text properties.
+                  $overlap:
+                    type: array
+                    title: $overlap
+                    description: Filter to apply on array properties to find overlapping values.
+                    items:
+                      type: string
+                  $contains:
+                    type: array
+                    title: $contains
+                    description: Filter to apply on array properties to find contained values.
+                    items:
+                      type: string
+                  $contained:
+                    type: array
+                    title: $contained
+                    description: Filter to apply on array properties to find contained values.
+                    items:
+                      type: string
+                  $exists:
+                    type: boolean
+                    title: $exists
+                    description: Filter by whether a value exists or not.
+                title: id
+                description: Filter by conditions on the region's ID.
         - name: name
           in: query
           required: false
@@ -17913,6 +18178,405 @@ paths:
         - created_by
         - canceled_at
         - requested_at
+  /store/search:
+    post:
+      operationId: PostSearch
+      summary: Search Indexes
+      description: Search the indexes that your application exposes to the storefront. An index is only searchable through this route once it's allowed with the `configureStoreSearch` middleware, and a query for any other index is answered with a `404` error. Pass a single query, or a `queries` array to run a batch of queries in one round-trip to the search engine. For an index whose entity is `product`, Medusa also restricts the results to published products in the sales channels of the request's publishable API key.
+      externalDocs:
+        description: Learn about the Store Search API route
+        url: https://docs.medusajs.com/resources/infrastructure-modules/search/store-search
+      x-authenticated: false
+      parameters:
+        - name: x-publishable-api-key
+          in: header
+          description: Publishable API Key created in the Medusa Admin.
+          required: true
+          schema:
+            type: string
+            externalDocs:
+              url: https://docs.medusajs.com/api/store/publishable-api-key
+        - name: x-medusa-locale
+          in: header
+          description: The locale in BCP 47 format to retrieve localized content.
+          required: false
+          schema:
+            type: string
+            example: en-US
+            externalDocs:
+              url: https://docs.medusajs.com/resources/commerce-modules/translation/storefront
+              description: Learn more in the Serve Translations in Storefront guide.
+        - name: locale
+          in: query
+          description: The locale in BCP 47 format to retrieve localized content.
+          required: false
+          schema:
+            type: string
+            example: en-US
+            externalDocs:
+              url: https://docs.medusajs.com/resources/commerce-modules/translation/storefront
+              description: Learn more in the Serve Translations in Storefront guide.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  description: A batch of queries to run in one round-trip to the search engine.
+                  required:
+                    - queries
+                  properties:
+                    queries:
+                      type: array
+                      description: The queries to run, in the order their results are returned in.
+                      items:
+                        allOf:
+                          - type: object
+                            description: A single query to run against one of the store's search indexes.
+                            required:
+                              - entity
+                            properties:
+                              entity:
+                                type: string
+                                title: entity
+                                description: |-
+                                  The name of the index to query, which defaults to the index whose name
+                                  equals the entity.
+                              fields:
+                                type: array
+                                description: The dotted paths of the fields the search engine returns. Only fields stored in the search index can be passed here.
+                                items:
+                                  type: string
+                                  title: fields
+                                  description: A field's dotted path.
+                              filters:
+                                allOf:
+                                  - type: object
+                                    description: The filters to apply, including the free-text query as `q`.
+                                    properties:
+                                      $and:
+                                        type: array
+                                        description: Join query parameters with an AND condition. Each object's content is the same type as the expected query parameters.
+                                        items:
+                                          type: object
+                                        title: $and
+                                      $or:
+                                        type: array
+                                        description: Join query parameters with an OR condition. Each object's content is the same type as the expected query parameters.
+                                        items:
+                                          type: object
+                                        title: $or
+                                      $not:
+                                        allOf:
+                                          - type: object
+                                            description: Filter by values not matching the conditions in this parameter.
+                                            properties:
+                                              $and:
+                                                type: array
+                                                description: Join query parameters with an AND condition. Each object's content is the same type as the expected query parameters.
+                                                items:
+                                                  type: object
+                                                title: $and
+                                              $or:
+                                                type: array
+                                                description: Join query parameters with an OR condition. Each object's content is the same type as the expected query parameters.
+                                                items:
+                                                  type: object
+                                                title: $or
+                                              $not:
+                                                allOf:
+                                                  - type: object
+                                                    description: Filter by values not matching the conditions in this parameter.
+                                                    properties:
+                                                      $and:
+                                                        type: array
+                                                        description: Join query parameters with an AND condition. Each object's content is the same type as the expected query parameters.
+                                                        items:
+                                                          type: object
+                                                        title: $and
+                                                      $or:
+                                                        type: array
+                                                        description: Join query parameters with an OR condition. Each object's content is the same type as the expected query parameters.
+                                                        items:
+                                                          type: object
+                                                        title: $or
+                                                      $not:
+                                                        allOf:
+                                                          - type: object
+                                                            description: Filter by values not matching the conditions in this parameter.
+                                                            properties:
+                                                              $and:
+                                                                type: array
+                                                                description: Join query parameters with an AND condition. Each object's content is the same type as the expected query parameters.
+                                                                items:
+                                                                  type: object
+                                                                title: $and
+                                                              $or:
+                                                                type: array
+                                                                description: Join query parameters with an OR condition. Each object's content is the same type as the expected query parameters.
+                                                                items:
+                                                                  type: object
+                                                                title: $or
+                                                              $not:
+                                                                allOf:
+                                                                  - type: object
+                                                                    description: Filter by values not matching the conditions in this parameter.
+                                                                  - type: object
+                                                                    description: Filter by values not matching the conditions in this parameter.
+                                                              q:
+                                                                type: string
+                                                                title: q
+                                                                description: The free-text query to match the documents against.
+                                                          - type: object
+                                                            description: Filter by values not matching the conditions in this parameter.
+                                                      q:
+                                                        type: string
+                                                        title: q
+                                                        description: The free-text query to match the documents against.
+                                                  - type: object
+                                                    description: Filter by values not matching the conditions in this parameter.
+                                              q:
+                                                type: string
+                                                title: q
+                                                description: The free-text query to match the documents against.
+                                          - type: object
+                                            description: Filter by values not matching the conditions in this parameter.
+                                      q:
+                                        type: string
+                                        title: q
+                                        description: The free-text query to match the documents against.
+                                  - type: object
+                                    description: The filters to apply, including the free-text query as `q`.
+                              pagination:
+                                $ref: '#/components/schemas/SearchPagination'
+                          - type: object
+                            description: The options changing how the query is matched, scored, and aggregated.
+                            properties:
+                              search_options:
+                                $ref: '#/components/schemas/SearchOptions'
+                - allOf:
+                    - type: object
+                      description: A single query to run against one of the store's search indexes.
+                      required:
+                        - entity
+                      properties:
+                        entity:
+                          type: string
+                          title: entity
+                          description: |-
+                            The name of the index to query, which defaults to the index whose name
+                            equals the entity.
+                        fields:
+                          type: array
+                          description: The dotted paths of the fields the search engine returns. Only fields stored in the search index can be passed here.
+                          items:
+                            type: string
+                            title: fields
+                            description: A field's dotted path.
+                        filters:
+                          allOf:
+                            - type: object
+                              description: The filters to apply, including the free-text query as `q`.
+                              properties:
+                                $and:
+                                  type: array
+                                  description: Join query parameters with an AND condition. Each object's content is the same type as the expected query parameters.
+                                  items:
+                                    type: object
+                                  title: $and
+                                $or:
+                                  type: array
+                                  description: Join query parameters with an OR condition. Each object's content is the same type as the expected query parameters.
+                                  items:
+                                    type: object
+                                  title: $or
+                                $not:
+                                  allOf:
+                                    - type: object
+                                      description: Filter by values not matching the conditions in this parameter.
+                                      properties:
+                                        $and:
+                                          type: array
+                                          description: Join query parameters with an AND condition. Each object's content is the same type as the expected query parameters.
+                                          items:
+                                            type: object
+                                          title: $and
+                                        $or:
+                                          type: array
+                                          description: Join query parameters with an OR condition. Each object's content is the same type as the expected query parameters.
+                                          items:
+                                            type: object
+                                          title: $or
+                                        $not:
+                                          allOf:
+                                            - type: object
+                                              description: Filter by values not matching the conditions in this parameter.
+                                              properties:
+                                                $and:
+                                                  type: array
+                                                  description: Join query parameters with an AND condition. Each object's content is the same type as the expected query parameters.
+                                                  items:
+                                                    type: object
+                                                  title: $and
+                                                $or:
+                                                  type: array
+                                                  description: Join query parameters with an OR condition. Each object's content is the same type as the expected query parameters.
+                                                  items:
+                                                    type: object
+                                                  title: $or
+                                                $not:
+                                                  allOf:
+                                                    - type: object
+                                                      description: Filter by values not matching the conditions in this parameter.
+                                                      properties:
+                                                        $and:
+                                                          type: array
+                                                          description: Join query parameters with an AND condition. Each object's content is the same type as the expected query parameters.
+                                                          items:
+                                                            type: object
+                                                          title: $and
+                                                        $or:
+                                                          type: array
+                                                          description: Join query parameters with an OR condition. Each object's content is the same type as the expected query parameters.
+                                                          items:
+                                                            type: object
+                                                          title: $or
+                                                        $not:
+                                                          allOf:
+                                                            - type: object
+                                                              description: Filter by values not matching the conditions in this parameter.
+                                                              properties:
+                                                                $and:
+                                                                  type: array
+                                                                  description: Join query parameters with an AND condition. Each object's content is the same type as the expected query parameters.
+                                                                  items:
+                                                                    type: object
+                                                                  title: $and
+                                                                $or:
+                                                                  type: array
+                                                                  description: Join query parameters with an OR condition. Each object's content is the same type as the expected query parameters.
+                                                                  items:
+                                                                    type: object
+                                                                  title: $or
+                                                                $not:
+                                                                  allOf:
+                                                                    - type: object
+                                                                      description: Filter by values not matching the conditions in this parameter.
+                                                                    - type: object
+                                                                      description: Filter by values not matching the conditions in this parameter.
+                                                                q:
+                                                                  type: string
+                                                                  title: q
+                                                                  description: The free-text query to match the documents against.
+                                                            - type: object
+                                                              description: Filter by values not matching the conditions in this parameter.
+                                                        q:
+                                                          type: string
+                                                          title: q
+                                                          description: The free-text query to match the documents against.
+                                                    - type: object
+                                                      description: Filter by values not matching the conditions in this parameter.
+                                                q:
+                                                  type: string
+                                                  title: q
+                                                  description: The free-text query to match the documents against.
+                                            - type: object
+                                              description: Filter by values not matching the conditions in this parameter.
+                                        q:
+                                          type: string
+                                          title: q
+                                          description: The free-text query to match the documents against.
+                                    - type: object
+                                      description: Filter by values not matching the conditions in this parameter.
+                                q:
+                                  type: string
+                                  title: q
+                                  description: The free-text query to match the documents against.
+                            - type: object
+                              description: The filters to apply, including the free-text query as `q`.
+                        pagination:
+                          $ref: '#/components/schemas/SearchPagination'
+                    - type: object
+                      description: The options changing how the query is matched, scored, and aggregated.
+                      properties:
+                        search_options:
+                          $ref: '#/components/schemas/SearchOptions'
+      x-codeSamples:
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl -X POST '{backend_url}/store/search' \
+            -H 'x-publishable-api-key: {your_publishable_api_key}'
+      tags:
+        - Search
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                description: The results of the search queries.
+                required:
+                  - results
+                properties:
+                  results:
+                    type: array
+                    description: The results of the posted queries, in the order they were sent in.
+                    items:
+                      type: object
+                      description: The results of one of the posted queries.
+                      required:
+                        - hits
+                        - metadata
+                      properties:
+                        hits:
+                          type: array
+                          description: The documents matching the query, ordered by the query's sort or by relevance.
+                          items:
+                            type: object
+                            description: A document matching the query.
+                            required:
+                              - id
+                              - document
+                            properties:
+                              id:
+                                type: string
+                                title: id
+                                description: |-
+                                  The value of the index's primary key for this document. `query.search` uses
+                                  it to hydrate the rest of the entity through `query.graph`.
+                              score:
+                                type: number
+                                title: score
+                                description: The hit's relevance score. It's only returned when the query enables `include_score`.
+                              document:
+                                type: object
+                                description: The retrievable fields the search engine returned for this document.
+                              highlights:
+                                type: object
+                                description: The highlighted fragments of the matched fields, keyed by each field's dotted path. They're only returned when the query enables `highlight`.
+                        facets:
+                          type: object
+                          description: The computed facets, keyed by the field they were requested on.
+                        metadata:
+                          $ref: '#/components/schemas/SearchResultMetadata'
+                        provider_metadata:
+                          type: object
+                          description: Extra details the search provider returned, passed through as-is.
+        '400':
+          $ref: '#/components/responses/400_error'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not_found_error'
+        '409':
+          $ref: '#/components/responses/invalid_state_error'
+        '422':
+          $ref: '#/components/responses/invalid_request_error'
+        '500':
+          $ref: '#/components/responses/500_error'
+      x-since: 2.21.1
   /store/shipping-options:
     get:
       operationId: GetShippingOptions
@@ -19356,6 +20020,166 @@ components:
           type: number
           title: apply_to_quantity
           description: The quantity that results from matching the `buyget` promotion's condition. For example, if the promotion is a "Buy 2 shirts get 1 free", the value of this attribute is `1`.
+        target_selection_strategy:
+          type: string
+          description: The application method's target selection strategy.
+          enum:
+            - most_expensive_first
+            - cheapest_first
+        line_item_min_quantity:
+          type: number
+          title: line_item_min_quantity
+          description: The minimum quantity required for a line item to be eligible for the promotion.
+    AdminAssignUserRoles:
+      type: object
+      description: The RBAC roles to assign to a user.
+      x-schemaName: AdminAssignUserRoles
+      properties:
+        assignments:
+          type: array
+          description: The roles to assign to the user.
+          items:
+            type: object
+            description: A role to assign to the user.
+            required:
+              - role_id
+            properties:
+              role_id:
+                type: string
+                title: role_id
+                description: The ID of the role to assign to the user.
+              scope:
+                type: string
+                title: scope
+                description: The type of the scope's entity, such as `organization`. Must be passed with `scope_id`.
+              scope_id:
+                type: string
+                title: scope_id
+                description: The ID of the scope's entity, such as `org_123`. Must be passed with `scope`.
+    AdminAuditLog:
+      type: object
+      description: 'An audit log: one action, who performed it, on which resource, and how it ended.'
+      x-schemaName: AdminAuditLog
+      required:
+        - id
+        - started_at
+        - ended_at
+        - actor_type
+        - actor_id
+        - impersonator_id
+        - action
+        - resource_type
+        - resource_id
+        - outcome
+        - request
+        - request_data
+        - response_data
+        - metadata
+      properties:
+        id:
+          type: string
+          title: id
+          description: The audit log's ID.
+        started_at:
+          type: string
+          title: started_at
+          description: When the action started, such as when the request arrived.
+        ended_at:
+          type: string
+          title: ended_at
+          description: When the action ended, such as when the response was sent.
+        actor_type:
+          type: string
+          title: actor_type
+          description: The type of actor that performed the action.
+        actor_id:
+          type: string
+          title: actor_id
+          description: The ID of the user, API key, or customer that performed the action.
+        impersonator_id:
+          type: string
+          title: impersonator_id
+          description: The ID of the Medusa staff member that performed the action while acting as the actor, on Cloud.
+        action:
+          type: string
+          title: action
+          description: The name of the action, such as `order.cancel` or `POST /admin/orders/:id/cancel`.
+        resource_type:
+          type: string
+          title: resource_type
+          description: The type of resource acted on, such as `order`.
+        resource_id:
+          type: string
+          title: resource_id
+          description: The ID of the resource acted on. It's `null` when the action acts on several resources.
+        outcome:
+          type: string
+          description: How the action ended. `denied` is a `401` or `403` response, and `failed` is any other `4xx` or `5xx` response.
+          enum:
+            - succeeded
+            - denied
+            - failed
+        request:
+          $ref: '#/components/schemas/AdminAuditLogRequest'
+        request_data:
+          type: object
+          description: The request fields that the route chose to keep.
+        response_data:
+          type: object
+          description: The response fields that the route chose to keep.
+        metadata:
+          type: object
+          description: Any other data attached to the audit log.
+    AdminAuditLogRequest:
+      type: object
+      description: The HTTP details of an audit log written for an API request.
+      x-schemaName: AdminAuditLogRequest
+      required:
+        - method
+        - route
+        - path
+        - status_code
+        - request_id
+        - ip_address
+        - user_agent
+      properties:
+        method:
+          type: string
+          title: method
+          description: The HTTP method, such as `POST`.
+        route:
+          type: string
+          title: route
+          description: The route pattern, such as `/admin/orders/:id/cancel`.
+        path:
+          type: string
+          title: path
+          description: The request path without the query string.
+        status_code:
+          type: number
+          title: status_code
+          description: The response status code.
+        request_id:
+          type: string
+          title: request_id
+          description: The request ID, the same one that appears in the application logs.
+        ip_address:
+          type: string
+          title: ip_address
+          description: The client IP address.
+        user_agent:
+          type: string
+          title: user_agent
+          description: The client user agent.
+    AdminAuditLogResponse:
+      type: object
+      description: The audit log's details.
+      x-schemaName: AdminAuditLogResponse
+      required:
+        - audit_log
+      properties:
+        audit_log:
+          $ref: '#/components/schemas/AdminAuditLog'
     AdminAuthorizeOrderPaymentSession:
       type: object
       description: The details for authorizing a payment session for an order.
@@ -20036,7 +20860,7 @@ components:
                 description: The tag's ID.
         variants:
           type: array
-          description: The product's variants. You can add new variants or update existing ones, passing their IDs in the object.
+          description: The product's variants. This replaces the product's full variant list, so existing variants that aren't included are deleted. Pass a variant's `id` to update it, or omit the `id` to create a new variant.
           items:
             oneOf:
               - $ref: '#/components/schemas/AdminCreateProductVariant'
@@ -20398,6 +21222,17 @@ components:
       properties:
         campaign:
           $ref: '#/components/schemas/AdminCampaign'
+    AdminCancelWorkflowExecution:
+      type: object
+      description: The details of the workflow execution to cancel.
+      x-schemaName: AdminCancelWorkflowExecution
+      required:
+        - transaction_id
+      properties:
+        transaction_id:
+          type: string
+          title: transaction_id
+          description: The ID of the transaction to cancel.
     AdminCapturePayment:
       type: object
       description: The payment's details.
@@ -20599,6 +21434,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminClaimOrderResponse:
       type: object
       description: The created claim's details.
@@ -20811,6 +21647,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminCollectionResponse:
       type: object
       description: The collection's details.
@@ -23078,6 +23915,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminCurrencyResponse:
       type: object
       description: The currency's details.
@@ -23901,6 +24739,21 @@ components:
       properties:
         customer:
           $ref: '#/components/schemas/AdminCustomer'
+    AdminDebitStoreCreditAccountParams:
+      type: object
+      description: The details of debiting a store credit account.
+      x-schemaName: AdminDebitStoreCreditAccountParams
+      required:
+        - amount
+      properties:
+        amount:
+          type: number
+          title: amount
+          description: The amount to debit from the store credit account, in the major currency unit. It's deducted from the customer's store credit balance.
+        note:
+          type: string
+          title: note
+          description: An additional note to add to the store credit transaction.
     AdminDeletePaymentCollectionResponse:
       type: object
       description: The result of deleting the payment collection.
@@ -23923,6 +24776,238 @@ components:
           type: boolean
           title: deleted
           description: Whether the object was deleted.
+    AdminDeliveredEvent:
+      type: object
+      description: The delivered event's details.
+      x-schemaName: AdminDeliveredEvent
+      required:
+        - errors
+        - created_at
+        - delivered_at
+        - expires_at
+        - id
+        - name
+        - failed_attempts
+        - max_attempts
+        - ordering_key
+        - completed_subscriber_ids
+      properties:
+        errors:
+          type: array
+          description: The error of each subscriber that failed in the last failed attempt. It's empty if no attempt failed.
+          items:
+            $ref: '#/components/schemas/AdminFailedEventError'
+        created_at:
+          type: string
+          format: date-time
+          title: created_at
+          description: The date the event was created.
+        delivered_at:
+          type: string
+          title: delivered_at
+          description: The date the event was delivered.
+        expires_at:
+          type: string
+          title: expires_at
+          description: The date the delivered event can be deleted. It's deleted within a few minutes after this date.
+        id:
+          type: string
+          title: id
+          description: The event's ID.
+        name:
+          type: string
+          title: name
+          description: The event's name.
+        failed_attempts:
+          type: number
+          title: failed_attempts
+          description: The number of failed attempts before the event was delivered.
+        max_attempts:
+          type: number
+          title: max_attempts
+          description: The maximum number of delivery attempts.
+        ordering_key:
+          type: string
+          title: ordering_key
+          description: The event's ordering key. Events with the same ordering key are delivered one at a time, in order.
+        completed_subscriber_ids:
+          type: array
+          description: The IDs of the subscribers that succeeded. It's empty when the worker that delivered the event had no subscribers registered for it.
+          items:
+            type: string
+            title: completed_subscriber_ids
+            description: A subscriber's ID.
+    AdminDeliveredEventDetail:
+      type: object
+      description: The delivered event's details, including its subscribers and data.
+      x-schemaName: AdminDeliveredEventDetail
+      required:
+        - subscribers
+        - data
+        - errors
+        - created_at
+        - delivered_at
+        - expires_at
+        - id
+        - name
+        - failed_attempts
+        - max_attempts
+        - ordering_key
+        - completed_subscriber_ids
+      properties:
+        subscribers:
+          type: array
+          description: The event's subscribers and their statuses.
+          items:
+            $ref: '#/components/schemas/AdminDeliveredEventSubscriber'
+        data:
+          description: The event's data payload. Values that may be sensitive are replaced with `[hidden]`.
+        errors:
+          type: array
+          description: The error of each subscriber that failed in the last failed attempt. It's empty if no attempt failed.
+          items:
+            $ref: '#/components/schemas/AdminFailedEventError'
+        created_at:
+          type: string
+          format: date-time
+          title: created_at
+          description: The date the event was created.
+        delivered_at:
+          type: string
+          title: delivered_at
+          description: The date the event was delivered.
+        expires_at:
+          type: string
+          title: expires_at
+          description: The date the delivered event can be deleted. It's deleted within a few minutes after this date.
+        id:
+          type: string
+          title: id
+          description: The event's ID.
+        name:
+          type: string
+          title: name
+          description: The event's name.
+        failed_attempts:
+          type: number
+          title: failed_attempts
+          description: The number of failed attempts before the event was delivered.
+        max_attempts:
+          type: number
+          title: max_attempts
+          description: The maximum number of delivery attempts.
+        ordering_key:
+          type: string
+          title: ordering_key
+          description: The event's ordering key. Events with the same ordering key are delivered one at a time, in order.
+        completed_subscriber_ids:
+          type: array
+          description: The IDs of the subscribers that succeeded. It's empty when the worker that delivered the event had no subscribers registered for it.
+          items:
+            type: string
+            title: completed_subscriber_ids
+            description: A subscriber's ID.
+    AdminDeliveredEventPayloadResponse:
+      type: object
+      description: The delivered event's payload.
+      x-schemaName: AdminDeliveredEventPayloadResponse
+      required:
+        - payload
+      properties:
+        payload:
+          $ref: '#/components/schemas/AdminFailedEventPayload'
+    AdminDeliveredEventResponse:
+      type: object
+      description: The delivered event's details.
+      x-schemaName: AdminDeliveredEventResponse
+      required:
+        - event
+      properties:
+        event:
+          $ref: '#/components/schemas/AdminDeliveredEventDetail'
+    AdminDeliveredEventSubscriber:
+      type: object
+      description: The details of a delivered event's subscriber.
+      x-schemaName: AdminDeliveredEventSubscriber
+      required:
+        - status
+        - error
+        - id
+        - registered
+        - source
+      properties:
+        status:
+          type: string
+          description: The subscriber's status. `succeeded` means it handled the event, `failed` means it failed and never handled the event because it was no longer registered at the next attempt, and `not_run` means it's registered for the event now, but wasn't when the event was delivered.
+          enum:
+            - succeeded
+            - failed
+            - not_run
+        error:
+          type: object
+          description: The error that the subscriber failed with.
+          required:
+            - stack
+            - message
+          properties:
+            stack:
+              type: string
+              title: stack
+              description: The error's stack trace. It's `null` when the error has none, or when the user doesn't have the `event_payload:read` policy.
+            message:
+              type: string
+              title: message
+              description: The error's message.
+        id:
+          type: string
+          title: id
+          description: The subscriber's ID. It's `null` if the subscriber was registered without an ID.
+        registered:
+          type: boolean
+          title: registered
+          description: Whether the subscriber is still registered for the event.
+        source:
+          type: string
+          title: source
+          description: The application file or package that registered the subscriber.
+    AdminDiscardFailedEvents:
+      type: object
+      description: The failed events to discard.
+      x-schemaName: AdminDiscardFailedEvents
+      required:
+        - ids
+      properties:
+        ids:
+          type: array
+          description: The IDs of the failed events to delete. You can pass up to 500 IDs.
+          items:
+            type: string
+            title: ids
+            description: A failed event's ID.
+    AdminDiscardFailedEventsResponse:
+      type: object
+      description: The details of the deleted events.
+      x-schemaName: AdminDiscardFailedEventsResponse
+      required:
+        - ids
+        - object
+        - deleted
+      properties:
+        ids:
+          type: array
+          description: The IDs of the deleted events.
+          items:
+            type: string
+            title: ids
+            description: A deleted event's ID.
+        object:
+          type: string
+          title: object
+          description: The name of the deleted object.
+        deleted:
+          type: boolean
+          title: deleted
+          description: Whether the events were deleted.
     AdminDismissItems:
       type: object
       description: The items details.
@@ -24257,6 +25342,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminDraftOrderParams:
       type: object
       description: The parameters for retrieving draft orders.
@@ -24556,6 +25642,11 @@ components:
           description: The custom display ID of the draft order.
           externalDocs:
             url: https://docs.medusajs.com/resources/commerce-modules/order/custom-display-id
+        actions:
+          type: array
+          description: The draft order preview's actions.
+          items:
+            $ref: '#/components/schemas/AdminOrderChangeAction'
     AdminDraftOrderPreviewResponse:
       type: object
       description: The details of the preview on the draft order.
@@ -24617,6 +25708,136 @@ components:
           description: The list of entities.
           items:
             $ref: '#/components/schemas/AdminEntityInfo'
+    AdminEventQueueSummary:
+      type: object
+      description: The summary of the stored events.
+      x-schemaName: AdminEventQueueSummary
+      required:
+        - states
+        - oldest_ready_ms
+        - failed
+        - failed_event_names
+        - delivered_retention_minutes
+      properties:
+        states:
+          type: object
+          description: The number of events in each state.
+          required:
+            - ready
+            - delivering
+            - retrying
+            - scheduled
+            - blocked
+            - held
+          properties:
+            ready:
+              type: number
+              title: ready
+              description: The number of events waiting for a free worker.
+            delivering:
+              type: number
+              title: delivering
+              description: The number of events whose subscribers are running.
+            retrying:
+              type: number
+              title: retrying
+              description: The number of events waiting for their next attempt.
+            scheduled:
+              type: number
+              title: scheduled
+              description: The number of events delayed to a later time.
+            blocked:
+              type: number
+              title: blocked
+              description: The number of events waiting for an earlier event with the same ordering key.
+            held:
+              type: number
+              title: held
+              description: The number of events waiting for the release of their group, such as when their workflow finishes.
+        oldest_ready_ms:
+          type: number
+          title: oldest_ready_ms
+          description: How long the oldest `ready` event has waited, in milliseconds. It's `null` when no event is ready.
+        failed:
+          type: number
+          title: failed
+          description: The number of failed events.
+        failed_event_names:
+          type: array
+          description: The unique names of the failed events.
+          items:
+            type: string
+            title: failed_event_names
+            description: An event's name.
+        delivered_retention_minutes:
+          type: number
+          title: delivered_retention_minutes
+          description: The number of minutes that delivered events are kept. It's `null` when events are deleted once they're delivered.
+    AdminEventSubscriber:
+      type: object
+      description: The event subscriber's details.
+      x-schemaName: AdminEventSubscriber
+      required:
+        - registered
+        - failed_count
+        - id
+        - events
+        - source
+        - in_process
+      properties:
+        registered:
+          type: boolean
+          title: registered
+          description: Whether the subscriber is registered on the Medusa instance that handled the request. Unregistered subscribers are listed if they still have failed events.
+        failed_count:
+          type: number
+          title: failed_count
+          description: The number of failed events that the subscriber failed to handle. It's `0` when the Event Module Provider doesn't store failed events.
+        id:
+          type: string
+          title: id
+          description: The subscriber's ID. It's `null` if the subscriber was registered without an ID.
+        events:
+          type: array
+          description: The names of the events the subscriber listens to. `*` means every event.
+          items:
+            type: string
+            title: events
+            description: An event's name.
+        source:
+          type: string
+          title: source
+          description: The application file or package that registered the subscriber.
+        in_process:
+          type: boolean
+          title: in_process
+          description: Whether the subscriber runs on the instance that emits the event, instead of through the queue. The events and failures of these subscribers aren't stored.
+    AdminEventSubscriberListResponse:
+      type: object
+      description: The list of event subscribers.
+      x-schemaName: AdminEventSubscriberListResponse
+      required:
+        - subscribers
+        - count
+      properties:
+        subscribers:
+          type: array
+          description: The list of event subscribers.
+          items:
+            $ref: '#/components/schemas/AdminEventSubscriber'
+        count:
+          type: number
+          title: count
+          description: The total number of subscribers.
+    AdminEventSummaryResponse:
+      type: object
+      description: The summary of the stored events.
+      x-schemaName: AdminEventSummaryResponse
+      required:
+        - summary
+      properties:
+        summary:
+          $ref: '#/components/schemas/AdminEventQueueSummary'
     AdminExchange:
       type: object
       description: The exchange's details.
@@ -24868,6 +26089,36 @@ components:
           externalDocs:
             url: https://docs.medusajs.com/api/admin#manage-metadata
             description: Learn how to manage metadata
+    AdminExportCustomerRequest:
+      type: object
+      description: The details of the customer export.
+      x-schemaName: AdminExportCustomerRequest
+      properties:
+        format:
+          type: string
+          description: The format of the exported file. Defaults to `json`.
+          enum:
+            - csv
+            - json
+        batch_size:
+          oneOf:
+            - type: string
+              title: batch_size
+              description: The number of customers to retrieve in each batch while generating the export.
+            - type: number
+              title: batch_size
+              description: The number of customers to retrieve in each batch while generating the export.
+    AdminExportCustomerResponse:
+      type: object
+      description: The details of the customer export's workflow execution.
+      x-schemaName: AdminExportCustomerResponse
+      required:
+        - transaction_id
+      properties:
+        transaction_id:
+          type: string
+          title: transaction_id
+          description: The ID of the export customer workflow's transaction.
     AdminExportInventoryItemResponse:
       type: object
       description: The response for initiating an export inventory items workflow.
@@ -24901,6 +26152,368 @@ components:
           type: string
           title: transaction_id
           description: The ID of the workflow execution's transaction. Use it to check the status of the export by sending a GET request to `/admin/workflows-executions/export-products/:transaction-id`
+    AdminFailedEvent:
+      type: object
+      description: The failed event's details.
+      x-schemaName: AdminFailedEvent
+      required:
+        - created_at
+        - failed_at
+        - expires_at
+        - id
+        - name
+        - attempts
+        - max_attempts
+        - ordering_key
+        - completed_subscriber_ids
+        - errors
+        - last_error
+        - missing_subscriber_ids
+        - can_retry
+      properties:
+        created_at:
+          type: string
+          format: date-time
+          title: created_at
+          description: The date the event was created.
+        failed_at:
+          type: string
+          title: failed_at
+          description: The date the event's last attempt failed.
+        expires_at:
+          type: string
+          title: expires_at
+          description: The date the failed event will be deleted.
+        id:
+          type: string
+          title: id
+          description: The event's ID.
+        name:
+          type: string
+          title: name
+          description: The event's name.
+        attempts:
+          type: number
+          title: attempts
+          description: The number of failed attempts. It's `0` when the event's workers stopped during delivery.
+        max_attempts:
+          type: number
+          title: max_attempts
+          description: The maximum number of delivery attempts.
+        ordering_key:
+          type: string
+          title: ordering_key
+          description: The event's ordering key. Events with the same ordering key are delivered one at a time, in order.
+        completed_subscriber_ids:
+          type: array
+          description: The IDs of the subscribers that succeeded. They don't run again when the event is retried.
+          items:
+            type: string
+            title: completed_subscriber_ids
+            description: A subscriber's ID.
+        errors:
+          type: array
+          description: The error of each subscriber that failed in the last attempt. It's empty when the event's workers stopped during delivery.
+          items:
+            type: object
+            description: A subscriber's error.
+            required:
+              - subscriber_id
+              - message
+              - stack
+            properties:
+              subscriber_id:
+                type: string
+                title: subscriber_id
+                description: The ID of the subscriber that failed. It's `null` if the subscriber was registered without an ID.
+              message:
+                type: string
+                title: message
+                description: The error's message.
+              stack:
+                type: string
+                title: stack
+                description: The error's stack trace. It's `null` when the error has none, or when the user doesn't have the `event_payload:read` policy.
+        last_error:
+          type: string
+          title: last_error
+          description: The errors of the last attempt, combined as text.
+        missing_subscriber_ids:
+          type: array
+          description: The IDs of the failed subscribers that are no longer registered for the event.
+          items:
+            type: string
+            title: missing_subscriber_ids
+            description: A subscriber's ID.
+        can_retry:
+          type: boolean
+          title: can_retry
+          description: Whether the event has a subscriber to run when it's retried. It's also `true` when a subscriber without an ID failed, as it's not possible to check whether that subscriber is still registered.
+    AdminFailedEventDateRange:
+      type: object
+      description: A date range filter, with dates as ISO 8601 strings.
+      x-schemaName: AdminFailedEventDateRange
+      properties:
+        $gt:
+          type: string
+          title: $gt
+          description: Filter by values greater than this parameter. Useful for numbers and dates only.
+        $gte:
+          type: string
+          title: $gte
+          description: Filter by values greater than or equal to this parameter. Useful for numbers and dates only.
+        $lt:
+          type: string
+          title: $lt
+          description: Filter by values less than this parameter. Useful for numbers and dates only.
+        $lte:
+          type: string
+          title: $lte
+          description: Filter by values less than or equal to this parameter. Useful for numbers and dates only.
+    AdminFailedEventDetail:
+      type: object
+      description: The failed event's details, including its subscribers and data.
+      x-schemaName: AdminFailedEventDetail
+      required:
+        - subscribers
+        - data
+        - created_at
+        - failed_at
+        - expires_at
+        - id
+        - name
+        - errors
+        - max_attempts
+        - ordering_key
+        - completed_subscriber_ids
+        - attempts
+        - last_error
+        - missing_subscriber_ids
+        - can_retry
+      properties:
+        subscribers:
+          type: array
+          description: The event's subscribers and their statuses.
+          items:
+            $ref: '#/components/schemas/AdminFailedEventSubscriber'
+        data:
+          description: The event's data payload. Values that may be sensitive are replaced with `[hidden]`.
+        created_at:
+          type: string
+          format: date-time
+          title: created_at
+          description: The date the event was created.
+        failed_at:
+          type: string
+          title: failed_at
+          description: The date the event's last attempt failed.
+        expires_at:
+          type: string
+          title: expires_at
+          description: The date the failed event will be deleted.
+        id:
+          type: string
+          title: id
+          description: The event's ID.
+        name:
+          type: string
+          title: name
+          description: The event's name.
+        attempts:
+          type: number
+          title: attempts
+          description: The number of failed attempts. It's `0` when the event's workers stopped during delivery.
+        max_attempts:
+          type: number
+          title: max_attempts
+          description: The maximum number of delivery attempts.
+        ordering_key:
+          type: string
+          title: ordering_key
+          description: The event's ordering key. Events with the same ordering key are delivered one at a time, in order.
+        completed_subscriber_ids:
+          type: array
+          description: The IDs of the subscribers that succeeded. They don't run again when the event is retried.
+          items:
+            type: string
+            title: completed_subscriber_ids
+            description: A subscriber's ID.
+        errors:
+          type: array
+          description: The error of each subscriber that failed in the last attempt. It's empty when the event's workers stopped during delivery.
+          items:
+            type: object
+            description: A subscriber's error.
+            required:
+              - subscriber_id
+              - message
+              - stack
+            properties:
+              subscriber_id:
+                type: string
+                title: subscriber_id
+                description: The ID of the subscriber that failed. It's `null` if the subscriber was registered without an ID.
+              message:
+                type: string
+                title: message
+                description: The error's message.
+              stack:
+                type: string
+                title: stack
+                description: The error's stack trace. It's `null` when the error has none, or when the user doesn't have the `event_payload:read` policy.
+        last_error:
+          type: string
+          title: last_error
+          description: The errors of the last attempt, combined as text.
+        missing_subscriber_ids:
+          type: array
+          description: The IDs of the failed subscribers that are no longer registered for the event.
+          items:
+            type: string
+            title: missing_subscriber_ids
+            description: A subscriber's ID.
+        can_retry:
+          type: boolean
+          title: can_retry
+          description: Whether the event has a subscriber to run when it's retried. It's also `true` when a subscriber without an ID failed, as it's not possible to check whether that subscriber is still registered.
+    AdminFailedEventError:
+      type: object
+      description: The error that the subscriber failed with.
+      x-schemaName: AdminFailedEventError
+      required:
+        - stack
+        - subscriber_id
+        - message
+      properties:
+        stack:
+          type: string
+          title: stack
+          description: The error's stack trace. It's `null` when the error has none, or when the user doesn't have the `event_payload:read` policy.
+        subscriber_id:
+          type: string
+          title: subscriber_id
+          description: The ID of the subscriber that failed. It's `null` if the subscriber was registered without an ID.
+        message:
+          type: string
+          title: message
+          description: The error's message.
+    AdminFailedEventFilters:
+      type: object
+      description: The filters to select failed events by.
+      x-schemaName: AdminFailedEventFilters
+      properties:
+        id:
+          oneOf:
+            - type: string
+              title: id
+              description: Filter by an event's ID.
+            - type: array
+              description: Filter by event IDs.
+              items:
+                type: string
+                title: id
+                description: An event's ID.
+        name:
+          oneOf:
+            - type: string
+              title: name
+              description: Filter by an event's name.
+            - type: array
+              description: Filter by event names.
+              items:
+                type: string
+                title: name
+                description: An event's name.
+        subscriber_id:
+          oneOf:
+            - type: string
+              title: subscriber_id
+              description: Filter by the ID of a subscriber that failed.
+            - type: array
+              description: Filter by the IDs of subscribers that failed.
+              items:
+                type: string
+                title: subscriber_id
+                description: A subscriber's ID.
+        failed_at:
+          $ref: '#/components/schemas/AdminFailedEventDateRange'
+    AdminFailedEventPayload:
+      type: object
+      description: The event's payload.
+      x-schemaName: AdminFailedEventPayload
+      required:
+        - data
+        - metadata
+      properties:
+        data:
+          description: The event's data payload, without hidden values.
+        metadata:
+          type: object
+          description: The event's metadata, such as the ID of the group it belongs to.
+    AdminFailedEventPayloadResponse:
+      type: object
+      description: The failed event's payload.
+      x-schemaName: AdminFailedEventPayloadResponse
+      required:
+        - payload
+      properties:
+        payload:
+          $ref: '#/components/schemas/AdminFailedEventPayload'
+    AdminFailedEventResponse:
+      type: object
+      description: The failed event's details.
+      x-schemaName: AdminFailedEventResponse
+      required:
+        - event
+      properties:
+        event:
+          $ref: '#/components/schemas/AdminFailedEventDetail'
+    AdminFailedEventSubscriber:
+      type: object
+      description: The details of a failed event's subscriber.
+      x-schemaName: AdminFailedEventSubscriber
+      required:
+        - id
+        - status
+        - registered
+        - source
+        - error
+      properties:
+        id:
+          type: string
+          title: id
+          description: The subscriber's ID. It's `null` if the subscriber was registered without an ID.
+        status:
+          type: string
+          description: The subscriber's status. `succeeded` means it won't run again on retry, `failed` means it failed in the last attempt, `unfinished` means it hasn't completed, such as when its worker stopped, and `not_run` means it was registered after the last attempt and will run on retry.
+          enum:
+            - succeeded
+            - failed
+            - unfinished
+            - not_run
+        registered:
+          type: boolean
+          title: registered
+          description: Whether the subscriber is still registered for the event.
+        source:
+          type: string
+          title: source
+          description: The application file or package that registered the subscriber.
+        error:
+          type: object
+          description: The error that the subscriber failed with.
+          required:
+            - stack
+            - message
+          properties:
+            stack:
+              type: string
+              title: stack
+              description: The error's stack trace. It's `null` when the error has none, or when the user doesn't have the `event_payload:read` policy.
+            message:
+              type: string
+              title: message
+              description: The error's message.
     AdminFile:
       type: object
       description: A file's details.
@@ -25344,6 +26957,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminFulfillmentProviderOption:
       type: object
       description: The fulfillment option's details.
@@ -25392,6 +27006,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminFulfillmentResponse:
       type: object
       description: A fulfillment's details.
@@ -25576,8 +27191,8 @@ components:
         - reference_id
         - value
         - code
-        - note
         - expires_at
+        - note
       properties:
         line_item:
           $ref: '#/components/schemas/AdminOrderLineItem'
@@ -25677,6 +27292,7 @@ components:
           title: estimate_count
           description: The gift card's estimate count.
           x-featureFlag: index_engine
+          deprecated: true
     AdminImportProductRequest:
       type: object
       description: The import's details.
@@ -26018,7 +27634,6 @@ components:
         - id
         - email
         - accepted
-        - token
         - expires_at
         - created_at
         - updated_at
@@ -26064,7 +27679,6 @@ components:
         rbac_roles:
           type: array
           description: The roles of the invited user.
-          x-featureFlag: rbac
           items:
             $ref: '#/components/schemas/AdminRbacRole'
     AdminInviteResponse:
@@ -26216,6 +27830,12 @@ components:
           description: The product's update.
           items:
             $ref: '#/components/schemas/AdminUpdateProductOptionValues'
+        ranks:
+          type: object
+          description: The rank of each of the product's options, applied after the options are added and removed. The keys are the options' titles, and the values are their respective ranks. Options left out keep their current position as their rank.
+          example:
+            Size: 0
+            Color: 1
     AdminLocale:
       type: object
       description: The locale's details.
@@ -26278,6 +27898,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
         locales:
           type: array
           description: The list of locales.
@@ -26316,6 +27937,29 @@ components:
           title: provider_id
           description: The ID of the payment provider to use for marking the payment collection as paid. If not provided, the `system` provider will be used.
       x-schemaName: AdminMarkPaymentCollectionAsPaid
+    AdminModule:
+      type: object
+      description: A module installed in the Medusa application.
+      x-schemaName: AdminModule
+      required:
+        - key
+      properties:
+        key:
+          type: string
+          title: key
+          description: The module's key, such as `rbac` or a custom module's name.
+    AdminModulesListResponse:
+      type: object
+      description: The list of installed modules.
+      x-schemaName: AdminModulesListResponse
+      required:
+        - modules
+      properties:
+        modules:
+          type: array
+          description: The modules installed in the Medusa application.
+          items:
+            $ref: '#/components/schemas/AdminModule'
     AdminNotification:
       type: object
       description: The notification's details.
@@ -26415,6 +28059,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminNotificationResponse:
       type: object
       description: The notification's details.
@@ -27961,6 +29606,11 @@ components:
           description: The custom display ID of the order.
           externalDocs:
             url: https://docs.medusajs.com/resources/commerce-modules/order/custom-display-id
+        actions:
+          type: array
+          description: The order preview's actions.
+          items:
+            $ref: '#/components/schemas/AdminOrderChangeAction'
     AdminOrderPreviewResponse:
       type: object
       description: The preview of an order.
@@ -28953,6 +30603,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminPriceListPrice:
       type: object
       description: The details of a price list's price.
@@ -29053,6 +30704,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
         prices:
           type: array
           description: The list of prices associated with the price list.
@@ -29167,6 +30819,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminPricePreferenceResponse:
       type: object
       description: The price preference's details.
@@ -29493,6 +31146,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminProductCategoryResponse:
       type: object
       description: The product category's details.
@@ -29849,6 +31503,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminProductTagResponse:
       type: object
       description: The product tag's details.
@@ -29960,6 +31615,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminProductTypeResponse:
       type: object
       description: The product type's details.
@@ -30496,6 +32152,59 @@ components:
       properties:
         property_label:
           $ref: '#/components/schemas/AdminPropertyLabel'
+    AdminQueuedEvent:
+      type: object
+      description: The queued event's details.
+      x-schemaName: AdminQueuedEvent
+      required:
+        - created_at
+        - due_at
+        - id
+        - name
+        - attempts
+        - max_attempts
+        - ordering_key
+        - state
+      properties:
+        created_at:
+          type: string
+          format: date-time
+          title: created_at
+          description: The date the event was created.
+        due_at:
+          type: string
+          title: due_at
+          description: The date a `ready` event became due, or the date a `retrying` or `scheduled` event will be due. It's `null` for other states.
+        id:
+          type: string
+          title: id
+          description: The event's ID.
+        name:
+          type: string
+          title: name
+          description: The event's name.
+        attempts:
+          type: number
+          title: attempts
+          description: The number of failed attempts.
+        max_attempts:
+          type: number
+          title: max_attempts
+          description: The maximum number of delivery attempts.
+        ordering_key:
+          type: string
+          title: ordering_key
+          description: The event's ordering key. Events with the same ordering key are delivered one at a time, in order.
+        state:
+          type: string
+          description: The event's state. `delivering` means its subscribers are running, `ready` means it's waiting for a free worker, `retrying` means it's waiting for its next attempt, `scheduled` means it's delayed to a later time, `blocked` means it's waiting for an earlier event with the same ordering key, and `held` means it's waiting for the release of its group, such as when its workflow finishes.
+          enum:
+            - ready
+            - delivering
+            - retrying
+            - scheduled
+            - blocked
+            - held
     AdminRbacPolicy:
       type: object
       description: The details of an RBAC policy.
@@ -30541,10 +32250,6 @@ components:
         metadata:
           type: object
           description: Key-value pairs that hold additional information about the policy.
-        inherited_from_role_id:
-          type: string
-          title: inherited_from_role_id
-          description: The ID of the role from which the policy is inherited.
         created_at:
           type: string
           format: date-time
@@ -30568,7 +32273,6 @@ components:
         - id
         - name
         - description
-        - parent_id
         - metadata
         - created_at
         - updated_at
@@ -30586,10 +32290,6 @@ components:
           type: string
           title: description
           description: The description of the RBAC role.
-        parent_id:
-          type: string
-          title: parent_id
-          description: The ID of the parent RBAC role.
         metadata:
           type: object
           description: Key-value pairs that hold additional information about the RBAC role.
@@ -30613,6 +32313,79 @@ components:
           format: date-time
           title: deleted_at
           description: The date the RBAC role was deleted.
+        scope:
+          type: object
+          description: The scope the role is constrained to, if any.
+          required:
+            - type
+            - id
+          properties:
+            type:
+              type: string
+              title: type
+              description: The type of the scope's entity, such as `organization`.
+            id:
+              type: string
+              title: id
+              description: The ID of the scope's entity, such as `org_123`.
+    AdminRbacRoleAssignment:
+      type: object
+      description: The assignment of an RBAC role to an entity, such as a user.
+      x-schemaName: AdminRbacRoleAssignment
+      required:
+        - id
+        - role_id
+        - reference
+        - reference_id
+        - scope
+        - scope_id
+        - metadata
+        - created_at
+        - updated_at
+        - deleted_at
+      properties:
+        id:
+          type: string
+          title: id
+          description: The assignment's ID.
+        role_id:
+          type: string
+          title: role_id
+          description: The ID of the role the assignment is for.
+        reference:
+          type: string
+          title: reference
+          description: The type of entity the role is assigned to (e.g. `user`, `invite`).
+        reference_id:
+          type: string
+          title: reference_id
+          description: The ID of the entity the role is assigned to.
+        scope:
+          type: string
+          title: scope
+          description: The type of the scope's entity that the assignment is constrained to, such as `organization`.
+        scope_id:
+          type: string
+          title: scope_id
+          description: The ID of the scope's entity that the assignment is constrained to, such as `org_123`.
+        metadata:
+          type: object
+          description: The assignment's metadata.
+        created_at:
+          type: string
+          format: date-time
+          title: created_at
+          description: The date the assignment was created.
+        updated_at:
+          type: string
+          format: date-time
+          title: updated_at
+          description: The date the assignment was updated.
+        deleted_at:
+          type: string
+          format: date-time
+          title: deleted_at
+          description: The date the assignment was deleted.
     AdminReceiveItems:
       type: object
       description: The items details.
@@ -30683,6 +32456,10 @@ components:
           $ref: '#/components/schemas/BasePayment'
         refund_reason:
           $ref: '#/components/schemas/BaseRefundReason'
+        idempotency_key:
+          type: string
+          title: idempotency_key
+          description: The refund's idempotency key.
     AdminRefundPayment:
       type: object
       description: The refund's details.
@@ -30699,6 +32476,10 @@ components:
           type: string
           title: note
           description: A note to attach to the refund.
+        idempotency_key:
+          type: string
+          title: idempotency_key
+          description: The payment's idempotency key.
       x-schemaName: AdminRefundPayment
     AdminRefundReason:
       type: object
@@ -30860,6 +32641,29 @@ components:
       properties:
         region:
           $ref: '#/components/schemas/AdminRegion'
+    AdminReindexSearchIndex:
+      type: object
+      description: The details of the reindexing to trigger on a search index. All properties are optional, so sending an empty request body rebuilds the entire index.
+      x-schemaName: AdminReindexSearchIndex
+      properties:
+        since:
+          type: string
+          format: date-time
+          title: since
+          description: Rebuild only the documents that changed at or after this date, as an ISO 8601 date-time string. Like `filters`, this always rebuilds the index in place, as a version built from a subset of documents is never swapped in.
+        filters:
+          type: object
+          description: 'Filters passed to the `seed` function of the index definition to rebuild only a subset of the index''s documents. The accepted shape is defined by the index, such as `{ ids: ["prod_123"] }` if the index supports it.'
+          externalDocs:
+            url: https://docs.medusajs.com/resources/infrastructure-modules/search/index-definitions
+            description: Learn about search index definitions and their seed function
+        strategy:
+          type: string
+          description: How to rebuild the index. `swap` builds a new version of the index and swaps it in once it's ready, whereas `in_place` rewrites the version that's currently serving documents. This property is ignored, and the rebuild always runs in place, when `filters` or `since` is set.
+          default: swap
+          enum:
+            - swap
+            - in_place
     AdminRemoveDraftOrderPromotions:
       type: object
       description: The promotion codes to remove from the draft order.
@@ -30984,6 +32788,75 @@ components:
       properties:
         reservation:
           $ref: '#/components/schemas/AdminReservation'
+    AdminRetryFailedEventsPreviewResponse:
+      type: object
+      description: The preview of retrying the failed events.
+      x-schemaName: AdminRetryFailedEventsPreviewResponse
+      required:
+        - count
+        - retryable_count
+        - missing_subscriber_ids
+        - dropped_subscriber_ids
+        - unverified_count
+      properties:
+        count:
+          type: number
+          title: count
+          description: The number of failed events selected.
+        retryable_count:
+          type: number
+          title: retryable_count
+          description: The number of selected events that have a subscriber to run. The rest remain failed.
+        missing_subscriber_ids:
+          type: array
+          description: The IDs of the unregistered subscribers of the events that will remain failed.
+          items:
+            type: string
+            title: missing_subscriber_ids
+            description: A subscriber's ID.
+        dropped_subscriber_ids:
+          type: array
+          description: The IDs of the unregistered subscribers of the events that can be retried. These subscribers never handle the events once the retry succeeds.
+          items:
+            type: string
+            title: dropped_subscriber_ids
+            description: A subscriber's ID.
+        unverified_count:
+          type: number
+          title: unverified_count
+          description: The number of events to retry that have a failed subscriber without an ID that isn't registered on this instance. If no worker registers the subscriber either, it never handles the events, and events with no other subscriber left are deleted.
+    AdminRetryFailedEventsResponse:
+      type: object
+      description: The result of retrying the failed events.
+      x-schemaName: AdminRetryFailedEventsResponse
+      required:
+        - retried_count
+        - skipped_count
+        - error
+      properties:
+        retried_count:
+          type: number
+          title: retried_count
+          description: The number of events queued for delivery again.
+        skipped_count:
+          type: number
+          title: skipped_count
+          description: The number of events that remain failed, either because they have no subscriber to run, an event with the same deduplication ID is already queued, or queueing them failed.
+        error:
+          type: string
+          title: error
+          description: The reason some events couldn't be retried. It's `null` when nothing went wrong.
+    AdminRetryWorkflowCompensation:
+      type: object
+      description: The details of the workflow execution to retry the compensation of.
+      x-schemaName: AdminRetryWorkflowCompensation
+      required:
+        - transaction_id
+      properties:
+        transaction_id:
+          type: string
+          title: transaction_id
+          description: The ID of the transaction to retry the failed compensations of.
     AdminReturn:
       type: object
       description: The return's details.
@@ -31230,6 +33103,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminReturnReasonResponse:
       type: object
       description: The return reason's details.
@@ -31387,6 +33261,156 @@ components:
       properties:
         sales_channel:
           $ref: '#/components/schemas/AdminSalesChannel'
+    AdminSearchIndex:
+      type: object
+      description: A search index registered in the application, and the fields it stores.
+      x-schemaName: AdminSearchIndex
+      required:
+        - name
+        - entity
+        - provider
+        - status
+        - fields
+        - last_synced_at
+      properties:
+        name:
+          type: string
+          title: name
+          description: The index's unique name, which is the name you pass to `query.search({ entity })` to search the index.
+        entity:
+          type: string
+          title: entity
+          description: The name of the data model that `query.graph` uses as an entry point to retrieve fields that aren't stored in the index.
+        provider:
+          type: string
+          title: provider
+          description: The identifier of the Search Module Provider backing this index, such as `pg-search`.
+          externalDocs:
+            url: https://docs.medusajs.com/resources/infrastructure-modules/search/providers
+            description: Learn about Search Module Providers
+        status:
+          type: string
+          description: The index's lifecycle status. `pending` means the index was created but isn't filled yet, `building` means a seed or reindexing is in progress, `ready` means the index is serving documents, and `error` means the last seed or reindexing failed.
+          enum:
+            - error
+            - pending
+            - building
+            - ready
+        fields:
+          type: array
+          description: The leaf fields stored in the index, each with the capabilities declared on it.
+          externalDocs:
+            url: https://docs.medusajs.com/resources/infrastructure-modules/search/index-definitions/fields
+            description: Learn about search index field types and modifiers
+          items:
+            $ref: '#/components/schemas/AdminSearchIndexField'
+        last_synced_at:
+          type: string
+          title: last_synced_at
+          description: The timestamp of the last successful synchronization of the search index.
+          format: date-time
+    AdminSearchIndexDeleteResponse:
+      type: object
+      description: The details of deleting a search index. Every physical index built for it is dropped, so the next time search index migrations run, the index is built again from scratch at version 1.
+      x-schemaName: AdminSearchIndexDeleteResponse
+      required:
+        - id
+        - object
+        - deleted
+        - deleted_versions
+      properties:
+        id:
+          type: string
+          title: id
+          description: The name of the deleted search index.
+        object:
+          type: string
+          title: object
+          description: The name of the deleted object.
+          default: search_index
+        deleted:
+          type: boolean
+          title: deleted
+          description: Whether the search index was deleted successfully.
+        deleted_versions:
+          type: number
+          title: deleted_versions
+          description: The number of the index's versions that were dropped. It's `0` when the index is registered but was never migrated.
+    AdminSearchIndexField:
+      type: object
+      description: A leaf field stored in a search index, with the capabilities declared on it.
+      x-schemaName: AdminSearchIndexField
+      externalDocs:
+        url: https://docs.medusajs.com/resources/infrastructure-modules/search/index-definitions/fields
+        description: Learn about search index field types and modifiers
+      required:
+        - name
+        - type
+        - searchable
+        - filterable
+        - sortable
+        - facetable
+      properties:
+        name:
+          type: string
+          title: name
+          description: The field's dotted path in the index, such as `title` or `variants.sku`.
+        type:
+          type: string
+          title: type
+          description: The field's type in the index, such as `text`, `keyword`, `integer`, `float`, `date`, `boolean`, `geo`, `object`, or `vector`.
+        searchable:
+          type: boolean
+          title: searchable
+          description: Whether the field is matched against a free-text search query.
+        filterable:
+          type: boolean
+          title: filterable
+          description: Whether the field can be used in a search query's filters.
+        sortable:
+          type: boolean
+          title: sortable
+          description: Whether search results can be sorted by this field.
+        facetable:
+          type: boolean
+          title: facetable
+          description: Whether the field can be used to build facets of search results.
+    AdminSearchIndexListResponse:
+      type: object
+      description: The list of search indexes registered in the application.
+      x-schemaName: AdminSearchIndexListResponse
+      required:
+        - search_indexes
+        - enabled
+      properties:
+        search_indexes:
+          type: array
+          description: The registered search indexes.
+          items:
+            $ref: '#/components/schemas/AdminSearchIndex'
+        enabled:
+          type: boolean
+          title: enabled
+          description: Whether the Search Module is installed in the application. When `false`, `search_indexes` is an empty array.
+    AdminSearchIndexReindexResponse:
+      type: object
+      description: The details of the reindexing triggered on a search index. The reindexing runs in the background, so use the List Search Indexes API route to check the index's `status` and know when it's done.
+      x-schemaName: AdminSearchIndexReindexResponse
+      required:
+        - job_id
+        - indexes
+      properties:
+        job_id:
+          type: string
+          title: job_id
+          description: The ID of the triggered reindexing job.
+        indexes:
+          type: array
+          description: The names of the indexes being reindexed.
+          items:
+            type: string
+            title: indexes
+            description: The search index's name.
     AdminServiceZone:
       type: object
       description: The shipping option's service zone.
@@ -31956,6 +33980,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
         shipping_option_types:
           type: array
           description: The list of shipping option types.
@@ -32203,6 +34228,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminStockLocationResponse:
       type: object
       description: The stock location's details.
@@ -32377,6 +34403,7 @@ components:
           title: estimate_count
           description: The store credit account's estimate count.
           x-featureFlag: index_engine
+          deprecated: true
     AdminStoreCurrency:
       type: object
       description: The details of a store's currency.
@@ -32457,6 +34484,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminStoreLocale:
       type: object
       description: The details of a store's locale.
@@ -32864,6 +34892,7 @@ components:
           title: estimate_count
           description: The store credit account's estimate count.
           x-featureFlag: index_engine
+          deprecated: true
     AdminTransferOrderToGuest:
       type: object
       description: The details of the order transfer to a guest.
@@ -33146,6 +35175,45 @@ components:
               type: boolean
               title: deleted
               description: Whether the translations were successfully deleted.
+    AdminUnassignUserRole:
+      type: object
+      description: The scope to unassign the role from the user in.
+      x-schemaName: AdminUnassignUserRole
+      properties:
+        scope:
+          type: string
+          title: scope
+          description: The type of the scope's entity, such as `organization`. Must be passed with `scope_id`.
+        scope_id:
+          type: string
+          title: scope_id
+          description: The ID of the scope's entity, such as `org_123`. Must be passed with `scope`.
+    AdminUnassignUserRoles:
+      type: object
+      description: The RBAC roles to unassign from a user.
+      x-schemaName: AdminUnassignUserRoles
+      properties:
+        assignments:
+          type: array
+          description: The roles to unassign from the user.
+          items:
+            type: object
+            description: A role to unassign from the user.
+            required:
+              - role_id
+            properties:
+              role_id:
+                type: string
+                title: role_id
+                description: The ID of the role to unassign from the user.
+              scope:
+                type: string
+                title: scope
+                description: The type of the scope's entity, such as `organization`. Must be passed with `scope_id`.
+              scope_id:
+                type: string
+                title: scope_id
+                description: The ID of the scope's entity, such as `org_123`. Must be passed with `scope`.
     AdminUpdateApiKey:
       type: object
       description: The details to update in an API key.
@@ -33818,7 +35886,7 @@ components:
             $ref: '#/components/schemas/AdminUpdateProductOption'
         variants:
           type: array
-          description: The product's variants. You can add new variants or update existing ones, passing their IDs in the object.
+          description: The product's variants. This replaces the product's full variant list, so existing variants that aren't included are deleted. Pass a variant's `id` to update it, or omit the `id` to create a new variant.
           items:
             oneOf:
               - $ref: '#/components/schemas/AdminCreateProductVariant'
@@ -33998,6 +36066,12 @@ components:
             type: string
             title: remove
             description: The ID of the value to remove from the product option.
+        ranks:
+          type: object
+          description: 'The rank of each of the option''s values. The keys are the option values, and the values are their respective ranks. Only allowed for exclusive options: the values of global options are ranked by updating the option itself.'
+          example:
+            S: 0
+            M: 1
     AdminUpdateProductTag:
       type: object
       description: The properties to update in the product tag.
@@ -35046,6 +37120,13 @@ components:
           format: date-time
           title: deleted_at
           description: The date the user was deleted.
+        roles:
+          type: array
+          description: The user's roles.
+          items:
+            type: string
+            title: roles
+            description: The role's roles.
     AdminUserAuthProvidersResponse:
       type: object
       description: The list of auth providers that a user can authenticate with. These represent the auth providers that the user has previously used to log in or register with the system.
@@ -35117,6 +37198,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminUserResetPasswordTokenResponse:
       type: object
       description: The response for the reset password token generation for a user. This response contains the generated reset password token that can be used to reset the user's password.
@@ -35143,6 +37225,39 @@ components:
       properties:
         user:
           $ref: '#/components/schemas/AdminUser'
+    AdminUserRoleListResponse:
+      type: object
+      description: The paginated list of roles assigned to the user.
+      x-schemaName: AdminUserRoleListResponse
+      required:
+        - limit
+        - offset
+        - count
+        - roles
+      properties:
+        limit:
+          type: number
+          title: limit
+          description: The maximum number of items retrieved.
+        offset:
+          type: number
+          title: offset
+          description: The number of items to skip before retrieving the returned items.
+        count:
+          type: number
+          title: count
+          description: The total number of items.
+        estimate_count:
+          type: number
+          title: estimate_count
+          description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
+          x-featureFlag: index_engine
+          deprecated: true
+        roles:
+          type: array
+          description: The list of roles.
+          items:
+            $ref: '#/components/schemas/AdminRbacRole'
     AdminViewConfiguration:
       type: object
       description: The details of a view configuration.
@@ -35309,6 +37424,45 @@ components:
           format: date-time
           title: deleted_at
           description: The date the workflow execution was deleted.
+        run_id:
+          type: string
+          title: run_id
+          description: The workflow execution's run ID.
+        status:
+          type: string
+          description: |-
+            The status of the workflow execution. Unlike `state`, it tells running from
+            waiting and reverted from cancelled. Only available when the
+            `workflow_engine_v2` feature flag is enabled, like the fields below.
+          enum:
+            - succeeded
+            - failed
+            - pending
+            - running
+            - waiting
+            - compensating
+            - compensated
+            - cancelled
+        result:
+          description: What the workflow returned.
+        finished_at:
+          type: string
+          title: finished_at
+          description: The date the workflow execution finished.
+          format: date-time
+        retain_until:
+          type: string
+          title: retain_until
+          description: The date the finished workflow execution is deleted.
+          format: date-time
+        parent_run_id:
+          type: string
+          title: parent_run_id
+          description: The ID of the workflow execution that started this one.
+        parent_step_id:
+          type: string
+          title: parent_step_id
+          description: The ID of the step that started this workflow execution.
     AdminWorkflowExecutionExecution:
       type: object
       description: The workflow execution's steps details.
@@ -35347,6 +37501,74 @@ components:
                 type: number
                 title: startedAt
                 description: The timestamp the step started executing.
+              step_id:
+                type: string
+                title: step_id
+                description: The ID of the step, as defined in the workflow.
+              depends_on:
+                type: array
+                description: The IDs of the steps this step runs after. Empty for the first steps.
+                items:
+                  type: string
+                  title: depends_on
+                  description: The ID of a step this step runs after.
+              attempts:
+                type: number
+                title: attempts
+                description: The number of times the step was attempted.
+              failures:
+                type: number
+                title: failures
+                description: The number of failed attempts of the step.
+              lastAttempt:
+                type: number
+                title: lastAttempt
+                description: The date the step's latest attempt was started, in milliseconds.
+              timedOutAt:
+                type: number
+                title: timedOutAt
+                description: The date the step timed out, in milliseconds. Only set when the step timed out.
+              status:
+                type: string
+                description: |-
+                  The status of the step. Only set when the `workflow_engine_v2` feature
+                  flag is enabled.
+                enum:
+                  - succeeded
+                  - failed
+                  - pending
+                  - running
+                  - waiting
+                  - compensating
+                  - compensated
+                  - skipped
+                  - retry_scheduled
+                  - timed_out
+                  - compensation_failed
+              finishedAt:
+                type: number
+                title: finishedAt
+                description: The date the step's latest attempt finished, in milliseconds. Only set when the `workflow_engine_v2` feature flag is enabled.
+              error_message:
+                type: string
+                title: error_message
+                description: The message of the error the step's latest attempt failed with. Only set when the `workflow_engine_v2` feature flag is enabled.
+        runId:
+          type: string
+          title: runId
+          description: The ID of the workflow execution's run.
+        startedAt:
+          type: number
+          title: startedAt
+          description: The date the workflow execution started, in milliseconds.
+        timedOutAt:
+          type: number
+          title: timedOutAt
+          description: The date the workflow execution timed out, in milliseconds. Only set when the workflow execution timed out.
+        cancelledAt:
+          type: number
+          title: cancelledAt
+          description: The date cancelling the workflow execution was requested, in milliseconds.
     AdminWorkflowExecutionResponse:
       type: object
       description: The workflow execution's details.
@@ -38538,6 +40760,10 @@ components:
           type: object
         refund_reason:
           $ref: '#/components/schemas/BaseRefundReason'
+        idempotency_key:
+          type: string
+          title: idempotency_key
+          description: The refund's idempotency key.
     BaseRefundReason:
       type: object
       description: The refund reason's details.
@@ -40479,6 +42705,7 @@ components:
         - is_discountable
         - is_giftcard
         - is_tax_inclusive
+        - is_custom_price
         - unit_price
         - quantity
         - detail
@@ -40678,6 +42905,10 @@ components:
         line_item_metadata:
           type: object
           description: Custom key-value pairs on the order's line items.
+        is_custom_price:
+          type: boolean
+          title: is_custom_price
+          description: Indicates whether the line item's unit price is a custom price.
     OrderLineItemAdjustment:
       type: object
       description: The line item adjustment's details.
@@ -41381,6 +43612,283 @@ components:
           title: received_at
           description: The date the return was received.
           format: date-time
+    SearchHighlightOptions:
+      type: object
+      description: How the matched terms are highlighted in a search result's hits.
+      x-schemaName: SearchHighlightOptions
+      required:
+        - fields
+      properties:
+        fields:
+          type: array
+          description: The dotted paths of the fields to highlight.
+          items:
+            type: string
+            title: fields
+            description: A field's dotted path.
+        pre_tag:
+          type: string
+          title: pre_tag
+          description: The tag inserted before a matched term. Defaults to `<mark>`.
+        post_tag:
+          type: string
+          title: post_tag
+          description: The tag inserted after a matched term. Defaults to `</mark>`.
+        snippet:
+          oneOf:
+            - type: boolean
+              title: snippet
+              description: Whether to crop a fragment around the match rather than returning the whole field, optionally specifying the fragment's length.
+            - type: object
+              description: Whether to crop a fragment around the match rather than returning the whole field, optionally specifying the fragment's length.
+              required:
+                - length
+              properties:
+                length:
+                  type: number
+                  title: length
+                  description: The length of the cropped fragment.
+    SearchOptions:
+      type: object
+      description: The options changing how a search query is matched, scored, and aggregated.
+      x-schemaName: SearchOptions
+      properties:
+        attributes_to_search_on:
+          type: array
+          description: The dotted paths of the fields to match the free-text query against. It defaults to every field marked `searchable` on the index.
+          items:
+            type: string
+            title: attributes_to_search_on
+            description: A field's dotted path.
+        match_strategy:
+          type: string
+          description: |-
+            How query terms combine.
+
+            - `"all"` (default): every term must appear as a complete token.
+            - `"any"`: at least one term must match.
+            - `"last"`: typeahead. Completed terms must match in full; the last term
+              is a prefix, so `"my sear"` matches `"My search results"`.
+          enum:
+            - any
+            - all
+            - last
+        typo_tolerance:
+          type: boolean
+          title: typo_tolerance
+          description: Whether to match terms that are misspelled by a character or two. It's ignored unless the query includes a free-text `q` and the searched fields have typo tolerance enabled in the index's settings.
+        facets:
+          type: array
+          description: The facets to compute alongside the hits. A string is shorthand for a `value` facet on that field.
+          items:
+            oneOf:
+              - type: string
+                title: facets
+                description: A facet to compute alongside the hits.
+              - type: object
+                description: A facet to compute alongside the hits.
+                required:
+                  - field
+                properties:
+                  field:
+                    type: string
+                    title: field
+                    description: The dotted path of the field to facet on.
+                  type:
+                    type: string
+                    description: |-
+                      Count the documents per distinct value of the field. This is the default
+                      facet type.
+                    enum:
+                      - value
+                  limit:
+                    type: number
+                    title: limit
+                    description: The maximum number of facet values to return.
+                  sort:
+                    type: string
+                    description: Whether to order the returned values by their count or alphabetically.
+                    enum:
+                      - count
+                      - alpha
+                  query:
+                    type: string
+                    title: query
+                    description: Restrict the returned facet values to those matching this string.
+              - type: object
+                description: A facet to compute alongside the hits.
+                required:
+                  - field
+                  - type
+                properties:
+                  field:
+                    type: string
+                    title: field
+                    description: The dotted path of the field to facet on.
+                  type:
+                    type: string
+                    title: type
+                    description: Count the documents falling in each of the requested `ranges`.
+                  ranges:
+                    type: array
+                    description: The ranges to count the documents of.
+                    items:
+                      type: object
+                      description: A range to count the documents of.
+                      properties:
+                        key:
+                          type: string
+                          title: key
+                          description: A key identifying the range in the result.
+                        from:
+                          oneOf:
+                            - type: string
+                              title: from
+                              description: The range's inclusive lower bound.
+                            - type: number
+                              title: from
+                              description: The range's inclusive lower bound.
+                        to:
+                          oneOf:
+                            - type: string
+                              title: to
+                              description: The range's exclusive upper bound.
+                            - type: number
+                              title: to
+                              description: The range's exclusive upper bound.
+              - type: object
+                description: A facet to compute alongside the hits.
+                required:
+                  - field
+                  - type
+                properties:
+                  field:
+                    type: string
+                    title: field
+                    description: The dotted path of the field to facet on.
+                  type:
+                    type: string
+                    title: type
+                    description: |-
+                      Aggregate the field's values, such as its minimum and maximum, over the
+                      matching documents.
+        disjunctive_facets:
+          type: boolean
+          title: disjunctive_facets
+          description: Whether to compute each facet ignoring the filter on that same field, so a storefront keeps showing sibling values of an active filter.
+        highlight:
+          oneOf:
+            - type: boolean
+              title: highlight
+              description: Whether to highlight the matched terms in every field the query searches on. It's applied only when the query includes a free-text `q`.
+            - $ref: '#/components/schemas/SearchHighlightOptions'
+        distinct:
+          type: string
+          title: distinct
+          description: Return at most one hit per distinct value of this field.
+        min_score:
+          type: number
+          title: min_score
+          description: Discard the hits scoring below this threshold.
+        include_score:
+          type: boolean
+          title: include_score
+          description: Whether to return each hit's relevance score.
+        locales:
+          type: array
+          description: A query-time language hint, such as `["en"]`, for engines that analyze per language. A provider that can't honor it rejects the query rather than silently matching differently.
+          items:
+            type: string
+            title: locales
+            description: A locale in BCP 47 format.
+        vector:
+          $ref: '#/components/schemas/SearchVectorOptions'
+        count:
+          type: string
+          description: |-
+            How the total number of matching documents is computed. `"exact"` may be
+            rejected or slow depending on the provider.
+          enum:
+            - estimated
+            - exact
+            - none
+    SearchPagination:
+      type: object
+      description: How a search query's results are paginated and sorted.
+      x-schemaName: SearchPagination
+      properties:
+        skip:
+          type: number
+          title: skip
+          description: The number of documents to skip before the returned hits. It's mutually exclusive with `cursor`.
+        take:
+          type: number
+          title: take
+          description: The maximum number of hits to return.
+        order:
+          type: object
+          description: The fields to sort the hits by, keyed by each field's dotted path. The reserved `_score` key sorts by relevance.
+        cursor:
+          type: string
+          title: cursor
+          description: An opaque provider cursor, as returned in a previous result's `metadata.next_cursor`. It's mutually exclusive with `skip`.
+    SearchResultMetadata:
+      type: object
+      description: The pagination and timing details of a search result.
+      x-schemaName: SearchResultMetadata
+      required:
+        - skip
+        - take
+        - count
+      properties:
+        skip:
+          type: number
+          title: skip
+          description: The number of documents skipped before the returned hits.
+        take:
+          type: number
+          title: take
+          description: The maximum number of hits returned.
+        count:
+          type: number
+          title: count
+          description: The total number of matching documents. Most providers only estimate it, and it's `null` when the query sets its `count` strategy to `none`.
+        next_cursor:
+          type: string
+          title: next_cursor
+          description: The cursor to pass in the next query's pagination to retrieve the next page, on providers that paginate with cursors.
+        query:
+          type: string
+          title: query
+          description: The free-text query that the result was computed for.
+        processing_time_ms:
+          type: number
+          title: processing_time_ms
+          description: How long the search engine took to run the query, in milliseconds.
+    SearchVectorOptions:
+      type: object
+      description: The options of a vector, or semantic, search.
+      x-schemaName: SearchVectorOptions
+      properties:
+        field:
+          type: string
+          title: field
+          description: The dotted path of the `vector` field to search in. It's optional when the index declares exactly one vector field.
+        value:
+          type: array
+          description: A pre-computed embedding to search with. It's mutually exclusive with `query`.
+          items:
+            type: number
+            title: value
+            description: A component of the embedding.
+        query:
+          type: string
+          title: query
+          description: The text that the search engine embeds at query time. It requires the vector field to enable `embed`, and it's mutually exclusive with `value`.
+        semantic_ratio:
+          type: number
+          title: semantic_ratio
+          description: How much the semantic score contributes relative to the keyword score, where `0` is keyword-only and `1` is semantic-only. It defaults to `1` when there's no free-text query, and `0.5` when both run together.
     StoreAcceptOrderTransfer:
       type: object
       description: The details of accepting the order transfer.
@@ -42739,6 +45247,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     StoreCurrencyResponse:
       type: object
       description: The currency's details.
@@ -42958,6 +45467,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     StoreCustomerAddressResponse:
       type: object
       description: The address's details.
@@ -44511,6 +47021,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     StoreProductCategoryResponse:
       type: object
       description: The product category's details.
@@ -44795,6 +47306,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     StoreProductTagResponse:
       type: object
       description: The product tag's details.
@@ -44879,6 +47391,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     StoreProductTypeResponse:
       type: object
       description: The product type's details.
@@ -45633,6 +48146,7 @@ components:
           title: estimate_count
           description: The store credit account's estimate count.
           x-featureFlag: index_engine
+          deprecated: true
     StoreUpdateCustomer:
       type: object
       description: The details to update in the customer.
@@ -45724,6 +48238,18 @@ components:
           type: object
           description: Holds custom key-value pairs.
       x-schemaName: StoreUpdateCustomerAddress
+    StoreUpdatePaymentSession:
+      type: object
+      description: The client data to merge into the payment session.
+      x-schemaName: StoreUpdatePaymentSession
+      required:
+        - client_data
+      properties:
+        client_data:
+          type: object
+          description: |-
+            Data to merge into the session's `data.client`, such as payment details
+            collected by the provider's checkout component. Set a property to `null` to remove it.
     UpdateAddress:
       type: object
       description: The details to update in the address.
@@ -45966,6 +48492,10 @@ components:
           type: number
           title: maxAwaitingRetries
           description: The maximum number of times to retry the step while it's in the `waiting_response` state.
+        action:
+          type: string
+          title: action
+          description: The ID of the step, as defined in the workflow.
     WorkflowExecutionFn:
       type: object
       description: The state of the step's invokation function.

@@ -1,0 +1,154 @@
+{
+  "giftCards": {
+    "createDescription": "Crie um novo cartão de presente",
+    "viewMore": "Ver mais",
+    "notFound": "Cartão de presente não encontrado",
+    "giftCardProduct": "Produto de cartão de presente",
+    "customGiftCard": "Cartão de Presente Personalizado",
+    "creationDate": "Data de criação",
+    "generalDetails": "Detalhes gerais",
+    "generalDetailsHint": "Forneça detalhes sobre o cartão de presente",
+    "notePlaceholder": "Adicione uma nota sobre este cartão de presente",
+    "searchCurrency": "Pesquise uma moeda...",
+    "createSuccessToast": "Cartão de presente criado com sucesso",
+    "orderNumber": "Pedido #{{displayId}}",
+    "expiration": {
+      "label": "Data de validade",
+      "expiresAt": "Expira em",
+      "edit": "Editar data de validade",
+      "description": "Edite a data de validade do cartão de presente",
+      "none": "Sem data de validade",
+      "set": "Definir data de validade",
+      "required": "Selecione uma data e hora de validade",
+      "successToast": "Data de validade atualizada com sucesso"
+    },
+    "note": {
+      "edit": "Editar nota",
+      "description": "Edite a nota do cartão de presente"
+    },
+    "validation": {
+      "currencyRequired": "A moeda é obrigatória"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nenhum cartão de presente encontrado",
+        "description": "Crie um cartão de presente para começar."
+      },
+      "filtered": {
+        "description": "Nenhum cartão de presente corresponde aos seus critérios de filtro."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Cartões de presente aplicados a este pedido",
+      "tooltip": "Um crédito de “reembolso” sempre tentará aplicar o crédito primeiro na conta de crédito da loja do cliente. Se o cliente não tiver uma conta de crédito da loja, uma nova será criada.",
+      "emptyHeading": "Nenhum cartão de presente",
+      "emptyDescription": "Não há cartões de presente neste pedido"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Produtos de Cartão de Presente",
+    "create": "Criar produto de cartão de presente",
+    "createDescription": "Crie um novo produto de cartão de presente",
+    "edit": "Editar produto de cartão de presente",
+    "editDescription": "Edite o produto de cartão de presente",
+    "generalDetailsHint": "Forneça detalhes sobre o produto de cartão de presente",
+    "titlePlaceholder": "Cartão de Presente Medusa",
+    "subtitlePlaceholder": "Cartão de presente para seus amigos e família",
+    "descriptionPlaceholder": "Leve alegria aos seus amigos e familiares nas festas de fim de ano com o Cartão de Presente Medusa",
+    "deleteWarning": "Tem certeza de que deseja excluir o produto de cartão de presente {{title}}?",
+    "removeWarning_one": "Tem certeza de que deseja remover {{count}} produto de cartão de presente de {{salesChannel}}?",
+    "removeWarning_other": "Tem certeza de que deseja remover {{count}} produtos de cartão de presente de {{salesChannel}}?",
+    "removeSuccessToast": "Produto(s) de cartão de presente removido(s)",
+    "section": {
+      "emptyHeading": "Nenhum produto de cartão de presente",
+      "emptyDescription": "Não há produtos de cartão de presente para exibir. Crie um para começar."
+    },
+    "list": {
+      "empty": {
+        "heading": "Nenhum produto de cartão de presente encontrado",
+        "description": "Crie um novo produto de cartão de presente para começar."
+      },
+      "filtered": {
+        "description": "Nenhum produto de cartão de presente corresponde aos seus critérios de filtro."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Não configurado",
+      "availableIn": "Disponível em {{available}} de {{total}}"
+    },
+    "media": {
+      "title": "Mídia do produto",
+      "edit": "Editar mídia do produto",
+      "uploadHint": "Envie imagens para o produto de cartão de presente"
+    },
+    "denominations": {
+      "label": "Denominações",
+      "singular": "Denominação",
+      "hint": "Denominações são os diferentes valores que podem ser selecionados para o produto de cartão de presente.",
+      "add": "Adicionar denominação",
+      "edit": "Editar denominações",
+      "editDescription": "Edite as denominações do cartão de presente",
+      "required": "Adicione pelo menos uma denominação.",
+      "emptyHeading": "Nenhuma denominação",
+      "emptyDescription": "Adicione uma denominação para começar",
+      "deleteWarning": "Tem certeza de que deseja excluir a denominação {{title}}?",
+      "missingOption": "O produto não possui a opção \"{{option}}\" para adicionar denominações.",
+      "successToast": "Denominações atualizadas com sucesso",
+      "count_one": "{{count}} denominação",
+      "count_other": "{{count}} denominações"
+    }
+  },
+  "storeCredits": {
+    "domain": "Créditos da Loja",
+    "accounts": "Contas de Crédito da Loja",
+    "create": "Criar conta de crédito da loja",
+    "createDescription": "Crie uma nova conta de crédito da loja",
+    "createHint": "Crie uma nova conta de crédito da loja para um cliente",
+    "createSuccessToast": "Conta de crédito da loja criada com sucesso.",
+    "searchCustomer": "Pesquise um cliente...",
+    "loadingCustomers": "Carregando clientes...",
+    "noCustomers": "Nenhum cliente encontrado",
+    "accountCode": "Código da conta",
+    "credits": "Créditos",
+    "debits": "Débitos",
+    "currencyAccount": "Conta {{currency}}",
+    "credit": {
+      "title": "Creditar conta de crédito da loja",
+      "description": "Credite a conta de crédito da loja",
+      "action": "Creditar a conta"
+    },
+    "debit": {
+      "title": "Debitar conta de crédito da loja",
+      "description": "Debite a conta de crédito da loja",
+      "action": "Debitar a conta"
+    },
+    "validation": {
+      "currencyRequired": "Selecione uma moeda",
+      "amountPositive": "O valor deve ser maior que 0",
+      "amountExceedsBalance": "O valor não pode ser maior que o saldo atual"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nenhuma conta de crédito da loja encontrada",
+        "description": "Crie uma nova conta de crédito da loja para começar."
+      },
+      "filtered": {
+        "description": "Nenhuma conta de crédito da loja corresponde aos seus critérios de filtro."
+      }
+    },
+    "transactions": {
+      "title": "Transações",
+      "empty": {
+        "heading": "Nenhuma transação encontrada"
+      },
+      "filtered": {
+        "description": "Nenhuma transação corresponde aos seus critérios de filtro."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Nenhuma conta de crédito da loja",
+      "emptyDescription": "Crie uma conta para creditar este cliente",
+      "emptyDescriptionReadOnly": "Este cliente não possui contas de crédito da loja"
+    }
+  }
+}

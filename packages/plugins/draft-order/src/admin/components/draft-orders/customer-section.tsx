@@ -1,11 +1,17 @@
+import { usePermissions } from "@medusajs/dashboard/hooks"
 import { ArrowPath, CurrencyDollar, Envelope, FlyingBox } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import { Avatar, Container, Copy, Heading, Text } from "@medusajs/ui"
+import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 import {
   getFormattedAddress,
   isSameAddress,
 } from "../../lib/utils/address-utils"
+import {
+  EDIT_DRAFT_ORDER_PERMISSIONS,
+  TRANSFER_DRAFT_ORDER_PERMISSIONS,
+} from "../../lib/permissions"
 import { getOrderCustomer } from "../../lib/utils/order-utils"
 import { ActionMenu } from "../common/action-menu"
 
@@ -25,50 +31,66 @@ export const CustomerSection = ({ order }: CustomerSectionProps) => {
 }
 
 const Header = () => {
+  const { t } = useTranslation()
+  const { hasAllPermissions } = usePermissions()
+  const canTransfer = hasAllPermissions(TRANSFER_DRAFT_ORDER_PERMISSIONS)
+  const canEdit = hasAllPermissions(EDIT_DRAFT_ORDER_PERMISSIONS)
+
   return (
     <div className="flex items-center justify-between px-6 py-4 gap-2">
-      <Heading level="h2">Customer</Heading>
-      <ActionMenu
-        groups={[
-          {
-            actions: [
-              {
-                label: "Transfer ownership",
-                to: "transfer-ownership",
-                icon: <ArrowPath />,
-              },
-            ],
-          },
-          {
-            actions: [
-              {
-                label: "Edit shipping address",
-                to: "shipping-address",
-                icon: <FlyingBox />,
-              },
-              {
-                label: "Edit billing address",
-                to: "billing-address",
-                icon: <CurrencyDollar />,
-              },
-            ],
-          },
-          {
-            actions: [
-              {
-                label: "Edit email",
-                to: `email`,
-                icon: <Envelope />,
-              },
-            ],
-          },
-        ]}
-      />
+      <Heading level="h2">{t("fields.customer")}</Heading>
+      {(canTransfer || canEdit) && (
+        <ActionMenu
+          groups={[
+            ...(canTransfer
+              ? [
+                  {
+                    actions: [
+                      {
+                        label: t("transferOwnership.label"),
+                        to: "transfer-ownership",
+                        icon: <ArrowPath />,
+                      },
+                    ],
+                  },
+                ]
+              : []),
+            ...(canEdit
+              ? [
+                  {
+                    actions: [
+                      {
+                        label: t("addresses.shippingAddress.editHeader"),
+                        to: "shipping-address",
+                        icon: <FlyingBox />,
+                      },
+                      {
+                        label: t("addresses.billingAddress.editHeader"),
+                        to: "billing-address",
+                        icon: <CurrencyDollar />,
+                      },
+                    ],
+                  },
+                  {
+                    actions: [
+                      {
+                        label: t("email.editHeader"),
+                        to: `email`,
+                        icon: <Envelope />,
+                      },
+                    ],
+                  },
+                ]
+              : []),
+          ]}
+        />
+      )}
     </div>
   )
 }
 
 const ID = ({ order }: CustomerSectionProps) => {
+  const { t } = useTranslation()
   const id = order.customer_id
   const name = getOrderCustomer(order)
   const email = order.email
@@ -77,11 +99,11 @@ const ID = ({ order }: CustomerSectionProps) => {
   return (
     <div className="text-ui-fg-subtle grid grid-cols-2 items-center px-6 py-4">
       <Text size="small" leading="compact" weight="plus">
-        ID
+        {t("fields.id")}
       </Text>
       <Link
         to={`/customers/${id}`}
-        className="focus:shadow-borders-focus rounded-[4px] outline-none transition-shadow"
+        className="focus:shadow-borders-focus rounded-[4px] outline-hidden transition-shadow"
       >
         <div className="flex items-center gap-x-2">
           <Avatar size="2xsmall" fallback={fallback} />
@@ -101,13 +123,14 @@ const ID = ({ order }: CustomerSectionProps) => {
 }
 
 const Contact = ({ order }: CustomerSectionProps) => {
+  const { t } = useTranslation()
   const phone = order.shipping_address?.phone || order.billing_address?.phone
   const email = order.email || ""
 
   return (
     <div className="text-ui-fg-subtle grid grid-cols-2 items-start px-6 py-4">
       <Text size="small" leading="compact" weight="plus">
-        Contact
+        {t("addresses.contactHeading")}
       </Text>
       <div className="flex flex-col gap-y-2">
         <div className="grid grid-cols-[1fr_20px] items-start gap-x-2">
@@ -152,17 +175,20 @@ const AddressPrint = ({
     | HttpTypes.AdminOrder["billing_address"]
   type: "shipping" | "billing"
 }) => {
+  const { t } = useTranslation()
   return (
     <div className="text-ui-fg-subtle grid grid-cols-2 items-start px-6 py-4">
       <Text size="small" leading="compact" weight="plus">
-        {type === "shipping" ? "Shipping address" : "Billing address"}
+        {type === "shipping"
+          ? t("addresses.shippingAddress.label")
+          : t("addresses.billingAddress.label")}
       </Text>
       {address ? (
         <div className="grid grid-cols-[1fr_20px] items-start gap-x-2">
           <Text size="small" leading="compact">
             {getFormattedAddress(address).map((line, i) => {
               return (
-                <span key={i} className="break-words">
+                <span key={i} className="wrap-break-word">
                   {line}
                   <br />
                 </span>
@@ -186,6 +212,7 @@ const AddressPrint = ({
 }
 
 const Addresses = ({ order }: CustomerSectionProps) => {
+  const { t } = useTranslation()
   return (
     <div className="divide-y">
       <AddressPrint address={order.shipping_address} type="shipping" />
@@ -199,10 +226,10 @@ const Addresses = ({ order }: CustomerSectionProps) => {
             weight="plus"
             className="text-ui-fg-subtle"
           >
-            Billing address
+            {t("addresses.billingAddress.label")}
           </Text>
           <Text size="small" leading="compact" className="text-ui-fg-muted">
-            Same as shipping address
+            {t("addresses.billingAddress.sameAsShipping")}
           </Text>
         </div>
       )}

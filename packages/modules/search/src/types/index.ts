@@ -30,9 +30,18 @@ export type SearchModuleOptions = Partial<ModuleServiceInitializeOptions> & {
    * and notification `cloud` email.
    */
   cloud?: {
-    api_key: string
+    /** Not needed when the endpoint carries basic auth credentials. */
+    api_key?: string
     endpoint: string
-    environment_handle: string
+    /** Not needed when the endpoint carries basic auth credentials. */
+    environment_handle?: string
+    /**
+     * @ignore
+     *
+     * Replaces the HTTP transport. It receives the requests that would go to
+     * the Cloud search proxy and must answer as the proxy would.
+     */
+    fetch?: typeof fetch
   }
 
   // For definitions that name no provider. Defaults to the only registered one,
@@ -56,6 +65,14 @@ export type SearchModuleOptions = Partial<ModuleServiceInitializeOptions> & {
     // @default 100
     batch_size?: number
   }
+
+  /**
+   * Whether a worker fills new, empty, failed or changed indexes when the
+   * application starts. When `false`, indexes are only filled by a manual
+   * reindex; events still keep the documents they touch up to date.
+   * @default true
+   */
+  seed_on_start?: boolean
 }
 
 declare module "@medusajs/types" {
@@ -97,16 +114,19 @@ export type SearchIndexContext = {
   // Resolves which physical index currently serves reads/writes for a
   // logical index. Every live operation goes through this rather than
   // `definition.physical_name` directly, since the active version can change
-  // out from under this process. `set` is used to reflect this process' own
-  // flip immediately, rather than waiting out the soft TTL.
+  // out from under this process. `set` reflects this process' own flip
+  // immediately, rather than waiting out the soft TTL; `invalidate` drops what
+  // was cached once the engine says the version behind it is gone.
   activeVersionCache?: {
     get(
-      name: string
+      name: string,
+      options?: { fresh?: boolean }
     ): Promise<{ physical_name: string; provider: string; version: number }>
     set(
       name: string,
       value: { physical_name: string; provider: string; version: number }
-    ): void
+    ): Promise<void>
+    invalidate(): Promise<void>
   }
 }
 

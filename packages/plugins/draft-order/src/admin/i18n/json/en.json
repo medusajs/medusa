@@ -1,0 +1,146 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Select region",
+      "chooseSalesChannelHint": "Choose sales channel",
+      "selectSalesChannel": "Select sales channel",
+      "emailHint": "Enter an email to associate with the order",
+      "emailDisabledTooltip": "You cannot change the email when a customer is selected",
+      "customerHint": "Choose an existing customer",
+      "selectCustomer": "Select customer"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Either a customer or email must be provided",
+      "shippingAddressRequired": "Shipping address is required",
+      "billingAddressRequired": "Billing address is required"
+    },
+    "header": "Draft Order #{{displayId}}",
+    "total": "Total",
+    "deleteDraftOrder": "Delete draft order",
+    "convertToOrder": "Convert to order",
+    "convertWarning": "You are about to convert this draft order to an order. This action cannot be undone.",
+    "convertSuccessToast": "Draft order converted to order",
+    "jsonDescription": "View the JSON representation of the draft order.",
+    "loading": "Loading data for the draft order, please wait...",
+    "numberInput": {
+      "decrease": "Decrease by {{step}}",
+      "increase": "Increase by {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "There is a pending edit on this draft order with no changes. Click below to cancel it, or open one of the menus to start making changes.",
+      "withChanges": "There is a pending edit on this draft order with changes. Click below to cancel it, or continue to complete the edit."
+    },
+    "edit": {
+      "requestError": "Failed to request order edit: {{message}}",
+      "confirmError": "Failed to confirm order edit: {{message}}"
+    },
+    "activity": {
+      "created": "Draft order created",
+      "transferred": "Transferred",
+      "transferredDescription": "Draft order transferred",
+      "customerUpdated": "Customer updated",
+      "salesChannelUpdated": "Sales channel updated",
+      "items": {
+        "updated": "Items updated",
+        "added": "Items added",
+        "removed": "Items removed",
+        "addedCount_one": "Added {{count}} item",
+        "addedCount_other": "Added {{count}} items",
+        "removedCount_one": "Removed {{count}} item",
+        "removedCount_other": "Removed {{count}} items"
+      },
+      "shipping": {
+        "updated": "Shipping methods updated",
+        "added": "Shipping methods added",
+        "removed": "Shipping methods removed",
+        "addedCount_one": "Added {{count}} shipping method",
+        "addedCount_other": "Added {{count}} shipping methods",
+        "removedCount_one": "Removed {{count}} shipping method",
+        "removedCount_other": "Removed {{count}} shipping methods"
+      },
+      "promotions": {
+        "updated": "Promotions updated",
+        "added": "Promotions added",
+        "removed": "Promotions removed",
+        "addedCount_one": "Added {{count}} promotion",
+        "addedCount_other": "Added {{count}} promotions",
+        "removedCount_one": "Removed {{count}} promotion",
+        "removedCount_other": "Removed {{count}} promotions"
+      }
+    },
+    "addresses": {
+      "billing": "Billing",
+      "shippingHint": "Address used for shipping",
+      "billingHint": "Address used for billing",
+      "sameAsShippingHint": "Use the same address for billing and shipping",
+      "savedAddressesLabel": "Saved addresses",
+      "savedAddressesHint": "Choose one of the customer's saved addresses.",
+      "selectShippingAddress": "Select shipping address",
+      "selectBillingAddress": "Select billing address",
+      "editShippingDescription": "Edit the shipping address for the draft order",
+      "editBillingDescription": "Edit the billing address for the draft order"
+    },
+    "email": {
+      "description": "Edit the email for the draft order"
+    },
+    "metadata": {
+      "description": "Add metadata to the draft order."
+    },
+    "salesChannel": {
+      "description": "Update which sales channel the draft order is associated with"
+    },
+    "transferOwnership": {
+      "description": "Transfer the ownership of this draft order to a new customer",
+      "currentOwnerHint": "The customer that is currently associated with this draft order.",
+      "newCustomerLabel": "New customer",
+      "newCustomerHint": "The customer to transfer this draft order to."
+    },
+    "promotions": {
+      "edit": "Edit promotions",
+      "applyLabel": "Apply promotions",
+      "applyHint": "Manage promotions that should be applied to the order."
+    },
+    "items": {
+      "edit": "Edit items",
+      "editCustomItems": "Edit custom items",
+      "description": "Edit the items in the draft order",
+      "hint": "Choose items from the product catalog.",
+      "search": "Search items",
+      "emptyHeading": "There are no items in this order",
+      "emptyDescription": "Add items to the order to get started.",
+      "notFoundHeading": "No items found",
+      "notFoundDescription": "No items found for \"{{query}}\".",
+      "addVariantsHint": "Choose product variants to add to the order.",
+      "update": "Update items",
+      "stock": "Stock",
+      "available": "{{quantity}} available",
+      "customItemDescription": "Add a custom item to the order. This will add a new line item that is not associated with an existing product.",
+      "titleHint": "Enter the title of the item",
+      "unitPriceHint": "Enter the unit price of the item",
+      "quantityHint": "Enter the quantity of the item",
+      "add": "Add item"
+    },
+    "shipping": {
+      "edit": "Edit shipping",
+      "add": "Add shipping",
+      "noItems": "This draft order currently has no items. Add items to the order before adding shipping.",
+      "hint": "Choose which shipping method(s) to use for the items in the order.",
+      "action": "Action",
+      "addOption": "Add shipping option",
+      "removeOption": "Remove shipping option",
+      "update": "Update",
+      "methodHint": "Add a shipping method for the selected shipping profile. You can see the items that will be shipped using this method in the preview below.",
+      "itemsToShipLabel": "Items to ship",
+      "itemsToShipHint": "Items with the selected shipping profile.",
+      "locationHint": "Choose where you want to ship the items from.",
+      "selectLocation": "Select location",
+      "chooseLocationAndProfileFirst": "Choose a location and shipping profile first.",
+      "chooseLocationFirst": "Choose a location first.",
+      "chooseProfileFirst": "Choose a shipping profile first.",
+      "optionHint": "Choose the shipping option to use.",
+      "selectOption": "Select shipping option",
+      "customAmountLabel": "Custom amount",
+      "customAmountHint": "Set a custom amount for the shipping option."
+    }
+  }
+}

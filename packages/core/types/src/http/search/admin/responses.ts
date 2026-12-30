@@ -84,6 +84,12 @@ export interface AdminSearchIndex {
    * Leaf fields stored in the index.
    */
   fields: AdminSearchIndexField[]
+  /**
+   * When the active version last finished a seed or reindex (that run's
+   * `completed_at`), or `null` if it never has. Document writes from events
+   * don't change it.
+   */
+  last_synced_at: Date | string | null
 }
 
 /**
@@ -98,6 +104,33 @@ export interface AdminSearchIndexListResponse {
    * Whether the Search Module is enabled. When `false`, `search_indexes` is empty.
    */
   enabled: boolean
+}
+
+/**
+ * The result of deleting a search index. Every physical index built for it is
+ * dropped, so the next migration rebuilds it from scratch at version 1.
+ */
+export interface AdminSearchIndexDeleteResponse {
+  /**
+   * The name of the deleted index.
+   */
+  id: string
+
+  /**
+   * The type of the item that was deleted.
+   */
+  object: "search_index"
+
+  /**
+   * Whether the index was deleted successfully.
+   */
+  deleted: boolean
+
+  /**
+   * How many of the index's versions were dropped. `0` when the index is
+   * registered but was never migrated.
+   */
+  deleted_versions: number
 }
 
 /**

@@ -2,7 +2,11 @@ import { Button, Heading, toast } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import { RouteDrawer, useRouteModal } from "../../../components/modals"
 import { useExportOrders } from "../../../hooks/api"
-import { useOrderTableQuery } from "../../../hooks/table/query"
+import {
+  useOrderTableQuery,
+  useTableExportQuery,
+} from "../../../hooks/table/query"
+import { useOrderTableAdapter } from "../order-list/components/order-list-table/order-table-adapter"
 import { ExportFilters } from "./components/export-filters"
 
 export const OrderExport = () => {
@@ -25,13 +29,15 @@ export const OrderExport = () => {
 
 const OrderExportContent = () => {
   const { t } = useTranslation()
+  const adapter = useOrderTableAdapter()
   const { searchParams } = useOrderTableQuery({})
+  const exportQuery = useTableExportQuery(adapter, searchParams)
 
-  const { mutateAsync } = useExportOrders(searchParams)
+  const { mutateAsync } = useExportOrders(exportQuery)
   const { handleSuccess } = useRouteModal()
 
   const handleExportRequest = async () => {
-    await mutateAsync(searchParams, {
+    await mutateAsync(exportQuery, {
       onSuccess: () => {
         toast.info(t("orders.export.success.title"), {
           description: t("orders.export.success.description"),

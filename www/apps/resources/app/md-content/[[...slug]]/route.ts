@@ -1,4 +1,9 @@
-import { addExtraToMd, docPageToMarkdown, getCleanMd } from "docs-utils"
+import {
+  addExtraToMd,
+  getAgentName,
+  docPageToMarkdown,
+  getCleanMd,
+} from "docs-utils"
 import { unstable_cache } from "next/cache"
 import { notFound } from "next/navigation"
 import { NextRequest, NextResponse } from "next/server"
@@ -30,13 +35,23 @@ export async function GET(req: NextRequest, { params }: Params) {
     return notFound()
   }
 
-  const fileContent = await fetchMdxContent(
-    `${origin}${basePath}`,
-    filePathFromMap
-  )
+  // An `_md-content.mdx` file next to the page overrides it for this route,
+  // so a page can serve agents different content than it renders.
+  const overrideContent = filePathFromMap.endsWith("page.mdx")
+    ? await fetchMdxContent(
+        `${origin}${basePath}`,
+        filePathFromMap.replace(/page\.mdx$/, "_md-content.mdx")
+      )
+    : null
+
+  const fileContent =
+    overrideContent ??
+    (await fetchMdxContent(`${origin}${basePath}`, filePathFromMap))
   if (!fileContent) {
     return notFound()
   }
+
+  const isOverride = !!overrideContent
 
   // Reference pages are the JSON doc-model (page.json) — convert the DocPage to
   // Markdown directly rather than running the MDX cleaner over it.
@@ -73,14 +88,15 @@ export async function GET(req: NextRequest, { params }: Params) {
                 !!process.env.CLOUDFLARE_ENV,
             },
           ],
+        ] as unknown as Plugin[],
+        after: [
           // in "content" mode there is no vfile path, so pass the current
-          // page's file path explicitly to resolve relative `page.mdx` links
+          // page's file path explicitly to resolve relative `page.mdx` links.
+          // Runs after component parsers so their links (e.g. Prerequisites) resolve too.
           [
             localLinksRehypePlugin,
             { filePath: filePathFromMap, basePath: appDir },
           ],
-        ] as unknown as Plugin[],
-        after: [
           // links in the doc are app-relative (without the base path), so
           // prepend both the base URL and the base path to make them absolute
           [
@@ -108,6 +124,7 @@ export async function GET(req: NextRequest, { params }: Params) {
       properties: {
         $current_url: url,
         $raw_user_agent: req.headers.get("user-agent") || undefined,
+        agent: getAgentName(req.headers.get("user-agent")),
         $ip:
           req.headers.get("cf-connecting-ip") ||
           req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
@@ -119,10 +136,12 @@ export async function GET(req: NextRequest, { params }: Params) {
   }
 
   return new NextResponse(
-    addExtraToMd(cleanMdContent, {
-      baseUrl: process.env.NEXT_PUBLIC_BASE_URL || "",
-      basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
-    }),
+    isOverride
+      ? cleanMdContent
+      : addExtraToMd(cleanMdContent, {
+          baseUrl: process.env.NEXT_PUBLIC_BASE_URL || "",
+          basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
+        }),
     {
       headers: {
         "Content-Type": "text/markdown",
@@ -166,7 +185,8 @@ const docPageToMarkdown_ = unstable_cache(
   async (content: string): Promise<string> => {
     try {
       return docPageToMarkdown(JSON.parse(content), {
-        baseUrl: process.env.NEXT_PUBLIC_BASE_URL,
+        // doc-model links are app-relative, so the base path is needed too
+        baseUrl: `${process.env.NEXT_PUBLIC_BASE_URL || ""}${process.env.NEXT_PUBLIC_BASE_PATH || ""}`,
       })
     } catch {
       return ""

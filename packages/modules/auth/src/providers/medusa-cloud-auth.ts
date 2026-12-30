@@ -8,10 +8,11 @@ import {
   AbstractAuthModuleProvider,
   MedusaError,
 } from "@medusajs/framework/utils"
+import { getMedusaOidcToken } from "@medusajs/oidc"
 import { MedusaCloudAuthProviderOptions } from "@types"
 import crypto from "crypto"
 import jwt, { type JwtHeader, type JwtPayload } from "jsonwebtoken"
-import jwksClient, { JwksClient } from "jwks-rsa"
+import type { JwksClient } from "jwks-rsa"
 import { promisify } from "util"
 
 const verifyJwt = promisify<
@@ -20,6 +21,9 @@ const verifyJwt = promisify<
   jwt.VerifyOptions,
   JwtPayload | string | undefined
 >(jwt.verify)
+
+const JWT_BEARER_ASSERTION_TYPE =
+  "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"
 
 type InjectedDependencies = {
   logger: Logger
@@ -55,19 +59,27 @@ export class MedusaCloudAuthService extends AbstractAuthModuleProvider {
         "Medusa Cloud auth provider requires 'oauth_audience' option to be set"
       )
     }
+  }
 
-    this.jwks_ = jwksClient({
-      jwksUri: options.oauth_jwks_uri,
-      cache: true,
-      rateLimit: true,
-    })
+  // jwks-rsa loads the ESM-only jose, which breaks Jest suites that only load this module
+  protected getJwksClient_(): JwksClient {
+    if (!this.jwks_) {
+      const jwksClient = require("jwks-rsa") as typeof import("jwks-rsa")
+      this.jwks_ = jwksClient({
+        jwksUri: this.config_.oauth_jwks_uri,
+        cache: true,
+        rateLimit: true,
+      })
+    }
+
+    return this.jwks_
   }
 
   protected getSigningKey_ = (
     header: JwtHeader,
     callback: (err: Error | null, key?: string) => void
   ) => {
-    if (!this.jwks_) {
+    if (!this.config_.oauth_jwks_uri) {
       callback(
         new Error(
           "Medusa Cloud auth provider is missing required 'oauth_jwks_uri' option; cannot verify id_token signature"
@@ -79,7 +91,7 @@ export class MedusaCloudAuthService extends AbstractAuthModuleProvider {
       callback(new Error("ID token is missing 'kid' header"))
       return
     }
-    this.jwks_.getSigningKey(header.kid, (err, key) => {
+    this.getJwksClient_().getSigningKey(header.kid, (err, key) => {
       if (err || !key) {
         callback(err ?? new Error("Unable to resolve signing key"))
         return
@@ -143,6 +155,7 @@ export class MedusaCloudAuthService extends AbstractAuthModuleProvider {
     }
 
     const clientId = this.getClientId()
+    const clientSecret = this.config_.oauth_client_secret || this.config_.api_key
 
     try {
       const response = await fetch(this.config_.oauth_token_endpoint, {
@@ -152,7 +165,14 @@ export class MedusaCloudAuthService extends AbstractAuthModuleProvider {
         },
         body: new URLSearchParams({
           client_id: clientId,
-          client_secret: this.config_.api_key,
+          // Without a secret, such as in an agent environment's sandbox, the
+          // Medusa OIDC token authenticates the environment (RFC 7523)
+          ...(clientSecret
+            ? { client_secret: clientSecret }
+            : {
+                client_assertion_type: JWT_BEARER_ASSERTION_TYPE,
+                client_assertion: await getMedusaOidcToken(),
+              }),
           code,
           redirect_uri: state.callback_url as string,
           grant_type: "authorization_code",
@@ -173,15 +193,19 @@ export class MedusaCloudAuthService extends AbstractAuthModuleProvider {
         return r.json()
       })
 
-      const { authIdentity, success, error } = await this.verify_(
+      const { authIdentity, success, error, claims } = await this.verify_(
         response.id_token as string,
         authIdentityService
       )
 
+      if (!success) {
+        return { success, error }
+      }
+
       return {
         success,
         authIdentity,
-        error,
+        providerData: { token: response, claims },
       }
     } catch (error) {
       return { success: false, error: error.message }
@@ -257,6 +281,7 @@ export class MedusaCloudAuthService extends AbstractAuthModuleProvider {
     return {
       success: true,
       authIdentity,
+      claims: payload,
     }
   }
 
@@ -272,6 +297,6 @@ export class MedusaCloudAuthService extends AbstractAuthModuleProvider {
   }
 
   private getClientId() {
-    return this.config_.environment_handle || this.config_.sandbox_handle
+    return this.config_.environment_handle
   }
 }

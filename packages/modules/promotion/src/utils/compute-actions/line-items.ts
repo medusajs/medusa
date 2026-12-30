@@ -1,6 +1,7 @@
 import {
   ApplicationMethodAllocationValues,
   BigNumberInput,
+  CampaignBudgetUsageDTO,
   InferEntityType,
   PromotionTypes,
 } from "@medusajs/framework/types"
@@ -34,7 +35,9 @@ export function getComputedActionsForItems(
   promotion: PromotionTypes.PromotionDTO | InferEntityType<typeof Promotion>,
   items: PromotionTypes.ComputeActionContext[TargetType.ITEMS],
   appliedPromotionsMap: Map<string, number>,
-  allocationOverride?: ApplicationMethodAllocationValues
+  allocationOverride?: ApplicationMethodAllocationValues,
+  attributeUsage?: CampaignBudgetUsageDTO,
+  budgetAllottedAmounts?: Map<string, BigNumberInput>
 ): PromotionTypes.ComputeActions[] {
   validateContext("items", items)
 
@@ -42,7 +45,9 @@ export function getComputedActionsForItems(
     promotion,
     items,
     appliedPromotionsMap,
-    allocationOverride
+    allocationOverride,
+    attributeUsage,
+    budgetAllottedAmounts
   )
 }
 
@@ -50,7 +55,9 @@ function applyPromotionToItems(
   promotion: PromotionTypes.PromotionDTO | InferEntityType<typeof Promotion>,
   items: PromotionTypes.ComputeActionContext[TargetType.ITEMS],
   appliedPromotionsMap: Map<string, BigNumberInput>,
-  allocationOverride?: ApplicationMethodAllocationValues
+  allocationOverride?: ApplicationMethodAllocationValues,
+  attributeUsage?: CampaignBudgetUsageDTO,
+  budgetAllottedAmounts?: Map<string, BigNumberInput>
 ): PromotionTypes.ComputeActions[] {
   const { application_method: applicationMethod } = promotion
 
@@ -85,6 +92,9 @@ function applyPromotionToItems(
   const promotionValue = applicationMethod?.value ?? 0
   const maxQuantity = applicationMethod?.max_quantity!
   let remainingQuota = maxQuantity ?? 0
+  const remainingQuotaByVariant = new Map<string, number>()
+  const isEachWithMaxQuantity =
+    allocation === ApplicationMethodAllocation.EACH && maxQuantity != null
 
   let lineItemsAmount = MathBN.convert(0)
   if (allocation === ApplicationMethodAllocation.ACROSS) {
@@ -126,10 +136,18 @@ function applyPromotionToItems(
 
     const appliedPromoValue = appliedPromotionsMap.get(item.id) ?? 0
 
+    const variantKey = item.variant_id ?? item.id
+    const remainingVariantQuota =
+      remainingQuotaByVariant.get(variantKey) ?? maxQuantity
+
+    if (isEachWithMaxQuantity && remainingVariantQuota <= 0) {
+      continue
+    }
+
     const effectiveMaxQuantity =
       allocation === ApplicationMethodAllocation.ONCE
         ? Math.min(remainingQuota ?? 0, Number(item.quantity))
-        : maxQuantity
+        : remainingVariantQuota
 
     // If the allocation is once, we rely on the existing logic for each allocation, as the calculate is the same: apply the promotion value to the line item
     const effectiveAllocation =
@@ -150,13 +168,21 @@ function applyPromotionToItems(
       lineItemsAmount
     )
 
+    // Units already fully discounted by an earlier promotion still use the quota,
+    // so splitting a variant over several line items can't free it up.
+    if (allocation === ApplicationMethodAllocation.ONCE) {
+      remainingQuota -= effectiveMaxQuantity
+    }
+
     if (MathBN.lte(amount, 0)) {
       continue
     }
 
     const budgetExceededAction = computeActionForBudgetExceeded(
       promotion,
-      amount
+      amount,
+      attributeUsage,
+      budgetAllottedAmounts
     )
 
     if (budgetExceededAction) {
@@ -173,13 +199,11 @@ function applyPromotionToItems(
       MathBN.add(appliedPromoValue, appliedAmountExclTax)
     )
 
-    if (allocation === ApplicationMethodAllocation.ONCE) {
-      // We already know exactly how many units we applied via effectiveMaxQuantity
-      const quantityApplied = Math.min(
-        effectiveMaxQuantity,
-        Number(item.quantity)
+    if (isEachWithMaxQuantity) {
+      remainingQuotaByVariant.set(
+        variantKey,
+        Math.max(remainingVariantQuota - Number(item.quantity), 0)
       )
-      remainingQuota -= quantityApplied
     }
 
     if (isTargetLineItems || isTargetOrder) {
@@ -235,6 +259,16 @@ function getValidItemsForPromotion(
       return false
     }
 
+    if (
+      !isTargetShippingMethod &&
+      !meetsLineItemMinQuantity(
+        item as PromotionTypes.ComputeActionItemLine,
+        promotion.application_method?.line_item_min_quantity
+      )
+    ) {
+      return false
+    }
+
     if (!hasTargetRules) {
       return true
     }
@@ -245,4 +279,20 @@ function getValidItemsForPromotion(
       ApplicationMethodTargetType.ITEMS
     )
   })
+}
+
+/**
+ * Whether the line item's own quantity reaches the application method's
+ * `line_item_min_quantity`. Quantities of other line items are not taken into account,
+ * so two lines of 2 don't satisfy a `line_item_min_quantity` of 3.
+ */
+function meetsLineItemMinQuantity(
+  item: PromotionTypes.ComputeActionItemLine,
+  lineItemMinQuantity: BigNumberInput | null | undefined
+): boolean {
+  if (lineItemMinQuantity === null || lineItemMinQuantity === undefined) {
+    return true
+  }
+
+  return MathBN.gte(item.quantity, lineItemMinQuantity)
 }

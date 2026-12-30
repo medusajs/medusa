@@ -1,11 +1,14 @@
 import {
   createAndLinkProductOptionsToProductWorkflow,
   setProductProductOptionsWorkflow,
-  setProductProductOptionsWorkflowId,
   updateProductOptionsWorkflow,
   updateProductsWorkflow,
-  updateProductsWorkflowId,
 } from "@medusajs/core-flows"
+import {
+  createStep,
+  createWorkflow,
+  WorkflowResponse,
+} from "@medusajs/framework/workflows-sdk"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import {
   IFulfillmentModuleService,
@@ -506,13 +509,23 @@ medusaIntegrationTestRunner({
 
         describe("compensation", () => {
           it("should restore only the linked option values after a failed removal", async () => {
-            const workflow = setProductProductOptionsWorkflow(appContainer)
-
-            workflow.appendAction("throw", setProductProductOptionsWorkflowId, {
-              invoke: async function failStep() {
-                throw new Error(`Fail`)
-              },
+            const failStep = createStep("throw", async () => {
+              throw new Error(`Fail`)
             })
+            const failingWorkflow = createWorkflow(
+              "test-update-product-options-then-fail-1",
+              (input: any) => {
+                const result = setProductProductOptionsWorkflow.runAsStep({
+                  input,
+                })
+                failStep(result)
+                return new WorkflowResponse(result)
+              }
+            )
+            await appContainer
+              .resolve(Modules.WORKFLOW_ENGINE)
+              .registerWorkflows([failingWorkflow])
+            const workflow = failingWorkflow(appContainer)
 
             const product = await service.createProducts({
               title: "Test Product",
@@ -583,13 +596,23 @@ medusaIntegrationTestRunner({
           })
 
           it("should remove newly added values after a failed update", async () => {
-            const workflow = setProductProductOptionsWorkflow(appContainer)
-
-            workflow.appendAction("throw", setProductProductOptionsWorkflowId, {
-              invoke: async function failStep() {
-                throw new Error(`Fail`)
-              },
+            const failStep = createStep("throw", async () => {
+              throw new Error(`Fail`)
             })
+            const failingWorkflow = createWorkflow(
+              "test-update-product-options-then-fail-2",
+              (input: any) => {
+                const result = setProductProductOptionsWorkflow.runAsStep({
+                  input,
+                })
+                failStep(result)
+                return new WorkflowResponse(result)
+              }
+            )
+            await appContainer
+              .resolve(Modules.WORKFLOW_ENGINE)
+              .registerWorkflows([failingWorkflow])
+            const workflow = failingWorkflow(appContainer)
 
             const product = await service.createProducts({
               title: "Test Product",
@@ -641,13 +664,23 @@ medusaIntegrationTestRunner({
           })
 
           it("should not invert no-op updates when compensating", async () => {
-            const workflow = setProductProductOptionsWorkflow(appContainer)
-
-            workflow.appendAction("throw", setProductProductOptionsWorkflowId, {
-              invoke: async function failStep() {
-                throw new Error(`Fail`)
-              },
+            const failStep = createStep("throw", async () => {
+              throw new Error(`Fail`)
             })
+            const failingWorkflow = createWorkflow(
+              "test-update-product-options-then-fail-3",
+              (input: any) => {
+                const result = setProductProductOptionsWorkflow.runAsStep({
+                  input,
+                })
+                failStep(result)
+                return new WorkflowResponse(result)
+              }
+            )
+            await appContainer
+              .resolve(Modules.WORKFLOW_ENGINE)
+              .registerWorkflows([failingWorkflow])
+            const workflow = failingWorkflow(appContainer)
 
             const product = await service.createProducts({
               title: "Test Product",
@@ -905,13 +938,21 @@ medusaIntegrationTestRunner({
       describe("updateProductsWorkflow", () => {
         describe("compensation", () => {
           it("restores and re-links an exclusive option orphaned by an option_ids change on rollback", async () => {
-            const workflow = updateProductsWorkflow(appContainer)
-
-            workflow.appendAction("throw", updateProductsWorkflowId, {
-              invoke: async function failStep() {
-                throw new Error(`Fail`)
-              },
+            const failStep = createStep("throw", async () => {
+              throw new Error(`Fail`)
             })
+            const failingWorkflow = createWorkflow(
+              "test-update-product-options-then-fail-4",
+              (input: any) => {
+                const result = updateProductsWorkflow.runAsStep({ input })
+                failStep(result)
+                return new WorkflowResponse(result)
+              }
+            )
+            await appContainer
+              .resolve(Modules.WORKFLOW_ENGINE)
+              .registerWorkflows([failingWorkflow])
+            const workflow = failingWorkflow(appContainer)
 
             const product = await service.createProducts({
               title: "Test Product",
@@ -972,13 +1013,21 @@ medusaIntegrationTestRunner({
           })
 
           it("re-links a dropped option with the product's prior value subset, not all the option's values, on rollback", async () => {
-            const workflow = updateProductsWorkflow(appContainer)
-
-            workflow.appendAction("throw", updateProductsWorkflowId, {
-              invoke: async function failStep() {
-                throw new Error(`Fail`)
-              },
+            const failStep = createStep("throw", async () => {
+              throw new Error(`Fail`)
             })
+            const failingWorkflow = createWorkflow(
+              "test-update-product-options-then-fail-5",
+              (input: any) => {
+                const result = updateProductsWorkflow.runAsStep({ input })
+                failStep(result)
+                return new WorkflowResponse(result)
+              }
+            )
+            await appContainer
+              .resolve(Modules.WORKFLOW_ENGINE)
+              .registerWorkflows([failingWorkflow])
+            const workflow = failingWorkflow(appContainer)
 
             // A global option with three values; the product links to only two.
             const globalOption = await service.createProductOptions({
@@ -1029,6 +1078,165 @@ medusaIntegrationTestRunner({
             // wrongly restore all three values.)
             expect(material?.values.map((value) => value.value).sort()).toEqual(
               ["Cotton", "Wool"]
+            )
+          })
+
+          it("restores the order of the product's options on rollback", async () => {
+            const failStep = createStep("throw", async () => {
+              throw new Error(`Fail`)
+            })
+            const failingWorkflow = createWorkflow(
+              "test-update-products-option-order-then-fail",
+              (input: any) => {
+                const result = updateProductsWorkflow.runAsStep({ input })
+                failStep(result)
+                return new WorkflowResponse(result)
+              }
+            )
+            await appContainer
+              .resolve(Modules.WORKFLOW_ENGINE)
+              .registerWorkflows([failingWorkflow])
+            const workflow = failingWorkflow(appContainer)
+
+            const product = await service.createProducts({
+              title: "Test Product",
+              shipping_profile_id: shippingProfile.id,
+              options: [
+                { title: "Size", values: ["S"] },
+                { title: "Color", values: ["Red"] },
+                { title: "Material", values: ["Cotton"] },
+              ],
+            })
+            const [size, color, material] = product.options
+
+            // Reorder the options and drop "Color", then fail so it compensates.
+            const { errors } = await workflow.run({
+              input: {
+                products: [
+                  { id: product.id, option_ids: [material.id, size.id] },
+                ],
+              },
+              throwOnError: false,
+            })
+
+            expect(errors).toEqual([
+              {
+                action: "throw",
+                handlerType: "invoke",
+                error: expect.objectContaining({ message: `Fail` }),
+              },
+            ])
+
+            const [compensated] = await service.listProducts(
+              { id: [product.id] },
+              { relations: ["options"] }
+            )
+
+            expect(compensated.options.map((option) => option.id)).toEqual([
+              size.id,
+              color.id,
+              material.id,
+            ])
+          })
+
+          it("restores the product's metadata and type when updating by selector on rollback", async () => {
+            const failStep = createStep("throw", async () => {
+              throw new Error(`Fail`)
+            })
+            const failingWorkflow = createWorkflow(
+              "test-update-products-metadata-then-fail",
+              (input: any) => {
+                const result = updateProductsWorkflow.runAsStep({ input })
+                failStep(result)
+                return new WorkflowResponse(result)
+              }
+            )
+            await appContainer
+              .resolve(Modules.WORKFLOW_ENGINE)
+              .registerWorkflows([failingWorkflow])
+            const workflow = failingWorkflow(appContainer)
+
+            const [productType] = await service.createProductTypes([
+              { value: "Apparel" },
+            ])
+
+            const [withoutMetadata, withMetadata, updatedById] =
+              await service.createProducts([
+                {
+                  title: "Without metadata",
+                  shipping_profile_id: shippingProfile.id,
+                  type_id: productType.id,
+                },
+                {
+                  title: "With metadata",
+                  shipping_profile_id: shippingProfile.id,
+                  metadata: { kept: "value" },
+                },
+                {
+                  title: "Updated by id",
+                  shipping_profile_id: shippingProfile.id,
+                  type_id: productType.id,
+                  metadata: { kept: "value" },
+                },
+              ])
+
+            const runs = [
+              {
+                selector: { id: withoutMetadata.id },
+                update: { metadata: { a: { b: 1 } }, type_id: null },
+              },
+              {
+                selector: { id: withMetadata.id },
+                update: { metadata: { added: "value" } },
+              },
+              {
+                products: [
+                  {
+                    id: updatedById.id,
+                    metadata: { added: "value" },
+                    type_id: null,
+                  },
+                ],
+              },
+            ]
+
+            for (const input of runs) {
+              const { errors } = await workflow.run({
+                input: input as any,
+                throwOnError: false,
+              })
+
+              expect(errors).toEqual([
+                {
+                  action: "throw",
+                  handlerType: "invoke",
+                  error: expect.objectContaining({ message: `Fail` }),
+                },
+              ])
+            }
+
+            const compensated = await service.listProducts(
+              { id: [withoutMetadata.id, withMetadata.id, updatedById.id] },
+              { select: ["id", "metadata", "type_id"] }
+            )
+
+            expect(compensated).toEqual(
+              expect.arrayContaining([
+                expect.objectContaining({
+                  id: withoutMetadata.id,
+                  metadata: null,
+                  type_id: productType.id,
+                }),
+                expect.objectContaining({
+                  id: withMetadata.id,
+                  metadata: { kept: "value" },
+                }),
+                expect.objectContaining({
+                  id: updatedById.id,
+                  metadata: { kept: "value" },
+                  type_id: productType.id,
+                }),
+              ])
             )
           })
         })

@@ -38,6 +38,7 @@ import {
   throwIfItemsDoesNotExistsInOrder,
   throwIfOrderIsCancelled,
 } from "../../utils/order-validation"
+import { getShippingOptionAmount } from "../../utils/prepare-shipping-method"
 import { validateReturnReasons } from "../../utils/validate-return-reason"
 
 function prepareShippingMethodData({
@@ -74,7 +75,7 @@ function prepareShippingMethodData({
     if (returnShippingOption.price_type === "calculated") {
       // TODO: retrieve calculated price and assign to amount
     } else {
-      obj.amount = returnShippingOption.calculated_price.calculated_amount
+      obj.amount = getShippingOptionAmount(returnShippingOption)
       obj.is_tax_inclusive =
         !!returnShippingOption.calculated_price
           .is_calculated_price_tax_inclusive
@@ -287,6 +288,78 @@ export const createCompleteReturnValidationStep = createStep(
   }
 )
 
+/**
+ * The data to validate that a shipping option can be used to return items.
+ */
+export type ValidateReturnShippingOptionStepInput = {
+  /**
+   * The shipping option's details.
+   */
+  shippingOption?: {
+    /**
+     * The shipping option's rules.
+     */
+    rules?: {
+      /**
+       * The rule's attribute.
+       */
+      attribute: string
+      /**
+       * The rule's value.
+       */
+      value: string | string[]
+    }[]
+  }
+  /**
+   * The return shipping details passed to the workflow.
+   */
+  returnShipping?: OrderWorkflow.CreateOrderReturnWorkflowInput["return_shipping"]
+}
+
+/**
+ * This step validates that the shipping option of a return is a return shipping option.
+ * If the shipping option doesn't exist or doesn't have an `is_return` rule whose value is `true`,
+ * the step will throw an error.
+ *
+ * @example
+ * const data = validateReturnShippingOptionStep({
+ *   shippingOption: {
+ *     rules: [
+ *       {
+ *         attribute: "is_return",
+ *         value: "true",
+ *         // other rule details...
+ *       }
+ *     ]
+ *   },
+ *   returnShipping: {
+ *     option_id: "so_123",
+ *   }
+ * })
+ */
+export const validateReturnShippingOptionStep = createStep(
+  "validate-return-shipping-option",
+  async function ({
+    shippingOption,
+    returnShipping,
+  }: ValidateReturnShippingOptionStepInput) {
+    if (!returnShipping) {
+      return
+    }
+
+    const isReturnOption = shippingOption?.rules?.some(
+      (rule) => rule.attribute === "is_return" && rule.value === "true"
+    )
+
+    if (!isReturnOption) {
+      throw new MedusaError(
+        MedusaError.Types.INVALID_DATA,
+        `Shipping option ${returnShipping.option_id} isn't a return shipping option.`
+      )
+    }
+  }
+)
+
 export const createAndCompleteReturnOrderWorkflowId =
   "create-complete-return-order"
 /**
@@ -403,10 +476,17 @@ export const createAndCompleteReturnOrderWorkflow = createWorkflow(
         "calculated_price.is_calculated_price_tax_inclusive",
         "service_zone.fulfillment_set.location.id",
         "service_zone.fulfillment_set.location.address.*",
+        "rules.attribute",
+        "rules.value",
       ],
       variables: returnShippingOptionsVariables,
       list: false,
     }).config({ name: "return-shipping-option" })
+
+    validateReturnShippingOptionStep({
+      shippingOption: returnShippingOption,
+      returnShipping: input.return_shipping,
+    })
 
     const shippingMethodData = transform(
       {
@@ -430,6 +510,7 @@ export const createAndCompleteReturnOrderWorkflow = createWorkflow(
       location_id: input.location_id,
       items: input.items,
       shipping_method: shippingMethodData,
+      refund_amount: input.refund_amount,
       created_by: input.created_by,
     })
 

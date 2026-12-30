@@ -1,4 +1,4 @@
-import { Modules } from "@medusajs/framework/utils"
+import { FeatureFlag, Modules } from "@medusajs/framework/utils"
 import { moduleIntegrationTestRunner } from "@medusajs/test-utils"
 import { ICachingModuleService } from "@medusajs/framework/types"
 import { MedusaModule } from "@medusajs/framework/modules-sdk"
@@ -54,7 +54,10 @@ jest.spyOn(MedusaModule, "getAllJoinerConfigs").mockReturnValue([
   },
 ])
 
+FeatureFlag.setFlag("caching", true)
+
 const mockEventBus = new EventBusServiceMock()
+const subscribeSpy = jest.spyOn(mockEventBus, "subscribe")
 
 moduleIntegrationTestRunner<ICachingModuleService>({
   moduleName: Modules.CACHING,
@@ -68,6 +71,12 @@ moduleIntegrationTestRunner<ICachingModuleService>({
   },
   testSuite: ({ service }) => {
     describe("Cache Invalidation with Entity Relationships", () => {
+      it("subscribes to every event as an in-process subscriber", () => {
+        expect(subscribeSpy).toHaveBeenCalledWith("*", expect.any(Function), {
+          inProcess: true,
+        })
+      })
+
       afterEach(async () => {
         await service.clear({ tags: ["*"] }).catch(() => {})
       })

@@ -64,3 +64,15 @@ export const listTransformQueryConfig = {
   isList: true,
   entity: Entities.inventory_item,
 }
+
+export const exportTransformQueryConfig = {
+  ...listTransformQueryConfig,
+  defaults: [
+    ...defaultAdminInventoryItemFields,
+    "variants.id",
+    "variants.title",
+    "variants.barcode",
+    "variants.ean",
+    "variants.upc",
+  ],
+}

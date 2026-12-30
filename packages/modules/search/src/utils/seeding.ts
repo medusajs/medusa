@@ -19,7 +19,12 @@ import {
   SearchIndexState,
   SearchSyncStatus,
 } from "./index"
-import { versionPhysicalName } from "./migrations"
+import {
+  cleanupAbandonedVersions,
+  cleanupAfterSwap,
+  cleanupStaleVersions,
+  versionPhysicalName,
+} from "./versions"
 import { retryOnRateLimit } from "./rate-limit"
 
 type LockContext = Pick<SearchIndexContext, "locking" | "logger">
@@ -205,7 +210,7 @@ async function runSeed(
       assertLockHeld,
     })
 
-    await catchUp(context, {
+    const caughtUpSince = await catchUp(context, {
       definition,
       target,
       since: sync.started_at!,
@@ -221,7 +226,11 @@ async function runSeed(
       data: { status: SearchIndexState.READY },
     })
 
+    let previousVersion: number | null | undefined
+
     if (action.swap) {
+      previousVersion = (await retrieveIndexRecord(context, definition.name))
+        .active_version
       context.logger.info(
         `[Search] Making "${definition.name}" version ${target.version} active`
       )
@@ -229,14 +238,30 @@ async function runSeed(
         selector: { name: definition.name },
         data: { active_version: target.version },
       })
-      context.activeVersionCache?.set(definition.name, {
+      await context.activeVersionCache?.set(definition.name, {
         physical_name: target.physical_name,
         provider: target.provider,
         version: target.version,
       })
+
+      await catchUp(context, {
+        definition,
+        target,
+        since: caughtUpSince,
+        jobId: sync.job_id!,
+        assertLockHeld,
+      })
     }
 
     await completeSync(context, { sync_id: sync.id, documents_synced })
+
+    if (action.swap && !signal?.aborted) {
+      await cleanupAfterSwap(context, {
+        record_id: target.search_index_id,
+        active_version: target.version,
+        previous_version: previousVersion ?? null,
+      })
+    }
 
     context.logger.info(
       `[Search] Seeded "${definition.name}": ${formatCount(
@@ -259,8 +284,9 @@ async function runSeed(
 // A second seed pass, filtered to what changed since the first one started —
 // catches a live write the bulk pass's own snapshot could otherwise miss or
 // revert, including a delete (`streamSeed` applies whatever mutations `seed`
-// yields, in order). Runs once, into the same target, right before the
-// version is considered ready. Race-conditions are still possible, but unlikely.
+// yields, in order). Runs into the same target right before the version is
+// considered ready, and again right after a swap, since live writes reach the
+// previous version until then. Returns when this pass started, for the next one.
 async function catchUp(
   context: SearchSeedRuntime,
   {
@@ -276,7 +302,7 @@ async function catchUp(
     jobId: string
     assertLockHeld: () => void
   }
-): Promise<void> {
+): Promise<Date> {
   const sync = await startSync(context, {
     versionId: target.id,
     jobId,
@@ -300,6 +326,8 @@ async function catchUp(
         documents_synced
       )} synced since ${since.toISOString()}`
     )
+
+    return sync.started_at!
   } catch (error) {
     await failSync(context, { sync_id: sync.id, version_id: target.id, error })
     throw error
@@ -354,9 +382,11 @@ async function reindexOne(
 ): Promise<void> {
   const provider = context.providers.retrieve(definition.provider)
   const record = await retrieveIndexRecord(context, definition.name)
+  const previousVersion = record.active_version
 
-  // Either input narrows the run to a slice of the index: `filters` selects
-  // source records, `since` only what changed at or after a cursor.
+  // We want to clean up stale versions before we start the reindex.
+  await cleanupStaleVersions(context, record)
+
   const scoped = !!input.filters || !!input.since
 
   // A partial rebuild must never swap: the replacement would only hold that
@@ -367,14 +397,17 @@ async function reindexOne(
     ? await createPendingVersion(context, { definition, record, provider })
     : await retrieveActiveVersion(context, { definition, record })
 
+  // Only once the new version exists, so version numbers are never reused.
+  if (useSwap) {
+    await cleanupAbandonedVersions(context, record)
+  }
+
   const sync = await startSync(context, {
     versionId: target.id,
     jobId,
     filters: input.filters,
     // A scoped run covers a different set of documents than the full run whose
-    // cursor it would otherwise inherit: resuming from that cursor would skip
-    // documents it was asked to rebuild, and cancelling that run would throw
-    // away its progress. It starts clean and leaves the other one alone.
+    // cursor it would otherwise inherit
     resume: !scoped,
     resumable: !scoped,
   })
@@ -433,15 +466,15 @@ async function reindexOne(
     // Skipped for a scoped reindex: it's already a narrow, caller-scoped
     // rebuild, and catching up on everything changed since would silently
     // do more than asked.
-    if (!scoped) {
-      await catchUp(context, {
-        definition,
-        target,
-        since: sync.started_at!,
-        jobId,
-        assertLockHeld,
-      })
-    }
+    const caughtUpSince = scoped
+      ? undefined
+      : await catchUp(context, {
+          definition,
+          target,
+          since: sync.started_at!,
+          jobId,
+          assertLockHeld,
+        })
 
     // Ensure it is this instance that holds the lock before marking anything as ready.
     assertLockHeld()
@@ -459,14 +492,31 @@ async function reindexOne(
         selector: { id: record.id },
         data: { active_version: target.version },
       })
-      context.activeVersionCache?.set(definition.name, {
+      await context.activeVersionCache?.set(definition.name, {
         physical_name: target.physical_name,
         provider: target.provider,
         version: target.version,
       })
+
+      // A swap is never scoped, so the first catch-up pass ran.
+      await catchUp(context, {
+        definition,
+        target,
+        since: caughtUpSince!,
+        jobId,
+        assertLockHeld,
+      })
     }
 
     await completeSync(context, { sync_id: sync.id, documents_synced })
+
+    if (useSwap && !signal?.aborted) {
+      await cleanupAfterSwap(context, {
+        record_id: record.id,
+        active_version: target.version,
+        previous_version: previousVersion,
+      })
+    }
 
     context.logger.info(
       `[Search] Reindexed "${definition.name}": ${formatCount(
@@ -744,7 +794,10 @@ async function settle(
  * from where this one stopped.
  */
 export class SearchSeedProgressLost extends MedusaError {
-  constructor(message: string, readonly cause?: unknown) {
+  constructor(
+    message: string,
+    readonly cause?: unknown
+  ) {
     super(MedusaError.Types.UNEXPECTED_STATE, message)
     this.name = "SearchSeedProgressLost"
   }

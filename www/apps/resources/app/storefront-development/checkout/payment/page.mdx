@@ -31,6 +31,7 @@ The payment step requires implementing the following flow:
     - If you're using the JS SDK, it combines the third and fourth steps in a single `initiatePaymentSession` function.
 5. Optionally perform additional actions for payment based on the chosen payment provider. For example, if the customer chooses Stripe, you show them the UI to enter their card details.
     - You can refer to the [Stripe guide](./stripe/page.mdx) for an example of how to implement this.
+    - If the provider's UI collects details that the provider needs to authorize the payment, such as a payment method ID, pass them to the payment session using the [Update Payment Session API route](!api!/store/payment-collections/update-payment-session). Learn more in the [Update Payment Session Client Data](#update-payment-session-client-data) section.
 
 ---
 
@@ -278,6 +279,46 @@ In the `Fetch API` example, the `handlePayment` function implements this flow by
 
 ---
 
+## Update Payment Session Client Data
+
+<Note>
+
+The Update Payment Session API route is available since Medusa [v2.22.1](https://github.com/medusajs/medusa/releases/tag/v2.22.1).
+
+</Note>
+
+Some payment providers' checkout components return details that the provider needs to authorize the payment. To pass these details to the payment session, use the JS SDK's `updatePaymentSession` method, which sends a request to the [Update Payment Session API route](!api!/store/payment-collections/update-payment-session):
+
+```ts
+const activePaymentSession = cart.payment_collection?.
+  payment_sessions?.[0]
+
+const { 
+  payment_collection,
+} = await sdk.store.payment.updatePaymentSession(
+  cart.payment_collection!.id,
+  activePaymentSession!.id,
+  {
+    client_data: {
+      // data collected by the provider's checkout component
+      payment_method: "pm_123",
+    },
+  }
+)
+```
+
+The method accepts the following parameters:
+
+1. The ID of the payment collection that the session belongs to.
+2. The ID of the payment session.
+3. An object with a `client_data` property. Medusa sets its value as the payment session's `data.client` property. The rest of the session's `data` is owned by the payment provider.
+
+The method returns the updated payment collection. You can only update a payment session whose status is `pending`, `requires_more`, or `error`.
+
+Learn more about the payment session's `data` property in the [Payment Session](../../../commerce-modules/payment/payment-session/page.mdx#data-property) guide.
+
+---
+
 ## Troubleshooting
 
 ### Unknown Error for Zero Cart Total
@@ -291,7 +332,21 @@ In those cases, you can either:
 - Make sure the payment session is only initialized when the cart has a total greater than `0`.
 - Use payment providers like the Manual System Payment Provider, which doesn't create a payment session with a third-party provider.
     - The Manual System Payment Provider is available by default in Medusa and can be used to handle payments without a third-party provider. It allows you to mark the order as paid without requiring any additional actions from the customer.
-    - Make sure to configure the Manual System Payment Provider in your store's region. Learn more in the [Manage Region](!user-guide!/settings/regions#edit-region-details) user guide.
+    - Make sure to configure the Manual System Payment Provider in your store's region. Learn more in the [Manage Region](!user-guide!/settings/regions#edit-region-details) Merchant Guide.
+
+### Payment Session Already Paid Error
+
+<Note>
+
+This error is available since Medusa [v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
+</Note>
+
+When you initialize a payment session, Medusa deletes the cart's existing payment sessions. If the payment of an existing session already succeeded with the provider, the provider can refuse to delete it. For example, Stripe's webhook may complete the cart before the customer returns to the storefront.
+
+In that case, the [Initialize Payment Session API route](!api!/store/payment-collections/initialize-payment-session) fails with a `400` response whose `code` is `payment_session_already_paid`. Don't retry creating a payment session. Instead, retrieve the order that Medusa created for the cart and show the customer the order confirmation.
+
+The Stripe Module Provider throws this error. Learn more in the [Stripe Module Provider](../../../commerce-modules/payment/payment-provider/stripe/page.mdx#payment-sessions-of-succeeded-payments) guide.
 
 ---
 

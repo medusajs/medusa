@@ -1,0 +1,152 @@
+{
+  "giftCards": {
+    "createDescription": "Buat kartu hadiah baru",
+    "viewMore": "Lihat selengkapnya",
+    "notFound": "Kartu hadiah tidak ditemukan",
+    "giftCardProduct": "Produk kartu hadiah",
+    "customGiftCard": "Kartu Hadiah Kustom",
+    "creationDate": "Tanggal pembuatan",
+    "generalDetails": "Detail umum",
+    "generalDetailsHint": "Berikan detail tentang kartu hadiah",
+    "notePlaceholder": "Tambahkan catatan tentang kartu hadiah ini",
+    "searchCurrency": "Cari mata uang...",
+    "createSuccessToast": "Kartu hadiah berhasil dibuat",
+    "orderNumber": "Pesanan #{{displayId}}",
+    "expiration": {
+      "label": "Tanggal kedaluwarsa",
+      "expiresAt": "Kedaluwarsa pada",
+      "edit": "Edit tanggal kedaluwarsa",
+      "description": "Edit tanggal kedaluwarsa untuk kartu hadiah",
+      "none": "Tanpa tanggal kedaluwarsa",
+      "set": "Atur tanggal kedaluwarsa",
+      "required": "Harap pilih tanggal dan waktu kedaluwarsa",
+      "successToast": "Tanggal kedaluwarsa berhasil diperbarui"
+    },
+    "note": {
+      "edit": "Edit catatan",
+      "description": "Edit catatan untuk kartu hadiah"
+    },
+    "validation": {
+      "currencyRequired": "Mata uang wajib diisi"
+    },
+    "list": {
+      "empty": {
+        "heading": "Tidak ada kartu hadiah ditemukan",
+        "description": "Buat kartu hadiah untuk memulai."
+      },
+      "filtered": {
+        "description": "Tidak ada kartu hadiah yang cocok dengan kriteria filter Anda."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Kartu hadiah yang telah diterapkan pada pesanan ini",
+      "tooltip": "Lini kredit “pengembalian dana” akan selalu mencoba menerapkan kredit ke akun kredit toko pelanggan terlebih dahulu. Jika pelanggan tidak memiliki akun kredit toko, akun baru akan dibuat.",
+      "emptyHeading": "Tidak ada kartu hadiah",
+      "emptyDescription": "Tidak ada kartu hadiah pada pesanan ini"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Produk Kartu Hadiah",
+    "create": "Buat produk kartu hadiah",
+    "createDescription": "Buat produk kartu hadiah baru",
+    "edit": "Edit produk kartu hadiah",
+    "editDescription": "Edit produk kartu hadiah",
+    "generalDetailsHint": "Berikan detail tentang produk kartu hadiah",
+    "titlePlaceholder": "Kartu Hadiah Medusa",
+    "subtitlePlaceholder": "Kartu Hadiah untuk keluarga & teman Anda",
+    "descriptionPlaceholder": "Berikan kebahagiaan kepada keluarga dan teman Anda di musim liburan ini dengan Kartu Hadiah Medusa",
+    "deleteWarning": "Apakah Anda yakin ingin menghapus produk kartu hadiah {{title}}?",
+    "removeWarning_other": "Apakah Anda yakin ingin menghapus {{count}} produk kartu hadiah dari {{salesChannel}}?",
+    "removeSuccessToast": "Produk kartu hadiah dihapus",
+    "section": {
+      "emptyHeading": "Tidak ada produk kartu hadiah",
+      "emptyDescription": "Tidak ada produk kartu hadiah untuk ditampilkan. Buat satu untuk memulai."
+    },
+    "list": {
+      "empty": {
+        "heading": "Tidak ada produk kartu hadiah ditemukan",
+        "description": "Buat produk kartu hadiah baru untuk memulai."
+      },
+      "filtered": {
+        "description": "Tidak ada produk kartu hadiah yang cocok dengan kriteria filter Anda."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Belum dikonfigurasi",
+      "availableIn": "Tersedia di {{available}} dari {{total}}"
+    },
+    "media": {
+      "title": "Media produk",
+      "edit": "Edit media produk",
+      "uploadHint": "Unggah gambar untuk produk kartu hadiah"
+    },
+    "denominations": {
+      "label": "Denominasi",
+      "singular": "Denominasi",
+      "hint": "Denominasi adalah nilai-nilai berbeda yang dapat dipilih untuk produk kartu hadiah.",
+      "add": "Tambah denominasi",
+      "edit": "Edit denominasi",
+      "editDescription": "Edit denominasi kartu hadiah",
+      "required": "Harap tambahkan setidaknya satu denominasi.",
+      "emptyHeading": "Tidak ada denominasi",
+      "emptyDescription": "Tambahkan denominasi untuk memulai",
+      "deleteWarning": "Apakah Anda yakin ingin menghapus denominasi {{title}}?",
+      "missingOption": "Produk tidak memiliki opsi \"{{option}}\" untuk menambahkan denominasi.",
+      "successToast": "Denominasi berhasil diperbarui",
+      "count_other": "{{count}} denominasi"
+    }
+  },
+  "storeCredits": {
+    "domain": "Kredit Toko",
+    "accounts": "Akun Kredit Toko",
+    "create": "Buat akun kredit toko",
+    "createDescription": "Buat akun kredit toko baru",
+    "createHint": "Buat akun kredit toko baru untuk pelanggan",
+    "createSuccessToast": "Akun kredit toko berhasil dibuat.",
+    "searchCustomer": "Cari pelanggan...",
+    "loadingCustomers": "Memuat pelanggan...",
+    "noCustomers": "Tidak ada pelanggan ditemukan",
+    "accountCode": "Kode akun",
+    "credits": "Kredit",
+    "debits": "Debit",
+    "currencyAccount": "Akun {{currency}}",
+    "credit": {
+      "title": "Kredit akun kredit toko",
+      "description": "Kreditkan akun kredit toko",
+      "action": "Kreditkan akun"
+    },
+    "debit": {
+      "title": "Debit akun kredit toko",
+      "description": "Debitkan akun kredit toko",
+      "action": "Debitkan akun"
+    },
+    "validation": {
+      "currencyRequired": "Harap pilih mata uang",
+      "amountPositive": "Jumlah harus lebih besar dari 0",
+      "amountExceedsBalance": "Jumlah tidak boleh lebih besar dari saldo saat ini"
+    },
+    "list": {
+      "empty": {
+        "heading": "Tidak ada akun kredit toko ditemukan",
+        "description": "Buat akun kredit toko baru untuk memulai."
+      },
+      "filtered": {
+        "description": "Tidak ada akun kredit toko yang cocok dengan kriteria filter Anda."
+      }
+    },
+    "transactions": {
+      "title": "Transaksi",
+      "empty": {
+        "heading": "Tidak ada transaksi ditemukan"
+      },
+      "filtered": {
+        "description": "Tidak ada transaksi yang cocok dengan kriteria filter Anda."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Tidak ada akun kredit toko",
+      "emptyDescription": "Buat akun untuk mengkredit pelanggan ini",
+      "emptyDescriptionReadOnly": "Pelanggan ini tidak memiliki akun kredit toko"
+    }
+  }
+}

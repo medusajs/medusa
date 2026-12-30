@@ -122,7 +122,7 @@ export class ApiKey {
    */
   async revoke(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminApiKeyResponse>(
-      `/admin/api-keys/${id}/revoke`,
+      `/admin/api-keys/${encodeURIComponent(id)}/revoke`,
       {
         method: "POST",
         headers,
@@ -146,7 +146,7 @@ export class ApiKey {
    */
   async retrieve(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminApiKeyResponse>(
-      `/admin/api-keys/${id}`,
+      `/admin/api-keys/${encodeURIComponent(id)}`,
       {
         headers,
       }
@@ -178,7 +178,7 @@ export class ApiKey {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminApiKeyResponse>(
-      `/admin/api-keys/${id}`,
+      `/admin/api-keys/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -204,7 +204,7 @@ export class ApiKey {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminApiKeyDeleteResponse>(
-      `/admin/api-keys/${id}`,
+      `/admin/api-keys/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -237,7 +237,7 @@ export class ApiKey {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminApiKeyResponse>(
-      `/admin/api-keys/${id}/sales-channels`,
+      `/admin/api-keys/${encodeURIComponent(id)}/sales-channels`,
       {
         method: "POST",
         headers,

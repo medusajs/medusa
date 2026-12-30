@@ -14,6 +14,30 @@ get:
       required: true
       schema:
         type: string
+    - name: is_return
+      in: query
+      description: Whether to retrieve shipping options for a return.
+      required: false
+      schema:
+        type: boolean
+        title: is_return
+        description: Whether to retrieve shipping options for a return.
+    - name: stock_location_id
+      in: query
+      description: The ID of the stock location to retrieve shipping options for.
+      required: false
+      schema:
+        type: string
+        title: stock_location_id
+        description: The ID of the stock location to retrieve shipping options for.
+    - name: shipping_profile_id
+      in: query
+      description: The ID of the shipping profile to retrieve shipping options for.
+      required: false
+      schema:
+        type: string
+        title: shipping_profile_id
+        description: The ID of the shipping profile to retrieve shipping options for.
   security:
     - api_token: []
     - cookie_auth: []

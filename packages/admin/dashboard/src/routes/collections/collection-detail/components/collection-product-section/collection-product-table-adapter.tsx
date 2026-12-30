@@ -10,6 +10,7 @@ import {
   TableAdapter,
 } from "../../../../../lib/table/table-adapters"
 import { CollectionProductRowActions } from "./collection-product-row-actions"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 
 export function createCollectionProductTableAdapter({
   t,
@@ -42,14 +43,7 @@ export function createCollectionProductTableAdapter({
           collection_id: [collectionId],
         },
         {
-          placeholderData: (previousData: any, previousQuery: any) => {
-            const prevFields =
-              previousQuery?.[previousQuery?.length - 1]?.query?.fields
-            if (prevFields && prevFields !== fields) {
-              return undefined
-            }
-            return previousData
-          },
+          placeholderData: keepPreviousDataForFields(fields),
         }
       )
       return { data: products, count, isLoading, isError, error }

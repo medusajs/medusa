@@ -35,6 +35,13 @@ export interface OidcClaimMappings {
 }
 
 /**
+ * The client authentication methods the OIDC provider supports at the token
+ * endpoint.
+ */
+export type OidcTokenEndpointAuthMethod =
+  "client_secret_post" | "client_secret_basic"
+
+/**
  * The options of the generic OIDC (OpenID Connect) auth provider.
  *
  * The provider works with any spec-compliant identity provider (Okta, Entra ID,
@@ -63,6 +70,17 @@ export interface OidcAuthProviderOptions {
    * Optional: a public client authenticating with PKCE only is valid.
    */
   client_secret?: string
+
+  /**
+   * How the client authenticates at the token endpoint when `client_secret` is
+   * set. Use `client_secret_basic` for identity providers that only accept the
+   * credentials in an `Authorization: Basic` header.
+   *
+   * @defaultValue `"client_secret_post"`
+   *
+   * @since 2.23.2
+   */
+  token_endpoint_auth_method?: OidcTokenEndpointAuthMethod
 
   /**
    * The default `redirect_uri` the identity provider redirects to after a

@@ -103,7 +103,21 @@ This logs `error` messages only.
 
 <Note title="Important">
 
-The environment variable must be set as a system environment variable and not in `.env`.
+The environment variable must be set as a system environment variable and not in `.env`. In Cloud, add it in your environment's [Environment variables settings](!cloud!/environments/environment-variables), then redeploy the environment. Locally, set it in your shell before starting the application.
+
+</Note>
+
+### Query Parameters in HTTP Request Logs
+
+HTTP request logs include the request's path and referrer URL. Query parameters can carry secrets or personal data, such as tokens or email addresses, so Medusa replaces their values with `[redacted]` in these logs.
+
+Medusa only logs the values of the `limit`, `offset`, `order`, `fields`, and `with_deleted` query parameters.
+
+For example, Medusa logs a request to `/store/products?q=shoes&limit=10` with the path `/store/products?q=[redacted]&limit=10`.
+
+<Note>
+
+Query parameter redaction in HTTP request logs is available since Medusa [v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
 
 </Note>
 
@@ -122,6 +136,8 @@ Your logs are now saved in the `all.log` file at the root of your Medusa applica
 <Note title="Important">
 
 The environment variable must be set as a system environment variable and not in `.env`.
+
+In Cloud, you don't need `LOG_FILE`. Cloud stores your application's logs, and you can view them in the [Logs](!cloud!/logs) page of the Cloud dashboard.
 
 </Note>
 

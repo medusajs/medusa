@@ -180,6 +180,14 @@ export const userGuide = [
     "path": "https://docs.medusajs.com/user-guide/reset-password"
   },
   {
+    "title": "Manage Announcements",
+    "path": "https://docs.medusajs.com/user-guide/settings/announcements"
+  },
+  {
+    "title": "Audit Logs",
+    "path": "https://docs.medusajs.com/user-guide/settings/audit-logs"
+  },
+  {
     "title": "Manage Publishable API Keys",
     "path": "https://docs.medusajs.com/user-guide/settings/developer/publishable-api-keys"
   },
@@ -206,6 +214,10 @@ export const userGuide = [
   {
     "title": "Manage Shipping Profiles",
     "path": "https://docs.medusajs.com/user-guide/settings/locations-and-shipping/shipping-profiles"
+  },
+  {
+    "title": "View Policies",
+    "path": "https://docs.medusajs.com/user-guide/settings/policies"
   },
   {
     "title": "Manage Product Tags",
@@ -236,8 +248,20 @@ export const userGuide = [
     "path": "https://docs.medusajs.com/user-guide/settings/return-reasons"
   },
   {
+    "title": "Common Roles",
+    "path": "https://docs.medusajs.com/user-guide/settings/roles/common-roles"
+  },
+  {
+    "title": "Manage Roles",
+    "path": "https://docs.medusajs.com/user-guide/settings/roles"
+  },
+  {
     "title": "Manage Sales Channels",
     "path": "https://docs.medusajs.com/user-guide/settings/sales-channels"
+  },
+  {
+    "title": "Manage Search Indexes",
+    "path": "https://docs.medusajs.com/user-guide/settings/search"
   },
   {
     "title": "Manage Store",
@@ -262,6 +286,10 @@ export const userGuide = [
   {
     "title": "Configure Layouts",
     "path": "https://docs.medusajs.com/user-guide/tips/layout-configurations"
+  },
+  {
+    "title": "Login Options",
+    "path": "https://docs.medusajs.com/user-guide/tips/login-options"
   },
   {
     "title": "Configure Table Views",

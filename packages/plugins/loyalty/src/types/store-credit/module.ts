@@ -101,6 +101,32 @@ export type ModuleCreditStoreCreditAccount = {
 };
 
 /**
+ * The data required to debit a store credit account by an amount.
+ */
+export type ModuleDebitStoreCreditAccount = {
+  /**
+   * The ID of the store credit account to debit.
+   */
+  account_id: string;
+  /**
+   * The amount to debit from the account.
+   */
+  amount: number;
+  /**
+   * An optional note describing the debit transaction.
+   */
+  note?: string;
+  /**
+   * The resource type this debit references (for example, "user", "order").
+   */
+  reference?: string;
+  /**
+   * The ID of the referenced resource.
+   */
+  reference_id?: string;
+};
+
+/**
  * The data required to update a store credit account.
  */
 export type ModuleUpdateStoreCreditAccount = {
@@ -267,6 +293,46 @@ export type ModuleDebitAccount = {
   note?: string;
   /**
    * The resource type this debit references (for example, "cart", "order").
+   */
+  reference: string;
+  /**
+   * The ID of the referenced resource.
+   */
+  reference_id: string;
+};
+
+/**
+ * The data required to claim a store credit account's balance.
+ */
+export type ModuleClaimAccount = {
+  /**
+   * The ID of the store credit account to claim.
+   */
+  account_id: string;
+  /**
+   * The ID of the store credit account that receives the claimed amount.
+   */
+  claimant_account_id: string;
+  /**
+   * The amount to claim.
+   */
+  amount: BigNumberValue;
+};
+
+/**
+ * The data required to void a store credit account.
+ */
+export type ModuleVoidAccount = {
+  /**
+   * The ID of the store credit account to void.
+   */
+  account_id: string;
+  /**
+   * An optional note describing why the account is voided.
+   */
+  note?: string;
+  /**
+   * The resource type that caused the account to be voided (for example, "order").
    */
   reference: string;
   /**

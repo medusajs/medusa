@@ -1,4 +1,4 @@
-import { MedusaError, promiseAll } from "@medusajs/framework/utils"
+import { deduplicate, MedusaError, promiseAll } from "@medusajs/framework/utils"
 import { ILockingProvider, Logger } from "@medusajs/types"
 import { RedisCacheModuleOptions } from "@types"
 import { Redis } from "ioredis"
@@ -194,13 +194,17 @@ export class RedisLockingProvider implements ILockingProvider {
     try {
       await Promise.race(promises)
     } catch (error) {
-      // The acquire loop can be mid-`SET` when the timeout fires, and then
-      // takes keys no job is going to use. Hand them back rather than leaving
-      // them locked for a whole lease.
-      void acquisition.then(
-        () => this.release(keys, { ownerId }),
-        () => {}
-      )
+      // No job is going to use the keys taken so far, so hand them back rather
+      // than leaving them locked for a whole lease. The acquire loop can be
+      // mid-`SET` when the timeout fires, so wait for it to settle either way.
+      void acquisition
+        .catch(() => {})
+        .then(() => this.release(keys, { ownerId }))
+        .catch((releaseError) => {
+          this.logger_?.warn(
+            `Failed to release lock after its acquisition failed: ${releaseError.message}`
+          )
+        })
 
       throw error
     }
@@ -328,55 +332,50 @@ export class RedisLockingProvider implements ILockingProvider {
     },
     cancellationToken?: { cancelled: boolean }
   ): Promise<void> {
-    keys = Array.isArray(keys) ? keys : [keys]
+    // Every caller takes its keys one at a time and in the same order, so two
+    // callers can never hold a key the other one is waiting for.
+    const sortedKeys = deduplicate(Array.isArray(keys) ? keys : [keys]).sort()
 
     const timeout = Math.max(args?.expire ?? this.waitLockingTimeout, 1)
     const timeoutSeconds = Number.isNaN(timeout) ? 1 : timeout
-    let retryDelay = this.defaultRetryInterval
-
     const ownerId = args?.ownerId ?? "*"
     const awaitQueue = args?.awaitQueue ?? false
 
-    const acquirePromises = keys.map(async (key) => {
+    for (const key of sortedKeys) {
       const errMessage = `Failed to acquire lock for key "${key}"`
       const keyName = this.getKeyName(key)
+      let retryDelay = this.defaultRetryInterval
 
-      const acquireLock = async () => {
-        while (true) {
-          if (cancellationToken?.cancelled) {
-            throw new MedusaError(MedusaError.Types.CONFLICT, errMessage)
-          }
-
-          const result = await this.redisClient.acquireLock(
-            keyName,
-            ownerId,
-            args?.expire ? timeoutSeconds : 0,
-            awaitQueue
-          )
-
-          if (result === 1) {
-            break
-          } else {
-            if (awaitQueue) {
-              // Wait before retrying with exponential backoff and jitter
-              const jitteredDelay = retryDelay * (0.5 + Math.random() * 0.5)
-              await delay(jitteredDelay)
-
-              retryDelay = Math.min(
-                retryDelay * this.backoffFactor,
-                this.maximumRetryInterval
-              )
-            } else {
-              throw new MedusaError(MedusaError.Types.CONFLICT, errMessage)
-            }
-          }
+      while (true) {
+        if (cancellationToken?.cancelled) {
+          throw new MedusaError(MedusaError.Types.CONFLICT, errMessage)
         }
+
+        const result = await this.redisClient.acquireLock(
+          keyName,
+          ownerId,
+          args?.expire ? timeoutSeconds : 0,
+          awaitQueue
+        )
+
+        if (result === 1) {
+          break
+        }
+
+        if (!awaitQueue) {
+          throw new MedusaError(MedusaError.Types.CONFLICT, errMessage)
+        }
+
+        // Wait before retrying with exponential backoff and jitter
+        const jitteredDelay = retryDelay * (0.5 + Math.random() * 0.5)
+        await delay(jitteredDelay)
+
+        retryDelay = Math.min(
+          retryDelay * this.backoffFactor,
+          this.maximumRetryInterval
+        )
       }
-
-      await acquireLock()
-    })
-
-    await promiseAll(acquirePromises)
+    }
   }
 
   async release(
@@ -397,6 +396,10 @@ export class RedisLockingProvider implements ILockingProvider {
     const results = await promiseAll(releasePromises)
 
     return results.every((released) => released)
+  }
+
+  async shutdown(): Promise<void> {
+    this.redisClient.disconnect()
   }
 
   async releaseAll(args?: { ownerId?: string | null }): Promise<void> {

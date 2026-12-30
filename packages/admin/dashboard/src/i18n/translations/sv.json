@@ -4,6 +4,8 @@
     "fullList": "Alla",
     "ascending": "Stigande",
     "descending": "Fallande",
+    "showPassword": "Visa lösenord",
+    "hidePassword": "Dölj lösenord",
     "add": "Lägg till",
     "start": "Start",
     "end": "Slut",
@@ -72,6 +74,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Expandera {{title}}",
     "numberOfKeys_one": "{{count}} nyckel",
     "numberOfKeys_other": "{{count}} nycklar",
     "drawer": {
@@ -143,6 +146,7 @@
     "reset": "Återställ",
     "confirm": "Bekräfta",
     "edit": "Redigera",
+    "view": "Visa",
     "addItems": "Lägg till artiklar",
     "download": "Ladda ner",
     "clear": "Rensa",
@@ -267,6 +271,7 @@
         "title": "Navigering",
         "description": "Navigeringsmeny för adminpanelen."
       },
+      "toggleSidebar": "Växla sidofält",
       "common": {
         "extensions": "Tillägg"
       },
@@ -368,8 +373,8 @@
     "sorting": {
       "alphabeticallyAsc": "A till Ö",
       "alphabeticallyDesc": "Ö till A",
-      "dateAsc": "Nyaste först",
-      "dateDesc": "Äldsta först"
+      "dateAsc": "Äldsta först",
+      "dateDesc": "Nyaste först"
     },
     "radio": {
       "yes": "Ja",
@@ -929,7 +934,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Produktspecifikt alternativ"
+      "exclusiveOption": "Produktspecifikt alternativ",
+      "globalOption": "Globalt alternativ: dess värden delas med andra produkter, så de skapas och sorteras på alternativets sida"
     },
     "edit": {
       "header": "Redigera Produkt alternativ",
@@ -1068,6 +1074,24 @@
       "hint": "Skapa en ny kund och hantera kundens uppgifter.",
       "successToast": "Kund {{email}} har skapats."
     },
+    "export": {
+      "header": "Exportera kundlista",
+      "description": "Exportera kundlistan till en fil.",
+      "success": {
+        "title": "Vi bearbetar din export",
+        "description": "Exporten kan ta några minuter. Du får en avisering när den är klar."
+      },
+      "format": {
+        "label": "Format",
+        "description": "Välj format för den exporterade filen. JSON fångar nästlad data från alla moduler utan dataförlust, vilket rekommenderas för begäranden om dataportabilitet.",
+        "json": "JSON",
+        "csv": "CSV"
+      },
+      "filters": {
+        "title": "Filter",
+        "description": "Tillämpa filter i tabellöversikten för att justera den här vyn"
+      }
+    },
     "groups": {
       "label": "Kundgrupper",
       "remove": "Är du säker på att du vill ta bort kund från \"{{name}}\" kundgrupp?",
@@ -1199,7 +1223,9 @@
         "paymentMethod": "Betalningsmetod",
         "paymentMethodDescription": "Återbetala beloppet till betalningsmetoden",
         "creditLine": "Butikskredit",
-        "creditLineDescription": "Återbetala beloppet som butikskredit"
+        "creditLineDescription": "Återbetala beloppet som butikskredit",
+        "creditLineGuestDescription": "Endast tillgängligt för kunder med ett konto. Den här beställningen gjordes av en gäst.",
+        "creditLineNoOutstandingAmountDescription": "Endast tillgängligt när beställningen har ett utestående belopp. Skapa en retur eller en beställningsredigering först."
       }
     },
     "domain": "Beställningar",
@@ -1247,6 +1273,7 @@
       "shippingSubtotal": "Fraktdelsumma",
       "discountSubtotal": "Rabatt, delsumma",
       "taxTotal": "Total moms",
+      "originalTotal": "Original total",
       "totalAfterDiscount": "Totalt efter rabatt"
     },
     "transfer": {
@@ -1269,6 +1296,8 @@
       "title": "Betalningar",
       "isReadyToBeCaptured": "Betalning <0/> är redo att debiteras.",
       "totalPaidByCustomer": "Totalt betalt av kunden",
+      "totalPending": "Totalt väntande",
+      "storeCreditRefund": "Återbetalning som butikskredit",
       "totalStoreCreditRefunds": "Totala återbetalningar som butikskredit",
       "capture": "Debitera betalning",
       "capture_short": "Debitera",
@@ -1281,6 +1310,7 @@
         "authorized": "Auktoriserad",
         "partiallyAuthorized": "Delvis auktoriserad",
         "awaiting": "Väntar",
+        "pending": "Väntande",
         "captured": "Debiterad",
         "partiallyRefunded": "Delvis återbetald",
         "partiallyCaptured": "Delvis debiterad",
@@ -2232,6 +2262,8 @@
       "method": "Metod",
       "allocation": "Fördelning",
       "allocationTooltip": "”Varje” tillämpar antalsgränsen per artikel, medan ”En gång” tillämpar antalsgränsen på hela varukorgen.",
+      "targetSelectionStrategy": "Rabatterade artiklar",
+      "targetSelectionStrategyTooltip": "Vilka berättigade artiklar i varukorgen som får rabatten",
       "addCondition": "Lägg till villkor",
       "clearAll": "Rensa alla",
       "taxInclusive": "Inklusive moms",
@@ -2357,6 +2389,10 @@
         "title": "Högsta antal",
         "description": "Högsta antal artiklar som kampanjen gäller för."
       },
+      "line_item_min_quantity": {
+        "title": "Minsta antal",
+        "description": "Minsta antal en enskild orderrad måste ha för att kampanjen ska gälla för den."
+      },
       "type": {
         "standard": {
           "title": "Standard",
@@ -2379,6 +2415,16 @@
         "once": {
           "title": "En gång",
           "description": "Tillämpar värdet på ett begränsat antal artiklar."
+        }
+      },
+      "target_selection_strategy": {
+        "most_expensive_first": {
+          "title": "Dyraste först",
+          "description": "Rabatterar de dyraste berättigade artiklarna i varukorgen"
+        },
+        "cheapest_first": {
+          "title": "Billigaste först",
+          "description": "Rabatterar de billigaste berättigade artiklarna i varukorgen"
         }
       },
       "code": {
@@ -2743,7 +2789,7 @@
     "editUser": "Redigera användare",
     "inviteUser": "Bjud in användare",
     "inviteUserHint": "Bjud in en ny användare till butiken.",
-    "inviteRolesTooltip": "Om ingen roll väljs bjuds användaren in med en superanvändarroll.",
+    "inviteRolesTooltip": "Om ingen roll väljs kommer användaren att bjudas in utan några behörigheter. Du kan tilldela roller senare.",
     "sendInvite": "Skicka inbjudan",
     "pendingInvites": "Väntande inbjudningar",
     "deleteInviteWarning": "Du håller på att ta bort inbjudan för {{email}}. Den här åtgärden kan inte ångras.",
@@ -2808,6 +2854,8 @@
     "delete": {
       "title": "Ta bort roll",
       "description": "Du håller på att ta bort rollen {{name}}. Den här åtgärden kan inte ångras.",
+      "descriptionWithUsers_one": "Du håller på att ta bort rollen {{name}}. {{count}} användare har den här rollen och kommer att förlora den åtkomst den ger. Den här åtgärden kan inte ångras.",
+      "descriptionWithUsers_other": "Du håller på att ta bort rollen {{name}}. {{count}} användare har den här rollen och kommer att förlora den åtkomst den ger. Den här åtgärden kan inte ångras.",
       "successToast": "Rollen {{name}} har tagits bort"
     },
     "fields": {
@@ -2818,7 +2866,6 @@
     },
     "users": {
       "alreadyAddedTooltip": "Användaren har redan den här rollen.",
-      "unassignableRoleTooltip": "Du har inte behörighet att tilldela den här rollen – dina behörigheter omfattar inte alla dess policyer.",
       "add": {
         "successToast_one": "Användaren har lagts till i rollen.",
         "successToast_other": "Användarna har lagts till i rollen.",
@@ -2846,6 +2893,140 @@
       "filtered": {
         "heading": "Inga resultat",
         "description": "Inga behörigheter matchar de aktuella filtren."
+      },
+      "manage": {
+        "successToast": "Behörigheterna uppdaterades."
+      },
+      "matrix": {
+        "groups": {
+          "orders": {
+            "label": "Beställningar",
+            "description": "Beställningar, orderändringar, krav, byten och returer"
+          },
+          "payments": {
+            "label": "Betalningar",
+            "description": "Betalningar, betalningssamlingar, återbetalningar och debiteringar"
+          },
+          "products": {
+            "label": "Produkter",
+            "description": "Produkter, varianter, alternativ, kategorier, samlingar, typer och taggar"
+          },
+          "inventory": {
+            "label": "Lager",
+            "description": "Lagerartiklar, lagernivåer, reservationer och platser"
+          },
+          "customers": {
+            "label": "Kunder",
+            "description": "Kunder, adresser och kundgrupper"
+          },
+          "pricing": {
+            "label": "Prissättning och kampanjer",
+            "description": "Prislistor, priser, kampanjer och kampanjgrupper"
+          },
+          "shipping": {
+            "label": "Frakt och leverans",
+            "description": "Fraktalternativ och profiler, leveranser och servicezoner"
+          },
+          "store": {
+            "label": "Butiksinställningar",
+            "description": "Butiksdetaljer, regioner, försäljningskanaler, valutor, moms och översättningar"
+          },
+          "team": {
+            "label": "Team och åtkomst",
+            "description": "Användare, inbjudningar, roller och API-nycklar"
+          },
+          "system": {
+            "label": "System",
+            "description": "Filer, aviseringar och arbetsflödeskörningar"
+          },
+          "custom": {
+            "label": "Anpassad",
+            "description": "Behörigheter som lagts till av dina plugins och anpassade moduler"
+          }
+        },
+        "levels": {
+          "none": "Ingen åtkomst",
+          "view": "Visa enbart",
+          "full": "Full åtkomst",
+          "mixed": "Blandad"
+        },
+        "levelControlLabel": "Åtkomstnivå för {{group}}",
+        "resourceColumn": "Resurs",
+        "notAvailable": "n/a",
+        "notAvailableTooltip": "Den här resursen definierar inte den här behörigheten",
+        "rowToggle": "Alla {{resource}}-behörigheter",
+        "columnToggle": {
+          "on": "Aktivera {{operation}} för alla {{group}}",
+          "off": "Inaktivera {{operation}} för alla {{group}}"
+        },
+        "search": {
+          "placeholder": "Sök behörigheter",
+          "emptyHeading": "Inga behörigheter matchar din sökning",
+          "emptyDescription": "Prova ett resursnamn som beställningar eller lager."
+        },
+        "showKeys": "Visa behörighetsnycklar",
+        "clearAll": "Rensa alla",
+        "lockedBadge_one": "{{count}} låst",
+        "lockedBadge_other": "{{count}} låsta",
+        "lockedNote_one": "{{count}} behörighet i den här gruppen kan inte ändras från ditt konto, eftersom du inte har den själv. Ingen åtkomst, Visa enbart och Full åtkomst gäller för övriga.",
+        "lockedNote_other": "{{count}} behörigheter i den här gruppen kan inte ändras från ditt konto, eftersom du inte har dem själv. Ingen åtkomst, Visa enbart och Full åtkomst gäller för övriga.",
+        "tooltips": {
+          "cannotGrant": "Du kan inte bevilja det här eftersom ditt konto inte har den behörigheten.",
+          "cannotRemove": "Den här rollen har den här behörigheten. Du kan inte ändra den eftersom ditt konto inte har den.",
+          "viewRequired": "Andra behörigheter för den här resursen kräver visningsåtkomst. Ta bort dem först."
+        },
+        "noViewAccess": "Ingen visningsåtkomst",
+        "templates": {
+          "heading": "Börja från en mall",
+          "hint": "Valfritt. Att tillämpa en mall ersätter det aktuella urvalet.",
+          "full": {
+            "label": "Full åtkomst",
+            "description": "Allt du kan bevilja idag, inklusive teaminställningar och anpassade behörigheter."
+          },
+          "readonly": {
+            "label": "Skrivskyddad",
+            "description": "Visa allt du kan bevilja idag. Ändra ingenting."
+          },
+          "snapshotNote": "Mallar använder de behörigheter som finns idag. Behörigheter som läggs till senare, till exempel av ett nytt plugin, inkluderas inte automatiskt."
+        },
+        "confirm": {
+          "template": {
+            "title": "Ersätta ditt urval?",
+            "description": "Att tillämpa mallen {{template}} ersätter de behörigheter du har valt.",
+            "confirm": "Tillämpa mall"
+          },
+          "clear": {
+            "title": "Rensa alla behörigheter?",
+            "descriptionCreate": "Detta tar bort varje behörighet du har valt.",
+            "descriptionEdit": "Detta tar bort varje behörighet du kan ändra från den här rollen. Ingenting sparas förrän du väljer Spara."
+          }
+        },
+        "summary": {
+          "heading": "Rollsammanfattning",
+          "name": "Namn",
+          "permissions": "Behörigheter",
+          "selectedOfTotal": "{{selected}} av {{total}} valda",
+          "unsavedChanges": "Osparade ändringar",
+          "noChanges": "Inga ändringar ännu",
+          "changes": "{{added}} tillagda, {{removed}} borttagna",
+          "footnote": "Områden inställda på Ingen åtkomst är dolda för medlemmar med den här rollen. Full åtkomst täcker de behörigheter som finns idag. Behörigheter som läggs till senare måste beviljas här.",
+          "wildcards": "Den här rollen har även jokerteckenbehörigheter ({{keys}}). De hanteras via API och visas inte här."
+        },
+        "createHint": "Välj minst en behörighet för att skapa rollen.",
+        "custom": {
+          "calloutHeading": "Lägg till egna behörigheter",
+          "calloutDescription": "Plugins och anpassade moduler kan definiera egna behörigheter. När de väl skapats visas de i den här gruppen, redo att tilldelas vilken roll som helst.",
+          "calloutAction": "Läs guiden"
+        },
+        "detail": {
+          "heading": "Behörigheter",
+          "count": "{{selected}} av {{total}} behörigheter",
+          "countOnly_one": "{{count}} behörighet",
+          "countOnly_other": "{{count}} behörigheter",
+          "granted": "Beviljad",
+          "notGranted": "Inte beviljad",
+          "wildcards": "Den här rollen har jokerteckenbehörigheter ({{keys}}). De beviljar varje behörighet de matchar, inklusive sådana som läggs till senare, och hanteras via API."
+        }
       }
     },
     "list": {
@@ -2869,6 +3050,7 @@
     },
     "edit": {
       "header": "Redigera policy",
+      "identityHint": "Nyckeln, resursen och åtgärden identifierar policyn och kan inte ändras. Skapa en ny policy istället.",
       "successToast": "Policyn {{key}} har uppdaterats"
     },
     "delete": {
@@ -2898,6 +3080,250 @@
         "heading": "Inga roller",
         "description": "Inga roller innehåller den här policyn ännu."
       }
+    }
+  },
+  "auditLogs": {
+    "domain": "Revisionsloggar",
+    "subtitle": "Granska vem som gjorde vad i din butik, på vilken resurs och hur det slutade.",
+    "impersonatedBy": "Personifierad av {{id}}",
+    "outcome": {
+      "succeeded": "Lyckades",
+      "denied": "Nekades",
+      "failed": "Misslyckades"
+    },
+    "fields": {
+      "time": "Tid",
+      "actor": "Aktör",
+      "actorType": "Aktörstyp",
+      "actorId": "Aktörs-ID",
+      "impersonatorId": "Personifierarens ID",
+      "action": "Åtgärd",
+      "resource": "Resurs",
+      "resourceType": "Resurstyp",
+      "resourceId": "Resurs-ID",
+      "outcome": "Utfall",
+      "startedAt": "Startade vid",
+      "endedAt": "Avslutade vid",
+      "requestData": "Begärandata",
+      "responseData": "Svarsdata"
+    },
+    "request": {
+      "header": "Begäran",
+      "method": "Metod",
+      "route": "Rutt",
+      "path": "Sökväg",
+      "statusCode": "Statuskod",
+      "requestId": "Begäran-ID",
+      "ipAddress": "IP-adress",
+      "userAgent": "Användaragent",
+      "none": "Den här revisionsloggen registrerades inte för en API-begäran."
+    },
+    "list": {
+      "empty": {
+        "heading": "Inga revisionsloggar ännu",
+        "description": "Åtgärder som utförs i din butik visas här."
+      },
+      "filtered": {
+        "heading": "Inga resultat",
+        "description": "Inga revisionsloggar matchar de aktuella filterkriterierna."
+      },
+      "searchError": {
+        "heading": "Sökningen misslyckades"
+      }
+    }
+  },
+  "events": {
+    "domain": "Händelser",
+    "subtitle": "Händelser som din applikation har skickat, och prenumeranterna som hanterar dem.",
+    "tabs": {
+      "failed": "Misslyckade",
+      "queue": "Kö",
+      "delivered": "Levererade",
+      "subscribers": "Prenumeranter"
+    },
+    "status": {
+      "failed": "Misslyckad",
+      "delivered": "Levererad"
+    },
+    "unnamedSubscriber": "Namnlös prenumerant",
+    "notRegistered": "Inte registrerad",
+    "attemptsOf": "{{attempts}} av {{max}}",
+    "fields": {
+      "event": "Händelse",
+      "eventId": "Händelse-ID",
+      "subscriber": "Prenumerant",
+      "failedSubscriber": "Misslyckad prenumerant",
+      "handledBy": "Hanterad av",
+      "error": "Fel",
+      "createdAt": "Skapad",
+      "failedAt": "Misslyckades vid",
+      "deliveredAt": "Levererad vid",
+      "attempts": "Försök",
+      "failedAttempts": "Misslyckade försök",
+      "orderingKey": "Ordningsnyckel",
+      "keptUntil": "Sparas till",
+      "state": "Delstat",
+      "delivery": "Leverans",
+      "listensTo": "Lyssnar på",
+      "source": "Källa",
+      "failedEvents": "Misslyckade händelser"
+    },
+    "actions": {
+      "retry": "Försök igen",
+      "retryAll": "Försök igen med alla misslyckade",
+      "retryMatching": "Försök igen med alla som matchar",
+      "discard": "Kassera",
+      "refresh": "Uppdatera"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Inga misslyckade händelser",
+        "description": "Händelser som misslyckas permanent sparas här en stund, så att du kan åtgärda orsaken och försöka igen."
+      },
+      "filtered": {
+        "heading": "Inga resultat",
+        "description": "Inga misslyckade händelser matchar det aktuella filtret."
+      }
+    },
+    "retry": {
+      "title_one": "Försök igen med {{count}} händelse?",
+      "title_other": "Försök igen med {{count}} händelser?",
+      "titleSome_one": "Försök igen med {{retryable}} av {{count}} händelse?",
+      "titleSome_other": "Försök igen med {{retryable}} av {{count}} händelser?",
+      "titleNone_one": "Den här händelsen kan inte försökas igen",
+      "titleNone_other": "Dessa händelser kan inte försökas igen",
+      "titleLoading": "Försök igen med händelser?",
+      "checking": "Kontrollerar vilka händelser som kan försökas igen.",
+      "description": "Prenumeranter som redan har lyckats körs inte igen.",
+      "nothing": "Det finns inga misslyckade händelser kvar att försöka igen.",
+      "staysLabel_one": "{{count}} händelse förblir misslyckad",
+      "staysLabel_other": "{{count}} händelser förblir misslyckade",
+      "staysMissing_one": "Prenumeranten som misslyckades är inte längre registrerad. Registrera den igen för att försöka igen.",
+      "staysMissing_other": "Prenumeranterna som misslyckades är inte längre registrerade. Registrera dem igen för att försöka igen.",
+      "staysNoSubscriber": "Det finns ingen prenumerant kvar att köra.",
+      "confirm_one": "Försök igen med {{count}} händelse",
+      "confirm_other": "Försök igen med {{count}} händelser",
+      "success_one": "{{count}} händelse lades i kön igen",
+      "success_other": "{{count}} händelser lades i kön igen",
+      "skipped_one": "{{count}} händelse förblev misslyckad",
+      "skipped_other": "{{count}} händelser förblev misslyckade",
+      "droppedLabel": "Borttagna prenumeranter missar",
+      "dropped_one": "Den här prenumeranten misslyckades också, men är inte längre registrerad. Den kommer aldrig att hantera dessa händelser när de andra har lyckats.",
+      "dropped_other": "Dessa prenumeranter misslyckades också, men är inte längre registrerade. De kommer aldrig att hantera dessa händelser när de andra har lyckats.",
+      "unverifiedLabel": "Kontrollera att prenumeranten fortfarande finns",
+      "unverified_one": "En prenumerant utan ID misslyckades med {{count}} av dessa händelser, och den här servern registrerar den inte. Om dina workers inte heller gör det kommer den aldrig att hantera händelsen, som tas bort om ingen annan prenumerant finns kvar.",
+      "unverified_other": "Prenumeranter utan ID misslyckades med {{count}} av dessa händelser, och den här servern registrerar dem inte. Om dina workers inte heller gör det kommer de aldrig att hantera händelserna, som tas bort om ingen annan prenumerant finns kvar."
+    },
+    "discard": {
+      "title_one": "Kassera {{count}} händelse?",
+      "title_other": "Kassera {{count}} händelser?",
+      "description_one": "Händelsen tas bort, och dess misslyckade prenumeranter kommer aldrig att hantera den. Det här kan inte ångras.",
+      "description_other": "Händelserna tas bort, och deras misslyckade prenumeranter kommer aldrig att hantera dem. Det här kan inte ångras.",
+      "success_one": "{{count}} händelse kasserades",
+      "success_other": "{{count}} händelser kasserades"
+    },
+    "queue": {
+      "updatedAt": "Uppdaterad {{time}}",
+      "summary": {
+        "ready": "Redo att levereras",
+        "readyDetail": "{{delivering}} levereras, {{ready}} redo",
+        "scheduled": "Schemalagd",
+        "scheduledDetail": "{{retrying}} försöker igen, {{scheduled}} vid en angiven tid",
+        "blocked": "Blockerad eller hållen",
+        "blockedDetail": "{{blocked}} bakom sin nyckel, {{held}} i ett arbetsflöde",
+        "oldest": "Äldsta händelse som är redo",
+        "oldestDetail": "Tid sedan den skulle ha levererats"
+      },
+      "state": {
+        "delivering": "Levereras",
+        "ready": "Redo",
+        "retrying": "Försöker igen",
+        "scheduled": "Schemalagd",
+        "blocked": "Blockerad",
+        "held": "Hållen"
+      },
+      "delivery": {
+        "delivering": "Nu",
+        "ready": "Nästa lediga worker",
+        "retrying": "Efter en fördröjning",
+        "scheduled": "Vid en angiven tid",
+        "blocked": "Efter en tidigare händelse för den här nyckeln",
+        "held": "När dess arbetsflöde är klart"
+      },
+      "empty": {
+        "heading": "Kön är tom",
+        "description": "Händelser visas här tills alla deras prenumeranter har hanterat dem."
+      },
+      "filtered": {
+        "heading": "Inga resultat",
+        "description": "Inga köade händelser matchar det aktuella filtret."
+      }
+    },
+    "delivered": {
+      "keptFor_one": "Sparas i {{count}} minut efter leverans.",
+      "keptFor_other": "Sparas i {{count}} minuter efter leverans.",
+      "subscribers_one": "{{count}} prenumerant",
+      "subscribers_other": "{{count}} prenumeranter",
+      "empty": {
+        "heading": "Inga levererade händelser",
+        "description": "Händelser sparas här en stund efter att deras prenumeranter har hanterat dem."
+      },
+      "off": {
+        "heading": "Levererade händelser sparas inte",
+        "description": "Ange alternativet deliveredRetentionMinutes i Postgres Event Module för att se dem här."
+      },
+      "filtered": {
+        "heading": "Inga resultat",
+        "description": "Inga levererade händelser matchar det aktuella filtret."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Prenumeranterna som är registrerade i din applikation, plugins och moduler.",
+      "everyEvent": "Alla händelser",
+      "inProcess": "I process",
+      "inProcessHint": "Körs på instansen som skickar händelsen. Den köas inte och försöks inte igen.",
+      "notRegisteredHint": "Misslyckade händelser anger den här prenumeranten, men din applikation registrerar den inte längre.",
+      "empty": {
+        "heading": "Inga prenumeranter",
+        "description": "Prenumeranter som du lägger till i din applikation visas här."
+      },
+      "filtered": {
+        "heading": "Inga resultat",
+        "description": "Inga prenumeranter matchar din sökning."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Den här händelsen kan inte försökas igen",
+        "missing_one": "{{ids}} misslyckades och är inte längre registrerad. Registrera den igen för att försöka igen.",
+        "missing_other": "{{ids}} misslyckades och är inte längre registrerade. Registrera dem igen för att försöka igen.",
+        "noSubscriber": "Det finns ingen prenumerant kvar att köra."
+      },
+      "subscriberStatus": {
+        "succeeded": "Lyckades",
+        "failed": "Misslyckades",
+        "unfinished": "Avslutades inte",
+        "not_run": "Har inte körts"
+      },
+      "wontRunAgain": "Körs inte igen",
+      "failedBefore": "Misslyckades i ett tidigare försök:",
+      "notRegisteredHint": "Din applikation registrerar inte längre den här prenumeranten.",
+      "noSubscribers": "Ingen prenumerant är registrerad för den här händelsen.",
+      "stacksHidden": "Endast felmeddelanden visas. Du har inte behörighet att se stackspårningar."
+    },
+    "payload": {
+      "header": "Payload",
+      "hidden": "Känsliga värden döljs.",
+      "hiddenAudited": "Känsliga värden döljs. Att visa dem registreras i revisionsloggarna.",
+      "revealed": "Visar hela payloaden.",
+      "forbidden": "Känsliga värden döljs. Du har inte behörighet att visa dem.",
+      "revealAction": "Visa",
+      "hideAction": "Dölj"
+    },
+    "unsupported": {
+      "heading": "Den här händelsebussen lagrar inte händelser",
+      "description": "Använd Postgres Event Module för att se köade händelser och försöka igen med misslyckade.",
+      "action": "Läs installationsguiden"
     }
   },
   "translations": {
@@ -3329,6 +3755,9 @@
     "invalidTokenTitle": "Din inbjudningskod är ogiltig",
     "invalidTokenHint": "Begär en ny inbjudningslänk.",
     "passwordMismatch": "Lösenorden matchar inte",
+    "signedInTitle": "Du är redan inloggad",
+    "signedInHint": "Du är inloggad som {{email}}. Logga ut för att acceptera den här inbjudan.",
+    "signOut": "Logga ut",
     "toast": {
       "accepted": "Inbjudan har godkänts"
     }
@@ -3365,8 +3794,133 @@
     "progressLabel": "Förlopp",
     "stepsCompletedLabel_one": "{{completed}} av {{count}} steg",
     "stepsCompletedLabel_other": "{{completed}} av {{count}} steg",
+    "views": {
+      "label": "Filtrera efter förlopp",
+      "all": "Alla",
+      "in_progress": "Pågår",
+      "needs_attention": "Kräver åtgärd",
+      "finished": "Avslutade"
+    },
+    "fields": {
+      "workflow": "Arbetsflöde",
+      "notableStep": "Aktuellt eller misslyckat steg",
+      "duration": "Varaktighet",
+      "started": "Startad",
+      "startedBy": "Startad av",
+      "runId": "Körnings-ID",
+      "keptUntil": "Sparas till"
+    },
+    "scheduledFor": "Jobb, {{date}}",
+    "notFinished": "Inte avslutad",
+    "noExpiry": "Inget utgångsdatum",
+    "startedBy": {
+      "workflow": "Ett annat arbetsflöde",
+      "job": "Jobbschema",
+      "code": "API eller kod"
+    },
+    "status": {
+      "pending": "Inte startad",
+      "running": "Körs",
+      "waiting": "Väntar",
+      "compensating": "Återställs",
+      "succeeded": "Lyckad",
+      "compensated": "Återställd",
+      "cancelled": "Avbruten",
+      "failed": "Återställningen misslyckades"
+    },
+    "stepStatus": {
+      "pending": "Inte startad",
+      "running": "Körs",
+      "waiting": "Väntar",
+      "retry_scheduled": "Försöker igen",
+      "succeeded": "Lyckad",
+      "skipped": "Överhoppad",
+      "failed": "Misslyckad",
+      "timed_out": "Tidsgräns överskriden",
+      "compensating": "Återställs",
+      "compensated": "Återställd",
+      "compensation_failed": "Återställningen misslyckades",
+      "not_reached": "Inte nått"
+    },
+    "run": {
+      "again": "Kör igen",
+      "title": "Kör {{name}}?",
+      "confirm": "Kör",
+      "againDescription": "Det här startar en ny körning med samma indata. Allt som arbetsflödet gör, till exempel att skapa poster eller skicka e-post, sker igen.",
+      "success": "{{name}} startades",
+      "failed": "{{name}} misslyckades"
+    },
+    "cancel": {
+      "action": "Avbryt körning",
+      "keep": "Fortsätt köra",
+      "title": "Avbryta den här körningen?",
+      "description": "Stegen som redan har slutförts återställs, där de stöder det. Du kan inte återuppta körningen efteråt.",
+      "success": "Körningen avbröts",
+      "revertFailed": "Körningen avbröts, men vissa steg kunde inte återställas"
+    },
+    "notice": {
+      "failedTitle": "{{step}} misslyckades",
+      "timedOutTitle": "{{step}} överskred tidsgränsen",
+      "revertFailedTitle_one": "{{count}} steg kunde inte återställas, så data kan vara inkonsekvent",
+      "revertFailedTitle_other": "{{count}} steg kunde inte återställas, så data kan vara inkonsekvent",
+      "revertFailedBody": "Återställningen av {{step}} misslyckades: {{message}}. Åtgärda orsaken och försök återställa igen.",
+      "failedBody": "Körningen stoppades och kunde inte återställas.",
+      "retryRevert": "Försök återställa igen",
+      "retryRevertSuccess": "De återstående stegen återställdes",
+      "retryRevertFailed": "Vissa steg kunde fortfarande inte återställas",
+      "waitingTitle": "Väntar på svar på {{step}}",
+      "waitingBody": "Det här steget slutförs när din applikation eller en användare svarar.",
+      "waitingDeadline": "Om inget svarar före {{date}} överskrids tidsgränsen för steget.",
+      "retryingTitle": "Försöker {{step}} igen",
+      "retryingBody": "Försök {{attempt}} misslyckades: {{message}}"
+    },
+    "completeStep": {
+      "action": "Slutför steg",
+      "description": "Körningen fortsätter med de steg som körs efter det här steget. Du kan inte ångra detta.",
+      "outputLabel": "Utdata",
+      "outputHint": "JSON som senare steg tar emot som stegets resultat.",
+      "invalidJson": "Ange giltig JSON",
+      "success": "Steget slutfördes"
+    },
+    "failStep": {
+      "action": "Låt steget misslyckas",
+      "title": "Låt {{step}} misslyckas?",
+      "description": "Om steget inte har några återstående försök avslutas körningen, och dess slutförda steg återställs.",
+      "reason": "Misslyckades manuellt från administratören",
+      "success": "Steget misslyckades"
+    },
+    "steps": {
+      "title": "Steg",
+      "step": "Steg",
+      "nested": "Kapslad",
+      "async": "Asynkron",
+      "selected": "Valt steg",
+      "attempts": "Försök",
+      "timesOut": "Tidsgräns",
+      "maxRetries": "Återförsök",
+      "revertible": "Kan återställas",
+      "yes": "Ja",
+      "no": "Nej",
+      "none": "Ingen",
+      "nestedExecution": "Kapslad körning",
+      "viewExecution": "Visa {{name}}",
+      "error": "Fel",
+      "revertError": "Återställningsfel",
+      "output": "Utdata",
+      "revertInput": "Indata för återställning"
+    },
+    "inputTitle": "Indata",
+    "resultTitle": "Resultat",
     "list": {
-      "noRecordsMessage": "Inga arbetsflöden har körts ännu."
+      "noRecordsMessage": "Inga arbetsflöden har körts ännu.",
+      "empty": {
+        "heading": "Inga körningar",
+        "description": "Körningar av arbetsflöden som sparas efter att de avslutats visas här."
+      },
+      "filtered": {
+        "heading": "Inga resultat",
+        "description": "Inga körningar matchar de aktuella filtren."
+      }
     },
     "history": {
       "sectionTitle": "Historik",
@@ -3408,6 +3962,7 @@
     "subtitle": "Visa registrerade sökindex och bygg om dem från källdata.",
     "fieldsLabel": "Indexerade fält",
     "providerLabel": "Leverantör",
+    "lastSyncedAtLabel": "Senast synkroniserad",
     "reindex": "Indexera om",
     "reindexConfirmationTitle": "Indexera om {{name}}?",
     "reindexConfirmation": "Detta bygger om indexet \"{{name}}\" från dess källdata. Sökresultaten för indexet kan vara ofullständiga tills ombyggnaden är klar.",
@@ -3425,7 +3980,10 @@
       "building": "Byggs",
       "ready": "Klar",
       "error": "Fel"
-    }
+    },
+    "delete": "Ta bort index",
+    "deleteSuccess": "Index {{name}} har tagits bort",
+    "deleteWarning": "Detta tar bort indexet \"{{name}}\" och varje version som någonsin byggts för det, inklusive dess data i sökmotorn. Inget är sökbart på det här indexet förrän nästa migrering bygger om det från grunden. Detta kan inte ångras."
   },
   "shippingOptionTypes": {
     "domain": "Typer av fraktalternativ",
@@ -3493,6 +4051,10 @@
     "domain": "Egenskapsetiketter",
     "title": "Egenskapsetiketter",
     "subtitle": "Hantera anpassade egenskapsetiketter för konfigurerbara tabeller för dina entiteter.",
+    "editTitle": "Redigera egenskapsetiketter",
+    "editDescription": "Anpassa hur egenskapsnamn visas för {{entity}}",
+    "customLabel": "Anpassad etikett",
+    "updateSuccess": "Egenskapsetiketter har uppdaterats.",
     "fields": {
       "module": "Modul",
       "model": "Modell",
@@ -3512,6 +4074,8 @@
   },
   "errors": {
     "serverError": "Serverfel – försök igen senare.",
+    "passwordLoginBlocked": "Inloggningen blockerades. Om det här lösenordet har exponerats i ett dataintrång kan du återställa det eller använda en annan inloggningsmetod.",
+    "passwordChangeBlocked": "Begäran blockerades. Prova ett unikt lösenord som du inte har använt tidigare.",
     "invalidCredentials": "Fel e-postadress eller lösenord"
   },
   "statuses": {
@@ -3540,6 +4104,9 @@
   "fields": {
     "actions": "Åtgärder",
     "amount": "Belopp",
+    "yes": "Ja",
+    "no": "Nej",
+    "field": "Fält",
     "reference": "Referens",
     "reference_id": "Referens-ID",
     "refundAmount": "Återbetalningsbelopp",
@@ -3727,6 +4294,16 @@
     "saveAsNew": "Spara som ny vy",
     "updateDefaultForEveryone": "Uppdatera standard för alla",
     "updateViewName": "Uppdatera vy",
+    "saveDialog": {
+      "editTitle": "Redigera vynamn",
+      "createDescription": "Spara din nuvarande konfiguration som en ny vy",
+      "editDescription": "Ändra namnet på din sparade vy",
+      "nameLabel": "Vynamn",
+      "namePlaceholder": "Ange vynamn",
+      "nameRequired": "Namn krävs",
+      "nameEmpty": "Namnet får inte vara tomt",
+      "update": "Uppdatera"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Uppdatera standardvy",
@@ -3758,6 +4335,11 @@
       "description": "Du har inte behörighet att komma åt den här sidan.",
       "requiredPermission": "Obligatorisk behörighet: {{permission}}",
       "action": "Du har inte behörighet att utföra den här åtgärden."
+    },
+    "noPermissions": {
+      "title": "Inga behörigheter ännu",
+      "description": "Du har inga behörigheter tilldelade ännu. Kontakta din administratör för att begära åtkomst till de områden du behöver.",
+      "noRoleDescription": "Du har inte tilldelats en roll ännu. Be en administratör att tilldela dig en roll."
     },
     "requiredPermissions": {
       "title": "Obligatoriska behörigheter",
@@ -3794,7 +4376,58 @@
       "return_reason": "Returorsak",
       "refund_reason": "Återbetalningsorsak",
       "workflow": "Arbetsflöde",
-      "translation": "Översättning"
+      "translation": "Översättning",
+      "customer_address": "Kundadresser",
+      "inventory_item": "Lagerartiklar",
+      "inventory_level": "Lagernivåer",
+      "reservation_item": "Reservationer",
+      "order_item": "Orderartiklar",
+      "order_change": "Orderändringar",
+      "order_address": "Orderadresser",
+      "order_claim": "Krav",
+      "order_claim_item": "Kravartiklar",
+      "order_exchange": "Byten",
+      "order_credit_line": "Orderkreditlinjer",
+      "return": "Returer",
+      "cart": "Varukorgar",
+      "payment": "Betalningar",
+      "payment_collection": "Betalningssamlingar",
+      "payment_method": "Betalningsmetoder",
+      "payment_session": "Betalningssessioner",
+      "refund": "Återbetalningar",
+      "capture": "Debiteringar",
+      "account_holder": "Betalningskontoinnehavare",
+      "price_preference": "Prisinställningar",
+      "price": "Priser",
+      "currency": "Valutor",
+      "product_variant": "Produktvarianter",
+      "product_option": "Produktalternativ",
+      "product_option_value": "Produktalternativvärden",
+      "property_label": "Egenskapsetiketter",
+      "shipping_option_type": "Fraktalternativtyper",
+      "fulfillment": "Leveranser",
+      "fulfillment_provider": "Leveransleverantörer",
+      "fulfillment_set": "Leveransuppsättningar",
+      "service_zone": "Servicezoner",
+      "file": "Filer",
+      "audit_log": "Granskningsloggar",
+      "event": "Händelser",
+      "event_payload": "Händelse-payloads",
+      "notification": "Aviseringar",
+      "workflow_execution": "Arbetsflödeskörningar",
+      "search_index": "Sökindex",
+      "search_index_sync": "Synkroniseringar av sökindex",
+      "index_engine": "Indexmodul",
+      "view_configuration": "Standardtabellvyer",
+      "layout_configuration": "Standardsidlayouter",
+      "store_locale": "Butikslokaler",
+      "tax_provider": "Momsleverantörer",
+      "tax_rate": "Momssatser",
+      "translation_setting": "Översättningsinställningar",
+      "invite": "Inbjudningar",
+      "rbac_role": "Roller",
+      "rbac_policy": "Behörigheter",
+      "rbac_role_assignment": "Rolltilldelningar"
     },
     "actions": {
       "read": "Visa",

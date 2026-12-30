@@ -57,7 +57,7 @@ export class Order {
    */
   async retrieve(id: string, query?: SelectParams, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/orders/${id}`,
+      `/admin/orders/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -97,7 +97,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/orders/${id}`,
+      `/admin/orders/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -127,7 +127,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderPreviewResponse>(
-      `/admin/orders/${id}/preview`,
+      `/admin/orders/${encodeURIComponent(id)}/preview`,
       {
         query,
         headers,
@@ -216,7 +216,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/orders/${id}/archive`,
+      `/admin/orders/${encodeURIComponent(id)}/archive`,
       {
         method: "POST",
         query: queryParams,
@@ -242,7 +242,7 @@ export class Order {
    */
   async cancel(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/orders/${id}/cancel`,
+      `/admin/orders/${encodeURIComponent(id)}/cancel`,
       {
         method: "POST",
         headers,
@@ -272,7 +272,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/orders/${id}/complete`,
+      `/admin/orders/${encodeURIComponent(id)}/complete`,
       {
         method: "POST",
         body,
@@ -307,7 +307,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/orders/${id}/transfer`,
+      `/admin/orders/${encodeURIComponent(id)}/transfer`,
       {
         method: "POST",
         headers,
@@ -343,7 +343,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/orders/${id}/transfer/guest`,
+      `/admin/orders/${encodeURIComponent(id)}/transfer/guest`,
       {
         method: "POST",
         headers,
@@ -369,7 +369,7 @@ export class Order {
    */
   async cancelTransfer(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/orders/${id}/transfer/cancel`,
+      `/admin/orders/${encodeURIComponent(id)}/transfer/cancel`,
       {
         method: "POST",
         headers,
@@ -408,7 +408,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/orders/${id}/fulfillments`,
+      `/admin/orders/${encodeURIComponent(id)}/fulfillments`,
       {
         method: "POST",
         headers,
@@ -448,7 +448,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/orders/${id}/fulfillments/${fulfillmentId}/cancel`,
+      `/admin/orders/${encodeURIComponent(id)}/fulfillments/${encodeURIComponent(fulfillmentId)}/cancel`,
       {
         method: "POST",
         headers,
@@ -494,7 +494,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/orders/${id}/fulfillments/${fulfillmentId}/shipments`,
+      `/admin/orders/${encodeURIComponent(id)}/fulfillments/${encodeURIComponent(fulfillmentId)}/shipments`,
       {
         method: "POST",
         headers,
@@ -533,7 +533,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/orders/${id}/fulfillments/${fulfillmentId}/mark-as-delivered`,
+      `/admin/orders/${encodeURIComponent(id)}/fulfillments/${encodeURIComponent(fulfillmentId)}/mark-as-delivered`,
       {
         method: "POST",
         headers,
@@ -567,7 +567,7 @@ export class Order {
   ) {
     return await this.client.fetch<{
       shipping_options: HttpTypes.AdminShippingOption[]
-    }>(`/admin/orders/${id}/shipping-options`, {
+    }>(`/admin/orders/${encodeURIComponent(id)}/shipping-options`, {
       query: queryParams,
       headers,
     })
@@ -597,7 +597,7 @@ export class Order {
   ) {
     return await this.client.fetch<
       PaginatedResponse<AdminOrderChangesResponse>
-    >(`/admin/orders/${id}/changes`, {
+    >(`/admin/orders/${encodeURIComponent(id)}/changes`, {
       query: queryParams,
       headers,
     })
@@ -625,7 +625,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderLineItemsListResponse>(
-      `/admin/orders/${id}/line-items`,
+      `/admin/orders/${encodeURIComponent(id)}/line-items`,
       {
         query: queryParams,
         headers,
@@ -663,7 +663,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/orders/${orderId}/credit-lines`,
+      `/admin/orders/${encodeURIComponent(orderId)}/credit-lines`,
       {
         method: "POST",
         headers,
@@ -702,7 +702,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminAuthorizeOrderPaymentSessionResponse>(
-      `/admin/orders/${id}/payment-sessions/authorize`,
+      `/admin/orders/${encodeURIComponent(id)}/payment-sessions/authorize`,
       {
         method: "POST",
         headers,
@@ -743,7 +743,7 @@ export class Order {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderChangeResponse>(
-      `/admin/order-changes/${id}`,
+      `/admin/order-changes/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,

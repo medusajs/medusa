@@ -1,5 +1,6 @@
 import {
   ApplicationMethodAllocationValues,
+  ApplicationMethodTargetSelectionStrategyValues,
   ApplicationMethodTargetTypeValues,
   ApplicationMethodTypeValues,
   BigNumberInput,
@@ -17,8 +18,10 @@ export interface CreateApplicationMethodDTO {
   currency_code?: string | null
   promotion: InferEntityType<typeof Promotion> | string | PromotionDTO
   max_quantity?: BigNumberInput | null
+  line_item_min_quantity?: BigNumberInput | null
   buy_rules_min_quantity?: BigNumberInput | null
   apply_to_quantity?: BigNumberInput | null
+  target_selection_strategy?: ApplicationMethodTargetSelectionStrategyValues
 }
 
 export interface UpdateApplicationMethodDTO {
@@ -30,6 +33,8 @@ export interface UpdateApplicationMethodDTO {
   currency_code?: string | null
   promotion?: InferEntityType<typeof Promotion> | string | PromotionDTO
   max_quantity?: BigNumberInput | null
+  line_item_min_quantity?: BigNumberInput | null
   buy_rules_min_quantity?: BigNumberInput | null
   apply_to_quantity?: BigNumberInput | null
+  target_selection_strategy?: ApplicationMethodTargetSelectionStrategyValues
 }

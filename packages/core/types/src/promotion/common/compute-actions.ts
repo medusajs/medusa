@@ -227,6 +227,12 @@ export interface ComputeActionItemLine extends Record<string, unknown> {
   adjustments?: ComputeActionAdjustmentLine[]
 
   /**
+   * The ID of the line item's variant. Line items of the same variant share the
+   * `max_quantity` of a promotion with an `each` allocation.
+   */
+  variant_id?: string | null
+
+  /**
    * The product ID of the line item. Our default promotion rules rely on the product ID to apply the promotion.
    */
   product?: {

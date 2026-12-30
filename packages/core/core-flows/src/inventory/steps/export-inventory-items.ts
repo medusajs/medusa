@@ -6,6 +6,7 @@ import {
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { WorkflowTypes } from "@medusajs/framework/types"
 import { json2csv } from "json-2-csv"
+import { writeToStream } from "../../common/utils/write-to-stream"
 import { normalizeForExport } from "../helpers/normalize-for-export"
 
 /**
@@ -71,20 +72,7 @@ export const exportInventoryItemsStep = createStep(
     let page = 0
     let hasHeader = false
 
-    const fields = deduplicate([
-      "id",
-      "sku",
-      // The export creates one row per linked product variant.
-      "variants.id",
-      "variants.title",
-      "variants.barcode",
-      "variants.ean",
-      "variants.upc",
-      ...input.select,
-    ])
-    if (!fields.some((field) => field.includes("location_levels"))) {
-      fields.push("location_levels.*")
-    }
+    const fields = deduplicate(["id", ...input.select])
 
     while (true) {
       const { data: inventoryItems } = await query.graph({
@@ -113,10 +101,7 @@ export const exportInventoryItemsStep = createStep(
         emptyFieldValue: "",
       })
 
-      const ok = writeStream.write((hasHeader ? "\n" : "") + batchCsv)
-      if (!ok) {
-        await new Promise((resolve) => writeStream.once("drain", resolve))
-      }
+      await writeToStream(writeStream, (hasHeader ? "\n" : "") + batchCsv)
 
       hasHeader = true
 

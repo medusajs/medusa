@@ -59,7 +59,7 @@ export class Invite {
   ) {
     const { invite_token, ...rest } = input
     return await this.client.fetch<HttpTypes.AdminAcceptInviteResponse>(
-      `/admin/invites/accept?token=${input.invite_token}`,
+      `/admin/invites/accept?token=${encodeURIComponent(input.invite_token)}`,
       {
         method: "POST",
         headers,
@@ -138,7 +138,7 @@ export class Invite {
    */
   async retrieve(id: string, query?: SelectParams, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminInviteResponse>(
-      `/admin/invites/${id}`,
+      `/admin/invites/${encodeURIComponent(id)}`,
       {
         headers,
         query,
@@ -219,7 +219,7 @@ export class Invite {
    */
   async resend(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminInviteResponse>(
-      `/admin/invites/${id}/resend`,
+      `/admin/invites/${encodeURIComponent(id)}/resend`,
       {
         method: "POST",
         headers,
@@ -244,7 +244,7 @@ export class Invite {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminInviteDeleteResponse>(
-      `/admin/invites/${id}`,
+      `/admin/invites/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,

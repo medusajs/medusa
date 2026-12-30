@@ -54,7 +54,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderResponse>(
-      `/admin/draft-orders/${id}`,
+      `/admin/draft-orders/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -177,7 +177,7 @@ export class DraftOrder {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.DeleteResponse<"draft-order">>(
-      `/admin/draft-orders/${id}`,
+      `/admin/draft-orders/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -210,7 +210,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderResponse>(
-      `/admin/draft-orders/${id}`,
+      `/admin/draft-orders/${encodeURIComponent(id)}`,
       {
         method: "POST",
         body,
@@ -241,7 +241,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderResponse>(
-      `/admin/draft-orders/${id}/convert-to-order`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/convert-to-order`,
       {
         method: "POST",
         query,
@@ -278,7 +278,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit/items`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit/items`,
       {
         method: "POST",
         body,
@@ -312,7 +312,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit/items/${actionId}`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit/items/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         body,
@@ -342,7 +342,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit/items/${actionId}`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit/items/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -375,7 +375,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit/items/item/${itemId}`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit/items/item/${encodeURIComponent(itemId)}`,
       {
         method: "POST",
         body,
@@ -407,7 +407,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit/promotions`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit/promotions`,
       {
         method: "POST",
         body,
@@ -436,7 +436,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit/promotions`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit/promotions`,
       {
         method: "DELETE",
         body,
@@ -468,7 +468,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit/shipping-methods`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit/shipping-methods`,
       {
         method: "POST",
         body,
@@ -502,7 +502,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit/shipping-methods/${actionId}`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit/shipping-methods/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         body,
@@ -532,7 +532,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit/shipping-methods/${actionId}`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit/shipping-methods/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -564,7 +564,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit/shipping-methods/method/${shippingMethodId}`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit/shipping-methods/method/${encodeURIComponent(shippingMethodId)}`,
       {
         method: "DELETE",
         headers,
@@ -597,7 +597,7 @@ export class DraftOrder {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit/shipping-methods/method/${methodId}`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit/shipping-methods/method/${encodeURIComponent(methodId)}`,
       {
         method: "POST",
         body,
@@ -620,7 +620,7 @@ export class DraftOrder {
    */
   async beginEdit(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit`,
       {
         method: "POST",
         headers,
@@ -645,7 +645,7 @@ export class DraftOrder {
   async cancelEdit(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<
       HttpTypes.DeleteResponse<"draft-order-edit">
-    >(`/admin/draft-orders/${id}/edit`, {
+    >(`/admin/draft-orders/${encodeURIComponent(id)}/edit`, {
       method: "DELETE",
       headers,
     })
@@ -667,7 +667,7 @@ export class DraftOrder {
    */
   async requestEdit(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit/request`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit/request`,
       {
         method: "POST",
         headers,
@@ -691,7 +691,7 @@ export class DraftOrder {
    */
   async confirmEdit(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminDraftOrderPreviewResponse>(
-      `/admin/draft-orders/${id}/edit/confirm`,
+      `/admin/draft-orders/${encodeURIComponent(id)}/edit/confirm`,
       {
         method: "POST",
         headers,

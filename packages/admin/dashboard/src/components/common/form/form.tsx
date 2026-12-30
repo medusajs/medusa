@@ -25,11 +25,11 @@ import {
 } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
-const Provider = FormProvider
+const Provider: typeof FormProvider = (props) => <FormProvider {...props} />
 
 type FormFieldContextValue<
   TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 > = {
   name: TName
 }
@@ -40,7 +40,7 @@ const FormFieldContext = createContext<FormFieldContextValue>(
 
 const Field = <
   TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 >({
   ...props
 }: ControllerProps<TFieldValues, TName>) => {
@@ -92,7 +92,7 @@ const Item = forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
       <FormItemContext.Provider value={{ id }}>
         <div
           ref={ref}
-          className={clx("flex flex-col space-y-2", className)}
+          className={clx("flex flex-col gap-y-2", className)}
           {...props}
         />
       </FormItemContext.Provider>

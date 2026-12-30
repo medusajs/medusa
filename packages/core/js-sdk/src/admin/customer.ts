@@ -72,7 +72,7 @@ export class Customer {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminCustomerResponse>(
-      `/admin/customers/${id}`,
+      `/admin/customers/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -143,6 +143,51 @@ export class Customer {
   }
 
   /**
+   * This method exports the customers matching the specified filters. It sends
+   * a request to the Export Customers API route.
+   *
+   * The export runs in the background. When it finishes, a notification with a
+   * link to the exported file is sent through the `feed` channel, which the
+   * admin dashboard displays.
+   *
+   * This is useful for satisfying data subject access requests (for example,
+   * GDPR Article 15).
+   *
+   * @param body - The export's configuration, such as the file format.
+   * @param query - Filters and fields to determine which customers to export.
+   * @param headers - Headers to pass in the request.
+   * @returns The export's transaction details.
+   *
+   * @since 2.18.0
+   *
+   * @example
+   * sdk.admin.customer.export({
+   *   format: "json"
+   * }, {
+   *   fields: "id,email,*addresses,*orders",
+   *   id: "cus_123"
+   * })
+   * .then(({ transaction_id }) => {
+   *   console.log(transaction_id)
+   * })
+   */
+  async export(
+    body: HttpTypes.AdminExportCustomerRequest,
+    query?: HttpTypes.AdminCustomerFilters,
+    headers?: ClientHeaders
+  ) {
+    return await this.client.fetch<HttpTypes.AdminExportCustomerResponse>(
+      `/admin/customers/export`,
+      {
+        method: "POST",
+        headers,
+        body,
+        query,
+      }
+    )
+  }
+
+  /**
    * This method retrieves a customer by its ID. It sends a request to the
    * [Get Customer](https://docs.medusajs.com/api/admin/customers/get-a-customer)
    * API route.
@@ -177,7 +222,7 @@ export class Customer {
    */
   async retrieve(id: string, query?: SelectParams, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminCustomerResponse>(
-      `/admin/customers/${id}`,
+      `/admin/customers/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -202,7 +247,7 @@ export class Customer {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminCustomerDeleteResponse>(
-      `/admin/customers/${id}`,
+      `/admin/customers/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -235,7 +280,7 @@ export class Customer {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCustomerResponse>(
-      `/admin/customers/${id}/customer-groups`,
+      `/admin/customers/${encodeURIComponent(id)}/customer-groups`,
       {
         method: "POST",
         headers,
@@ -271,7 +316,7 @@ export class Customer {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCustomerResponse>(
-      `/admin/customers/${id}/addresses`,
+      `/admin/customers/${encodeURIComponent(id)}/addresses`,
       {
         method: "POST",
         headers,
@@ -309,7 +354,7 @@ export class Customer {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCustomerResponse>(
-      `/admin/customers/${id}/addresses/${addressId}`,
+      `/admin/customers/${encodeURIComponent(id)}/addresses/${encodeURIComponent(addressId)}`,
       {
         method: "POST",
         headers,
@@ -336,7 +381,7 @@ export class Customer {
    */
   async deleteAddress(id: string, addressId: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminCustomerResponse>(
-      `/admin/customers/${id}/addresses/${addressId}`,
+      `/admin/customers/${encodeURIComponent(id)}/addresses/${encodeURIComponent(addressId)}`,
       {
         method: "DELETE",
         headers,
@@ -366,7 +411,7 @@ export class Customer {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCustomerAddressResponse>(
-      `/admin/customers/${id}/addresses/${addressId}`,
+      `/admin/customers/${encodeURIComponent(id)}/addresses/${encodeURIComponent(addressId)}`,
       {
         headers,
       }
@@ -390,7 +435,7 @@ export class Customer {
    */
   async listAddresses(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminCustomerAddressListResponse>(
-      `/admin/customers/${id}/addresses`,
+      `/admin/customers/${encodeURIComponent(id)}/addresses`,
       {
         headers,
       }

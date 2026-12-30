@@ -52,7 +52,7 @@ export class CustomerGroup {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCustomerGroupResponse>(
-      `/admin/customer-groups/${id}`,
+      `/admin/customer-groups/${encodeURIComponent(id)}`,
       {
         method: "GET",
         query,
@@ -182,7 +182,7 @@ export class CustomerGroup {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCustomerGroupResponse>(
-      `/admin/customer-groups/${id}`,
+      `/admin/customer-groups/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -209,7 +209,7 @@ export class CustomerGroup {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminCustomerGroupDeleteResponse>(
-      `/admin/customer-groups/${id}`,
+      `/admin/customer-groups/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -242,7 +242,7 @@ export class CustomerGroup {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCustomerGroupResponse>(
-      `/admin/customer-groups/${id}/customers`,
+      `/admin/customer-groups/${encodeURIComponent(id)}/customers`,
       {
         method: "POST",
         headers,

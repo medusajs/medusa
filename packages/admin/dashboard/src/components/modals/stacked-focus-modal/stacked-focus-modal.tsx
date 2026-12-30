@@ -8,6 +8,7 @@ import {
   forwardRef,
   useEffect,
 } from "react"
+import { useTranslation } from "react-i18next"
 import { useStackedModal } from "../stacked-modal-provider"
 
 type StackedFocusModalProps = PropsWithChildren<{
@@ -54,7 +55,19 @@ export const Root = ({
 const Close = FocusModal.Close
 Close.displayName = "StackedFocusModal.Close"
 
-const Header = FocusModal.Header
+const Header = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+  (props, ref) => {
+    const { t } = useTranslation()
+
+    return (
+      <FocusModal.Header
+        ref={ref}
+        translations={{ close: t("actions.close") }}
+        {...props}
+      />
+    )
+  }
+)
 Header.displayName = "StackedFocusModal.Header"
 
 const Body = FocusModal.Body
@@ -83,7 +96,7 @@ const Content: ForwardRefExoticComponent<
     return (
       <FocusModal.Content
         ref={ref}
-        className={clx("!top-6", className)}
+        className={clx("top-6!", className)}
         overlayProps={{
           className: "bg-transparent",
         }}
@@ -96,7 +109,7 @@ Content.displayName = "StackedFocusModal.Content"
 
 type StackedFocusModalComponent = typeof Root & {
   Close: typeof FocusModal.Close
-  Header: typeof FocusModal.Header
+  Header: typeof Header
   Body: typeof FocusModal.Body
   Content: typeof Content
   Trigger: typeof FocusModal.Trigger

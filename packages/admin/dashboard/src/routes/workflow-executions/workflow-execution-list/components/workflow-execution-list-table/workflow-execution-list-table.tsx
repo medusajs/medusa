@@ -1,71 +1,99 @@
-import { Container, Heading, Text } from "@medusajs/ui"
+import { Container } from "@medusajs/ui"
 import { keepPreviousData } from "@tanstack/react-query"
 import { useTranslation } from "react-i18next"
-import { _DataTable } from "../../../../../components/table/data-table"
+import { useSearchParams } from "react-router-dom"
+import { DataTable } from "../../../../../components/data-table"
 import { useWorkflowExecutions } from "../../../../../hooks/api/workflow-executions"
-import { useDataTable } from "../../../../../hooks/use-data-table"
+import { EXECUTIONS_PATH } from "../../../common/execution"
+import { Segmented } from "../../../common/segmented"
+import { isInProgress } from "../../../common/status"
+import { useNow } from "../../../common/use-now"
 import { useWorkflowExecutionTableColumns } from "./use-workflow-execution-table-columns"
-import { useWorkflowExecutionTableQuery } from "./use-workflow-execution-table-query"
 import { useWorkflowExecutionTableFilters } from "./use-workflow-execution-table-filters"
+import {
+  EXECUTION_VIEWS,
+  ExecutionView,
+  PAGE_SIZE,
+  useWorkflowExecutionTableQuery,
+} from "./use-workflow-execution-table-query"
 
-const PAGE_SIZE = 20
+const REFRESH_MS = 5000
 
 export const WorkflowExecutionListTable = () => {
   const { t } = useTranslation()
+  const [, setSearchParams] = useSearchParams()
+  const { searchParams, view } = useWorkflowExecutionTableQuery()
 
-  const { searchParams, raw } = useWorkflowExecutionTableQuery({
-    pageSize: PAGE_SIZE,
-  })
-  const { workflow_executions, count, isLoading, isError, error } =
-    useWorkflowExecutions(
-      {
-        ...searchParams,
-      },
-      {
-        placeholderData: keepPreviousData,
-      }
-    )
+  const { workflow_executions, count, isPending, isError, error } =
+    useWorkflowExecutions(searchParams, {
+      placeholderData: keepPreviousData,
+      refetchInterval: REFRESH_MS,
+    })
 
+  const now = useNow(
+    !!workflow_executions?.some(({ status }) => isInProgress(status))
+  )
+  const columns = useWorkflowExecutionTableColumns(now)
   const filters = useWorkflowExecutionTableFilters()
-  const columns = useWorkflowExecutionTableColumns()
 
-  const { table } = useDataTable({
-    data: workflow_executions || [],
-    columns,
-    count: count,
-    pageSize: PAGE_SIZE,
-    enablePagination: true,
-    getRowId: (row) => row.id,
-  })
-
-  if (isError) {
+  // A failed refresh keeps showing the executions that were loaded.
+  if (isError && !workflow_executions) {
     throw error
   }
 
+  const changeView = (next: ExecutionView) =>
+    setSearchParams((prev) => {
+      prev.delete("offset")
+      prev.delete("status")
+      if (next === "all") {
+        prev.delete("view")
+      } else {
+        prev.set("view", next)
+      }
+      return prev
+    })
+
   return (
-    <Container className="divide-y p-0">
-      <div className="flex items-center justify-between px-6 py-4">
-        <div>
-          <Heading>{t("workflowExecutions.domain")}</Heading>
-          <Text className="text-ui-fg-subtle" size="small">
-            {t(`workflowExecutions.subtitle`)}
-          </Text>
-        </div>
-      </div>
-      <_DataTable
-        table={table}
+    <Container className="p-0">
+      <DataTable
+        heading={t("workflowExecutions.domain")}
+        subHeading={t("workflowExecutions.subtitle")}
+        data={workflow_executions}
         columns={columns}
-        count={count}
         filters={filters}
-        isLoading={isLoading}
+        getRowId={(row) => row.id}
+        rowHref={(row) => `${EXECUTIONS_PATH}/${row.id}`}
+        rowCount={count}
         pageSize={PAGE_SIZE}
-        orderBy={[{ key: "created_at", label: t("fields.createdAt") }]}
-        navigateTo={(row) => `${row.id}`}
-        search
-        pagination
-        queryObject={raw}
-        noRecords={{
-          message: t("workflowExecutions.list.noRecordsMessage"),
+        filterBarContent={
+          <Segmented
+            label={t("workflowExecutions.views.label")}
+            value={view}
+            onChange={changeView}
+            options={EXECUTION_VIEWS.map((value) => ({
+              value,
+              label: t(`workflowExecutions.views.${value}`),
+            }))}
+          />
+        }
+        isLoading={isPending}
+        emptyState={{
+          empty: {
+            heading: t(
+              view === "all"
+                ? "workflowExecutions.list.empty.heading"
+                : "workflowExecutions.list.filtered.heading"
+            ),
+            description: t(
+              view === "all"
+                ? "workflowExecutions.list.empty.description"
+                : "workflowExecutions.list.filtered.description"
+            ),
+          },
+          filtered: {
+            heading: t("workflowExecutions.list.filtered.heading"),
+            description: t("workflowExecutions.list.filtered.description"),
+          },
         }}
       />
     </Container>

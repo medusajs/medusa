@@ -1,5 +1,6 @@
 export const modules = [
   "api-key",
+  "audit",
   "auth",
   "cart",
   "currency",
@@ -19,6 +20,7 @@ export const modules = [
   "tax",
   "translation",
   "user",
+  "rbac",
 ]
 
 const allReferences = [
@@ -49,6 +51,13 @@ const allReferences = [
   "analytics",
   "analytics-provider",
   "mfa",
+  "search",
+  "search-provider",
+  "audit-provider",
+  "loyalty",
+  "loyalty-models",
+  "store-credit",
+  "store-credit-models",
 ]
 
 export default allReferences

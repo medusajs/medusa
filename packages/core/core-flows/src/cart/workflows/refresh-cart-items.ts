@@ -18,7 +18,6 @@ import {
 import { cartFieldsForRefreshSteps } from "../utils/fields"
 import { pricingContextResult } from "../utils/schemas"
 import { getVariantsAndItemsWithPrices } from "./get-variants-and-items-with-prices"
-import { refreshCartShippingMethodsWorkflow } from "./refresh-cart-shipping-methods"
 import { refreshPaymentCollectionForCartWorkflow } from "./refresh-payment-collection"
 import { updateCartPromotionsWorkflow } from "./update-cart-promotions"
 import { updateTaxLinesWorkflow } from "./update-tax-lines"
@@ -32,6 +31,11 @@ export type RefreshCartItemsWorkflowInput = {
    * The cart's ID.
    */
   cart_id: string
+  /**
+   * The cart reference, if already retrieved. Used to avoid redundant cart
+   * fetches when upserting tax lines.
+   */
+  cart?: any
   /**
    * The promotion codes applied on the cart.
    * These promotion codes will replace previously applied codes.
@@ -64,11 +68,18 @@ export type RefreshCartItemsWorkflowInput = {
    * When provided, all cart items will be re-translated using this locale.
    */
   locale?: string
+
+  /**
+   * When true, skips refreshing shipping methods if no line-item promotion
+   * adjustments changed (for example, when shipping methods were just priced
+   * and added to the cart).
+   */
+  skip_shipping_methods_refresh?: boolean
 }
 
 /**
  * The ID of the {@link refreshCartItemsWorkflow}.
- * 
+ *
  * @since 2.13.7
  */
 export const refreshCartItemsWorkflowId = "refresh-cart-items"
@@ -129,6 +140,48 @@ export const refreshCartItemsWorkflowId = "refresh-cart-items"
  *
  * :::
  *
+ * @property hooks.afterPromotionsApplied - This hook is executed after the cart's prices, tax lines, and promotion adjustments are
+ * up to date, and before the cart's payment collection is refreshed. It receives the cart's ID, so you can retrieve the cart with
+ * all its line items and the fields your logic needs. You can consume it to apply custom pricing that depends on the whole cart,
+ * such as discounts calculated across several line items.
+ *
+ * Changes made in this hook are not overwritten by the rest of the refresh, and the payment collection is refreshed with the
+ * resulting cart total. Tax amounts are calculated from the cart's tax lines when the cart totals are computed, so they reflect
+ * the line item prices and adjustments set in this hook.
+ *
+ * For example:
+ *
+ * ```ts
+ * import { refreshCartItemsWorkflow } from "@medusajs/medusa/core-flows";
+ * import {
+ *   ContainerRegistrationKeys,
+ *   MedusaError,
+ * } from "@medusajs/framework/utils";
+ *
+ * refreshCartItemsWorkflow.hooks.afterPromotionsApplied(
+ *   async ({ cart_id, additional_data }, { container }) => {
+ *     const query = container.resolve(ContainerRegistrationKeys.QUERY);
+ *     const {
+ *       data: [cart],
+ *     } = await query.graph({
+ *       entity: "cart",
+ *       fields: ["id", "customer_id", "items.*", "items.adjustments.*"],
+ *       filters: { id: cart_id },
+ *     });
+ *
+ *     if (!cart.customer_id) {
+ *       throw new MedusaError(
+ *         MedusaError.Types.NOT_ALLOWED,
+ *         "No price is available for this cart"
+ *       );
+ *     }
+ *
+ *     // Calculate custom pricing for cart.items and persist it,
+ *     // for example as line item adjustments.
+ *   }
+ * );
+ * ```
+ *
  */
 export const refreshCartItemsWorkflow = createWorkflow(
   {
@@ -185,20 +238,6 @@ export const refreshCartItemsWorkflow = createWorkflow(
       })
     })
 
-    const { data: refetchedCart } = useQueryGraphStep({
-      entity: "cart",
-      fields: cartFieldsForRefreshSteps,
-      filters: { id: input.cart_id },
-      options: { isList: false },
-    }).config({ name: "refetch-cart" })
-
-    refreshCartShippingMethodsWorkflow.runAsStep({
-      input: {
-        cart: refetchedCart, // Pass cart to avoid refetch
-        additional_data: input.additional_data,
-      },
-    })
-
     when("force-refresh-update-tax-lines", { input }, ({ input }) => {
       return !!input.force_refresh
     }).then(() => {
@@ -214,27 +253,41 @@ export const refreshCartItemsWorkflow = createWorkflow(
       )
     }).then(() => {
       upsertTaxLinesWorkflow.runAsStep({
-        input: transform(
-          { refetchedCart, input },
-          ({ refetchedCart, input }) => {
-            return {
-              cart: refetchedCart,
-              items: input.items ?? [],
-              shipping_methods: input.shipping_methods ?? [],
-              force_tax_calculation: input.force_tax_calculation,
-            }
+        input: transform({ input }, ({ input }) => {
+          return {
+            cart_id: input.cart_id,
+            cart: input.cart,
+            items: input.items ?? [],
+            shipping_methods: input.shipping_methods ?? [],
+            force_tax_calculation: input.force_tax_calculation,
           }
-        ),
+        }),
       })
     })
 
-    const cartPromoCodes = transform(
+    const { data: refetchedCart } = useQueryGraphStep({
+      entity: "cart",
+      fields: cartFieldsForRefreshSteps,
+      filters: { id: input.cart_id },
+      options: { isList: false },
+    }).config({ name: "refetch-cart" })
+
+    const { cartPromoCodes, skipShippingMethodsRefresh } = transform(
       { refetchedCart, input },
       ({ refetchedCart, input }) => {
-        if (isDefined(input.promo_codes)) {
-          return input.promo_codes
-        } else {
-          return refetchedCart.promotions.map((p) => p?.code).filter(Boolean)
+        const promoCodes = isDefined(input.promo_codes)
+          ? input.promo_codes
+          : refetchedCart.promotions.map((p) => p?.code).filter(Boolean)
+
+        const skipShippingMethodsRefresh =
+          !!input.skip_shipping_methods_refresh &&
+          !input.force_refresh &&
+          !input.items?.length &&
+          !isDefined(input.promo_codes)
+
+        return {
+          cartPromoCodes: promoCodes,
+          skipShippingMethodsRefresh,
         }
       }
     )
@@ -242,9 +295,12 @@ export const refreshCartItemsWorkflow = createWorkflow(
     updateCartPromotionsWorkflow.runAsStep({
       input: {
         cart_id: input.cart_id,
+        cart: refetchedCart,
         promo_codes: cartPromoCodes,
         action: PromotionActions.REPLACE,
         force_refresh_payment_collection: false,
+        skip_shipping_methods_refresh: skipShippingMethodsRefresh,
+        additional_data: input.additional_data,
       },
     })
 
@@ -256,6 +312,11 @@ export const refreshCartItemsWorkflow = createWorkflow(
         locale: input.locale!,
         items: refetchedCart.items,
       })
+    })
+
+    const afterPromotionsApplied = createHook("afterPromotionsApplied", {
+      cart_id: input.cart_id,
+      additional_data: input.additional_data,
     })
 
     const beforeRefreshingPaymentCollection = createHook(
@@ -272,7 +333,11 @@ export const refreshCartItemsWorkflow = createWorkflow(
     })
 
     return new WorkflowResponse(refetchedCart, {
-      hooks: [setPricingContext, beforeRefreshingPaymentCollection] as const,
+      hooks: [
+        setPricingContext,
+        afterPromotionsApplied,
+        beforeRefreshingPaymentCollection,
+      ] as const,
     })
   }
 )

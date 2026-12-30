@@ -25,9 +25,11 @@ Supported providers include Sentry, Datadog, Grafana, Google Cloud Platform (GCP
 
 ## Create a Log Drain
 
+<RolesBadge roles={["developer"]} />
+
 To create a log drain for a project:
 
-1. [Open the project's dashboard](../../projects/page.mdx#open-project-dashboard).
+1. [Open the project's dashboard](../page.mdx#open-project-dashboard).
 2. Click **Log Drains** in the sidebar.
 3. Click **Create log drain**.
 
@@ -65,7 +67,7 @@ After selecting a provider, fill in the configuration form:
 - **Resource Attributes**: OpenTelemetry resource attribute key/value pairs attached to every exported log. Several Medusa environment attributes are pre-populated. You can add or clear rows. You can set the value to a static value, to an environment variable using the `${VAR_NAME}` syntax, or one of the following built-in variables:
   - `${_service_name}`: The name of the service that generated the log. Its value can be:
     - `medusa-server` for logs coming from the server instance. For example, HTTP request logs.
-    - `medusa-worker` for logs coming from the worker instance. For example, background job logs.
+    - `medusa-worker` for logs coming from the worker instance, if the environment has one. For example, background job logs. Only environments that use the Scale or Enterprise [infrastructure specs](../../environments/long-lived/page.mdx#change-infrastructure-specifications-for-long-lived-environment) have worker instances.
     - `medusa-db-migration` for logs coming from the database migration process. For example, logs generated when running migrations during deployment.
     - `storefront` for logs coming from the storefront instance. For example, storefront request logs.
   - `${_service_version}`: The version of the user's application, which is the commit hash of the deployment.
@@ -176,6 +178,8 @@ For a generic OTLP provider, find the provider's OTLP HTTP logs endpoint, which 
 
 ## View and Edit a Log Drain
 
+<RolesBadge roles={["developer"]} />
+
 The configured log drain for a project appears as a card on the **Log Drains** settings page, showing its name, provider, OTLP URL, log level, source toggles, header keys, and resource attribute keys. The provider row displays the provider's icon and name alongside a documentation link. Click it to open the provider's setup documentation in a new tab.
 
 To edit a log drain:
@@ -189,6 +193,8 @@ After editing a log drain, you must [redeploy](../../deployments/page.mdx#redepl
 ---
 
 ## Delete a Log Drain
+
+<RolesBadge roles={["developer"]} />
 
 <Note type="warning">
 

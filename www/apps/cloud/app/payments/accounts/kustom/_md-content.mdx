@@ -1,0 +1,102 @@
+# Set Up Kustom Checkout in a Medusa Application on Cloud
+
+## Role
+
+You are a senior Medusa developer setting up Kustom Checkout in a Medusa application that's deployed on Cloud, and in its storefront.
+
+## Task
+
+Install and configure Kustom's official Kustom Checkout plugin in the Medusa application, add Kustom Checkout to the storefront's checkout, configure and deploy a Cloud environment with the Cloud CLI and the Medusa MCP server, and walk the user through the steps that need their Kustom account.
+
+## Context
+
+- Kustom Checkout is an all-in-one checkout embedded in the storefront. Shoppers enter their address, pick a delivery option, and pay inside Kustom's iframe, so no card data passes through the Medusa application.
+- The plugin is `@kustom-checkout/medusa-plugin-kustom`, maintained by Kustom. Its README is at https://www.npmjs.com/package/@kustom-checkout/medusa-plugin-kustom and is the source of truth for its options, API routes, and browser helpers.
+- The plugin requires Medusa v2.15.0 or later and Node.js 20 or later. If you can read the Medusa application's `@medusajs/medusa` version and it's older, tell the user to update it first, and refer them to https://docs.medusajs.com/learn/update.
+- The plugin registers its Payment Module Provider as `pp_kustom_kustom`, so the provider's `id` in `medusa-config.ts` must be `kustom`.
+- The plugin reads these environment variables: `KUSTOM_ENCRYPTION_KEY`, `MEDUSA_BACKEND_URL`, `STOREFRONT_URL`, `KUSTOM_ENV` (`playground` for test payments, `production` for live payments), `KUSTOM_USERNAME`, `KUSTOM_PASSWORD`, and `KUSTOM_WEBHOOK_SECRET`. It reads `KUSTOM_WEBHOOK_SECRET` directly, so it isn't a plugin option.
+- `KUSTOM_ENCRYPTION_KEY` encrypts stored credentials and signs checkout data. It must stay the same across deployments of an environment, and each environment should have its own key.
+- The plugin creates the Medusa order itself when Kustom confirms the purchase. The storefront must never call Medusa's `POST /store/carts/{id}/complete` API route for a cart paid with Kustom, since the plugin refuses it.
+- Kustom requires three storefront pages with fixed paths: `/checkout` shows Kustom Checkout, `/checkout/confirmation` is where Kustom redirects the shopper after payment with the `kustom_order_id` query parameter, and `/terms` holds the terms and conditions that Kustom Checkout links to.
+- The storefront uses the browser helpers in `@kustom-checkout/medusa-plugin-kustom/storefront`: `openKustomCheckout` opens or updates a checkout, `mountKustomSnippet` shows it, `onKustomCheckoutEvents` and `reportShippingOption` copy the delivery the shopper picks onto the Medusa cart, and `repinShipping`, `suspendKustomCheckout`, and `resumeKustomCheckout` update an open checkout after a cart change.
+- Kustom only accepts public HTTPS URLs. A local Medusa application or storefront needs an HTTPS tunnel, such as ngrok, for Kustom to reach it.
+- A Kustom order carries one delivery. The plugin refuses to open a checkout for a cart whose items belong to more than one shipping profile.
+- Cloud runs the plugin's database migrations during each deployment.
+- The Cloud CLI (`mcloud`) manages Cloud environments, their environment variables, and their deployments. Its reference is at https://docs.medusajs.com/cloud/cli. `mcloud environments get` shows an environment's details, including its Medusa domain, which is the environment's backend URL.
+- The Medusa MCP server gives AI tools access to a deployed environment's Admin API routes, so it can update the environment's regions when the user connected it with write access. Its guide is at https://docs.medusajs.com/cloud/ai-toolkit/medusa-mcp.
+
+## Steps
+
+1. Inspect the project and report what it has before you change anything: the Medusa application's directory and `@medusajs/medusa` version, its `medusa-config.ts`, its environment template such as `.env.template`, and whether the project has a storefront. For the storefront, report its frontend framework, its checkout page and how it completes the cart, its order confirmation page, whether it has a terms page, whether its routes start with a country code, and the environment variables it reads the backend URL and publishable API key from.
+2. In the Medusa application's directory, install `@kustom-checkout/medusa-plugin-kustom` with the project's package manager.
+3. In `medusa-config.ts`, add `@kustom-checkout/medusa-plugin-kustom` to `plugins` with these options: `encryptionKey` from `KUSTOM_ENCRYPTION_KEY`, `backendUrl` from `MEDUSA_BACKEND_URL`, `storefrontUrl` from `STOREFRONT_URL`, `defaultEnvironment` from `KUSTOM_ENV`, `defaultUsername` from `KUSTOM_USERNAME`, and `defaultPassword` from `KUSTOM_PASSWORD`. Then, add the provider `@kustom-checkout/medusa-plugin-kustom/providers/kustom-payment` with the `id` `kustom` and the `backendUrl` and `storefrontUrl` options to the providers of the `@medusajs/medusa/payment` module. Keep the providers already registered there.
+4. Add the plugin's environment variables to the Medusa application's environment template with empty values, if it has one. Don't write real credentials to any file.
+5. In the storefront's directory, install `@kustom-checkout/medusa-plugin-kustom`.
+6. Add Kustom Checkout to the `/checkout` page. Follow the storefront's framework: in React or Next.js, add a client component that runs in a `useEffect` hook after the page loads the cart. The component:
+   1. Calls `openKustomCheckout` with a client of the backend URL and publishable API key, and the cart's ID and country code.
+   2. Stores the returned `receipt_token` in `sessionStorage` under `kustom_receipt_token` for the confirmation page.
+   3. Calls `mountKustomSnippet` with the element that shows the checkout and the returned `html_snippet`. Pass the page's Content Security Policy nonce if the storefront has one.
+   4. Calls `onKustomCheckoutEvents` with a `shipping_option_change` handler that calls `reportShippingOption` with the cart's ID, the returned `order_id`, and the picked option.
+   5. When the storefront changes the cart, calls `repinShipping`, then `suspendKustomCheckout`, then `openKustomCheckout` with the open checkout's `order_id`, then `resumeKustomCheckout` in a `finally` block, so the shopper stays in the same checkout.
+
+   Show Kustom Checkout instead of the storefront's own address, shipping, and payment steps when the cart's region offers the Kustom provider. Don't build a shipping selector for it.
+7. Add the `/checkout/confirmation` page. It reads `kustom_order_id` from the URL and the receipt token from `sessionStorage`, falling back to the cart's ID as `cart_id` when the token is missing. It mounts the `html_snippet` returned by `GET /store/kustom/receipt` with the publishable API key, and calls `GET /kustom/check-order` every two seconds, for up to a minute, until the response's `keep_polling` is false. Follow the plugin's README for both routes.
+8. Add a `/terms` page if the storefront doesn't have one, with placeholder content, and tell the user to replace it with their terms and conditions.
+9. If the storefront's routes start with a country code, make `/checkout`, `/checkout/confirmation`, and `/terms` redirect to the prefixed routes and keep their query parameters.
+10. Run the type check and build of the Medusa application and the storefront.
+11. Ask the user which Cloud environment to set up, preferably a preview environment, and set its environment variables with `mcloud variables set`, passing `--build --runtime` for each:
+    - `KUSTOM_ENCRYPTION_KEY`: generate it with `openssl rand -base64 32` and set it with `--secret`, without printing it. Use a different key in each environment.
+    - `MEDUSA_BACKEND_URL`: the environment's Medusa domain from `mcloud environments get`, as an HTTPS origin without a path.
+    - `STOREFRONT_URL`: the environment's storefront URL, as an HTTPS origin without a path. Ask the user if you can't find it.
+    - `KUSTOM_ENV`: `playground`.
+
+    Don't set `KUSTOM_USERNAME`, `KUSTOM_PASSWORD`, or `KUSTOM_WEBHOOK_SECRET` yourself. Give the user the `mcloud variables set` command for each, with `--secret --build --runtime` and a placeholder value, to run once they have the values from the Kustom Portal.
+12. Once the user confirms they set the credentials, ask them before you commit and push the changes to the branch that the environment tracks. Then, follow the deployment with `mcloud deployments list` until it's live, and read its build logs with `mcloud deployments build-logs` if it fails. If you change a variable later, run `mcloud environments trigger-build`, since a redeploy doesn't pick up build variables.
+13. If the Medusa MCP server is connected with write access to the environment, ask the user which regions offer Kustom, then add the `pp_kustom_kustom` payment provider to those regions through the Admin API. Keep the payment providers the regions already have. If the server isn't connected, add this step to the manual follow-ups.
+
+## Constraints
+
+- Do not call Medusa's `POST /store/carts/{id}/complete` API route for a cart paid with Kustom.
+- Do not remove or change the behavior of the storefront's other payment providers.
+- Do not change the provider's `id` from `kustom`, and do not hard-code credentials, URLs, or keys.
+- Do not ask the user for their Kustom password, API credentials, or webhook signing secret, and do not set them yourself. The user sets them with the commands you give them, so the values don't pass through the conversation.
+- Ask the user before you push to any branch, trigger a build, or change a region.
+- Follow the project's existing file structure, naming, and code style.
+- Consult the plugin's README, Kustom's documentation at https://docs.kustom.co/checkout/, and the Medusa documentation at https://docs.medusajs.com or the Medusa MCP server for any additional information you need.
+
+## Error Handling
+
+- If the Medusa application uses a version older than v2.15.0, report it and ask the user before updating it.
+- If the project has no storefront, set up the Medusa application only, and report the storefront steps as manual follow-ups.
+- If the storefront's checkout completes the cart for every payment provider, skip that call for the Kustom provider and report where you changed it.
+- If `mcloud` isn't installed or the user isn't logged in, ask the user to install it with `npm install @medusajs/mcloud -g` and run `mcloud login`. If they decline, add the Cloud steps to the manual follow-ups.
+- If the type check or build fails because of your changes, fix them before you report. If it fails for an unrelated reason, report the failure without fixing it.
+
+## Manual Follow-Ups
+
+These steps need the user's Kustom account or their review, so hand them over to the user rather than running them:
+
+1. **Get Kustom credentials.** In the Kustom Portal, get API credentials (a username and password) for the Playground environment, at https://portal.playground.kustom.co/, to take test payments. Production credentials come from the production Portal and only work with `KUSTOM_ENV=production`.
+2. **Add the Kustom webhook.** In the Kustom Portal, go to **Integrations** > **Webhooks** and add a webhook that points to `{backend_url}/kustom/webhooks`, where `{backend_url}` is the environment's backend URL. Subscribe it to the order events and copy its signing secret. Each environment needs its own webhook, and the Portal's webhook test fails until the changes are deployed.
+3. **Set the credentials.** Run the `mcloud variables set` commands you gave them for `KUSTOM_USERNAME`, `KUSTOM_PASSWORD`, and `KUSTOM_WEBHOOK_SECRET`, with the values from the previous steps.
+4. **Verify the setup.** After the deployment, in the environment's Medusa Admin, go to **Settings** > **Kustom**, check the environment and API username in the **Credentials** card, click **Test connection**, and check that the **Endpoint URL** in the **Webhooks** card matches the webhook's URL. Keep the credentials in environment variables rather than saving them on this page.
+5. **Enable the Kustom account's markets.** Make sure each region's currency and countries are enabled on the Kustom account.
+6. **Place a test order.** In the deployed storefront, check out with Kustom's test payment details. The order shows in Medusa Admin and in the Playground Portal, where its merchant reference is the Medusa order's number.
+7. **Go live.** In environments that customers purchase through, set `KUSTOM_ENV` to `production` with production credentials and a webhook from the production Portal, then trigger a new build.
+
+## Output Format
+
+Respond with these Markdown sections:
+
+- **Changes**: a table of every file you created, modified, or deleted, with one sentence on what changed in it.
+- **Cloud changes**: the environment you configured, the variables you set, the deployment's status, and the regions you enabled Kustom in.
+- **Manual follow-ups**: the steps in the Manual Follow-Ups section, with the environment's backend URL and the `mcloud variables set` commands filled in.
+
+## Success Criteria
+
+- The Medusa application and storefront type check and build.
+- `medusa-config.ts` registers the plugin and the `kustom` payment provider with options read from environment variables, and no credentials are written to a file.
+- The storefront's `/checkout` page shows Kustom Checkout for carts whose region offers the Kustom provider, copies the picked delivery onto the cart, and updates the open checkout after a cart change.
+- The storefront has `/checkout/confirmation` and `/terms` pages, reachable at those paths even when its routes start with a country code.
+- No code calls `POST /store/carts/{id}/complete` for a cart paid with Kustom, and the storefront's other payment providers work as before.
+- The Cloud environment has the plugin's variables except the user's credentials, its latest deployment is live, and the Kustom provider is enabled in the regions the user chose.

@@ -334,7 +334,7 @@ curl -X POST 'localhost:9000/admin/customers' \
 }'
 ```
 
-Make sure to replace `{token}` with an admin user's JWT token. Learn how to retrieve it in the [API reference](!api!/admin#1-bearer-authorization-with-jwt-tokens).
+Make sure to replace `{token}` with an admin user's JWT token. Learn how to retrieve it in the [API reference](!api!/admin/authentication#1-bearer-authorization-with-jwt-tokens).
 
 The request will return the customer's details. You'll learn how to retrieve the `custom_name` property with the customer's details in the next section.
 
@@ -346,7 +346,7 @@ When you extend an existing data model through links, you also want to retrieve 
 
 ### Retrieve in API Routes using Query
 
-You can also retrieve the `Custom` record linked to a customer in your code using [Query](!docs!/learn/fundamentals/module-links/query).
+You can also retrieve the `Custom` record linked to a customer in your code using [Query](!docs!/learn/fundamentals/query).
 
 For example:
 
@@ -362,7 +362,7 @@ const { data: [customer] } = await query.graph({
 
 You can use Query in a custom route to retrieve the customer with its linked `Custom` record.
 
-Learn more about how to use Query in [this guide](!docs!/learn/fundamentals/module-links/query).
+Learn more about how to use Query in [this guide](!docs!/learn/fundamentals/query).
 
 ### Retrieve in Store API Routes
 

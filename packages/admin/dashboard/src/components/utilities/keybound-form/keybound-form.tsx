@@ -9,13 +9,15 @@ export const KeyboundForm = React.forwardRef<
 >(({ onSubmit, onKeyDown, ...rest }, ref) => {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    onSubmit?.(event)
+    onSubmit?.(event as React.SubmitEvent<HTMLFormElement>)
   }
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLFormElement>) => {
     if (event.key === "Enter") {
       if (
-        event.target instanceof HTMLTextAreaElement &&
+        (event.target instanceof HTMLTextAreaElement ||
+          event.target instanceof HTMLButtonElement ||
+          event.target instanceof HTMLAnchorElement) &&
         !(event.metaKey || event.ctrlKey)
       ) {
         return

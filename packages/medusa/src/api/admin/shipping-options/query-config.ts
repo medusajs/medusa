@@ -1,5 +1,6 @@
 export enum Entities {
   shipping_option = "shipping_option",
+  stock_location = "stock_location",
 }
 
 export const defaultAdminShippingOptionFields = [
@@ -43,6 +44,7 @@ export const defaultAdminShippingOptionRuleFields = [
 export const retrieveRuleTransformQueryConfig = {
   defaults: defaultAdminShippingOptionRuleFields,
   isList: false,
+  entity: "shipping_option_rule",
 }
 
 export const listRuleTransformQueryConfig = {

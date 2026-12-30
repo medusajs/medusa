@@ -44,6 +44,12 @@ export type ListShippingOptionsForCartWithPricingWorkflowInput = {
    */
   cart_id: string
   /**
+   * The cart reference, if already retrieved with the fields required for
+   * calculating shipping option prices. When provided, the workflow skips
+   * fetching the cart.
+   */
+  cart?: any
+  /**
    * Specify the shipping options to retrieve their details and prices.
    * If not provided, all applicable shipping options are retrieved.
    */
@@ -276,4 +282,12 @@ export type ListShippingOptionsForOrderWorkflowInput = {
    * Whether to retrieve the shipping option's enabled in the store, which is the default.
    */
   enabled_in_store?: boolean
+  /**
+   * Only retrieve the shipping options of this stock location.
+   */
+  stock_location_id?: string
+  /**
+   * Only retrieve the shipping options of this shipping profile.
+   */
+  shipping_profile_id?: string
 }

@@ -1,5 +1,6 @@
 {
-	"id": 19457,
+	"schemaVersion": "2.0",
+	"id": 20139,
 	"name": "tax-models",
 	"variant": "project",
 	"kind": 1,
@@ -18,7 +19,7 @@
 	},
 	"children": [
 		{
-			"id": 19580,
+			"id": 20262,
 			"name": "TaxProvider",
 			"variant": "declaration",
 			"kind": 32,
@@ -30,34 +31,36 @@
 					"fileName": "tax-provider.ts",
 					"line": 4,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-provider.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-provider.ts#L4"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 19581,
+									"id": 20263,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 19582,
+											"id": 20264,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -75,20 +78,22 @@
 													"fileName": "tax-provider.ts",
 													"line": 5,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-provider.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-provider.ts#L5"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -101,7 +106,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19583,
+											"id": 20265,
 											"name": "is_enabled",
 											"variant": "declaration",
 											"kind": 1024,
@@ -119,13 +124,14 @@
 													"fileName": "tax-provider.ts",
 													"line": 6,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-provider.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-provider.ts#L6"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/boolean.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/boolean.ts",
 													"qualifiedName": "BooleanProperty"
 												},
 												"name": "BooleanProperty",
@@ -134,7 +140,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19584,
+											"id": 20266,
 											"name": "regions",
 											"variant": "declaration",
 											"kind": 1024,
@@ -143,7 +149,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The regions that use this provider to calculate taxes."
+														"text": "The associated regions."
 													}
 												],
 												"modifierTags": [
@@ -155,19 +161,20 @@
 													"fileName": "tax-provider.ts",
 													"line": 7,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-provider.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-provider.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 19505,
+														"target": 20187,
 														"name": "TaxRegion"
 													}
 												],
@@ -181,18 +188,10 @@
 										{
 											"title": "Properties",
 											"children": [
-												19582,
-												19583,
-												19584
+												20264,
+												20265,
+												20266
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "tax-provider.ts",
-											"line": 4,
-											"character": 48,
-											"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-provider.ts#L4"
 										}
 									]
 								}
@@ -212,7 +211,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 19555,
+			"id": 20237,
 			"name": "TaxRateRule",
 			"variant": "declaration",
 			"kind": 32,
@@ -224,34 +223,36 @@
 					"fileName": "tax-rate-rule.ts",
 					"line": 4,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate-rule.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate-rule.ts#L4"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 19556,
+									"id": 20238,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 19557,
+											"id": 20239,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -269,20 +270,22 @@
 													"fileName": "tax-rate-rule.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate-rule.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate-rule.ts#L6"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -295,7 +298,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19558,
+											"id": 20240,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -315,27 +318,30 @@
 													"fileName": "tax-rate-rule.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate-rule.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate-rule.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/json.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/json.ts",
 													"qualifiedName": "JSONProperty"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "NoInfer"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.es5.d.ts",
 																	"qualifiedName": "Record"
 																},
 																"typeArguments": [
@@ -362,7 +368,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19559,
+											"id": 20241,
 											"name": "created_by",
 											"variant": "declaration",
 											"kind": 1024,
@@ -373,7 +379,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The ID of the user that created the tax rate rule"
+														"text": "The ID of the user that created the tax rate rule."
 													}
 												]
 											},
@@ -382,13 +388,14 @@
 													"fileName": "tax-rate-rule.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate-rule.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate-rule.ts#L8"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -397,7 +404,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19560,
+											"id": 20242,
 											"name": "tax_rate",
 											"variant": "declaration",
 											"kind": 1024,
@@ -418,19 +425,20 @@
 													"fileName": "tax-rate-rule.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate-rule.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate-rule.ts#L9"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 19458,
+														"target": 20140,
 														"name": "TaxRate"
 													}
 												],
@@ -440,7 +448,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19578,
+											"id": 20260,
 											"name": "reference",
 											"variant": "declaration",
 											"kind": 1024,
@@ -449,18 +457,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The name of the table this rule references."
-													}
-												],
-												"blockTags": [
-													{
-														"tag": "@example",
-														"content": [
-															{
-																"kind": "text",
-																"text": "product_type"
-															}
-														]
+														"text": "The type of record that the tax rate rule references."
 													}
 												]
 											},
@@ -469,13 +466,14 @@
 													"fileName": "tax-rate-rule.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate-rule.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate-rule.ts#L12"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -484,7 +482,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19579,
+											"id": 20261,
 											"name": "reference_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -493,18 +491,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The id of a record in the table that this rule references."
-													}
-												],
-												"blockTags": [
-													{
-														"tag": "@example",
-														"content": [
-															{
-																"kind": "text",
-																"text": "ptyp_1"
-															}
-														]
+														"text": "The ID of the record that the tax rate rule references."
 													}
 												]
 											},
@@ -513,13 +500,14 @@
 													"fileName": "tax-rate-rule.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate-rule.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate-rule.ts#L13"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -532,21 +520,13 @@
 										{
 											"title": "Properties",
 											"children": [
-												19557,
-												19558,
-												19559,
-												19560,
-												19578,
-												19579
+												20239,
+												20240,
+												20241,
+												20242,
+												20260,
+												20261
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "tax-rate-rule.ts",
-											"line": 5,
-											"character": 25,
-											"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate-rule.ts#L5"
 										}
 									]
 								}
@@ -566,7 +546,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 19458,
+			"id": 20140,
 			"name": "TaxRate",
 			"variant": "declaration",
 			"kind": 32,
@@ -578,34 +558,36 @@
 					"fileName": "tax-rate.ts",
 					"line": 5,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate.ts#L5"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 19459,
+									"id": 20141,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 19460,
+											"id": 20142,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -623,20 +605,22 @@
 													"fileName": "tax-rate.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -649,7 +633,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19461,
+											"id": 20143,
 											"name": "rate",
 											"variant": "declaration",
 											"kind": 1024,
@@ -660,18 +644,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The rate to charge."
-													}
-												],
-												"blockTags": [
-													{
-														"tag": "@example",
-														"content": [
-															{
-																"kind": "text",
-																"text": "10"
-															}
-														]
+														"text": "The rate of the tax rate."
 													}
 												]
 											},
@@ -680,13 +653,14 @@
 													"fileName": "tax-rate.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate.ts#L8"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/float.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/float.ts",
 													"qualifiedName": "FloatProperty"
 												},
 												"name": "FloatProperty",
@@ -695,7 +669,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19462,
+											"id": 20144,
 											"name": "code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -704,7 +678,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The code the tax rate is identified by."
+														"text": "The code of the tax rate."
 													}
 												]
 											},
@@ -713,13 +687,14 @@
 													"fileName": "tax-rate.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate.ts#L9"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -728,7 +703,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19463,
+											"id": 20145,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -737,7 +712,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The name of the tax rate"
+														"text": "The name of the tax rate."
 													}
 												]
 											},
@@ -746,13 +721,14 @@
 													"fileName": "tax-rate.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate.ts#L10"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -761,7 +737,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19464,
+											"id": 20146,
 											"name": "is_default",
 											"variant": "declaration",
 											"kind": 1024,
@@ -770,7 +746,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "Whether this tax rate is the default in the tax region."
+														"text": "Whether the tax rate is the default."
 													}
 												]
 											},
@@ -779,13 +755,14 @@
 													"fileName": "tax-rate.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate.ts#L11"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/boolean.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/boolean.ts",
 													"qualifiedName": "BooleanProperty"
 												},
 												"name": "BooleanProperty",
@@ -794,7 +771,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19465,
+											"id": 20147,
 											"name": "is_combinable",
 											"variant": "declaration",
 											"kind": 1024,
@@ -803,7 +780,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "Whether the tax rate should be combined with parent rates. Learn more in [this documentation](https://docs.medusajs.com/v2/resources/commerce-modules/tax/tax-rates-and-rules#combinable-tax-rates)."
+														"text": "Whether the tax rate is combinable."
 													}
 												]
 											},
@@ -812,13 +789,14 @@
 													"fileName": "tax-rate.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate.ts#L12"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/boolean.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/boolean.ts",
 													"qualifiedName": "BooleanProperty"
 												},
 												"name": "BooleanProperty",
@@ -827,7 +805,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19466,
+											"id": 20148,
 											"name": "tax_region",
 											"variant": "declaration",
 											"kind": 1024,
@@ -848,19 +826,20 @@
 													"fileName": "tax-rate.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate.ts#L13"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 19505,
+														"target": 20187,
 														"name": "TaxRegion"
 													}
 												],
@@ -870,7 +849,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19491,
+											"id": 20173,
 											"name": "rules",
 											"variant": "declaration",
 											"kind": 1024,
@@ -891,19 +870,20 @@
 													"fileName": "tax-rate.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate.ts#L16"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 19555,
+														"target": 20237,
 														"name": "TaxRateRule"
 													}
 												],
@@ -913,7 +893,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19503,
+											"id": 20185,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -933,27 +913,30 @@
 													"fileName": "tax-rate.ts",
 													"line": 19,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate.ts#L19"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate.ts#L19"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/json.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/json.ts",
 													"qualifiedName": "JSONProperty"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "NoInfer"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.es5.d.ts",
 																	"qualifiedName": "Record"
 																},
 																"typeArguments": [
@@ -980,7 +963,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19504,
+											"id": 20186,
 											"name": "created_by",
 											"variant": "declaration",
 											"kind": 1024,
@@ -991,7 +974,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The ID of the user that created the tax rate"
+														"text": "The ID of the user that created the tax rate."
 													}
 												]
 											},
@@ -1000,13 +983,14 @@
 													"fileName": "tax-rate.ts",
 													"line": 20,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate.ts#L20"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-rate.ts#L20"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1019,25 +1003,17 @@
 										{
 											"title": "Properties",
 											"children": [
-												19460,
-												19461,
-												19462,
-												19463,
-												19464,
-												19465,
-												19466,
-												19491,
-												19503,
-												19504
+												20142,
+												20143,
+												20144,
+												20145,
+												20146,
+												20147,
+												20148,
+												20173,
+												20185,
+												20186
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "tax-rate.ts",
-											"line": 6,
-											"character": 21,
-											"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-rate.ts#L6"
 										}
 									]
 								}
@@ -1057,7 +1033,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 19505,
+			"id": 20187,
 			"name": "TaxRegion",
 			"variant": "declaration",
 			"kind": 32,
@@ -1069,34 +1045,36 @@
 					"fileName": "tax-region.ts",
 					"line": 10,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-region.ts#L10"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-region.ts#L10"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 19506,
+									"id": 20188,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 19507,
+											"id": 20189,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1114,20 +1092,22 @@
 													"fileName": "tax-region.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-region.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-region.ts#L12"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -1140,7 +1120,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19508,
+											"id": 20190,
 											"name": "country_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1149,18 +1129,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The country code of the tax region."
-													}
-												],
-												"blockTags": [
-													{
-														"tag": "@example",
-														"content": [
-															{
-																"kind": "text",
-																"text": "us"
-															}
-														]
+														"text": "The ISO 2 country code of the tax region. For example, `us`."
 													}
 												]
 											},
@@ -1169,13 +1138,14 @@
 													"fileName": "tax-region.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-region.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-region.ts#L13"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1184,7 +1154,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19509,
+											"id": 20191,
 											"name": "province_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1195,7 +1165,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The province code of the tax region"
+														"text": "The province code of the tax region."
 													}
 												]
 											},
@@ -1204,13 +1174,14 @@
 													"fileName": "tax-region.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-region.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-region.ts#L14"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1219,7 +1190,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19510,
+											"id": 20192,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1239,27 +1210,30 @@
 													"fileName": "tax-region.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-region.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-region.ts#L15"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/json.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/json.ts",
 													"qualifiedName": "JSONProperty"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "NoInfer"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.es5.d.ts",
 																	"qualifiedName": "Record"
 																},
 																"typeArguments": [
@@ -1286,7 +1260,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19511,
+											"id": 20193,
 											"name": "created_by",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1297,7 +1271,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The ID of the user that created the tax region"
+														"text": "The ID of the user that created the tax region."
 													}
 												]
 											},
@@ -1306,13 +1280,14 @@
 													"fileName": "tax-region.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-region.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-region.ts#L16"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1321,7 +1296,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19512,
+											"id": 20194,
 											"name": "provider",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1332,7 +1307,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The provider that calculates taxes in this region."
+														"text": "The associated provider."
 													}
 												],
 												"modifierTags": [
@@ -1344,19 +1319,20 @@
 													"fileName": "tax-region.ts",
 													"line": 17,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-region.ts#L17"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-region.ts#L17"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 19580,
+														"target": 20262,
 														"name": "TaxProvider"
 													}
 												],
@@ -1366,7 +1342,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19529,
+											"id": 20211,
 											"name": "parent",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1377,7 +1353,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The tax region's parent."
+														"text": "The associated parent."
 													}
 												],
 												"modifierTags": [
@@ -1389,19 +1365,20 @@
 													"fileName": "tax-region.ts",
 													"line": 22,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-region.ts#L22"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-region.ts#L22"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 19505,
+														"target": 20187,
 														"name": "TaxRegion"
 													}
 												],
@@ -1411,7 +1388,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19534,
+											"id": 20216,
 											"name": "children",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1420,7 +1397,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The tax region's children.."
+														"text": "The associated children."
 													}
 												],
 												"modifierTags": [
@@ -1432,19 +1409,20 @@
 													"fileName": "tax-region.ts",
 													"line": 27,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-region.ts#L27"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-region.ts#L27"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 19505,
+														"target": 20187,
 														"name": "TaxRegion"
 													}
 												],
@@ -1454,7 +1432,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 19537,
+											"id": 20219,
 											"name": "tax_rates",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1475,19 +1453,20 @@
 													"fileName": "tax-region.ts",
 													"line": 30,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-region.ts#L30"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/tax/src/models/tax-region.ts#L30"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 19458,
+														"target": 20140,
 														"name": "TaxRate"
 													}
 												],
@@ -1501,24 +1480,16 @@
 										{
 											"title": "Properties",
 											"children": [
-												19507,
-												19508,
-												19509,
-												19510,
-												19511,
-												19512,
-												19529,
-												19534,
-												19537
+												20189,
+												20190,
+												20191,
+												20192,
+												20193,
+												20194,
+												20211,
+												20216,
+												20219
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "tax-region.ts",
-											"line": 11,
-											"character": 23,
-											"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/tax/src/models/tax-region.ts#L11"
 										}
 									]
 								}
@@ -1542,621 +1513,773 @@
 		{
 			"title": "Variables",
 			"children": [
-				19580,
-				19555,
-				19458,
-				19505
+				20262,
+				20237,
+				20140,
+				20187
 			]
 		}
 	],
 	"packageName": "@medusajs/tax",
 	"symbolIdMap": {
-		"19457": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/index.ts",
+		"20139": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"19458": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20140": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "TaxRate"
 		},
-		"19459": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20141": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object"
 		},
-		"19460": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20142": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.id"
 		},
-		"19461": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20143": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.rate"
 		},
-		"19462": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20144": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.code"
 		},
-		"19463": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20145": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.name"
 		},
-		"19464": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20146": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.is_default"
 		},
-		"19465": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20147": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.is_combinable"
 		},
-		"19466": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20148": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.tax_region"
 		},
-		"19467": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20149": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__function"
 		},
-		"19468": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20150": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__function"
 		},
-		"19469": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20151": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object"
 		},
-		"19470": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20152": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.id"
 		},
-		"19471": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20153": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.country_code"
 		},
-		"19472": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20154": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.province_code"
 		},
-		"19473": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20155": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"19474": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20156": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.created_by"
 		},
-		"19475": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20157": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.provider"
 		},
-		"19476": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20158": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19477": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20159": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19478": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20160": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19479": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20161": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19480": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20162": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.parent"
 		},
-		"19481": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20163": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19482": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20164": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19483": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20165": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19484": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20166": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19485": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20167": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.children"
 		},
-		"19486": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20168": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19487": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20169": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19488": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20170": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.tax_rates"
 		},
-		"19489": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20171": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19490": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20172": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19491": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20173": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.rules"
 		},
-		"19492": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20174": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__function"
 		},
-		"19493": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20175": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__function"
 		},
-		"19494": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20176": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object"
 		},
-		"19495": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20177": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object.id"
 		},
-		"19496": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20178": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"19497": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20179": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object.created_by"
 		},
-		"19498": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20180": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object.tax_rate"
 		},
-		"19499": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20181": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__function"
 		},
-		"19500": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20182": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__function"
 		},
-		"19501": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20183": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object.reference"
 		},
-		"19502": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20184": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object.reference_id"
 		},
-		"19503": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20185": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"19504": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20186": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.created_by"
 		},
-		"19505": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20187": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "TaxRegion"
 		},
-		"19506": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20188": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object"
 		},
-		"19507": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20189": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.id"
 		},
-		"19508": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20190": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.country_code"
 		},
-		"19509": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20191": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.province_code"
 		},
-		"19510": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20192": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"19511": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20193": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.created_by"
 		},
-		"19512": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20194": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.provider"
 		},
-		"19513": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20195": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19514": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20196": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19515": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20197": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__object"
 		},
-		"19516": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20198": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__object.id"
 		},
-		"19517": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20199": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__object.is_enabled"
 		},
-		"19518": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20200": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__object.regions"
 		},
-		"19519": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20201": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__function"
 		},
-		"19520": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20202": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__function"
 		},
-		"19521": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20203": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19522": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20204": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19523": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20205": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__object"
 		},
-		"19524": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20206": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__object.id"
 		},
-		"19525": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20207": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__object.is_enabled"
 		},
-		"19526": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20208": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__object.regions"
 		},
-		"19527": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20209": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__function"
 		},
-		"19528": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20210": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__function"
 		},
-		"19529": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20211": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.parent"
 		},
-		"19530": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20212": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19531": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20213": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19532": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20214": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19533": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20215": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19534": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20216": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.children"
 		},
-		"19535": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20217": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19536": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20218": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19537": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20219": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.tax_rates"
 		},
-		"19538": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20220": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19539": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20221": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19540": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20222": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object"
 		},
-		"19541": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20223": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.id"
 		},
-		"19542": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20224": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.rate"
 		},
-		"19543": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20225": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.code"
 		},
-		"19544": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20226": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.name"
 		},
-		"19545": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20227": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.is_default"
 		},
-		"19546": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20228": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.is_combinable"
 		},
-		"19547": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20229": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.tax_region"
 		},
-		"19548": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20230": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__function"
 		},
-		"19549": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20231": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__function"
 		},
-		"19550": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20232": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.rules"
 		},
-		"19551": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20233": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__function"
 		},
-		"19552": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20234": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__function"
 		},
-		"19553": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20235": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"19554": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20236": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.created_by"
 		},
-		"19555": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20237": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "TaxRateRule"
 		},
-		"19556": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20238": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object"
 		},
-		"19557": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20239": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object.id"
 		},
-		"19558": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20240": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"19559": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20241": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object.created_by"
 		},
-		"19560": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20242": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object.tax_rate"
 		},
-		"19561": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20243": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__function"
 		},
-		"19562": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20244": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__function"
 		},
-		"19563": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20245": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object"
 		},
-		"19564": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20246": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.id"
 		},
-		"19565": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20247": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.rate"
 		},
-		"19566": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20248": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.code"
 		},
-		"19567": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20249": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.name"
 		},
-		"19568": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20250": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.is_default"
 		},
-		"19569": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20251": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.is_combinable"
 		},
-		"19570": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20252": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.tax_region"
 		},
-		"19571": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20253": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__function"
 		},
-		"19572": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20254": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__function"
 		},
-		"19573": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20255": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.rules"
 		},
-		"19574": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20256": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__function"
 		},
-		"19575": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20257": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__function"
 		},
-		"19576": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20258": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"19577": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate.ts",
+		"20259": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate.ts",
 			"qualifiedName": "__object.created_by"
 		},
-		"19578": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20260": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object.reference"
 		},
-		"19579": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-rate-rule.ts",
+		"20261": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-rate-rule.ts",
 			"qualifiedName": "__object.reference_id"
 		},
-		"19580": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20262": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "TaxProvider"
 		},
-		"19581": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20263": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__object"
 		},
-		"19582": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20264": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__object.id"
 		},
-		"19583": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20265": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__object.is_enabled"
 		},
-		"19584": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20266": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__object.regions"
 		},
-		"19585": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20267": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__function"
 		},
-		"19586": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-provider.ts",
+		"20268": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-provider.ts",
 			"qualifiedName": "__function"
 		},
-		"19587": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20269": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object"
 		},
-		"19588": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20270": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.id"
 		},
-		"19589": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20271": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.country_code"
 		},
-		"19590": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20272": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.province_code"
 		},
-		"19591": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20273": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"19592": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20274": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.created_by"
 		},
-		"19593": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20275": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.provider"
 		},
-		"19594": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20276": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19595": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20277": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19596": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20278": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19597": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20279": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19598": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20280": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.parent"
 		},
-		"19599": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20281": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19600": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20282": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19601": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20283": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19602": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20284": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19603": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20285": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.children"
 		},
-		"19604": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20286": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19605": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20287": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19606": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20288": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__object.tax_rates"
 		},
-		"19607": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20289": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		},
-		"19608": {
-			"sourceFileName": "../../../../packages/modules/tax/src/models/tax-region.ts",
+		"20290": {
+			"packageName": "@medusajs/tax",
+			"packagePath": "src/models/tax-region.ts",
 			"qualifiedName": "__function"
 		}
 	},
@@ -2165,7 +2288,7 @@
 			"1": "../../../../packages/modules/tax/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 19457
+			"1": 20139
 		}
 	}
 }

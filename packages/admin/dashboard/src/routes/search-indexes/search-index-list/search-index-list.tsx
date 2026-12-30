@@ -9,13 +9,23 @@ import {
   StatusBadge,
   Text,
   Tooltip,
+  toast,
+  usePrompt,
 } from "@medusajs/ui"
 import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router-dom"
 
 import { LayoutComposer } from "../../../components/layout-composer"
-import { useSearchIndexes } from "../../../hooks/api/search-indexes"
+import { useDate } from "../../../hooks/use-date"
+import {
+  useDeleteSearchIndex,
+  useSearchIndexes,
+} from "../../../hooks/api/search-indexes"
+import {
+  useSearchIndexPermissions,
+  useSearchIndexSyncPermissions,
+} from "../../../hooks/use-resource-permissions"
 import { SearchIndexReindexModal } from "./components/search-index-reindex-modal"
 
 const statusColor = (
@@ -47,7 +57,35 @@ const fieldTooltip = (field: HttpTypes.AdminSearchIndexField) => {
 
 const SearchIndexCard = ({ index }: { index: HttpTypes.AdminSearchIndex }) => {
   const { t } = useTranslation()
+  const prompt = usePrompt()
+  const { getFullDate, getRelativeDate } = useDate()
+  const { canDelete } = useSearchIndexPermissions()
+  const { canCreate: canReindex } = useSearchIndexSyncPermissions()
   const [isReindexModalOpen, setIsReindexModalOpen] = useState(false)
+  const { mutateAsync: deleteIndex, isPending: isDeleting } =
+    useDeleteSearchIndex()
+
+  const handleDelete = async () => {
+    const confirmed = await prompt({
+      title: t("general.areYouSure"),
+      description: t("searchIndexes.deleteWarning", { name: index.name }),
+      confirmText: t("actions.delete"),
+      cancelText: t("actions.cancel"),
+    })
+
+    if (!confirmed) {
+      return
+    }
+
+    await deleteIndex(index.name, {
+      onSuccess: () => {
+        toast.success(t("searchIndexes.deleteSuccess", { name: index.name }))
+      },
+      onError: (error) => {
+        toast.error(error.message)
+      },
+    })
+  }
 
   return (
     <Container className="divide-y p-0">
@@ -57,19 +95,45 @@ const SearchIndexCard = ({ index }: { index: HttpTypes.AdminSearchIndex }) => {
           <Text className="text-ui-fg-subtle" size="small">
             {t("searchIndexes.providerLabel")}: {index.provider}
           </Text>
+          {index.last_synced_at && (
+            <Text className="text-ui-fg-subtle" size="small">
+              {t("searchIndexes.lastSyncedAtLabel")}:{" "}
+              <Tooltip
+                content={getFullDate({
+                  date: index.last_synced_at,
+                  includeTime: true,
+                })}
+              >
+                <span>{getRelativeDate(index.last_synced_at)}</span>
+              </Tooltip>
+            </Text>
+          )}
         </div>
         <div className="flex items-center gap-x-2">
           <StatusBadge color={statusColor(index.status)}>
             {t(`searchIndexes.status.${index.status}`)}
           </StatusBadge>
-          <Button
-            size="small"
-            variant="secondary"
-            onClick={() => setIsReindexModalOpen(true)}
-            disabled={index.status === "building"}
-          >
-            {t("searchIndexes.reindex")}
-          </Button>
+          {canReindex && (
+            <Button
+              size="small"
+              variant="secondary"
+              onClick={() => setIsReindexModalOpen(true)}
+              disabled={index.status === "building"}
+            >
+              {t("searchIndexes.reindex")}
+            </Button>
+          )}
+          {canDelete && (
+            <Button
+              size="small"
+              variant="danger"
+              onClick={handleDelete}
+              isLoading={isDeleting}
+              disabled={index.status === "building"}
+            >
+              {t("searchIndexes.delete")}
+            </Button>
+          )}
           {isReindexModalOpen && (
             <SearchIndexReindexModal
               index={index}
@@ -121,7 +185,7 @@ export const SearchIndexList = () => {
   if (isLoading || enabled === false) {
     return (
       <div className="flex items-center justify-center p-8">
-        <Spinner className="text-ui-fg-interactive animate-spin" />
+        <Spinner className="animate-spin text-ui-fg-interactive" />
       </div>
     )
   }

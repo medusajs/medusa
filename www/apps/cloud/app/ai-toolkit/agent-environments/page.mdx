@@ -1,0 +1,292 @@
+import { Note, Prerequisites, Table } from "docs-ui"
+
+export const metadata = {
+  title: `Agent Environments`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn how to let AI agents like Claude build your store in agent environments, which are isolated copies of your Cloud project.
+
+<Note title="Agent Hand-off">
+
+Your AI agent can perform the steps in this guide after you connect it to the Medusa MCP server. Run the following prompt in your agent:
+
+```bash title="Prompt"
+Fetch https://docs.medusajs.com/cloud/ai-toolkit/agent-environments.md and set up agent environments for my Medusa project
+```
+
+</Note>
+
+## What is an Agent Environment?
+
+An agent environment is a short-lived copy of a Cloud project where an AI agent changes, runs, and previews your store without touching your deployed environments.
+
+Agent environments let merchants turn sales insights into store changes, such as adding a bundle for a best-selling product, without waiting on a development cycle. They also let teams iterate quickly on new ideas without setting up Medusa locally.
+
+Each agent environment has:
+
+- **A database and search fork**: A copy of the database and search data of the environment that your project's [preview settings](../../environments/preview/page.mdx#manage-shared-previews-settings) point to. Migrations and test data in the agent environment never reach production.
+- **A sandbox**: An isolated machine with your project's repository checked out on a branch of its own, `medusa/<name>`, created from the latest commit of your production branch. The agent edits files and runs commands in the sandbox.
+- **Running apps**: The sandbox runs your Medusa application and, if the project has one, its storefront in development mode. Each app gets a public HTTPS URL, so you can open the Medusa Admin and the storefront in your browser while the agent works.
+- **Pull requests**: When you're happy with a change, the agent pushes its branch to GitHub and opens a pull request. You review and merge it like any other change, and Cloud [deploys it](../../deployments/page.mdx#how-are-deployments-created).
+
+Agent environments work with any AI tool that supports remote MCP servers, since the agent uses the [Medusa MCP server](../medusa-mcp/page.mdx) to start and work in them.
+
+<Prerequisites
+  items={[
+    {
+      text: "Medusa account with the Admin role in the organization",
+      link: "/organizations/roles#admin-role",
+    },
+    {
+      text: "Cloud project connected to a GitHub repository",
+      link: "/projects",
+    },
+    {
+      text: "Claude, Claude Code, or another MCP client",
+      link: "https://claude.ai",
+    },
+  ]}
+/>
+
+---
+
+## Step 1: Connect Your Agent
+
+<RolesBadge />
+
+Your agent starts and works in agent environments through the Medusa MCP server's tools, such as tools to edit your project's code, run commands, and open pull requests. So, connect your agent to the Medusa MCP server at `https://cloud.medusajs.com/mcp`.
+
+### Claude
+
+Add the [Claude Connector](../medusa-mcp/claude/page.mdx) from [Claude's connectors directory](https://claude.ai/directory/medusa), then enable it in a chat from the tools menu in the message input.
+
+### Claude Code
+
+Run:
+
+```bash
+claude mcp add --transport http medusa \
+  https://cloud.medusajs.com/mcp
+```
+
+Then, start Claude Code, run `/mcp`, select the `medusa` server, and choose **Authenticate**.
+
+### Other MCP Clients
+
+Refer to the [Medusa MCP](../medusa-mcp/page.mdx#step-2-connect-an-ai-tool) guide for Cursor, VS Code, Codex, and other clients.
+
+### Approve the Connection
+
+When you connect, Cloud opens a [consent page](../medusa-mcp/page.mdx#approve-the-connection) in your browser. Its **Agent Environments** row shows that the agent can create and manage agent environments in the projects your role allows, even if you select no deployed stores.
+
+Select the deployed stores that the agent can also access, if any, then click **Approve**. You can change the stores later from your organization's [MCP and Connectors](../../organizations/connections/page.mdx) settings.
+
+---
+
+## Step 2: Set Up the Project's Preview Settings
+
+<RolesBadge />
+
+Every new agent environment starts with a copy of the environment variables in your project's [preview settings](../../environments/preview/page.mdx#manage-shared-previews-settings), which [preview environments](../../environments/preview/page.mdx) also use. A new project's preview settings only have the secrets that Cloud generates, so a Medusa application that reads other variables when it starts fails in a new agent environment.
+
+Ask your agent to set up agent environments for your project. For example:
+
+```text title="Prompt"
+Set up agent environments for my Medusa project "my-store"
+```
+
+The agent compares the preview settings with your deployed environment's variables and adds what's missing, using test values only:
+
+- **Values that work anywhere**, such as feature flags or regions: The agent copies them from the deployed environment.
+- **Values that point to production**, such as URLs or domains: The agent sets a dummy value in the same format.
+- **Provider keys**, such as payment, email, or search keys: The agent sets a placeholder, so the Medusa application starts but calls to that provider fail. The agent tells you which providers have placeholders.
+- **Test secrets from another environment**, such as a staging environment's test keys: The agent asks you once before it copies them.
+
+If the Medusa application can't start without a real value, or your task needs a working integration, such as a test-mode payment key to test checkout, the agent gives you a link to the **Set preview variables** page in Cloud. Enter the test-mode value there, then tell the agent that you saved it.
+
+Once the preview settings are ready, the agent starts your first agent environment and confirms that the Medusa application runs in it. Provisioning takes a few minutes.
+
+<Note type="warning">
+
+Never paste a secret in the conversation with your agent, and never use production credentials in the preview settings. Agent environments and preview environments are reachable from the internet.
+
+</Note>
+
+You can also manage the variables yourself from the project's [Preview Settings](../../environments/preview/page.mdx#manage-shared-previews-settings) in Cloud. Agent environments that are already running don't receive later changes, so start a new agent environment after you change the preview settings.
+
+### Choose the Database Source
+
+By default, agent environments copy the production environment's database. To copy a different environment's database, such as staging, or to use a database of the previews' own, change the **Database source branch** in the project's [preview settings](../../environments/preview/page.mdx#manage-shared-previews-settings). You can also ask your agent to change it, and it asks you to confirm before it chooses production.
+
+---
+
+## Step 3: Build with Your Agent
+
+Once your agent environment is ready, ask your agent to build on top of it, such as to build a feature, fix a bug, or change your storefront. For example:
+
+- "Add a wishlist feature to the backend and storefront."
+- "Add a size guide to product pages."
+- "Fix the checkout error customers reported and open a pull request."
+
+You can also pair agent environments with tools that read your store's data, such as the Medusa MCP server's [commerce tools](../medusa-mcp/page.mdx#commerce-tools), to turn insights into changes. For example, "Find my best-selling products this month, then add a bundle offer for them to my storefront."
+
+The agent then:
+
+1. Reads and changes your code in the agent environment's sandbox, and runs commands, such as installing dependencies or running database migrations.
+2. Checks the change in the running apps, for example by loading the storefront in a browser or reading the backend's logs.
+3. Opens the Medusa Admin or storefront in its built-in browser, such as Claude's preview, so you can try the change yourself. Agents without a browser give you the URLs instead.
+
+<Note>
+
+Claude's built-in browser requires the Claude desktop app to be open and online on your computer. When you use Claude in a web browser, Claude gives you the URLs to open instead.
+
+</Note>
+
+### Open the Medusa Admin
+
+On Medusa v2.24.0 or later, log in to the agent environment's Medusa Admin with **Log in with Medusa Cloud**. On older versions, ask the agent to create an admin invite in the sandbox, then set your own password from the invite link. Don't share a password with your agent.
+
+---
+
+## Step 4: Submit Your Changes
+
+When you're happy with the change, ask your agent to open a pull request. For example:
+
+```text title="Prompt"
+Open a pull request with the changes
+```
+
+The agent commits the remaining changes as you, pushes the agent environment's branch to your GitHub repository, and opens a pull request. If you keep working afterwards, the agent pushes the new changes to the same pull request. For a separate pull request, ask the agent to work on a new branch.
+
+After you review and merge the pull request, Cloud deploys it to the environment that tracks the base branch. If the project has [preview environments](../../environments/preview/page.mdx) enabled, Cloud also creates one for the pull request.
+
+<Note>
+
+An agent environment can only push branches under `medusa/` that it created. It can't push to your production branch or any other existing branch.
+
+</Note>
+
+---
+
+## Agent Environment Lifecycle
+
+An agent environment goes to sleep after 30 minutes without use, and keeps its files while it sleeps. To continue working in it, ask your agent to continue where it left off, and the agent wakes it. The apps start again once it's awake.
+
+Cloud deletes an agent environment after 7 days asleep. Ask your agent to [submit your changes](#step-4-submit-your-changes) before then.
+
+An agent environment has one of the following statuses:
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Status
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `provisioning`
+
+      </Table.Cell>
+      <Table.Cell>
+        Cloud is copying the database and search data and setting up the sandbox.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `ready`
+
+      </Table.Cell>
+      <Table.Cell>
+        The agent can work in the environment.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `sleeping`
+
+      </Table.Cell>
+      <Table.Cell>
+        The environment is saving its files before it goes to sleep.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `asleep`
+
+      </Table.Cell>
+      <Table.Cell>
+        The environment is asleep, and the agent can wake it.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `waking`
+
+      </Table.Cell>
+      <Table.Cell>
+        The environment is waking up with its files as they were.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `error`
+
+      </Table.Cell>
+      <Table.Cell>
+        The environment failed and won't recover. Ask the agent to stop it and start a new one.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `deleting`
+
+      </Table.Cell>
+      <Table.Cell>
+        Cloud is deleting the environment.
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+### Delete an Agent Environment
+
+To delete an agent environment, ask your agent to stop it. This deletes the sandbox with any changes that the agent didn't push, and the forked database and search data. Your project's other environments aren't affected.
+
+---
+
+## Agent Environment Tools
+
+The agent uses the Medusa MCP server's tools to start agent environments, change and run code in them, and open pull requests. Refer to the [Medusa MCP](../medusa-mcp/page.mdx#agent-environment-tools) guide for the list of tools.
+
+---
+
+## Troubleshooting
+
+### Medusa Application Fails to Start
+
+If the Medusa application in an agent environment fails because of a missing or invalid environment variable, ask the agent to fix the preview settings, then start a new agent environment. Running environments don't pick up changes to the preview settings.
+
+If the dependencies failed to install, the agent sees an `install_failed` notice and can read the install log in the sandbox, fix the cause, and install again.
+
+### Page Works in the Sandbox but Not on Its Public URL
+
+The apps' public URLs go through Cloud's edge network on their own domain. If a page fails or looks unstyled on its public URL, ask the agent to compare it with the same page on `localhost` in the sandbox. Common causes are:
+
+- The dev server rejects the public domain, such as Vite's `server.allowedHosts` or Next.js's `allowedDevOrigins` settings.
+- The storefront calls the backend at a `localhost` URL instead of the backend's public URL.
+- The Medusa application's `STORE_CORS`, `ADMIN_CORS`, or `AUTH_CORS` settings don't read the values that the sandbox sets.

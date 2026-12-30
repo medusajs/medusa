@@ -6,6 +6,8 @@ import {
   CreateApiKeyDTO,
   RevokeApiKeyDTO,
   UpdateApiKeyDTO,
+  UpdateApiKeyWithIdDTO,
+  UpdateApiKeyWithSelectorDTO,
   UpsertApiKeyDTO,
 } from "./mutations"
 
@@ -134,6 +136,76 @@ export interface IApiKeyModuleService extends IModuleService {
   updateApiKeys(
     selector: FilterableApiKeyProps,
     data: UpdateApiKeyDTO,
+    sharedContext?: Context
+  ): Promise<ApiKeyDTO[]>
+
+  /**
+   * This method updates an existing API key, identified by the ID in the passed object.
+   *
+   * @param {UpdateApiKeyWithIdDTO} data - The ID of the API key and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ApiKeyDTO>} The updated API key.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const apiKey = await apiKeyModuleService.updateApiKeys({
+   *   id: "apk_123",
+   *   title: "New name",
+   * })
+   */
+  updateApiKeys(
+    data: UpdateApiKeyWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ApiKeyDTO>
+
+  /**
+   * This method updates existing API keys matching the filters in the passed object.
+   *
+   * @param {UpdateApiKeyWithSelectorDTO} data - The filters specifying which API keys to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ApiKeyDTO[]>} The updated API keys.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const apiKeys = await apiKeyModuleService.updateApiKeys({
+   *   selector: {
+   *     id: ["apk_123", "apk_321"],
+   *   },
+   *   data: {
+   *     title: "New name",
+   *   },
+   * })
+   */
+  updateApiKeys(
+    data: UpdateApiKeyWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ApiKeyDTO[]>
+
+  /**
+   * This method updates multiple API keys, each with its own attributes.
+   *
+   * @param {(UpdateApiKeyWithIdDTO | UpdateApiKeyWithSelectorDTO)[]} data - The updates to perform. Each identifies API keys either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ApiKeyDTO[]>} The updated API keys.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const apiKeys = await apiKeyModuleService.updateApiKeys([
+   *   {
+   *     id: "apk_123",
+   *     title: "New name",
+   *   },
+   *   {
+   *     id: "apk_321",
+   *     title: "Another name",
+   *   },
+   * ])
+   */
+  updateApiKeys(
+    data: (UpdateApiKeyWithIdDTO | UpdateApiKeyWithSelectorDTO)[],
     sharedContext?: Context
   ): Promise<ApiKeyDTO[]>
 

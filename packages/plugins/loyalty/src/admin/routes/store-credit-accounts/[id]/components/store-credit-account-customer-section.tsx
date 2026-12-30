@@ -1,5 +1,7 @@
+import { usePermissions } from "@medusajs/dashboard/hooks";
 import { Container } from "@medusajs/ui";
 import { User } from "@medusajs/icons";
+import { useTranslation } from "react-i18next";
 
 import { SidebarLink } from "../../../../components/sidebar-link";
 import { useCustomer } from "../../../../hooks/api/customers";
@@ -10,17 +12,21 @@ function StoreCreditAccountCustomerSection({
 }: {
   customerId?: string;
 }) {
+  const { t } = useTranslation();
+  const { hasPermission } = usePermissions();
+  const canReadCustomer = hasPermission("customer:read");
+
   const { customer, isPending } = useCustomer(customerId as string, undefined, {
-    enabled: !!customerId,
+    enabled: !!customerId && canReadCustomer,
   });
 
-  if (isPending || !customer) {
+  if (!canReadCustomer || isPending || !customer) {
     return null;
   }
 
   return (
     <Container className="p-0">
-      <Header title="Customer" />
+      <Header title={t("fields.customer")} />
 
       <SidebarLink
         icon={<User />}

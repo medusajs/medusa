@@ -3,6 +3,7 @@ import {
   Collection,
   Entity,
   EntityManager,
+  EntitySchema,
   Filter,
   ManyToMany,
   ManyToOne,
@@ -18,6 +19,7 @@ import { defineConfig } from "@medusajs/deps/mikro-orm/postgresql"
 import { BigNumberRawValue } from "@medusajs/types"
 import BigNumber from "bignumber.js"
 import { dropDatabase } from "pg-god"
+import { buildQuery } from "../../../../modules-sdk/build-query"
 import { MikroOrmBigNumberProperty } from "../../big-number-field"
 import { mikroOrmBaseRepositoryFactory } from "../../mikro-orm-repository"
 import { mikroOrmSoftDeletableFilterOptions } from "../../mikro-orm-soft-deletable-filter"
@@ -314,6 +316,23 @@ class CompositePkEntity {
   deleted_at: Date | null
 }
 
+// Schema-defined entity with a composite primary key, built like link entities
+class SchemaCompositePkEntityClass {
+  foo_id: string
+  bar_id: string
+  title: string
+}
+
+const SchemaCompositePkEntity = new EntitySchema({
+  class: SchemaCompositePkEntityClass,
+  tableName: "schema_composite_pk_entity",
+  properties: {
+    foo_id: { type: "string", nullable: false, primary: true },
+    bar_id: { type: "string", nullable: false, primary: true },
+    title: { type: "string", nullable: false },
+  } as any,
+})
+
 const Entity1Repository = mikroOrmBaseRepositoryFactory(Entity1)
 const Entity2Repository = mikroOrmBaseRepositoryFactory(Entity2)
 const Entity3Repository = mikroOrmBaseRepositoryFactory(Entity3)
@@ -324,6 +343,9 @@ const Entity7Repository = mikroOrmBaseRepositoryFactory(Entity7)
 const CustomPkEntityRepository = mikroOrmBaseRepositoryFactory(CustomPkEntity)
 const CompositePkEntityRepository =
   mikroOrmBaseRepositoryFactory(CompositePkEntity)
+const SchemaCompositePkEntityRepository = mikroOrmBaseRepositoryFactory(
+  SchemaCompositePkEntity as any
+)
 
 describe("mikroOrmRepository", () => {
   let orm!: MikroORM
@@ -357,6 +379,9 @@ describe("mikroOrmRepository", () => {
   const compositePkManager = () => {
     return new CompositePkEntityRepository({ manager: manager.fork() })
   }
+  const schemaCompositePkManager = () => {
+    return new SchemaCompositePkEntityRepository({ manager: manager.fork() })
+  }
 
   beforeEach(async () => {
     await dropDatabase(
@@ -376,6 +401,7 @@ describe("mikroOrmRepository", () => {
           Entity7,
           CustomPkEntity,
           CompositePkEntity,
+          SchemaCompositePkEntity,
         ],
         clientUrl: getDatabaseURL(dbName),
         // Match Medusa's production config: soft-delete filters are not
@@ -1590,6 +1616,101 @@ describe("mikroOrmRepository", () => {
       expect(remaining).toHaveLength(1)
       expect(remaining[0].foo).toEqual("foo-2")
       expect(remaining[0].bar).toEqual("bar-2")
+    })
+
+    it("should delete an EntitySchema entity with a composite primary key and return the primary key values keyed by property name", async () => {
+      const seedManager = orm.em.fork()
+      await schemaCompositePkManager().create(
+        [
+          { foo_id: "foo-1", bar_id: "bar-1", title: "first" },
+          { foo_id: "foo-2", bar_id: "bar-2", title: "second" },
+        ],
+        { transactionManager: seedManager }
+      )
+      await seedManager.flush()
+
+      const deleted = await schemaCompositePkManager().delete({
+        foo_id: { $in: ["foo-1"] },
+      })
+
+      expect(deleted).toEqual([{ foo_id: "foo-1", bar_id: "bar-1" }])
+
+      const remaining = await schemaCompositePkManager().find({ where: {} })
+      expect(remaining).toHaveLength(1)
+      expect(remaining[0].foo_id).toEqual("foo-2")
+    })
+  })
+
+  describe("SQL injection", () => {
+    const injectedSql = " is null; create table injected (id int); --"
+
+    const expectNotInjected = async (run: () => Promise<unknown>) => {
+      await expect(run()).rejects.toThrow()
+
+      const [{ injected }] = await orm.em
+        .getConnection()
+        .execute("select to_regclass('injected') as injected")
+      expect(injected).toBeNull()
+    }
+
+    beforeEach(async () => {
+      const seedManager = orm.em.fork()
+      await manager1().create([{ id: "1", title: "en1" }], {
+        transactionManager: seedManager,
+      })
+      await seedManager.flush()
+    })
+
+    it("should not run a filter value as SQL through a placeholder in its key", async () => {
+      const where = { "e0.title??": injectedSql }
+
+      await expectNotInjected(async () =>
+        manager1().find(buildQuery(where) as any)
+      )
+      await expectNotInjected(async () =>
+        manager1().findAndCount(buildQuery(where) as any)
+      )
+      await expectNotInjected(async () => manager1().softDelete(where as any))
+      await expectNotInjected(async () => manager1().restore(where as any))
+      await expectNotInjected(async () => manager1().delete(where as any))
+    })
+
+    it("should not run a string delete filter as SQL", async () => {
+      await expectNotInjected(async () =>
+        manager1().delete("1 = 1 or '' = ''" as any)
+      )
+
+      expect(await manager1().find({ where: {} })).toHaveLength(1)
+    })
+
+    it.each([
+      [
+        "indexHint",
+        { options: { indexHint: "; create table injected (id int); --" } },
+      ],
+      [
+        "having string",
+        {
+          options: {
+            groupBy: ["e0.id"],
+            having: "true); create table injected (id int); --",
+          },
+        },
+      ],
+      [
+        "having key",
+        {
+          options: { groupBy: ["e0.id"], having: { "e0.id??": injectedSql } },
+        },
+      ],
+      [
+        "order direction",
+        { order: { title: "asc; create table injected (id int); --" } },
+      ],
+    ])("should not run the %s config as SQL", async (_, config) => {
+      await expectNotInjected(async () =>
+        manager1().find(buildQuery({}, config as any) as any)
+      )
     })
   })
 

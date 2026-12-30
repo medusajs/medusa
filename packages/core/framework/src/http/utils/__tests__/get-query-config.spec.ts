@@ -1,6 +1,18 @@
 import { QueryConfig, RequestQueryFields } from "@medusajs/types"
 import { prepareListQuery } from "../get-query-config"
 
+const mockGetNotAllowedFields = jest.fn()
+
+jest.mock("@medusajs/modules-sdk", () => ({
+  MedusaModule: { isInstalled: () => true },
+}))
+
+jest.mock("../policies/rbac-field-filter", () => ({
+  RBACFieldFilter: jest.fn(() => ({
+    getNotAllowedFields: mockGetNotAllowedFields,
+  })),
+}))
+
 describe("prepareListQuery", () => {
   describe("buildOrder functionality", () => {
     it("should return undefined order when no order is provided", async () => {
@@ -666,6 +678,201 @@ describe("prepareListQuery", () => {
       const result = await prepareListQuery(validated, queryConfig)
 
       expect(result.remoteQueryConfig.fields).toEqual(["id", "orders.email"])
+    })
+  })
+
+  describe("order field filtering", () => {
+    it("should throw when ordering by a disallowed field", async () => {
+      const validated: RequestQueryFields = {
+        order: "-customer.email",
+        fields: "id",
+      }
+
+      const queryConfig: QueryConfig<any> = {
+        defaults: ["id"],
+        disallowed: ["customer"],
+        isList: true,
+      }
+
+      await expect(prepareListQuery(validated, queryConfig)).rejects.toThrow(
+        "Order field customer.email is not valid"
+      )
+    })
+
+    it("should throw when ordering by a field matching a disallowed pattern", async () => {
+      const validated: RequestQueryFields = {
+        order: "order_link.order.email",
+      }
+
+      const queryConfig: QueryConfig<any> = {
+        disallowed: [/_link$/],
+        isList: true,
+      }
+
+      await expect(prepareListQuery(validated, queryConfig)).rejects.toThrow(
+        "Order field order_link.order.email is not valid"
+      )
+    })
+
+    it("should throw when ordering by a restricted field", async () => {
+      const validated: RequestQueryFields = {
+        order: "secret_cost",
+      }
+
+      const queryConfig = {
+        restricted: ["secret_cost"],
+        isList: true,
+      }
+
+      await expect(prepareListQuery(validated, queryConfig)).rejects.toThrow(
+        "Order field secret_cost is not valid"
+      )
+    })
+
+    it("should allow ordering by a field that is not disallowed or restricted", async () => {
+      const validated: RequestQueryFields = {
+        order: "-created_at",
+      }
+
+      const queryConfig = {
+        disallowed: ["customer"],
+        restricted: ["secret_cost"],
+        isList: true,
+      }
+
+      const result = await prepareListQuery(validated, queryConfig)
+
+      expect(result.remoteQueryConfig.pagination.order).toEqual({
+        created_at: "DESC",
+      })
+    })
+  })
+
+  describe("RBAC request filters", () => {
+    const req = {
+      auth_context: { actor_id: "user_1", actor_type: "user" },
+      rbac_context: {
+        policies: [{ resource: "product", operation: "read" }],
+        permissions: ["product:read"],
+      },
+    } as any
+
+    const queryConfig: QueryConfig<any> = {
+      entity: "product",
+      defaults: ["id"],
+      isList: true,
+    }
+
+    beforeEach(() => {
+      mockGetNotAllowedFields
+        .mockReset()
+        .mockImplementation(({ parsedFields }) =>
+          [...parsedFields.fields].filter((field) =>
+            /^(variants|tags)(\.|$)/.test(field)
+          )
+        )
+    })
+
+    it.each([
+      ["a nested field", { variants: { sku: "secret" } }, "variants.sku"],
+      [
+        "an operator",
+        { variants: { created_at: { $gt: "2026-01-01" } } },
+        "variants.created_at",
+      ],
+      ["a relation", { tags: ["ptag_1"] }, "tags"],
+      ["$and", { $and: [{ variants: { sku: "a" } }] }, "variants.sku"],
+      [
+        "nested logical operators",
+        { $or: [{ title: "a" }, { variants: { $or: [{ sku: "a" }] } }] },
+        "variants.sku",
+      ],
+    ])(
+      "should throw when filtering through %s the actor cannot read",
+      async (_, filters, field) => {
+        await expect(
+          prepareListQuery({ fields: "id", ...filters }, queryConfig, req)
+        ).rejects.toThrow(`Filter field ${field} is not valid`)
+      }
+    )
+
+    it("should allow filters on fields the actor can read", async () => {
+      const result = await prepareListQuery(
+        {
+          fields: "id",
+          q: "shirt",
+          title: "Shirt",
+          created_at: { $gt: "2026-01-01" },
+          $or: [{ handle: "shirt" }],
+        } as RequestQueryFields,
+        queryConfig,
+        req
+      )
+
+      expect(result.remoteQueryConfig.fields).toEqual(["id"])
+    })
+
+    it("should not check filters when the request has no RBAC context", async () => {
+      await prepareListQuery(
+        { fields: "id", variants: { sku: "a" } } as RequestQueryFields,
+        queryConfig
+      )
+
+      expect(mockGetNotAllowedFields).not.toHaveBeenCalled()
+    })
+  })
+
+  describe("dropped fields logging", () => {
+    const buildReq = () => {
+      const logger = { debug: jest.fn() }
+      const req = {
+        method: "GET",
+        path: "/store/products",
+        scope: { resolve: jest.fn(() => logger) },
+      } as any
+
+      return { req, logger }
+    }
+
+    it("should log the fields removed by the allowed and disallowed lists", async () => {
+      const { req, logger } = buildReq()
+
+      const result = await prepareListQuery(
+        {
+          fields: "id,title,brand.id,brand.name,orders.email",
+          limit: 10,
+          offset: 0,
+        },
+        {
+          entity: "product",
+          allowed: ["id", "title", "brand.name", "orders.email"],
+          disallowed: ["orders"],
+          isList: true,
+        },
+        req
+      )
+
+      expect(result.remoteQueryConfig.fields).toEqual([
+        "id",
+        "title",
+        "brand.name",
+      ])
+      expect(logger.debug).toHaveBeenCalledTimes(1)
+      expect(logger.debug).toHaveBeenCalledWith(
+        "Fields removed from the query on GET /store/products because they aren't allowed: brand.id, orders.email"
+      )
+    })
+
+    it("should not log when no field is removed", async () => {
+      const { req, logger } = buildReq()
+
+      await prepareListQuery(
+        { fields: "id,title", limit: 10, offset: 0 },
+        { entity: "product", allowed: ["id", "title"], isList: true },
+        req
+      )
+
+      expect(logger.debug).not.toHaveBeenCalled()
     })
   })
 })

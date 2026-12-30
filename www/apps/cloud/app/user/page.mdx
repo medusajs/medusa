@@ -42,6 +42,22 @@ If you disconnect any sign-in method, you won't be able to use that method to si
 
 ---
 
+## Leaked Password Detection
+
+Medusa checks whether the password you use with your email sign-in method appears in known data breaches, and warns you when it does:
+
+- **Sign up**: Before Medusa creates your account, a dialog warns you that the password was leaked. You can choose a different password, or use the password anyway to continue creating your account.
+- **Log in**: After you log in with a leaked password, Medusa offers to reset it. If you accept, Medusa sends you a password reset email and signs you out. You can also dismiss the prompt and continue using the dashboard.
+- **Reset password**: When you set a new password that was leaked, a dialog asks you to confirm it or go back and choose a different one. Your new password must also differ from your current password.
+
+---
+
+## Too Many Attempts Errors
+
+If you send too many requests in a short time when you log in, request a password reset, resend a verification email, or resend a member invitation, Medusa shows a "too many attempts" error. Wait a while, then try again.
+
+---
+
 ## Configure Two-Factor Authentication
 
 Cloud supports Two-Factor Authentication (2FA) to enhance the security of your account. 2FA requires a second authentication factor when signing in to your Cloud dashboard.

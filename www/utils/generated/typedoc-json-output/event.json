@@ -1,19 +1,95 @@
 {
-	"id": 65466,
+	"schemaVersion": "2.0",
+	"id": 71625,
 	"name": "event",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 65467,
+			"id": 71626,
 			"name": "IEventBusModuleService",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 65468,
+					"id": 71627,
+					"name": "listSubscribers",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {
+						"isOptional": true
+					},
+					"sources": [
+						{
+							"fileName": "event-bus-module.ts",
+							"line": 19,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L19"
+						}
+					],
+					"signatures": [
+						{
+							"id": 71628,
+							"name": "listSubscribers",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "This method lists the subscribers registered on this instance."
+									}
+								],
+								"blockTags": [
+									{
+										"tag": "@returns",
+										"content": [
+											{
+												"kind": "text",
+												"text": "The subscribers, each with the events it listens to."
+											}
+										]
+									},
+									{
+										"tag": "@example",
+										"content": [
+											{
+												"kind": "code",
+												"text": "```ts\nconst subscribers = eventModuleService.listSubscribers?.()\n```"
+											}
+										]
+									}
+								]
+							},
+							"sources": [
+								{
+									"fileName": "event-bus-module.ts",
+									"line": 19,
+									"character": 2,
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L19"
+								}
+							],
+							"type": {
+								"type": "array",
+								"elementType": {
+									"type": "reference",
+									"target": {
+										"packageName": "@medusajs/types",
+										"packagePath": "src/event-bus/stored-events.ts",
+										"qualifiedName": "EventSubscriberDTO"
+									},
+									"name": "EventSubscriberDTO",
+									"package": "@medusajs/types"
+								}
+							}
+						}
+					]
+				},
+				{
+					"id": 71629,
 					"name": "emit",
 					"variant": "declaration",
 					"kind": 2048,
@@ -21,14 +97,14 @@
 					"sources": [
 						{
 							"fileName": "event-bus-module.ts",
-							"line": 23,
+							"line": 35,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L23"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L35"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65469,
+							"id": 71630,
 							"name": "emit",
 							"variant": "signature",
 							"kind": 4096,
@@ -55,14 +131,14 @@
 							"sources": [
 								{
 									"fileName": "event-bus-module.ts",
-									"line": 23,
+									"line": 35,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L23"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L35"
 								}
 							],
 							"typeParameters": [
 								{
-									"id": 65470,
+									"id": 71631,
 									"name": "T",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -71,7 +147,7 @@
 							],
 							"parameters": [
 								{
-									"id": 65471,
+									"id": 71632,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -90,13 +166,14 @@
 											{
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/types/src/event-bus/common.ts",
+													"packageName": "@medusajs/types",
+													"packagePath": "src/event-bus/common.ts",
 													"qualifiedName": "Message"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 65470,
+														"target": 71631,
 														"name": "T",
 														"package": "@medusajs/types",
 														"refersToTypeParameter": true
@@ -110,13 +187,14 @@
 												"elementType": {
 													"type": "reference",
 													"target": {
-														"sourceFileName": "../../../../packages/core/types/src/event-bus/common.ts",
+														"packageName": "@medusajs/types",
+														"packagePath": "src/event-bus/common.ts",
 														"qualifiedName": "Message"
 													},
 													"typeArguments": [
 														{
 															"type": "reference",
-															"target": 65470,
+															"target": 71631,
 															"name": "T",
 															"package": "@medusajs/types",
 															"refersToTypeParameter": true
@@ -130,7 +208,7 @@
 									}
 								},
 								{
-									"id": 65472,
+									"id": 71633,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -148,28 +226,20 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
-											"qualifiedName": "Record"
+											"packageName": "@medusajs/types",
+											"packagePath": "src/event-bus/common.ts",
+											"qualifiedName": "EventBusEmitOptions"
 										},
-										"typeArguments": [
-											{
-												"type": "intrinsic",
-												"name": "string"
-											},
-											{
-												"type": "intrinsic",
-												"name": "unknown"
-											}
-										],
-										"name": "Record",
-										"package": "typescript"
+										"name": "EventBusEmitOptions",
+										"package": "@medusajs/types"
 									}
 								}
 							],
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -185,7 +255,7 @@
 					]
 				},
 				{
-					"id": 65473,
+					"id": 71634,
 					"name": "subscribe",
 					"variant": "declaration",
 					"kind": 2048,
@@ -193,14 +263,14 @@
 					"sources": [
 						{
 							"fileName": "event-bus-module.ts",
-							"line": 41,
+							"line": 53,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L41"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L53"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65474,
+							"id": 71635,
 							"name": "subscribe",
 							"variant": "signature",
 							"kind": 4096,
@@ -236,14 +306,14 @@
 							"sources": [
 								{
 									"fileName": "event-bus-module.ts",
-									"line": 41,
+									"line": 53,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L41"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L53"
 								}
 							],
 							"parameters": [
 								{
-									"id": 65475,
+									"id": 71636,
 									"name": "eventName",
 									"variant": "param",
 									"kind": 32768,
@@ -271,7 +341,7 @@
 									}
 								},
 								{
-									"id": 65476,
+									"id": 71637,
 									"name": "subscriber",
 									"variant": "param",
 									"kind": 32768,
@@ -287,7 +357,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/event-bus/common.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/event-bus/common.ts",
 											"qualifiedName": "Subscriber"
 										},
 										"name": "Subscriber",
@@ -295,7 +366,7 @@
 									}
 								},
 								{
-									"id": 65477,
+									"id": 71638,
 									"name": "context",
 									"variant": "param",
 									"kind": 32768,
@@ -313,7 +384,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/event-bus/common.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/event-bus/common.ts",
 											"qualifiedName": "SubscriberContext"
 										},
 										"name": "SubscriberContext",
@@ -329,7 +401,7 @@
 					]
 				},
 				{
-					"id": 65478,
+					"id": 71639,
 					"name": "unsubscribe",
 					"variant": "declaration",
 					"kind": 2048,
@@ -337,14 +409,14 @@
 					"sources": [
 						{
 							"fileName": "event-bus-module.ts",
-							"line": 60,
+							"line": 72,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L60"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L72"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65479,
+							"id": 71640,
 							"name": "unsubscribe",
 							"variant": "signature",
 							"kind": 4096,
@@ -380,14 +452,14 @@
 							"sources": [
 								{
 									"fileName": "event-bus-module.ts",
-									"line": 60,
+									"line": 72,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L60"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L72"
 								}
 							],
 							"parameters": [
 								{
-									"id": 65480,
+									"id": 71641,
 									"name": "eventName",
 									"variant": "param",
 									"kind": 32768,
@@ -415,7 +487,7 @@
 									}
 								},
 								{
-									"id": 65481,
+									"id": 71642,
 									"name": "subscriber",
 									"variant": "param",
 									"kind": 32768,
@@ -431,7 +503,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/event-bus/common.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/event-bus/common.ts",
 											"qualifiedName": "Subscriber"
 										},
 										"name": "Subscriber",
@@ -439,7 +512,7 @@
 									}
 								},
 								{
-									"id": 65482,
+									"id": 71643,
 									"name": "context",
 									"variant": "param",
 									"kind": 32768,
@@ -457,7 +530,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/event-bus/common.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/event-bus/common.ts",
 											"qualifiedName": "SubscriberContext"
 										},
 										"name": "SubscriberContext",
@@ -473,7 +547,7 @@
 					]
 				},
 				{
-					"id": 65483,
+					"id": 71644,
 					"name": "releaseGroupedEvents",
 					"variant": "declaration",
 					"kind": 2048,
@@ -481,14 +555,14 @@
 					"sources": [
 						{
 							"fileName": "event-bus-module.ts",
-							"line": 75,
+							"line": 87,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L75"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L87"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65484,
+							"id": 71645,
 							"name": "releaseGroupedEvents",
 							"variant": "signature",
 							"kind": 4096,
@@ -515,14 +589,14 @@
 							"sources": [
 								{
 									"fileName": "event-bus-module.ts",
-									"line": 75,
+									"line": 87,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L75"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L87"
 								}
 							],
 							"parameters": [
 								{
-									"id": 65485,
+									"id": 71646,
 									"name": "eventGroupId",
 									"variant": "param",
 									"kind": 32768,
@@ -544,7 +618,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -560,7 +635,7 @@
 					]
 				},
 				{
-					"id": 65486,
+					"id": 71647,
 					"name": "clearGroupedEvents",
 					"variant": "declaration",
 					"kind": 2048,
@@ -568,14 +643,14 @@
 					"sources": [
 						{
 							"fileName": "event-bus-module.ts",
-							"line": 88,
+							"line": 100,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L88"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L100"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65487,
+							"id": 71648,
 							"name": "clearGroupedEvents",
 							"variant": "signature",
 							"kind": 4096,
@@ -602,14 +677,14 @@
 							"sources": [
 								{
 									"fileName": "event-bus-module.ts",
-									"line": 88,
+									"line": 100,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L88"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L100"
 								}
 							],
 							"parameters": [
 								{
-									"id": 65488,
+									"id": 71649,
 									"name": "eventGroupId",
 									"variant": "param",
 									"kind": 32768,
@@ -628,7 +703,7 @@
 									}
 								},
 								{
-									"id": 65489,
+									"id": 71650,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -646,14 +721,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 65490,
+											"id": 71651,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 65491,
+													"id": 71652,
 													"name": "eventNames",
 													"variant": "declaration",
 													"kind": 1024,
@@ -671,9 +746,9 @@
 													"sources": [
 														{
 															"fileName": "event-bus-module.ts",
-															"line": 91,
+															"line": 103,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L91"
+															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L103"
 														}
 													],
 													"type": {
@@ -689,16 +764,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														65491
+														71652
 													]
-												}
-											],
-											"sources": [
-												{
-													"fileName": "event-bus-module.ts",
-													"line": 90,
-													"character": 14,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L90"
 												}
 											]
 										}
@@ -708,7 +775,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -724,7 +792,7 @@
 					]
 				},
 				{
-					"id": 65492,
+					"id": 71653,
 					"name": "addInterceptor",
 					"variant": "declaration",
 					"kind": 2048,
@@ -734,14 +802,14 @@
 					"sources": [
 						{
 							"fileName": "event-bus-module.ts",
-							"line": 107,
+							"line": 119,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L107"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L119"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65493,
+							"id": 71654,
 							"name": "addInterceptor",
 							"variant": "signature",
 							"kind": 4096,
@@ -777,14 +845,14 @@
 							"sources": [
 								{
 									"fileName": "event-bus-module.ts",
-									"line": 107,
+									"line": 119,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L107"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L119"
 								}
 							],
 							"parameters": [
 								{
-									"id": 65494,
+									"id": 71655,
 									"name": "interceptor",
 									"variant": "param",
 									"kind": 32768,
@@ -800,7 +868,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/event-bus/common.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/event-bus/common.ts",
 											"qualifiedName": "InterceptorSubscriber"
 										},
 										"name": "InterceptorSubscriber",
@@ -816,7 +885,7 @@
 					]
 				},
 				{
-					"id": 65495,
+					"id": 71656,
 					"name": "removeInterceptor",
 					"variant": "declaration",
 					"kind": 2048,
@@ -826,14 +895,14 @@
 					"sources": [
 						{
 							"fileName": "event-bus-module.ts",
-							"line": 120,
+							"line": 132,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L120"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L132"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65496,
+							"id": 71657,
 							"name": "removeInterceptor",
 							"variant": "signature",
 							"kind": 4096,
@@ -869,14 +938,14 @@
 							"sources": [
 								{
 									"fileName": "event-bus-module.ts",
-									"line": 120,
+									"line": 132,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L120"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L132"
 								}
 							],
 							"parameters": [
 								{
-									"id": 65497,
+									"id": 71658,
 									"name": "interceptor",
 									"variant": "param",
 									"kind": 32768,
@@ -892,7 +961,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/event-bus/common.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/event-bus/common.ts",
 											"qualifiedName": "InterceptorSubscriber"
 										},
 										"name": "InterceptorSubscriber",
@@ -906,28 +976,1294 @@
 							}
 						}
 					]
+				},
+				{
+					"id": 71659,
+					"name": "listAndCountFailedEvents",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true,
+						"isInherited": true
+					},
+					"sources": [
+						{
+							"fileName": "stored-events.ts",
+							"line": 267,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L267"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 71660,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 71661,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "Lists the events whose delivery failed for good, newest first, without\ntheir payload. "
+											},
+											{
+												"kind": "code",
+												"text": "`take`"
+											},
+											{
+												"kind": "text",
+												"text": " is at most 500."
+											}
+										]
+									},
+									"parameters": [
+										{
+											"id": 71662,
+											"name": "filters",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {
+												"isOptional": true
+											},
+											"type": {
+												"type": "reference",
+												"target": {
+													"packageName": "@medusajs/types",
+													"packagePath": "src/event-bus/stored-events.ts",
+													"qualifiedName": "FilterableFailedEventProps"
+												},
+												"name": "FilterableFailedEventProps",
+												"package": "@medusajs/types"
+											}
+										},
+										{
+											"id": 71663,
+											"name": "config",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {
+												"isOptional": true
+											},
+											"type": {
+												"type": "reflection",
+												"declaration": {
+													"id": 71664,
+													"name": "__type",
+													"variant": "declaration",
+													"kind": 65536,
+													"flags": {},
+													"children": [
+														{
+															"id": 71665,
+															"name": "skip",
+															"variant": "declaration",
+															"kind": 1024,
+															"flags": {
+																"isOptional": true
+															},
+															"sources": [
+																{
+																	"fileName": "stored-events.ts",
+																	"line": 269,
+																	"character": 15,
+																	"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L269"
+																}
+															],
+															"type": {
+																"type": "intrinsic",
+																"name": "number"
+															}
+														},
+														{
+															"id": 71666,
+															"name": "take",
+															"variant": "declaration",
+															"kind": 1024,
+															"flags": {
+																"isOptional": true
+															},
+															"sources": [
+																{
+																	"fileName": "stored-events.ts",
+																	"line": 269,
+																	"character": 30,
+																	"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L269"
+																}
+															],
+															"type": {
+																"type": "intrinsic",
+																"name": "number"
+															}
+														},
+														{
+															"id": 71667,
+															"name": "order",
+															"variant": "declaration",
+															"kind": 1024,
+															"flags": {
+																"isOptional": true
+															},
+															"sources": [
+																{
+																	"fileName": "stored-events.ts",
+																	"line": 269,
+																	"character": 45,
+																	"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L269"
+																}
+															],
+															"type": {
+																"type": "union",
+																"types": [
+																	{
+																		"type": "literal",
+																		"value": "ASC"
+																	},
+																	{
+																		"type": "literal",
+																		"value": "DESC"
+																	}
+																]
+															}
+														}
+													],
+													"groups": [
+														{
+															"title": "Properties",
+															"children": [
+																71665,
+																71666,
+																71667
+															]
+														}
+													]
+												}
+											}
+										}
+									],
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Promise"
+										},
+										"typeArguments": [
+											{
+												"type": "tuple",
+												"elements": [
+													{
+														"type": "array",
+														"elementType": {
+															"type": "reference",
+															"target": {
+																"packageName": "@medusajs/types",
+																"packagePath": "src/event-bus/stored-events.ts",
+																"qualifiedName": "FailedEventDTO"
+															},
+															"name": "FailedEventDTO",
+															"package": "@medusajs/types"
+														}
+													},
+													{
+														"type": "intrinsic",
+														"name": "number"
+													}
+												]
+											}
+										],
+										"name": "Promise",
+										"package": "typescript"
+									}
+								}
+							]
+						}
+					},
+					"inheritedFrom": {
+						"type": "reference",
+						"target": -1,
+						"name": "Partial.listAndCountFailedEvents",
+						"package": "@medusajs/types"
+					}
+				},
+				{
+					"id": 71668,
+					"name": "retrieveFailedEvent",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true,
+						"isInherited": true
+					},
+					"sources": [
+						{
+							"fileName": "stored-events.ts",
+							"line": 274,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L274"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 71669,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 71670,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "Retrieves a failed event with its payload."
+											}
+										]
+									},
+									"parameters": [
+										{
+											"id": 71671,
+											"name": "id",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {},
+											"type": {
+												"type": "intrinsic",
+												"name": "string"
+											}
+										}
+									],
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Promise"
+										},
+										"typeArguments": [
+											{
+												"type": "reference",
+												"target": {
+													"packageName": "@medusajs/types",
+													"packagePath": "src/event-bus/stored-events.ts",
+													"qualifiedName": "FailedEventWithPayloadDTO"
+												},
+												"name": "FailedEventWithPayloadDTO",
+												"package": "@medusajs/types"
+											}
+										],
+										"name": "Promise",
+										"package": "typescript"
+									}
+								}
+							]
+						}
+					},
+					"inheritedFrom": {
+						"type": "reference",
+						"target": -1,
+						"name": "Partial.retrieveFailedEvent",
+						"package": "@medusajs/types"
+					}
+				},
+				{
+					"id": 71672,
+					"name": "countFailedEventsBySubscriber",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true,
+						"isInherited": true
+					},
+					"sources": [
+						{
+							"fileName": "stored-events.ts",
+							"line": 278,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L278"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 71673,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 71674,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "Counts the failed events of each subscriber, by its ID."
+											}
+										]
+									},
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Promise"
+										},
+										"typeArguments": [
+											{
+												"type": "reference",
+												"target": {
+													"packageName": "typescript",
+													"packagePath": "lib/lib.es5.d.ts",
+													"qualifiedName": "Record"
+												},
+												"typeArguments": [
+													{
+														"type": "intrinsic",
+														"name": "string"
+													},
+													{
+														"type": "intrinsic",
+														"name": "number"
+													}
+												],
+												"name": "Record",
+												"package": "typescript"
+											}
+										],
+										"name": "Promise",
+										"package": "typescript"
+									}
+								}
+							]
+						}
+					},
+					"inheritedFrom": {
+						"type": "reference",
+						"target": -1,
+						"name": "Partial.countFailedEventsBySubscriber",
+						"package": "@medusajs/types"
+					}
+				},
+				{
+					"id": 71675,
+					"name": "previewFailedEventsRetry",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true,
+						"isInherited": true
+					},
+					"sources": [
+						{
+							"fileName": "stored-events.ts",
+							"line": 282,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L282"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 71676,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 71677,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "Tells what "
+											},
+											{
+												"kind": "code",
+												"text": "`retryFailedEvents`"
+											},
+											{
+												"kind": "text",
+												"text": " would do, without doing it."
+											}
+										]
+									},
+									"parameters": [
+										{
+											"id": 71678,
+											"name": "filters",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {},
+											"type": {
+												"type": "reference",
+												"target": {
+													"packageName": "@medusajs/types",
+													"packagePath": "src/event-bus/stored-events.ts",
+													"qualifiedName": "FilterableFailedEventProps"
+												},
+												"name": "FilterableFailedEventProps",
+												"package": "@medusajs/types"
+											}
+										}
+									],
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Promise"
+										},
+										"typeArguments": [
+											{
+												"type": "reference",
+												"target": {
+													"packageName": "@medusajs/types",
+													"packagePath": "src/event-bus/stored-events.ts",
+													"qualifiedName": "RetryFailedEventsPreviewDTO"
+												},
+												"name": "RetryFailedEventsPreviewDTO",
+												"package": "@medusajs/types"
+											}
+										],
+										"name": "Promise",
+										"package": "typescript"
+									}
+								}
+							]
+						}
+					},
+					"inheritedFrom": {
+						"type": "reference",
+						"target": -1,
+						"name": "Partial.previewFailedEventsRetry",
+						"package": "@medusajs/types"
+					}
+				},
+				{
+					"id": 71679,
+					"name": "retryFailedEvents",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true,
+						"isInherited": true
+					},
+					"sources": [
+						{
+							"fileName": "stored-events.ts",
+							"line": 290,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L290"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 71680,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 71681,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "Queues the failed events that match for delivery again. Subscribers that\nsucceeded don't run again. An event with no subscriber left to run stays\nfailed, since delivering it would drop it."
+											}
+										]
+									},
+									"parameters": [
+										{
+											"id": 71682,
+											"name": "filters",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {},
+											"type": {
+												"type": "reference",
+												"target": {
+													"packageName": "@medusajs/types",
+													"packagePath": "src/event-bus/stored-events.ts",
+													"qualifiedName": "FilterableFailedEventProps"
+												},
+												"name": "FilterableFailedEventProps",
+												"package": "@medusajs/types"
+											}
+										}
+									],
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Promise"
+										},
+										"typeArguments": [
+											{
+												"type": "reference",
+												"target": {
+													"packageName": "@medusajs/types",
+													"packagePath": "src/event-bus/stored-events.ts",
+													"qualifiedName": "RetryFailedEventsResultDTO"
+												},
+												"name": "RetryFailedEventsResultDTO",
+												"package": "@medusajs/types"
+											}
+										],
+										"name": "Promise",
+										"package": "typescript"
+									}
+								}
+							]
+						}
+					},
+					"inheritedFrom": {
+						"type": "reference",
+						"target": -1,
+						"name": "Partial.retryFailedEvents",
+						"package": "@medusajs/types"
+					}
+				},
+				{
+					"id": 71683,
+					"name": "discardFailedEvents",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true,
+						"isInherited": true
+					},
+					"sources": [
+						{
+							"fileName": "stored-events.ts",
+							"line": 296,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L296"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 71684,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 71685,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "Deletes failed events. Returns the IDs deleted."
+											}
+										]
+									},
+									"parameters": [
+										{
+											"id": 71686,
+											"name": "ids",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {},
+											"type": {
+												"type": "array",
+												"elementType": {
+													"type": "intrinsic",
+													"name": "string"
+												}
+											}
+										}
+									],
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Promise"
+										},
+										"typeArguments": [
+											{
+												"type": "array",
+												"elementType": {
+													"type": "intrinsic",
+													"name": "string"
+												}
+											}
+										],
+										"name": "Promise",
+										"package": "typescript"
+									}
+								}
+							]
+						}
+					},
+					"inheritedFrom": {
+						"type": "reference",
+						"target": -1,
+						"name": "Partial.discardFailedEvents",
+						"package": "@medusajs/types"
+					}
+				},
+				{
+					"id": 71687,
+					"name": "listAndCountDeliveredEvents",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true,
+						"isInherited": true
+					},
+					"sources": [
+						{
+							"fileName": "stored-events.ts",
+							"line": 301,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L301"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 71688,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 71689,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "Lists the delivered events that are still kept, newest first, without their\npayload. "
+											},
+											{
+												"kind": "code",
+												"text": "`take`"
+											},
+											{
+												"kind": "text",
+												"text": " is at most 500."
+											}
+										]
+									},
+									"parameters": [
+										{
+											"id": 71690,
+											"name": "filters",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {
+												"isOptional": true
+											},
+											"type": {
+												"type": "reference",
+												"target": {
+													"packageName": "@medusajs/types",
+													"packagePath": "src/event-bus/stored-events.ts",
+													"qualifiedName": "FilterableDeliveredEventProps"
+												},
+												"name": "FilterableDeliveredEventProps",
+												"package": "@medusajs/types"
+											}
+										},
+										{
+											"id": 71691,
+											"name": "config",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {
+												"isOptional": true
+											},
+											"type": {
+												"type": "reflection",
+												"declaration": {
+													"id": 71692,
+													"name": "__type",
+													"variant": "declaration",
+													"kind": 65536,
+													"flags": {},
+													"children": [
+														{
+															"id": 71693,
+															"name": "skip",
+															"variant": "declaration",
+															"kind": 1024,
+															"flags": {
+																"isOptional": true
+															},
+															"sources": [
+																{
+																	"fileName": "stored-events.ts",
+																	"line": 303,
+																	"character": 15,
+																	"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L303"
+																}
+															],
+															"type": {
+																"type": "intrinsic",
+																"name": "number"
+															}
+														},
+														{
+															"id": 71694,
+															"name": "take",
+															"variant": "declaration",
+															"kind": 1024,
+															"flags": {
+																"isOptional": true
+															},
+															"sources": [
+																{
+																	"fileName": "stored-events.ts",
+																	"line": 303,
+																	"character": 30,
+																	"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L303"
+																}
+															],
+															"type": {
+																"type": "intrinsic",
+																"name": "number"
+															}
+														},
+														{
+															"id": 71695,
+															"name": "order",
+															"variant": "declaration",
+															"kind": 1024,
+															"flags": {
+																"isOptional": true
+															},
+															"sources": [
+																{
+																	"fileName": "stored-events.ts",
+																	"line": 303,
+																	"character": 45,
+																	"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L303"
+																}
+															],
+															"type": {
+																"type": "union",
+																"types": [
+																	{
+																		"type": "literal",
+																		"value": "ASC"
+																	},
+																	{
+																		"type": "literal",
+																		"value": "DESC"
+																	}
+																]
+															}
+														}
+													],
+													"groups": [
+														{
+															"title": "Properties",
+															"children": [
+																71693,
+																71694,
+																71695
+															]
+														}
+													]
+												}
+											}
+										}
+									],
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Promise"
+										},
+										"typeArguments": [
+											{
+												"type": "tuple",
+												"elements": [
+													{
+														"type": "array",
+														"elementType": {
+															"type": "reference",
+															"target": {
+																"packageName": "@medusajs/types",
+																"packagePath": "src/event-bus/stored-events.ts",
+																"qualifiedName": "DeliveredEventDTO"
+															},
+															"name": "DeliveredEventDTO",
+															"package": "@medusajs/types"
+														}
+													},
+													{
+														"type": "intrinsic",
+														"name": "number"
+													}
+												]
+											}
+										],
+										"name": "Promise",
+										"package": "typescript"
+									}
+								}
+							]
+						}
+					},
+					"inheritedFrom": {
+						"type": "reference",
+						"target": -1,
+						"name": "Partial.listAndCountDeliveredEvents",
+						"package": "@medusajs/types"
+					}
+				},
+				{
+					"id": 71696,
+					"name": "retrieveDeliveredEvent",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true,
+						"isInherited": true
+					},
+					"sources": [
+						{
+							"fileName": "stored-events.ts",
+							"line": 308,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L308"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 71697,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 71698,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "Retrieves a delivered event with its payload."
+											}
+										]
+									},
+									"parameters": [
+										{
+											"id": 71699,
+											"name": "id",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {},
+											"type": {
+												"type": "intrinsic",
+												"name": "string"
+											}
+										}
+									],
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Promise"
+										},
+										"typeArguments": [
+											{
+												"type": "reference",
+												"target": {
+													"packageName": "@medusajs/types",
+													"packagePath": "src/event-bus/stored-events.ts",
+													"qualifiedName": "DeliveredEventWithPayloadDTO"
+												},
+												"name": "DeliveredEventWithPayloadDTO",
+												"package": "@medusajs/types"
+											}
+										],
+										"name": "Promise",
+										"package": "typescript"
+									}
+								}
+							]
+						}
+					},
+					"inheritedFrom": {
+						"type": "reference",
+						"target": -1,
+						"name": "Partial.retrieveDeliveredEvent",
+						"package": "@medusajs/types"
+					}
+				},
+				{
+					"id": 71700,
+					"name": "listAndCountQueuedEvents",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true,
+						"isInherited": true
+					},
+					"sources": [
+						{
+							"fileName": "stored-events.ts",
+							"line": 313,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L313"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 71701,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 71702,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "Lists the stored events left to deliver, those closest to delivery first.\n"
+											},
+											{
+												"kind": "code",
+												"text": "`take`"
+											},
+											{
+												"kind": "text",
+												"text": " is at most 500."
+											}
+										]
+									},
+									"parameters": [
+										{
+											"id": 71703,
+											"name": "filters",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {
+												"isOptional": true
+											},
+											"type": {
+												"type": "reference",
+												"target": {
+													"packageName": "@medusajs/types",
+													"packagePath": "src/event-bus/stored-events.ts",
+													"qualifiedName": "FilterableQueuedEventProps"
+												},
+												"name": "FilterableQueuedEventProps",
+												"package": "@medusajs/types"
+											}
+										},
+										{
+											"id": 71704,
+											"name": "config",
+											"variant": "param",
+											"kind": 32768,
+											"flags": {
+												"isOptional": true
+											},
+											"type": {
+												"type": "reflection",
+												"declaration": {
+													"id": 71705,
+													"name": "__type",
+													"variant": "declaration",
+													"kind": 65536,
+													"flags": {},
+													"children": [
+														{
+															"id": 71706,
+															"name": "skip",
+															"variant": "declaration",
+															"kind": 1024,
+															"flags": {
+																"isOptional": true
+															},
+															"sources": [
+																{
+																	"fileName": "stored-events.ts",
+																	"line": 315,
+																	"character": 15,
+																	"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L315"
+																}
+															],
+															"type": {
+																"type": "intrinsic",
+																"name": "number"
+															}
+														},
+														{
+															"id": 71707,
+															"name": "take",
+															"variant": "declaration",
+															"kind": 1024,
+															"flags": {
+																"isOptional": true
+															},
+															"sources": [
+																{
+																	"fileName": "stored-events.ts",
+																	"line": 315,
+																	"character": 30,
+																	"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L315"
+																}
+															],
+															"type": {
+																"type": "intrinsic",
+																"name": "number"
+															}
+														}
+													],
+													"groups": [
+														{
+															"title": "Properties",
+															"children": [
+																71706,
+																71707
+															]
+														}
+													]
+												}
+											}
+										}
+									],
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Promise"
+										},
+										"typeArguments": [
+											{
+												"type": "tuple",
+												"elements": [
+													{
+														"type": "array",
+														"elementType": {
+															"type": "reference",
+															"target": {
+																"packageName": "@medusajs/types",
+																"packagePath": "src/event-bus/stored-events.ts",
+																"qualifiedName": "QueuedEventDTO"
+															},
+															"name": "QueuedEventDTO",
+															"package": "@medusajs/types"
+														}
+													},
+													{
+														"type": "intrinsic",
+														"name": "number"
+													}
+												]
+											}
+										],
+										"name": "Promise",
+										"package": "typescript"
+									}
+								}
+							]
+						}
+					},
+					"inheritedFrom": {
+						"type": "reference",
+						"target": -1,
+						"name": "Partial.listAndCountQueuedEvents",
+						"package": "@medusajs/types"
+					}
+				},
+				{
+					"id": 71708,
+					"name": "retrieveQueueSummary",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true,
+						"isInherited": true
+					},
+					"sources": [
+						{
+							"fileName": "stored-events.ts",
+							"line": 320,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/stored-events.ts#L320"
+						}
+					],
+					"type": {
+						"type": "reflection",
+						"declaration": {
+							"id": 71709,
+							"name": "__type",
+							"variant": "declaration",
+							"kind": 65536,
+							"flags": {},
+							"signatures": [
+								{
+									"id": 71710,
+									"name": "__type",
+									"variant": "signature",
+									"kind": 4096,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "Counts the stored events."
+											}
+										]
+									},
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Promise"
+										},
+										"typeArguments": [
+											{
+												"type": "reference",
+												"target": {
+													"packageName": "@medusajs/types",
+													"packagePath": "src/event-bus/stored-events.ts",
+													"qualifiedName": "EventQueueSummaryDTO"
+												},
+												"name": "EventQueueSummaryDTO",
+												"package": "@medusajs/types"
+											}
+										],
+										"name": "Promise",
+										"package": "typescript"
+									}
+								}
+							]
+						}
+					},
+					"inheritedFrom": {
+						"type": "reference",
+						"target": -1,
+						"name": "Partial.retrieveQueueSummary",
+						"package": "@medusajs/types"
+					}
 				}
 			],
 			"groups": [
 				{
+					"title": "Properties",
+					"children": [
+						71659,
+						71668,
+						71672,
+						71675,
+						71679,
+						71683,
+						71687,
+						71696,
+						71700,
+						71708
+					]
+				},
+				{
 					"title": "Methods",
 					"children": [
-						65468,
-						65473,
-						65478,
-						65483,
-						65486,
-						65492,
-						65495
+						71627,
+						71629,
+						71634,
+						71639,
+						71644,
+						71647,
+						71653,
+						71656
 					]
 				}
 			],
 			"sources": [
 				{
 					"fileName": "event-bus-module.ts",
-					"line": 8,
+					"line": 10,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/types/src/event-bus/event-bus-module.ts#L8"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/event-bus/event-bus-module.ts#L10"
+				}
+			],
+			"extendedTypes": [
+				{
+					"type": "reference",
+					"target": {
+						"packageName": "typescript",
+						"packagePath": "lib/lib.es5.d.ts",
+						"qualifiedName": "Partial"
+					},
+					"typeArguments": [
+						{
+							"type": "reference",
+							"target": {
+								"packageName": "@medusajs/types",
+								"packagePath": "src/event-bus/stored-events.ts",
+								"qualifiedName": "IEventBusStoredEvents"
+							},
+							"name": "IEventBusStoredEvents",
+							"package": "@medusajs/types"
+						}
+					],
+					"name": "Partial",
+					"package": "typescript"
 				}
 			]
 		}
@@ -936,139 +2272,441 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				65467
+				71626
 			]
 		}
 	],
 	"packageName": "@medusajs/types",
 	"symbolIdMap": {
-		"65466": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71625": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": ""
 		},
-		"65467": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71626": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService"
 		},
-		"65468": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71627": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
+			"qualifiedName": "IEventBusModuleService.listSubscribers"
+		},
+		"71628": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
+			"qualifiedName": "IEventBusModuleService.listSubscribers"
+		},
+		"71629": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.emit"
 		},
-		"65469": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71630": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.emit"
 		},
-		"65470": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71631": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "T"
 		},
-		"65471": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71632": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "data"
 		},
-		"65472": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71633": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "options"
 		},
-		"65473": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71634": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.subscribe"
 		},
-		"65474": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71635": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.subscribe"
 		},
-		"65475": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71636": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "eventName"
 		},
-		"65476": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71637": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "subscriber"
 		},
-		"65477": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71638": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "context"
 		},
-		"65478": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71639": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.unsubscribe"
 		},
-		"65479": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71640": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.unsubscribe"
 		},
-		"65480": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71641": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "eventName"
 		},
-		"65481": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71642": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "subscriber"
 		},
-		"65482": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71643": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "context"
 		},
-		"65483": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71644": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.releaseGroupedEvents"
 		},
-		"65484": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71645": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.releaseGroupedEvents"
 		},
-		"65485": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71646": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "eventGroupId"
 		},
-		"65486": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71647": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.clearGroupedEvents"
 		},
-		"65487": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71648": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.clearGroupedEvents"
 		},
-		"65488": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71649": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "eventGroupId"
 		},
-		"65489": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71650": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "options"
 		},
-		"65490": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71651": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "__type"
 		},
-		"65491": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71652": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "__type.eventNames"
 		},
-		"65492": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71653": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.addInterceptor"
 		},
-		"65493": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71654": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.addInterceptor"
 		},
-		"65494": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71655": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "interceptor"
 		},
-		"65495": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71656": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.removeInterceptor"
 		},
-		"65496": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71657": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "IEventBusModuleService.removeInterceptor"
 		},
-		"65497": {
-			"sourceFileName": "../../../../packages/core/types/src/event-bus/event-bus-module.ts",
+		"71658": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/event-bus-module.ts",
 			"qualifiedName": "interceptor"
+		},
+		"71659": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "listAndCountFailedEvents"
+		},
+		"71660": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.listAndCountFailedEvents"
+		},
+		"71661": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.listAndCountFailedEvents"
+		},
+		"71662": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "filters"
+		},
+		"71663": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "config"
+		},
+		"71664": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "__type"
+		},
+		"71665": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "__type.skip"
+		},
+		"71666": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "__type.take"
+		},
+		"71667": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "__type.order"
+		},
+		"71668": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "retrieveFailedEvent"
+		},
+		"71669": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.retrieveFailedEvent"
+		},
+		"71670": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.retrieveFailedEvent"
+		},
+		"71671": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "id"
+		},
+		"71672": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "countFailedEventsBySubscriber"
+		},
+		"71673": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.countFailedEventsBySubscriber"
+		},
+		"71674": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.countFailedEventsBySubscriber"
+		},
+		"71675": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "previewFailedEventsRetry"
+		},
+		"71676": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.previewFailedEventsRetry"
+		},
+		"71677": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.previewFailedEventsRetry"
+		},
+		"71678": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "filters"
+		},
+		"71679": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "retryFailedEvents"
+		},
+		"71680": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.retryFailedEvents"
+		},
+		"71681": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.retryFailedEvents"
+		},
+		"71682": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "filters"
+		},
+		"71683": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "discardFailedEvents"
+		},
+		"71684": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.discardFailedEvents"
+		},
+		"71685": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.discardFailedEvents"
+		},
+		"71686": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "ids"
+		},
+		"71687": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "listAndCountDeliveredEvents"
+		},
+		"71688": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.listAndCountDeliveredEvents"
+		},
+		"71689": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.listAndCountDeliveredEvents"
+		},
+		"71690": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "filters"
+		},
+		"71691": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "config"
+		},
+		"71692": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "__type"
+		},
+		"71693": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "__type.skip"
+		},
+		"71694": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "__type.take"
+		},
+		"71695": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "__type.order"
+		},
+		"71696": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "retrieveDeliveredEvent"
+		},
+		"71697": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.retrieveDeliveredEvent"
+		},
+		"71698": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.retrieveDeliveredEvent"
+		},
+		"71699": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "id"
+		},
+		"71700": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "listAndCountQueuedEvents"
+		},
+		"71701": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.listAndCountQueuedEvents"
+		},
+		"71702": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.listAndCountQueuedEvents"
+		},
+		"71703": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "filters"
+		},
+		"71704": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "config"
+		},
+		"71705": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "__type"
+		},
+		"71706": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "__type.skip"
+		},
+		"71707": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "__type.take"
+		},
+		"71708": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "retrieveQueueSummary"
+		},
+		"71709": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.retrieveQueueSummary"
+		},
+		"71710": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/stored-events.ts",
+			"qualifiedName": "IEventBusStoredEvents.retrieveQueueSummary"
 		}
 	},
 	"files": {
@@ -1076,7 +2714,7 @@
 			"1": "../../../../packages/core/types/src/event-bus/event-bus-module.ts"
 		},
 		"reflections": {
-			"1": 65466
+			"1": 71625
 		}
 	}
 }

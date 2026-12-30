@@ -1,0 +1,146 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Bölge seçin",
+      "chooseSalesChannelHint": "Bir satış kanalı seçin",
+      "selectSalesChannel": "Satış kanalı seçin",
+      "emailHint": "Siparişle ilişkilendirilecek bir e-posta girin",
+      "emailDisabledTooltip": "Bir müşteri seçildiğinde e-postayı değiştiremezsiniz",
+      "customerHint": "Mevcut bir müşteri seçin",
+      "selectCustomer": "Müşteri seçin"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Bir müşteri veya e-posta sağlanmalıdır",
+      "shippingAddressRequired": "Teslimat adresi zorunludur",
+      "billingAddressRequired": "Fatura adresi zorunludur"
+    },
+    "header": "Taslak Sipariş #{{displayId}}",
+    "total": "Toplam",
+    "deleteDraftOrder": "Taslak siparişi sil",
+    "convertToOrder": "Siparişe dönüştür",
+    "convertWarning": "Bu taslak siparişi bir siparişe dönüştürmek üzeresiniz. Bu işlem geri alınamaz.",
+    "convertSuccessToast": "Taslak sipariş siparişe dönüştürüldü",
+    "jsonDescription": "Taslak siparişin JSON gösterimini görüntüleyin.",
+    "loading": "Taslak sipariş verileri yükleniyor, lütfen bekleyin...",
+    "numberInput": {
+      "decrease": "{{step}} kadar azalt",
+      "increase": "{{step}} kadar artır"
+    },
+    "pendingEdit": {
+      "noChanges": "Bu taslak siparişte değişiklik içermeyen bekleyen bir düzenleme var. İptal etmek için aşağıya tıklayın veya değişiklik yapmaya başlamak için menülerden birini açın.",
+      "withChanges": "Bu taslak siparişte değişiklik içeren bekleyen bir düzenleme var. İptal etmek için aşağıya tıklayın veya düzenlemeyi tamamlamaya devam edin."
+    },
+    "edit": {
+      "requestError": "Sipariş düzenleme talebi başarısız oldu: {{message}}",
+      "confirmError": "Sipariş düzenlemesi onaylanamadı: {{message}}"
+    },
+    "activity": {
+      "created": "Taslak sipariş oluşturuldu",
+      "transferred": "Devredildi",
+      "transferredDescription": "Taslak sipariş devredildi",
+      "customerUpdated": "Müşteri güncellendi",
+      "salesChannelUpdated": "Satış kanalı güncellendi",
+      "items": {
+        "updated": "Ürünler güncellendi",
+        "added": "Ürünler eklendi",
+        "removed": "Ürünler kaldırıldı",
+        "addedCount_one": "{{count}} ürün eklendi",
+        "addedCount_other": "{{count}} ürün eklendi",
+        "removedCount_one": "{{count}} ürün kaldırıldı",
+        "removedCount_other": "{{count}} ürün kaldırıldı"
+      },
+      "shipping": {
+        "updated": "Kargo metotları güncellendi",
+        "added": "Kargo metotları eklendi",
+        "removed": "Kargo metotları kaldırıldı",
+        "addedCount_one": "{{count}} kargo metodu eklendi",
+        "addedCount_other": "{{count}} kargo metodu eklendi",
+        "removedCount_one": "{{count}} kargo metodu kaldırıldı",
+        "removedCount_other": "{{count}} kargo metodu kaldırıldı"
+      },
+      "promotions": {
+        "updated": "Promosyonlar güncellendi",
+        "added": "Promosyonlar eklendi",
+        "removed": "Promosyonlar kaldırıldı",
+        "addedCount_one": "{{count}} promosyon eklendi",
+        "addedCount_other": "{{count}} promosyon eklendi",
+        "removedCount_one": "{{count}} promosyon kaldırıldı",
+        "removedCount_other": "{{count}} promosyon kaldırıldı"
+      }
+    },
+    "addresses": {
+      "billing": "Fatura",
+      "shippingHint": "Teslimat için kullanılan adres",
+      "billingHint": "Fatura için kullanılan adres",
+      "sameAsShippingHint": "Fatura ve teslimat için aynı adresi kullanın",
+      "savedAddressesLabel": "Kayıtlı adresler",
+      "savedAddressesHint": "Müşterinin kayıtlı adreslerinden birini seçin.",
+      "selectShippingAddress": "Teslimat adresi seçin",
+      "selectBillingAddress": "Fatura adresi seçin",
+      "editShippingDescription": "Taslak sipariş için teslimat adresini düzenleyin",
+      "editBillingDescription": "Taslak sipariş için fatura adresini düzenleyin"
+    },
+    "email": {
+      "description": "Taslak sipariş için e-postayı düzenleyin"
+    },
+    "metadata": {
+      "description": "Taslak siparişe meta veri ekleyin."
+    },
+    "salesChannel": {
+      "description": "Taslak siparişin ilişkili olduğu satış kanalını güncelleyin"
+    },
+    "transferOwnership": {
+      "description": "Bu taslak siparişin sahipliğini yeni bir müşteriye devredin",
+      "currentOwnerHint": "Bu taslak siparişle şu anda ilişkili olan müşteri.",
+      "newCustomerLabel": "Yeni müşteri",
+      "newCustomerHint": "Bu taslak siparişin devredileceği müşteri."
+    },
+    "promotions": {
+      "edit": "Promosyonları düzenle",
+      "applyLabel": "Promosyonları uygula",
+      "applyHint": "Siparişe uygulanması gereken promosyonları yönetin."
+    },
+    "items": {
+      "edit": "Ürünleri düzenle",
+      "editCustomItems": "Özel ürünleri düzenle",
+      "description": "Taslak siparişteki ürünleri düzenleyin",
+      "hint": "Ürün kataloğundan ürün seçin.",
+      "search": "Ürünlerde ara",
+      "emptyHeading": "Bu siparişte ürün yok",
+      "emptyDescription": "Başlamak için siparişe ürün ekleyin.",
+      "notFoundHeading": "Ürün bulunamadı",
+      "notFoundDescription": "\"{{query}}\" için ürün bulunamadı.",
+      "addVariantsHint": "Siparişe eklemek için ürün varyantları seçin.",
+      "update": "Ürünleri güncelle",
+      "stock": "Stok",
+      "available": "{{quantity}} mevcut",
+      "customItemDescription": "Siparişe özel bir ürün ekleyin. Bu, mevcut bir ürünle ilişkili olmayan yeni bir satır kalemi ekler.",
+      "titleHint": "Ürünün başlığını girin",
+      "unitPriceHint": "Ürünün birim fiyatını girin",
+      "quantityHint": "Ürünün miktarını girin",
+      "add": "Ürün ekle"
+    },
+    "shipping": {
+      "edit": "Kargoyu düzenle",
+      "add": "Kargo ekle",
+      "noItems": "Bu taslak siparişte şu anda ürün yok. Kargo eklemeden önce siparişe ürün ekleyin.",
+      "hint": "Siparişteki ürünler için kullanılacak kargo metodunu veya metotlarını seçin.",
+      "action": "İşlem",
+      "addOption": "Kargo seçeneği ekle",
+      "removeOption": "Kargo seçeneğini kaldır",
+      "update": "Güncelle",
+      "methodHint": "Seçilen kargo profili için bir kargo metodu ekleyin. Bu metotla gönderilecek ürünleri aşağıdaki önizlemede görebilirsiniz.",
+      "itemsToShipLabel": "Gönderilecek ürünler",
+      "itemsToShipHint": "Seçilen kargo profiline sahip ürünler.",
+      "locationHint": "Ürünlerin hangi konumdan gönderileceğini seçin.",
+      "selectLocation": "Konum seçin",
+      "chooseLocationAndProfileFirst": "Önce bir konum ve kargo profili seçin.",
+      "chooseLocationFirst": "Önce bir konum seçin.",
+      "chooseProfileFirst": "Önce bir kargo profili seçin.",
+      "optionHint": "Kullanılacak kargo seçeneğini seçin.",
+      "selectOption": "Kargo seçeneği seçin",
+      "customAmountLabel": "Özel tutar",
+      "customAmountHint": "Kargo seçeneği için özel bir tutar belirleyin."
+    }
+  }
+}

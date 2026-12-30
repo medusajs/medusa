@@ -1,12 +1,13 @@
 {
-	"id": 43935,
+	"schemaVersion": "2.0",
+	"id": 49774,
 	"name": "file",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 43936,
+			"id": 49775,
 			"name": "AbstractFileProviderService",
 			"variant": "declaration",
 			"kind": 128,
@@ -25,7 +26,7 @@
 			},
 			"children": [
 				{
-					"id": 43937,
+					"id": 49776,
 					"name": "identifier",
 					"variant": "declaration",
 					"kind": 1024,
@@ -88,7 +89,7 @@
 							"fileName": "abstract-file-provider.ts",
 							"line": 62,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L62"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L62"
 						}
 					],
 					"type": {
@@ -97,7 +98,7 @@
 					}
 				},
 				{
-					"id": 43938,
+					"id": 49777,
 					"name": "validateOptions",
 					"variant": "declaration",
 					"kind": 2048,
@@ -109,12 +110,12 @@
 							"fileName": "abstract-file-provider.ts",
 							"line": 84,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L84"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L84"
 						}
 					],
 					"signatures": [
 						{
-							"id": 43939,
+							"id": 49778,
 							"name": "validateOptions",
 							"variant": "signature",
 							"kind": 4096,
@@ -151,12 +152,12 @@
 									"fileName": "abstract-file-provider.ts",
 									"line": 84,
 									"character": 9,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L84"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L84"
 								}
 							],
 							"parameters": [
 								{
-									"id": 43940,
+									"id": 49779,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -172,7 +173,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -198,21 +200,21 @@
 					]
 				},
 				{
-					"id": 43941,
+					"id": 49780,
 					"name": "constructor",
 					"variant": "declaration",
 					"kind": 512,
 					"flags": {},
 					"signatures": [
 						{
-							"id": 43942,
+							"id": 49781,
 							"name": "AbstractFileProviderService",
 							"variant": "signature",
 							"kind": 16384,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 43936,
+								"target": 49775,
 								"name": "AbstractFileProviderService",
 								"package": "@medusajs/utils"
 							}
@@ -220,7 +222,7 @@
 					]
 				},
 				{
-					"id": 43945,
+					"id": 49784,
 					"name": "upload",
 					"variant": "declaration",
 					"kind": 2048,
@@ -230,12 +232,12 @@
 							"fileName": "abstract-file-provider.ts",
 							"line": 121,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L121"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L121"
 						}
 					],
 					"signatures": [
 						{
-							"id": 43946,
+							"id": 49785,
 							"name": "upload",
 							"variant": "signature",
 							"kind": 4096,
@@ -273,12 +275,12 @@
 									"fileName": "abstract-file-provider.ts",
 									"line": 121,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L121"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L121"
 								}
 							],
 							"parameters": [
 								{
-									"id": 43947,
+									"id": 49786,
 									"name": "file",
 									"variant": "param",
 									"kind": 32768,
@@ -294,7 +296,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/file/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/file/provider.ts",
 											"qualifiedName": "ProviderUploadFileDTO"
 										},
 										"name": "ProviderUploadFileDTO",
@@ -305,14 +308,16 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
 									{
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/file/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/file/provider.ts",
 											"qualifiedName": "ProviderFileResultDTO"
 										},
 										"name": "ProviderFileResultDTO",
@@ -336,7 +341,7 @@
 					}
 				},
 				{
-					"id": 43948,
+					"id": 49787,
 					"name": "delete",
 					"variant": "declaration",
 					"kind": 2048,
@@ -346,12 +351,12 @@
 							"fileName": "abstract-file-provider.ts",
 							"line": 151,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L151"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L151"
 						}
 					],
 					"signatures": [
 						{
-							"id": 43949,
+							"id": 49788,
 							"name": "delete",
 							"variant": "signature",
 							"kind": 4096,
@@ -389,12 +394,12 @@
 									"fileName": "abstract-file-provider.ts",
 									"line": 151,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L151"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L151"
 								}
 							],
 							"parameters": [
 								{
-									"id": 43950,
+									"id": 49789,
 									"name": "files",
 									"variant": "param",
 									"kind": 32768,
@@ -413,7 +418,8 @@
 											{
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/types/src/file/provider.ts",
+													"packageName": "@medusajs/types",
+													"packagePath": "src/file/provider.ts",
 													"qualifiedName": "ProviderDeleteFileDTO"
 												},
 												"name": "ProviderDeleteFileDTO",
@@ -424,7 +430,8 @@
 												"elementType": {
 													"type": "reference",
 													"target": {
-														"sourceFileName": "../../../../packages/core/types/src/file/provider.ts",
+														"packageName": "@medusajs/types",
+														"packagePath": "src/file/provider.ts",
 														"qualifiedName": "ProviderDeleteFileDTO"
 													},
 													"name": "ProviderDeleteFileDTO",
@@ -438,7 +445,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -464,7 +472,7 @@
 					}
 				},
 				{
-					"id": 43951,
+					"id": 49790,
 					"name": "getPresignedDownloadUrl",
 					"variant": "declaration",
 					"kind": 2048,
@@ -474,12 +482,12 @@
 							"fileName": "abstract-file-provider.ts",
 							"line": 182,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L182"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L182"
 						}
 					],
 					"signatures": [
 						{
-							"id": 43952,
+							"id": 49791,
 							"name": "getPresignedDownloadUrl",
 							"variant": "signature",
 							"kind": 4096,
@@ -517,12 +525,12 @@
 									"fileName": "abstract-file-provider.ts",
 									"line": 182,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L182"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L182"
 								}
 							],
 							"parameters": [
 								{
-									"id": 43953,
+									"id": 49792,
 									"name": "fileData",
 									"variant": "param",
 									"kind": 32768,
@@ -538,7 +546,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/file/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/file/provider.ts",
 											"qualifiedName": "ProviderGetFileDTO"
 										},
 										"name": "ProviderGetFileDTO",
@@ -549,7 +558,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -575,7 +585,7 @@
 					}
 				},
 				{
-					"id": 43954,
+					"id": 49793,
 					"name": "getDownloadStream",
 					"variant": "declaration",
 					"kind": 2048,
@@ -585,12 +595,12 @@
 							"fileName": "abstract-file-provider.ts",
 							"line": 209,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L209"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L209"
 						}
 					],
 					"signatures": [
 						{
-							"id": 43955,
+							"id": 49794,
 							"name": "getDownloadStream",
 							"variant": "signature",
 							"kind": 4096,
@@ -637,12 +647,12 @@
 									"fileName": "abstract-file-provider.ts",
 									"line": 209,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L209"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L209"
 								}
 							],
 							"parameters": [
 								{
-									"id": 43956,
+									"id": 49795,
 									"name": "fileData",
 									"variant": "param",
 									"kind": 32768,
@@ -658,7 +668,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/file/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/file/provider.ts",
 											"qualifiedName": "ProviderGetFileDTO"
 										},
 										"name": "ProviderGetFileDTO",
@@ -669,14 +680,16 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
 									{
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/@types/node/stream.d.ts",
+											"packageName": "@types/node",
+											"packagePath": "stream.d.ts",
 											"qualifiedName": "Stream.Readable"
 										},
 										"name": "Readable",
@@ -701,7 +714,7 @@
 					}
 				},
 				{
-					"id": 43957,
+					"id": 49796,
 					"name": "getAsBuffer",
 					"variant": "declaration",
 					"kind": 2048,
@@ -711,12 +724,12 @@
 							"fileName": "abstract-file-provider.ts",
 							"line": 234,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L234"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L234"
 						}
 					],
 					"signatures": [
 						{
-							"id": 43958,
+							"id": 49797,
 							"name": "getAsBuffer",
 							"variant": "signature",
 							"kind": 4096,
@@ -763,12 +776,12 @@
 									"fileName": "abstract-file-provider.ts",
 									"line": 234,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L234"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L234"
 								}
 							],
 							"parameters": [
 								{
-									"id": 43959,
+									"id": 49798,
 									"name": "fileData",
 									"variant": "param",
 									"kind": 32768,
@@ -784,7 +797,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/file/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/file/provider.ts",
 											"qualifiedName": "ProviderGetFileDTO"
 										},
 										"name": "ProviderGetFileDTO",
@@ -795,21 +809,24 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
 									{
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/@types/node/buffer.buffer.d.ts",
+											"packageName": "@types/node",
+											"packagePath": "buffer.buffer.d.ts",
 											"qualifiedName": "__global.Buffer"
 										},
 										"typeArguments": [
 											{
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+													"packageName": "typescript",
+													"packagePath": "lib/lib.es5.d.ts",
 													"qualifiedName": "ArrayBufferLike"
 												},
 												"name": "ArrayBufferLike",
@@ -838,7 +855,7 @@
 					}
 				},
 				{
-					"id": 43960,
+					"id": 49799,
 					"name": "getUploadStream",
 					"variant": "declaration",
 					"kind": 2048,
@@ -848,12 +865,12 @@
 							"fileName": "abstract-file-provider.ts",
 							"line": 259,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L259"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L259"
 						}
 					],
 					"signatures": [
 						{
-							"id": 43961,
+							"id": 49800,
 							"name": "getUploadStream",
 							"variant": "signature",
 							"kind": 4096,
@@ -900,12 +917,12 @@
 									"fileName": "abstract-file-provider.ts",
 									"line": 259,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L259"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L259"
 								}
 							],
 							"parameters": [
 								{
-									"id": 43962,
+									"id": 49801,
 									"name": "fileData",
 									"variant": "param",
 									"kind": 32768,
@@ -921,7 +938,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/file/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/file/provider.ts",
 											"qualifiedName": "ProviderUploadStreamDTO"
 										},
 										"name": "ProviderUploadStreamDTO",
@@ -932,21 +950,22 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 43963,
+											"id": 49802,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 43964,
+													"id": 49803,
 													"name": "writeStream",
 													"variant": "declaration",
 													"kind": 1024,
@@ -956,13 +975,14 @@
 															"fileName": "abstract-file-provider.ts",
 															"line": 260,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L260"
+															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L260"
 														}
 													],
 													"type": {
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/@types/node/stream.d.ts",
+															"packageName": "@types/node",
+															"packagePath": "stream.d.ts",
 															"qualifiedName": "Stream.Writable"
 														},
 														"name": "Writable",
@@ -971,7 +991,7 @@
 													}
 												},
 												{
-													"id": 43965,
+													"id": 49804,
 													"name": "promise",
 													"variant": "declaration",
 													"kind": 1024,
@@ -981,20 +1001,22 @@
 															"fileName": "abstract-file-provider.ts",
 															"line": 261,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L261"
+															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L261"
 														}
 													],
 													"type": {
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "Promise"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../../../packages/core/types/src/file/provider.ts",
+																	"packageName": "@medusajs/types",
+																	"packagePath": "src/file/provider.ts",
 																	"qualifiedName": "ProviderFileResultDTO"
 																},
 																"name": "ProviderFileResultDTO",
@@ -1006,7 +1028,7 @@
 													}
 												},
 												{
-													"id": 43966,
+													"id": 49805,
 													"name": "url",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1016,7 +1038,7 @@
 															"fileName": "abstract-file-provider.ts",
 															"line": 262,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L262"
+															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L262"
 														}
 													],
 													"type": {
@@ -1025,7 +1047,7 @@
 													}
 												},
 												{
-													"id": 43967,
+													"id": 49806,
 													"name": "fileKey",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1035,7 +1057,7 @@
 															"fileName": "abstract-file-provider.ts",
 															"line": 263,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L263"
+															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L263"
 														}
 													],
 													"type": {
@@ -1048,19 +1070,11 @@
 												{
 													"title": "Properties",
 													"children": [
-														43964,
-														43965,
-														43966,
-														43967
+														49803,
+														49804,
+														49805,
+														49806
 													]
-												}
-											],
-											"sources": [
-												{
-													"fileName": "abstract-file-provider.ts",
-													"line": 259,
-													"character": 72,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L259"
 												}
 											]
 										}
@@ -1087,25 +1101,25 @@
 				{
 					"title": "Constructors",
 					"children": [
-						43941
+						49780
 					]
 				},
 				{
 					"title": "Properties",
 					"children": [
-						43937
+						49776
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						43938,
-						43945,
-						43948,
-						43951,
-						43954,
-						43957,
-						43960
+						49777,
+						49784,
+						49787,
+						49790,
+						49793,
+						49796,
+						49799
 					]
 				}
 			],
@@ -1114,14 +1128,15 @@
 					"fileName": "abstract-file-provider.ts",
 					"line": 50,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/core/utils/src/file/abstract-file-provider.ts#L50"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/file/abstract-file-provider.ts#L50"
 				}
 			],
 			"implementedTypes": [
 				{
 					"type": "reference",
 					"target": {
-						"sourceFileName": "../../../../packages/core/types/src/file/provider.ts",
+						"packageName": "@medusajs/types",
+						"packagePath": "src/file/provider.ts",
 						"qualifiedName": "IFileProvider"
 					},
 					"name": "IFileProvider",
@@ -1134,126 +1149,155 @@
 		{
 			"title": "Classes",
 			"children": [
-				43936
+				49775
 			]
 		}
 	],
 	"packageName": "@medusajs/utils",
 	"symbolIdMap": {
-		"43935": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49774": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": ""
 		},
-		"43936": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49775": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService"
 		},
-		"43937": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49776": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.identifier"
 		},
-		"43938": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49777": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.validateOptions"
 		},
-		"43939": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49778": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.validateOptions"
 		},
-		"43940": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49779": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "options"
 		},
-		"43945": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49784": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.upload"
 		},
-		"43946": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49785": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.upload"
 		},
-		"43947": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49786": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "file"
 		},
-		"43948": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49787": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.delete"
 		},
-		"43949": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49788": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.delete"
 		},
-		"43950": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49789": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "files"
 		},
-		"43951": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49790": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.getPresignedDownloadUrl"
 		},
-		"43952": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49791": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.getPresignedDownloadUrl"
 		},
-		"43953": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49792": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "fileData"
 		},
-		"43954": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49793": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.getDownloadStream"
 		},
-		"43955": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49794": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.getDownloadStream"
 		},
-		"43956": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49795": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "fileData"
 		},
-		"43957": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49796": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.getAsBuffer"
 		},
-		"43958": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49797": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.getAsBuffer"
 		},
-		"43959": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49798": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "fileData"
 		},
-		"43960": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49799": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.getUploadStream"
 		},
-		"43961": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49800": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "AbstractFileProviderService.getUploadStream"
 		},
-		"43962": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49801": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "fileData"
 		},
-		"43963": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49802": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "__type"
 		},
-		"43964": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49803": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "__type.writeStream"
 		},
-		"43965": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49804": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "__type.promise"
 		},
-		"43966": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49805": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "__type.url"
 		},
-		"43967": {
-			"sourceFileName": "../../../../packages/core/utils/src/file/abstract-file-provider.ts",
+		"49806": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/file/abstract-file-provider.ts",
 			"qualifiedName": "__type.fileKey"
 		}
 	},
@@ -1262,7 +1306,7 @@
 			"1": "../../../../packages/core/utils/src/file/abstract-file-provider.ts"
 		},
 		"reflections": {
-			"1": 43935
+			"1": 49774
 		}
 	}
 }

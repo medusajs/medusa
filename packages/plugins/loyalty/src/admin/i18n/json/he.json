@@ -1,0 +1,158 @@
+{
+  "giftCards": {
+    "createDescription": "צור גיפט קארד חדש",
+    "viewMore": "הצג עוד",
+    "notFound": "גיפט קארד לא נמצא",
+    "giftCardProduct": "מוצר גיפט קארד",
+    "customGiftCard": "גיפט קארד מותאם אישית",
+    "creationDate": "תאריך יצירה",
+    "generalDetails": "פרטים כלליים",
+    "generalDetailsHint": "הזן פרטים על הגיפט קארד",
+    "notePlaceholder": "הוסף הערה על גיפט קארד זה",
+    "searchCurrency": "חפש מטבע...",
+    "createSuccessToast": "הגיפט קארד נוצר בהצלחה",
+    "orderNumber": "הזמנה #{{displayId}}",
+    "expiration": {
+      "label": "תאריך תפוגה",
+      "expiresAt": "יפוג ב-",
+      "edit": "ערוך תאריך תפוגה",
+      "description": "ערוך את תאריך התפוגה של הגיפט קארד",
+      "none": "ללא תאריך תפוגה",
+      "set": "הגדר תאריך תפוגה",
+      "required": "אנא בחר תאריך ושעת תפוגה",
+      "successToast": "תאריך התפוגה עודכן בהצלחה"
+    },
+    "note": {
+      "edit": "ערוך הערה",
+      "description": "ערוך את ההערה של הגיפט קארד"
+    },
+    "validation": {
+      "currencyRequired": "נדרש לבחור מטבע"
+    },
+    "list": {
+      "empty": {
+        "heading": "לא נמצאו גיפט קארדס",
+        "description": "צור גיפט קארד כדי להתחיל."
+      },
+      "filtered": {
+        "description": "אין גיפט קארדס התואמים את קריטריוני הסינון שלך."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "גיפט קארדס שהוחלו על הזמנה זו",
+      "tooltip": "קו זיכוי מסוג “החזר” ינסה תמיד להחיל את הזיכוי על חשבון אשראי החנות של הלקוח תחילה. אם ללקוח אין חשבון אשראי חנות, ייווצר חשבון חדש.",
+      "emptyHeading": "אין גיפט קארדס",
+      "emptyDescription": "אין גיפט קארדס בהזמנה זו"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "מוצרי גיפט קארד",
+    "create": "צור מוצר גיפט קארד",
+    "createDescription": "צור מוצר גיפט קארד חדש",
+    "edit": "ערוך מוצר גיפט קארד",
+    "editDescription": "ערוך את מוצר הגיפט קארד",
+    "generalDetailsHint": "הזן פרטים על מוצר הגיפט קארד",
+    "titlePlaceholder": "Medusa גיפט קארד",
+    "subtitlePlaceholder": "גיפט קארד לחברים ולמשפחה",
+    "descriptionPlaceholder": "הפיצו שמחה לחברים ולמשפחה שלכם בחג הזה עם הגיפט קארד של Medusa",
+    "deleteWarning": "האם אתה בטוח שברצונך למחוק את מוצר הגיפט קארד {{title}}?",
+    "removeWarning_one": "האם אתה בטוח שברצונך להסיר {{count}} מוצר גיפט קארד מ-{{salesChannel}}?",
+    "removeWarning_two": "האם אתה בטוח שברצונך להסיר {{count}} מוצרי גיפט קארד מ-{{salesChannel}}?",
+    "removeWarning_many": "האם אתה בטוח שברצונך להסיר {{count}} מוצרי גיפט קארד מ-{{salesChannel}}?",
+    "removeWarning_other": "האם אתה בטוח שברצונך להסיר {{count}} מוצרי גיפט קארד מ-{{salesChannel}}?",
+    "removeSuccessToast": "הוסרו מוצרי גיפט קארד",
+    "section": {
+      "emptyHeading": "אין מוצרי גיפט קארד",
+      "emptyDescription": "אין מוצרי גיפט קארד להצגה. צור מוצר כדי להתחיל."
+    },
+    "list": {
+      "empty": {
+        "heading": "לא נמצאו מוצרי גיפט קארד",
+        "description": "צור מוצר גיפט קארד חדש כדי להתחיל."
+      },
+      "filtered": {
+        "description": "אין מוצרי גיפט קארד התואמים את קריטריוני הסינון שלך."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "לא הוגדר",
+      "availableIn": "זמין ב-{{available}} מתוך {{total}}"
+    },
+    "media": {
+      "title": "מדיה של המוצר",
+      "edit": "ערוך מדיה של המוצר",
+      "uploadHint": "העלה תמונות עבור מוצר הגיפט קארד"
+    },
+    "denominations": {
+      "label": "ערכים נקובים",
+      "singular": "ערך נקוב",
+      "hint": "ערכים נקובים הם הערכים השונים שניתן לבחור עבור מוצר הגיפט קארד.",
+      "add": "הוסף ערך נקוב",
+      "edit": "ערוך ערכים נקובים",
+      "editDescription": "ערוך את הערכים הנקובים של הגיפט קארד",
+      "required": "אנא הוסף לפחות ערך נקוב אחד.",
+      "emptyHeading": "אין ערכים נקובים",
+      "emptyDescription": "הוסף ערך נקוב כדי להתחיל",
+      "deleteWarning": "האם אתה בטוח שברצונך למחוק את הערך הנקוב {{title}}?",
+      "missingOption": "למוצר אין אפשרות \"{{option}}\" שאליה ניתן להוסיף ערכים נקובים.",
+      "successToast": "הערכים הנקובים עודכנו בהצלחה",
+      "count_one": "{{count}} ערך נקוב",
+      "count_two": "{{count}} ערכים נקובים",
+      "count_many": "{{count}} ערכים נקובים",
+      "count_other": "{{count}} ערכים נקובים"
+    }
+  },
+  "storeCredits": {
+    "domain": "אשראי חנות",
+    "accounts": "חשבונות אשראי חנות",
+    "create": "צור חשבון אשראי חנות",
+    "createDescription": "צור חשבון אשראי חנות חדש",
+    "createHint": "צור חשבון אשראי חנות חדש עבור לקוח",
+    "createSuccessToast": "חשבון אשראי החנות נוצר בהצלחה.",
+    "searchCustomer": "חפש לקוח...",
+    "loadingCustomers": "טוען לקוחות...",
+    "noCustomers": "לא נמצאו לקוחות",
+    "accountCode": "קוד חשבון",
+    "credits": "זיכויים",
+    "debits": "חיובים",
+    "currencyAccount": "חשבון {{currency}}",
+    "credit": {
+      "title": "זיכוי חשבון אשראי חנות",
+      "description": "זכה את חשבון אשראי החנות",
+      "action": "זכה את החשבון"
+    },
+    "debit": {
+      "title": "חיוב חשבון אשראי חנות",
+      "description": "חייב את חשבון אשראי החנות",
+      "action": "חייב את החשבון"
+    },
+    "validation": {
+      "currencyRequired": "אנא בחר מטבע",
+      "amountPositive": "הסכום חייב להיות גדול מ-0",
+      "amountExceedsBalance": "הסכום לא יכול להיות גדול מהיתרה הנוכחית"
+    },
+    "list": {
+      "empty": {
+        "heading": "לא נמצאו חשבונות אשראי חנות",
+        "description": "צור חשבון אשראי חנות חדש כדי להתחיל."
+      },
+      "filtered": {
+        "description": "אין חשבונות אשראי חנות התואמים את קריטריוני הסינון שלך."
+      }
+    },
+    "transactions": {
+      "title": "עסקאות",
+      "empty": {
+        "heading": "לא נמצאו עסקאות"
+      },
+      "filtered": {
+        "description": "אין עסקאות התואמות את קריטריוני הסינון שלך."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "אין חשבונות אשראי חנות",
+      "emptyDescription": "צור חשבון כדי לזכות לקוח זה",
+      "emptyDescriptionReadOnly": "ללקוח זה אין חשבונות אשראי חנות"
+    }
+  }
+}
