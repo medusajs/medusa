@@ -46,6 +46,7 @@ export type ReturnWorkflow<TInput, TOutput, THooks extends any[]> = {
   }
   hooks: ConvertHooks<THooks>
 }
+export type WorkflowData<T = unknown> = T & { __type: string }
 export type Container = { resolve(name: string): any }
 export declare const Modules: {
   ORDER: "order"
@@ -80,7 +81,7 @@ export declare function when(
 
 const SDK_IMPORT = `import {
   Container, Modules, WorkflowResponse, createHook, createStep, createWorkflow,
-  parallelize, transform, when, ReturnWorkflow, StepFunction,
+  parallelize, transform, when, Hook, ReturnWorkflow, StepFunction, WorkflowData,
 } from "SDK_PATH"
 `
 
