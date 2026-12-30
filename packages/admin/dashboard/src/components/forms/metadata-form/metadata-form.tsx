@@ -197,7 +197,7 @@ const InnerForm = <TRes,>({
                                   aria-labelledby={METADATA_KEY_LABEL_ID}
                                   {...field}
                                   disabled={isDisabled}
-                                  placeholder="Key"
+                                  placeholder={t("metadata.edit.labels.key")}
                                 />
                               </Form.Control>
                             </Form.Item>
@@ -216,7 +216,7 @@ const InnerForm = <TRes,>({
                                   {...field}
                                   value={isDisabled ? placeholder : value}
                                   disabled={isDisabled}
-                                  placeholder="Value"
+                                  placeholder={t("metadata.edit.labels.value")}
                                 />
                               </Form.Control>
                             </Form.Item>

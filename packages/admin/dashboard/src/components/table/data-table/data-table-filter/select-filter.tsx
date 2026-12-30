@@ -137,7 +137,7 @@ export const SelectFilter = ({
                       value={search}
                       onValueChange={setSearch}
                       className="txt-compact-small bg-transparent outline-hidden placeholder:text-ui-fg-muted"
-                      placeholder="Search"
+                      placeholder={t("filters.searchLabel")}
                     />
                     <div className="flex h-5 w-5 items-center justify-center">
                       <button

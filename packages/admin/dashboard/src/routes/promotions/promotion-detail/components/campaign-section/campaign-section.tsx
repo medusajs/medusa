@@ -85,13 +85,13 @@ export const CampaignSection = ({
       ) : (
         <NoRecords
           className="h-[180px] pt-4 text-center"
-          title="Not part of a campaign"
-          message="Add this promotion to an existing campaign"
+          title={t("promotions.campaign.empty.title")}
+          message={t("promotions.campaign.empty.description")}
           action={
             canManagePromotionCampaign
               ? {
                   to: `/promotions/${id}/add-to-campaign`,
-                  label: "Add to Campaign",
+                  label: t("promotions.campaign.empty.action"),
                 }
               : undefined
           }

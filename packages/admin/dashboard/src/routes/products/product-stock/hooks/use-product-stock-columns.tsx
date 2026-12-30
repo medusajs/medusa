@@ -58,8 +58,8 @@ export const useProductStockColumns = (
     () => [
       helper.column({
         id: "title",
-        name: "Title",
-        header: "Title",
+        name: t("fields.title"),
+        header: t("fields.title"),
         cell: (context) => {
           const item = context.row.original
 

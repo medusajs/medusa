@@ -992,6 +992,7 @@
       "attributes": "Attributes",
       "requiresShipping": "Requires shipping",
       "requiresShippingHint": "Does the inventory item require shipping?",
+      "descriptionPlaceholder": "The item description",
       "successToast": "Inventory item was successfully created."
     },
     "reservation": {
@@ -2328,6 +2329,11 @@
       },
       "actions": {
         "goToCampaign": "Go to campaign"
+      },
+      "empty": {
+        "title": "Not part of a campaign",
+        "description": "Add this promotion to an existing campaign",
+        "action": "Add to Campaign"
       }
     },
     "campaign_currency": {
@@ -2337,6 +2343,7 @@
       "required": "Required",
       "and": "AND",
       "selectAttribute": "Select Attribute",
+      "selectOperator": "Select Operator",
       "campaign": {
         "existing": {
           "title": "Existing Campaign",
@@ -2663,7 +2670,9 @@
         "successToast_other": "Successfully deleted prices for {{count}} products."
       },
       "add": {
-        "successToast": "Prices were successfully added to the price list."
+        "successToast": "Prices were successfully added to the price list.",
+        "alreadyInPriceList": "This product is already in the price list",
+        "noVariants": "This product has no variants"
       },
       "edit": {
         "successToast": "Prices were successfully updated."
@@ -3309,7 +3318,8 @@
     "domain": "Translations",
     "settings": {
       "header": "Manage translatable entities",
-      "successToast": "Settings updated successfully"
+      "successToast": "Settings updated successfully",
+      "noEntitiesMatchingFilters": "No entities matching filters"
     },
     "actions": {
       "manage": "Manage translations",
@@ -3619,6 +3629,7 @@
       "copySuccessToast": "API key was copied to clipboard."
     },
     "table": {
+      "tokenHeader": "Token",
       "lastUsedAtHeader": "Last Used At",
       "createdAtHeader": "Revoked At"
     },

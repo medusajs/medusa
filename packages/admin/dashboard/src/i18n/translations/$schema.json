@@ -3866,6 +3866,9 @@
             "requiresShippingHint": {
               "type": "string"
             },
+            "descriptionPlaceholder": {
+              "type": "string"
+            },
             "successToast": {
               "type": "string"
             }
@@ -3878,6 +3881,7 @@
             "attributes",
             "requiresShipping",
             "requiresShippingHint",
+            "descriptionPlaceholder",
             "successToast"
           ],
           "additionalProperties": false
@@ -8983,9 +8987,25 @@
               },
               "required": ["goToCampaign"],
               "additionalProperties": false
+            },
+            "empty": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                }
+              },
+              "required": ["title", "description", "action"],
+              "additionalProperties": false
             }
           },
-          "required": ["header", "edit", "actions"],
+          "required": ["header", "edit", "actions", "empty"],
           "additionalProperties": false
         },
         "campaign_currency": {
@@ -9008,6 +9028,9 @@
               "type": "string"
             },
             "selectAttribute": {
+              "type": "string"
+            },
+            "selectOperator": {
               "type": "string"
             },
             "campaign": {
@@ -9382,6 +9405,7 @@
             "required",
             "and",
             "selectAttribute",
+            "selectOperator",
             "campaign",
             "taxInclusive",
             "status",
@@ -10205,9 +10229,19 @@
               "properties": {
                 "successToast": {
                   "type": "string"
+                },
+                "alreadyInPriceList": {
+                  "type": "string"
+                },
+                "noVariants": {
+                  "type": "string"
                 }
               },
-              "required": ["successToast"],
+              "required": [
+                "successToast",
+                "alreadyInPriceList",
+                "noVariants"
+              ],
               "additionalProperties": false
             },
             "edit": {
@@ -12863,9 +12897,16 @@
             },
             "successToast": {
               "type": "string"
+            },
+            "noEntitiesMatchingFilters": {
+              "type": "string"
             }
           },
-          "required": ["header", "successToast"],
+          "required": [
+            "header",
+            "successToast",
+            "noEntitiesMatchingFilters"
+          ],
           "additionalProperties": false
         },
         "actions": {
@@ -14087,6 +14128,9 @@
         "table": {
           "type": "object",
           "properties": {
+            "tokenHeader": {
+              "type": "string"
+            },
             "lastUsedAtHeader": {
               "type": "string"
             },
@@ -14094,7 +14138,7 @@
               "type": "string"
             }
           },
-          "required": ["lastUsedAtHeader", "createdAtHeader"],
+          "required": ["tokenHeader", "lastUsedAtHeader", "createdAtHeader"],
           "additionalProperties": false
         },
         "fields": {

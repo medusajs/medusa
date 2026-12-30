@@ -167,6 +167,7 @@ const columnHelper = createColumnHelper<
 >()
 
 const useColumns = () => {
+  const { t } = useTranslation()
   const base = useProductTableColumns()
 
   return useMemo(
@@ -212,7 +213,9 @@ const useColumns = () => {
 
           if (isPreselected) {
             return (
-              <Tooltip content="This product is already in the price list">
+              <Tooltip
+                content={t("priceLists.products.add.alreadyInPriceList")}
+              >
                 {Component}
               </Tooltip>
             )
@@ -220,7 +223,7 @@ const useColumns = () => {
 
           if (isDisabled) {
             return (
-              <Tooltip content="This product has no variants">
+              <Tooltip content={t("priceLists.products.add.noVariants")}>
                 {Component}
               </Tooltip>
             )
@@ -231,6 +234,6 @@ const useColumns = () => {
       }),
       ...base,
     ],
-    [base]
+    [base, t]
   )
 }

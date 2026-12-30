@@ -34,7 +34,7 @@ export const useApiKeyManagementTableColumns = () => {
         ),
       }),
       columnHelper.accessor("redacted", {
-        header: "Token",
+        header: t("apiKeyManagement.table.tokenHeader"),
         cell: ({ getValue }) => {
           const token = getValue()
           return <Badge size="2xsmall">{prettifyRedactedToken(token)}</Badge>
