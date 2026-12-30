@@ -48,7 +48,7 @@ module.exports = defineConfig({
 
 Generated CRUD for all four models, plus:
 
-- Views: overridden `createViewConfigurations` / `updateViewConfigurations`, `getActiveViewConfiguration(entity, userId)`, `setActiveViewConfiguration(entity, userId, id)`, `clearActiveViewConfiguration`, `getSystemDefaultViewConfiguration(entity)`.
+- Views: overridden `createViewConfigurations` / `updateViewConfigurations` (`(idOrSelector, data)`, `{ id, ...data }`, `{ selector, data }`, or an array of either object; `configuration` is replaced, not merged), `getActiveViewConfiguration(entity, userId)`, `setActiveViewConfiguration(entity, userId, id)`, `clearActiveViewConfiguration`, `getSystemDefaultViewConfiguration(entity)`.
 - Layouts: `setLayoutConfiguration(zone, userId, ...)`, `setSystemDefaultLayoutConfiguration(zone, ...)`, `getSystemDefaultLayoutConfiguration(zone)`, `clearLayoutConfiguration`, `getActiveLayoutScope` / `setActiveLayoutScope` (`"personal" | "default" | null`).
 - Preferences: `getUserPreference(userId, key)`, `setUserPreference(userId, key, value)`.
 - Columns: `upsertPropertyLabels`, `listDiscoverableEntities`, `generateEntityColumns(entityKey)`, `hasEntity`, `isEntityDiscoveryInitialized`.

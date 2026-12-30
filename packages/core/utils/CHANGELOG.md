@@ -1,5 +1,60 @@
 # @medusajs/utils
 
+## 2.25.8
+
+### Patch Changes
+
+- [#18651](https://github.com/medusajs/medusa/pull/18651) [`8fe2781`](https://github.com/medusajs/medusa/commit/8fe2781ce5b179dc78414073f74fc656742089b7) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(api-key,fulfillment,order,payment,pricing,product,region,sales-channel,stock-location,types,utils): support object and array inputs in update methods
+
+- [#18645](https://github.com/medusajs/medusa/pull/18645) [`b39d167`](https://github.com/medusajs/medusa/commit/b39d1671e8efde240f3830f5aaff9b4679f10322) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(utils): run migrations of bundled builds on a read-only file system
+
+- [#18650](https://github.com/medusajs/medusa/pull/18650) [`08e7b25`](https://github.com/medusajs/medusa/commit/08e7b25a917bd81c260459e1bde0b45c55af8e4e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(store,types,utils): support object and array inputs in updateStores
+
+- [#18642](https://github.com/medusajs/medusa/pull/18642) [`1a997e8`](https://github.com/medusajs/medusa/commit/1a997e8901c2ffc34b93f1b2670a65902d063a61) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(modules-sdk,utils): surface SSL errors when running migrations
+
+- [#18633](https://github.com/medusajs/medusa/pull/18633) [`b0a5f18`](https://github.com/medusajs/medusa/commit/b0a5f188fee55eeec8a274cd635d78e1f3748044) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(workflows-sdk): throw an Error instance when a workflow fails
+
+  `JSON.stringify` on a caught workflow error no longer includes `message` and `stack`. Read `error.message` and `error.stack` directly instead.
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.8
+
+## 2.25.7
+
+### Patch Changes
+
+- [#18602](https://github.com/medusajs/medusa/pull/18602) [`c4a6c97`](https://github.com/medusajs/medusa/commit/c4a6c9734e7a6484a380e5cec9420907e930594d) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(utils): pick the migration class by type instead of by export position
+
+- [#18573](https://github.com/medusajs/medusa/pull/18573) [`f17c114`](https://github.com/medusajs/medusa/commit/f17c114c39508c3ad91db493ee7fe0b865405249) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(utils): refuse query keys and options that can run as raw SQL
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- [#18551](https://github.com/medusajs/medusa/pull/18551) [`611af9c`](https://github.com/medusajs/medusa/commit/611af9c1cb4731ea025bbfd4786d91fc42b49c85) Thanks [@sradevski](https://github.com/sradevski)! - fix(utils): load cascading soft delete and restore relations with one query per relation and level
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- [#18476](https://github.com/medusajs/medusa/pull/18476) [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,utils,framework,rbac,dashboard,admin-shared): add an Events page to the admin to view, retry and discard failed events, and to see the queue and subscribers
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

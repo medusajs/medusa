@@ -38,7 +38,7 @@ The page has two sections: [Requests](#view-requests) and [Ray ID Lookup](#look-
 
 ## View Requests
 
-The **Requests** section shows your project's HTTP requests over time, broken down into allowed traffic and traffic blocked by each security feature [enabled for the environment](../page.mdx#configurable-security-features-per-environment).
+The **Requests** section shows your project's HTTP requests over time, broken down into allowed traffic and traffic blocked by each [security feature](../page.mdx#security-features).
 
 ### Filter Requests
 
@@ -100,3 +100,5 @@ To look up a request:
 2. Submit the form.
 
 If the Ray ID is malformed, an error appears below the field. Otherwise, the section shows the matching [security event's details](#security-events).
+
+To resolve the issue based on the security feature that blocked the request, refer to the [Troubleshooting Medusa Security](../troubleshooting/page.mdx) guide.

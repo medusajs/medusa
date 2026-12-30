@@ -145,6 +145,13 @@ export const sidebar = [
               },
               {
                 type: "link",
+                title: "Migrate from BigCommerce",
+                path: "/ai-toolkit/docs-mcp/migrate-from-bigcommerce",
+                description:
+                  "Migrate your store's data from BigCommerce to Medusa.",
+              },
+              {
+                type: "link",
                 title: "Integrate Providers",
                 path: "/ai-toolkit/docs-mcp/integrate-providers",
                 description:
@@ -677,6 +684,11 @@ export const sidebar = [
                 type: "link",
                 title: "Data Protection",
                 path: "/security/data-protection",
+              },
+              {
+                type: "link",
+                title: "Troubleshooting",
+                path: "/security/troubleshooting",
               },
             ],
           },

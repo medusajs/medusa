@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 370,
+	"id": 391,
 	"name": "api-key-models",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 371,
+			"id": 392,
 			"name": "ApiKey",
 			"variant": "declaration",
 			"kind": 32,
@@ -19,7 +19,7 @@
 					"fileName": "api-key.ts",
 					"line": 3,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/api-key/src/models/api-key.ts#L3"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/api-key/src/models/api-key.ts#L3"
 				}
 			],
 			"type": {
@@ -41,14 +41,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 372,
+									"id": 393,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 373,
+											"id": 394,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -66,7 +66,7 @@
 													"fileName": "api-key.ts",
 													"line": 5,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/api-key/src/models/api-key.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/api-key/src/models/api-key.ts#L5"
 												}
 											],
 											"type": {
@@ -94,7 +94,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 374,
+											"id": 395,
 											"name": "token",
 											"variant": "declaration",
 											"kind": 1024,
@@ -103,7 +103,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The token of the API key"
+														"text": "The token of the API key."
 													}
 												]
 											},
@@ -112,7 +112,7 @@
 													"fileName": "api-key.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/api-key/src/models/api-key.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/api-key/src/models/api-key.ts#L6"
 												}
 											],
 											"type": {
@@ -128,7 +128,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 375,
+											"id": 396,
 											"name": "salt",
 											"variant": "declaration",
 											"kind": 1024,
@@ -137,7 +137,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "Salt used to create the API key token."
+														"text": "The salt of the API key."
 													}
 												]
 											},
@@ -146,7 +146,7 @@
 													"fileName": "api-key.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/api-key/src/models/api-key.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/api-key/src/models/api-key.ts#L7"
 												}
 											],
 											"type": {
@@ -162,7 +162,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 376,
+											"id": 397,
 											"name": "redacted",
 											"variant": "declaration",
 											"kind": 1024,
@@ -171,7 +171,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The redacted form of the api key's token. this is useful when showing portion of the token."
+														"text": "The redacted form of the API key."
 													}
 												]
 											},
@@ -180,7 +180,7 @@
 													"fileName": "api-key.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/api-key/src/models/api-key.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/api-key/src/models/api-key.ts#L8"
 												}
 											],
 											"type": {
@@ -196,7 +196,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 377,
+											"id": 398,
 											"name": "title",
 											"variant": "declaration",
 											"kind": 1024,
@@ -205,7 +205,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The title of the API key"
+														"text": "The title of the API key."
 													}
 												]
 											},
@@ -214,7 +214,7 @@
 													"fileName": "api-key.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/api-key/src/models/api-key.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/api-key/src/models/api-key.ts#L9"
 												}
 											],
 											"type": {
@@ -230,7 +230,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 378,
+											"id": 399,
 											"name": "type",
 											"variant": "declaration",
 											"kind": 1024,
@@ -239,7 +239,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The type of the API key. Can be `secret` or `publishable`."
+														"text": "The type of the API key."
 													}
 												]
 											},
@@ -248,7 +248,7 @@
 													"fileName": "api-key.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/api-key/src/models/api-key.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/api-key/src/models/api-key.ts#L10"
 												}
 											],
 											"type": {
@@ -279,7 +279,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 379,
+											"id": 400,
 											"name": "last_used_at",
 											"variant": "declaration",
 											"kind": 1024,
@@ -299,7 +299,7 @@
 													"fileName": "api-key.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/api-key/src/models/api-key.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/api-key/src/models/api-key.ts#L11"
 												}
 											],
 											"type": {
@@ -315,7 +315,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 380,
+											"id": 401,
 											"name": "created_by",
 											"variant": "declaration",
 											"kind": 1024,
@@ -324,7 +324,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The ID of the user that created the API key"
+														"text": "The ID of the user that created the API key."
 													}
 												]
 											},
@@ -333,7 +333,7 @@
 													"fileName": "api-key.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/api-key/src/models/api-key.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/api-key/src/models/api-key.ts#L12"
 												}
 											],
 											"type": {
@@ -349,7 +349,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 381,
+											"id": 402,
 											"name": "revoked_by",
 											"variant": "declaration",
 											"kind": 1024,
@@ -360,7 +360,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The ID of the user that revoked the API key"
+														"text": "The ID of the user that revoked the API key."
 													}
 												]
 											},
@@ -369,7 +369,7 @@
 													"fileName": "api-key.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/api-key/src/models/api-key.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/api-key/src/models/api-key.ts#L13"
 												}
 											],
 											"type": {
@@ -385,7 +385,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 382,
+											"id": 403,
 											"name": "revoked_at",
 											"variant": "declaration",
 											"kind": 1024,
@@ -405,7 +405,7 @@
 													"fileName": "api-key.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/api-key/src/models/api-key.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/api-key/src/models/api-key.ts#L14"
 												}
 											],
 											"type": {
@@ -425,16 +425,16 @@
 										{
 											"title": "Properties",
 											"children": [
-												373,
-												374,
-												375,
-												376,
-												377,
-												378,
-												379,
-												380,
-												381,
-												382
+												394,
+												395,
+												396,
+												397,
+												398,
+												399,
+												400,
+												401,
+												402,
+												403
 											]
 										}
 									]
@@ -459,73 +459,73 @@
 		{
 			"title": "Variables",
 			"children": [
-				371
+				392
 			]
 		}
 	],
 	"packageName": "@medusajs/api-key",
 	"symbolIdMap": {
-		"370": {
+		"391": {
 			"packageName": "@medusajs/api-key",
 			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"371": {
+		"392": {
 			"packageName": "@medusajs/api-key",
 			"packagePath": "src/models/api-key.ts",
 			"qualifiedName": "ApiKey"
 		},
-		"372": {
+		"393": {
 			"packageName": "@medusajs/api-key",
 			"packagePath": "src/models/api-key.ts",
 			"qualifiedName": "__object"
 		},
-		"373": {
+		"394": {
 			"packageName": "@medusajs/api-key",
 			"packagePath": "src/models/api-key.ts",
 			"qualifiedName": "__object.id"
 		},
-		"374": {
+		"395": {
 			"packageName": "@medusajs/api-key",
 			"packagePath": "src/models/api-key.ts",
 			"qualifiedName": "__object.token"
 		},
-		"375": {
+		"396": {
 			"packageName": "@medusajs/api-key",
 			"packagePath": "src/models/api-key.ts",
 			"qualifiedName": "__object.salt"
 		},
-		"376": {
+		"397": {
 			"packageName": "@medusajs/api-key",
 			"packagePath": "src/models/api-key.ts",
 			"qualifiedName": "__object.redacted"
 		},
-		"377": {
+		"398": {
 			"packageName": "@medusajs/api-key",
 			"packagePath": "src/models/api-key.ts",
 			"qualifiedName": "__object.title"
 		},
-		"378": {
+		"399": {
 			"packageName": "@medusajs/api-key",
 			"packagePath": "src/models/api-key.ts",
 			"qualifiedName": "__object.type"
 		},
-		"379": {
+		"400": {
 			"packageName": "@medusajs/api-key",
 			"packagePath": "src/models/api-key.ts",
 			"qualifiedName": "__object.last_used_at"
 		},
-		"380": {
+		"401": {
 			"packageName": "@medusajs/api-key",
 			"packagePath": "src/models/api-key.ts",
 			"qualifiedName": "__object.created_by"
 		},
-		"381": {
+		"402": {
 			"packageName": "@medusajs/api-key",
 			"packagePath": "src/models/api-key.ts",
 			"qualifiedName": "__object.revoked_by"
 		},
-		"382": {
+		"403": {
 			"packageName": "@medusajs/api-key",
 			"packagePath": "src/models/api-key.ts",
 			"qualifiedName": "__object.revoked_at"
@@ -536,7 +536,7 @@
 			"1": "../../../../packages/modules/api-key/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 370
+			"1": 391
 		}
 	}
 }

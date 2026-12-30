@@ -1,6 +1,10 @@
 import { DAL, FindConfig, InferRepositoryReturnType } from "@medusajs/types"
-import { deduplicate, isObject } from "../common"
+import { deduplicate, isObject, isString, MedusaError } from "../common"
 
+import {
+  assertSafeQueryKey,
+  assertSafeQueryKeys,
+} from "../dal/mikro-orm/assert-safe-query-keys"
 import { SoftDeletableFilterKey } from "../dal/mikro-orm/mikro-orm-soft-deletable-filter"
 
 export function buildQuery<const T = any>(
@@ -9,6 +13,11 @@ export function buildQuery<const T = any>(
     primaryKeyFields?: string | string[]
   } = {}
 ): Required<DAL.FindOptions<T>> {
+  assertSafeQueryKeys(filters)
+  assertSafeQueryKeys(config.order)
+  assertSafeIdentifiers(config.select)
+  assertSafeIdentifiers(config.relations)
+
   const where = {} as DAL.FilterQuery<T>
   buildWhere(filters, where)
 
@@ -53,10 +62,37 @@ export function buildQuery<const T = any>(
     // Only the top-level config.__internal (set by Query) may drive cross-module
     // join SQL; strip any copy smuggled in through caller-supplied options.
     const { __internal, ...ormOptions } = config.options
+    assertSafeOrmOptions(ormOptions)
     Object.assign(findOptions, ormOptions)
   }
 
   return { where, options: findOptions } as Required<DAL.FindOptions<T>>
+}
+
+function assertSafeIdentifiers(value: unknown): void {
+  const identifiers = Array.isArray(value) ? value : [value]
+  identifiers.filter(isString).forEach(assertSafeQueryKey)
+}
+
+function assertSafeOrmOptions(options: Record<string, unknown>): void {
+  if (options.indexHint) {
+    throw new MedusaError(
+      MedusaError.Types.INVALID_DATA,
+      "The indexHint option is not supported, as it's added to the query as raw SQL"
+    )
+  }
+
+  if (isString(options.having)) {
+    throw new MedusaError(
+      MedusaError.Types.INVALID_DATA,
+      "The having option can't be a string, as it's added to the query as raw SQL"
+    )
+  }
+
+  for (const value of Object.values(options)) {
+    assertSafeIdentifiers(value)
+    assertSafeQueryKeys(value)
+  }
 }
 
 function buildWhere(filters: Record<string, any> = {}, where = {}) {

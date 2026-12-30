@@ -38,7 +38,9 @@ import {
   MedusaError,
   mergeMetadata,
   ModulesSdkUtils,
+  normalizeBulkUpdateInput,
   normalizeCurrencyCode,
+  NormalizeUpdateArgs,
   PriceListType,
   PricingRuleOperator,
   promiseAll,
@@ -679,22 +681,59 @@ export default class PricingModuleService
     sharedContext?: Context
   ): Promise<PriceSetDTO[]>
 
+  // @ts-expect-error
+  async updatePriceSets(
+    data: PricingTypes.UpdatePriceSetWithIdDTO,
+    sharedContext?: Context
+  ): Promise<PriceSetDTO>
+  // @ts-expect-error
+  async updatePriceSets(
+    data: PricingTypes.UpdatePriceSetWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<PriceSetDTO[]>
+  // @ts-expect-error
+  async updatePriceSets(
+    data: (
+      | PricingTypes.UpdatePriceSetWithIdDTO
+      | PricingTypes.UpdatePriceSetWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<PriceSetDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updatePriceSets(
-    idOrSelector: string | PricingTypes.FilterablePriceSetProps,
+    idOrSelectorOrData:
+      | string
+      | PricingTypes.FilterablePriceSetProps
+      | (
+          | PricingTypes.UpdatePriceSetWithIdDTO
+          | PricingTypes.UpdatePriceSetWithSelectorDTO
+        )[],
     data: PricingTypes.UpdatePriceSetDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<PriceSetDTO | PriceSetDTO[]> {
     let normalizedInput: ServiceTypes.UpdatePriceSetInput[] = []
-    if (isString(idOrSelector)) {
+    if (isString(idOrSelectorOrData)) {
       // Check if the ID exists, it will throw if not.
-      await this.priceSetService_.retrieve(idOrSelector, {}, sharedContext)
-      normalizedInput = [{ id: idOrSelector, ...data }]
+      await this.priceSetService_.retrieve(
+        idOrSelectorOrData,
+        {},
+        sharedContext
+      )
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<PricingTypes.UpdatePriceSetDTO>(
+          idOrSelectorOrData,
+          this.priceSetService_,
+          sharedContext
+        )
     } else {
       const priceSets = await this.priceSetService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -712,7 +751,7 @@ export default class PricingModuleService
 
     const serializedUpdateResult = await this.baseRepository_.serialize<
       PriceSetDTO[] | PriceSetDTO
-    >(isString(idOrSelector) ? updateResult[0] : updateResult)
+    >(isString(idOrSelectorOrData) ? updateResult[0] : updateResult)
 
     try {
       return serializedUpdateResult
@@ -1241,26 +1280,59 @@ export default class PricingModuleService
     sharedContext?: Context
   ): Promise<PricePreferenceDTO[]>
 
+  // @ts-expect-error
+  async updatePricePreferences(
+    data: PricingTypes.UpdatePricePreferenceWithIdDTO,
+    sharedContext?: Context
+  ): Promise<PricePreferenceDTO>
+  // @ts-expect-error
+  async updatePricePreferences(
+    data: PricingTypes.UpdatePricePreferenceWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<PricePreferenceDTO[]>
+  // @ts-expect-error
+  async updatePricePreferences(
+    data: (
+      | PricingTypes.UpdatePricePreferenceWithIdDTO
+      | PricingTypes.UpdatePricePreferenceWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<PricePreferenceDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updatePricePreferences(
-    idOrSelector: string | PricingTypes.FilterablePricePreferenceProps,
+    idOrSelectorOrData:
+      | string
+      | PricingTypes.FilterablePricePreferenceProps
+      | (
+          | PricingTypes.UpdatePricePreferenceWithIdDTO
+          | PricingTypes.UpdatePricePreferenceWithSelectorDTO
+        )[],
     data: PricingTypes.UpdatePricePreferenceDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<PricePreferenceDTO | PricePreferenceDTO[]> {
     let normalizedInput: ServiceTypes.UpdatePricePreferenceInput[] = []
-    if (isString(idOrSelector)) {
+    if (isString(idOrSelectorOrData)) {
       // Check if the ID exists, it will throw if not.
       await this.pricePreferenceService_.retrieve(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
-      normalizedInput = [{ id: idOrSelector, ...data }]
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<PricingTypes.UpdatePricePreferenceDTO>(
+          idOrSelectorOrData,
+          this.pricePreferenceService_,
+          sharedContext
+        )
     } else {
       const pricePreferences = await this.pricePreferenceService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -1280,7 +1352,7 @@ export default class PricingModuleService
       PricePreferenceDTO[] | PricePreferenceDTO
     >(updateResult)
 
-    return isString(idOrSelector) ? pricePreferences[0] : pricePreferences
+    return isString(idOrSelectorOrData) ? pricePreferences[0] : pricePreferences
   }
 
   @InjectTransactionManager()

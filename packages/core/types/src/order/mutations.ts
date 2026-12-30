@@ -1,6 +1,7 @@
 import { BigNumberInput } from "../totals"
 import {
   ChangeActionType,
+  FilterableOrderProps,
   OrderClaimDTO,
   OrderExchangeDTO,
   OrderItemDTO,
@@ -2374,4 +2375,70 @@ export interface CreateOrderCreditLineDTO {
    * The metadata of the order detail
    */
   metadata?: Record<string, unknown> | null
+}
+
+/**
+ * The attributes to update in the return reason with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateOrderReturnReasonWithIdDTO extends UpdateOrderReturnReasonDTO {
+  /**
+   * The ID of the return reason to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the order with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateOrderWithIdDTO extends UpdateOrderDTO {
+  /**
+   * The ID of the order to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the orders matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateOrderWithSelectorDTO {
+  /**
+   * The filters specifying which orders to update.
+   *
+   * @since 2.25.8
+   */
+  selector: Partial<FilterableOrderProps>
+
+  /**
+   * The attributes to update in the orders.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateOrderDTO
+}
+
+/**
+ * The attributes to update in the line item with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateOrderLineItemWithIdDTO extends Omit<
+  Partial<UpdateOrderLineItemDTO>,
+  "id"
+> {
+  /**
+   * The ID of the line item to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
 }

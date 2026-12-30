@@ -6,6 +6,7 @@
  * not being properly cleared.
  */
 
+import { DistributedTransaction } from "@medusajs/framework/orchestration"
 import { IWorkflowEngineService } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
 import { moduleIntegrationTestRunner } from "@medusajs/test-utils"
@@ -232,6 +233,82 @@ moduleIntegrationTestRunner<IWorkflowEngineService>({
         expect(retryIntervalAwaitingStepInvokeMock).toHaveBeenCalledTimes(2)
         expect(errors === undefined || errors.length === 0).toBe(true)
         expect(result).toEqual({ success: true, attempts: 2 })
+      })
+
+      it("should run a retry again when its job runs before the interval elapsed on the clock", async () => {
+        // Workers of earlier tests share the queue, so spy on every instance
+        const storagePrototype = Object.getPrototypeOf(
+          (DistributedTransaction as any).keyValueStore
+        )
+        const executeTransaction = storagePrototype.executeTransaction
+        const now = Date.now.bind(Date)
+        let firstAttemptAt: number | undefined
+        let earlyRuns = 0
+
+        retryIntervalStep1InvokeMock.mockImplementation(() => {
+          firstAttemptAt ??= now()
+        })
+
+        const executeSpy = jest
+          .spyOn(storagePrototype, "executeTransaction")
+          .mockImplementation(async function (this: any, ...args) {
+            const isDelayedRetry =
+              !!firstAttemptAt && now() - firstAttemptAt >= 900
+
+            if (earlyRuns > 0 || !isDelayedRetry) {
+              return await executeTransaction.apply(this, args)
+            }
+
+            earlyRuns++
+            const dateNowSpy = jest
+              .spyOn(Date, "now")
+              .mockImplementation(() => now() - 500)
+
+            try {
+              return await executeTransaction.apply(this, args)
+            } finally {
+              dateNowSpy.mockRestore()
+            }
+          })
+
+        try {
+          const workflowCompletion = new Promise<{ result: any; errors: any }>(
+            (resolve) => {
+              workflowOrcModule.subscribe({
+                workflowId: workflowRetryIntervalId,
+                subscriber: async (data) => {
+                  if (data.eventType === "onFinish") {
+                    resolve({
+                      result: data.result,
+                      errors: data.errors,
+                    })
+                  }
+                },
+              })
+            }
+          )
+
+          await workflowOrcModule.run(workflowRetryIntervalId, {
+            input: { attemptToSucceedOn: 2 },
+            throwOnError: false,
+          })
+
+          const outcome = await Promise.race([
+            workflowCompletion,
+            setTimeout(10000, "stalled" as const),
+          ])
+
+          expect(earlyRuns).toBe(1)
+          expect(outcome).not.toBe("stalled")
+
+          const { result, errors } = outcome as { result: any; errors: any }
+
+          expect(retryIntervalStep1InvokeMock).toHaveBeenCalledTimes(2)
+          expect(errors === undefined || errors.length === 0).toBe(true)
+          expect(result.step1.attempts).toBe(2)
+        } finally {
+          executeSpy.mockRestore()
+        }
       })
     })
   },

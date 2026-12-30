@@ -1540,6 +1540,26 @@ export const slugChanges = [
     "filePath": "/www/apps/resources/references/core_flows/Draft_Order/Workflows_Draft_Order/functions/core_flows.Draft_Order.Workflows_Draft_Order.updateDraftOrderWorkflow/page.json"
   },
   {
+    "origSlug": "/references/core_flows/Event/Steps_Event/functions/core_flows.Event.Steps_Event.discardFailedEventsStep",
+    "newSlug": "/references/medusa-workflows/steps/discardFailedEventsStep",
+    "filePath": "/www/apps/resources/references/core_flows/Event/Steps_Event/functions/core_flows.Event.Steps_Event.discardFailedEventsStep/page.json"
+  },
+  {
+    "origSlug": "/references/core_flows/Event/Steps_Event/functions/core_flows.Event.Steps_Event.retryFailedEventsStep",
+    "newSlug": "/references/medusa-workflows/steps/retryFailedEventsStep",
+    "filePath": "/www/apps/resources/references/core_flows/Event/Steps_Event/functions/core_flows.Event.Steps_Event.retryFailedEventsStep/page.json"
+  },
+  {
+    "origSlug": "/references/core_flows/Event/Workflows_Event/functions/core_flows.Event.Workflows_Event.discardFailedEventsWorkflow",
+    "newSlug": "/references/medusa-workflows/discardFailedEventsWorkflow",
+    "filePath": "/www/apps/resources/references/core_flows/Event/Workflows_Event/functions/core_flows.Event.Workflows_Event.discardFailedEventsWorkflow/page.json"
+  },
+  {
+    "origSlug": "/references/core_flows/Event/Workflows_Event/functions/core_flows.Event.Workflows_Event.retryFailedEventsWorkflow",
+    "newSlug": "/references/medusa-workflows/retryFailedEventsWorkflow",
+    "filePath": "/www/apps/resources/references/core_flows/Event/Workflows_Event/functions/core_flows.Event.Workflows_Event.retryFailedEventsWorkflow/page.json"
+  },
+  {
     "origSlug": "/references/core_flows/File/Steps_File/functions/core_flows.File.Steps_File.deleteFilesStep",
     "newSlug": "/references/medusa-workflows/steps/deleteFilesStep",
     "filePath": "/www/apps/resources/references/core_flows/File/Steps_File/functions/core_flows.File.Steps_File.deleteFilesStep/page.json"
@@ -1813,6 +1833,11 @@ export const slugChanges = [
     "origSlug": "/references/core_flows/Gift_Card/Workflows_Gift_Card/functions/core_flows.Gift_Card.Workflows_Gift_Card.validateGiftCardRedeemStep",
     "newSlug": "/references/medusa-workflows/validateGiftCardRedeemStep",
     "filePath": "/www/apps/resources/references/core_flows/Gift_Card/Workflows_Gift_Card/functions/core_flows.Gift_Card.Workflows_Gift_Card.validateGiftCardRedeemStep/page.json"
+  },
+  {
+    "origSlug": "/references/core_flows/Gift_Card/Workflows_Gift_Card/functions/core_flows.Gift_Card.Workflows_Gift_Card.voidOrderGiftCardsWorkflow",
+    "newSlug": "/references/medusa-workflows/voidOrderGiftCardsWorkflow",
+    "filePath": "/www/apps/resources/references/core_flows/Gift_Card/Workflows_Gift_Card/functions/core_flows.Gift_Card.Workflows_Gift_Card.voidOrderGiftCardsWorkflow/page.json"
   },
   {
     "origSlug": "/references/core_flows/Inventory/Steps_Inventory/functions/core_flows.Inventory.Steps_Inventory.adjustInventoryLevelsStep",
@@ -4445,6 +4470,11 @@ export const slugChanges = [
     "filePath": "/www/apps/resources/references/core_flows/Store/Workflows_Store/functions/core_flows.Store.Workflows_Store.updateStoresWorkflow/page.json"
   },
   {
+    "origSlug": "/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.claimAccountStep",
+    "newSlug": "/references/medusa-workflows/steps/claimAccountStep",
+    "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.claimAccountStep/page.json"
+  },
+  {
     "origSlug": "/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.createStoreCreditAccountsStep",
     "newSlug": "/references/medusa-workflows/steps/createStoreCreditAccountsStep",
     "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.createStoreCreditAccountsStep/page.json"
@@ -4458,6 +4488,11 @@ export const slugChanges = [
     "origSlug": "/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.debitAccountStep",
     "newSlug": "/references/medusa-workflows/steps/debitAccountStep",
     "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.debitAccountStep/page.json"
+  },
+  {
+    "origSlug": "/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.voidAccountsStep",
+    "newSlug": "/references/medusa-workflows/steps/voidAccountsStep",
+    "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.voidAccountsStep/page.json"
   },
   {
     "origSlug": "/references/core_flows/Store_Credit/Workflows_Store_Credit/functions/core_flows.Store_Credit.Workflows_Store_Credit.claimStoreCreditAccountWorkflow",
@@ -5773,6 +5808,11 @@ export const slugChanges = [
     "origSlug": "/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.draftOrder",
     "newSlug": "/references/js-sdk/admin/draftOrder",
     "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.draftOrder/page.json"
+  },
+  {
+    "origSlug": "/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.event",
+    "newSlug": "/references/js-sdk/admin/event",
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.event/page.json"
   },
   {
     "origSlug": "/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.exchange",
@@ -9050,6 +9090,11 @@ export const slugChanges = [
     "filePath": "/www/apps/resources/references/store/interfaces/store.IStoreModuleService/page.json"
   },
   {
+    "origSlug": "/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.claimAccount",
+    "newSlug": "/references/store-credit/claimAccount",
+    "filePath": "/www/apps/resources/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.claimAccount/page.json"
+  },
+  {
     "origSlug": "/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.createStoreCreditAccounts",
     "newSlug": "/references/store-credit/createStoreCreditAccounts",
     "filePath": "/www/apps/resources/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.createStoreCreditAccounts/page.json"
@@ -9108,6 +9153,11 @@ export const slugChanges = [
     "origSlug": "/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.updateStoreCreditAccounts",
     "newSlug": "/references/store-credit/updateStoreCreditAccounts",
     "filePath": "/www/apps/resources/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.updateStoreCreditAccounts/page.json"
+  },
+  {
+    "origSlug": "/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.voidAccounts",
+    "newSlug": "/references/store-credit/voidAccounts",
+    "filePath": "/www/apps/resources/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.voidAccounts/page.json"
   },
   {
     "origSlug": "/references/store_credit/interfaces/store_credit.IStoreCreditModuleService",

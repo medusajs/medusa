@@ -440,6 +440,12 @@ export class TransactionOrchestrator extends EventEmitter {
               stepDef,
               stepDef.definition.retryIntervalAwaiting!
             )
+          } else {
+            await TransactionOrchestrator.scheduleRemainingRetry(
+              transaction,
+              stepDef,
+              stepDef.definition.retryIntervalAwaiting!
+            )
           }
         } else if (stepDef.retryRescheduledAt) {
           // The step is not configured for awaiting retry but is manually force to retry
@@ -467,6 +473,12 @@ export class TransactionOrchestrator extends EventEmitter {
             stepDef.retryRescheduledAt = Date.now()
 
             await transaction.scheduleRetry(
+              stepDef,
+              stepDef.definition.retryInterval!
+            )
+          } else if (stepDef.hasRetryInterval()) {
+            await TransactionOrchestrator.scheduleRemainingRetry(
+              transaction,
               stepDef,
               stepDef.definition.retryInterval!
             )
@@ -618,6 +630,25 @@ export class TransactionOrchestrator extends EventEmitter {
     return {
       stopExecution: !shouldEmit,
       transactionIsCancelling,
+    }
+  }
+
+  /**
+   * Reschedule a retry that ran before its interval elapsed on the clock
+   * (e.g. the system clock was stepped back), so the step isn't left waiting.
+   */
+  private static async scheduleRemainingRetry(
+    transaction: DistributedTransactionType,
+    step: TransactionStep,
+    interval: number
+  ): Promise<void> {
+    if (!step.lastAttempt) {
+      return
+    }
+
+    const remaining = step.lastAttempt + interval * 1e3 - Date.now()
+    if (remaining >= 0) {
+      await transaction.scheduleRetry(step, Math.max(remaining, 1) / 1e3)
     }
   }
 
@@ -1520,12 +1551,16 @@ export class TransactionOrchestrator extends EventEmitter {
     const hasTransactionTimeout = !!this.options.timeout
     const isIdempotent = !!this.options.idempotent
 
+    if (this.options.durability) {
+      this.options.store = this.options.durability !== "none"
+    }
+
     if (
       hasStepTimeouts ||
       hasRetriesTimeout ||
       hasTransactionTimeout ||
       isIdempotent ||
-      this.options.retentionTime ||
+      (this.options.retentionTime && this.options.store !== false) ||
       hasAsyncSteps
     ) {
       this.options.store = true

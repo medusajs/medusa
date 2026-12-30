@@ -20,6 +20,12 @@ import {
   CustomerGroupUpdatableFields,
   CustomerUpdatableFields,
   UpdateCustomerAddressDTO,
+  UpdateCustomerAddressWithIdDTO,
+  UpdateCustomerAddressWithSelectorDTO,
+  UpdateCustomerGroupWithIdDTO,
+  UpdateCustomerGroupWithSelectorDTO,
+  UpdateCustomerWithIdDTO,
+  UpdateCustomerWithSelectorDTO,
 } from "./mutations"
 
 /**
@@ -170,6 +176,76 @@ export interface ICustomerModuleService extends IModuleService {
   updateCustomers(
     selector: FilterableCustomerProps,
     data: CustomerUpdatableFields,
+    sharedContext?: Context
+  ): Promise<CustomerDTO[]>
+
+  /**
+   * This method updates an existing customer, identified by the ID in the passed object.
+   *
+   * @param {UpdateCustomerWithIdDTO} data - The ID of the customer and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CustomerDTO>} The updated customer.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const customer = await customerModuleService.updateCustomers({
+   *   id: "cus_123",
+   *   first_name: "Jane",
+   * })
+   */
+  updateCustomers(
+    data: UpdateCustomerWithIdDTO,
+    sharedContext?: Context
+  ): Promise<CustomerDTO>
+
+  /**
+   * This method updates existing customers matching the filters in the passed object.
+   *
+   * @param {UpdateCustomerWithSelectorDTO} data - The filters specifying which customers to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CustomerDTO[]>} The updated customers.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const customers = await customerModuleService.updateCustomers({
+   *   selector: {
+   *     id: "cus_123",
+   *   },
+   *   data: {
+   *     first_name: "Jane",
+   *   },
+   * })
+   */
+  updateCustomers(
+    data: UpdateCustomerWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<CustomerDTO[]>
+
+  /**
+   * This method updates multiple customers, each with its own attributes.
+   *
+   * @param {(UpdateCustomerWithIdDTO | UpdateCustomerWithSelectorDTO)[]} data - The updates to perform. Each identifies customers either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CustomerDTO[]>} The updated customers.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const customers = await customerModuleService.updateCustomers([
+   *   {
+   *     id: "cus_123",
+   *     first_name: "Jane",
+   *   },
+   *   {
+   *     id: "cus_321",
+   *     first_name: "John",
+   *   },
+   * ])
+   */
+  updateCustomers(
+    data: (UpdateCustomerWithIdDTO | UpdateCustomerWithSelectorDTO)[],
     sharedContext?: Context
   ): Promise<CustomerDTO[]>
 
@@ -342,6 +418,76 @@ export interface ICustomerModuleService extends IModuleService {
   updateCustomerGroups(
     selector: FilterableCustomerGroupProps,
     data: CustomerGroupUpdatableFields,
+    sharedContext?: Context
+  ): Promise<CustomerGroupDTO[]>
+
+  /**
+   * This method updates an existing customer group, identified by the ID in the passed object.
+   *
+   * @param {UpdateCustomerGroupWithIdDTO} data - The ID of the customer group and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CustomerGroupDTO>} The updated customer group.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const customerGroup = await customerModuleService.updateCustomerGroups({
+   *   id: "cusgroup_123",
+   *   name: "VIP",
+   * })
+   */
+  updateCustomerGroups(
+    data: UpdateCustomerGroupWithIdDTO,
+    sharedContext?: Context
+  ): Promise<CustomerGroupDTO>
+
+  /**
+   * This method updates existing customer groups matching the filters in the passed object.
+   *
+   * @param {UpdateCustomerGroupWithSelectorDTO} data - The filters specifying which customer groups to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CustomerGroupDTO[]>} The updated customer groups.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const customerGroups = await customerModuleService.updateCustomerGroups({
+   *   selector: {
+   *     id: "cusgroup_123",
+   *   },
+   *   data: {
+   *     name: "VIP",
+   *   },
+   * })
+   */
+  updateCustomerGroups(
+    data: UpdateCustomerGroupWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<CustomerGroupDTO[]>
+
+  /**
+   * This method updates multiple customer groups, each with its own attributes.
+   *
+   * @param {(UpdateCustomerGroupWithIdDTO | UpdateCustomerGroupWithSelectorDTO)[]} data - The updates to perform. Each identifies customer groups either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CustomerGroupDTO[]>} The updated customer groups.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const customerGroups = await customerModuleService.updateCustomerGroups([
+   *   {
+   *     id: "cusgroup_123",
+   *     name: "VIP",
+   *   },
+   *   {
+   *     id: "cusgroup_321",
+   *     name: "Wholesale",
+   *   },
+   * ])
+   */
+  updateCustomerGroups(
+    data: (UpdateCustomerGroupWithIdDTO | UpdateCustomerGroupWithSelectorDTO)[],
     sharedContext?: Context
   ): Promise<CustomerGroupDTO[]>
 
@@ -599,6 +745,78 @@ export interface ICustomerModuleService extends IModuleService {
   updateCustomerAddresses(
     selector: FilterableCustomerAddressProps,
     data: UpdateCustomerAddressDTO,
+    sharedContext?: Context
+  ): Promise<CustomerAddressDTO[]>
+
+  /**
+   * This method updates an existing customer address, identified by the ID in the passed object.
+   *
+   * @param {UpdateCustomerAddressWithIdDTO} data - The ID of the customer address and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CustomerAddressDTO>} The updated customer address.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const customerAddress = await customerModuleService.updateCustomerAddresses({
+   *   id: "cuaddr_123",
+   *   first_name: "Jane",
+   * })
+   */
+  updateCustomerAddresses(
+    data: UpdateCustomerAddressWithIdDTO,
+    sharedContext?: Context
+  ): Promise<CustomerAddressDTO>
+
+  /**
+   * This method updates existing customer addresses matching the filters in the passed object.
+   *
+   * @param {UpdateCustomerAddressWithSelectorDTO} data - The filters specifying which customer addresses to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CustomerAddressDTO[]>} The updated customer addresses.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const customerAddresses = await customerModuleService.updateCustomerAddresses({
+   *   selector: {
+   *     id: "cuaddr_123",
+   *   },
+   *   data: {
+   *     first_name: "Jane",
+   *   },
+   * })
+   */
+  updateCustomerAddresses(
+    data: UpdateCustomerAddressWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<CustomerAddressDTO[]>
+
+  /**
+   * This method updates multiple customer addresses, each with its own attributes.
+   *
+   * @param {(UpdateCustomerAddressWithIdDTO | UpdateCustomerAddressWithSelectorDTO)[]} data - The updates to perform. Each identifies customer addresses either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CustomerAddressDTO[]>} The updated customer addresses.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const customerAddresses = await customerModuleService.updateCustomerAddresses([
+   *   {
+   *     id: "cuaddr_123",
+   *     first_name: "Jane",
+   *   },
+   *   {
+   *     id: "cuaddr_321",
+   *     first_name: "John",
+   *   },
+   * ])
+   */
+  updateCustomerAddresses(
+    data: (
+      UpdateCustomerAddressWithIdDTO | UpdateCustomerAddressWithSelectorDTO
+    )[],
     sharedContext?: Context
   ): Promise<CustomerAddressDTO[]>
 

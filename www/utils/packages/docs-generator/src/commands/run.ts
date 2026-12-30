@@ -1,4 +1,3 @@
-import DmlGenerator from "../classes/generators/dml.js"
 import DocblockGenerator from "../classes/generators/docblock.js"
 import EventsGenerator from "../classes/generators/events.js"
 import { Options } from "../classes/generators/index.js"
@@ -28,15 +27,6 @@ export default async function run(
     })
 
     await oasGenerator.run()
-  }
-
-  if (type === "all" || type === "dml") {
-    const dmlGenerator = new DmlGenerator({
-      paths,
-      ...options,
-    })
-
-    await dmlGenerator.run()
   }
 
   if (type === "all" || type === "route-examples") {

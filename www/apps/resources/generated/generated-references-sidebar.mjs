@@ -1633,6 +1633,59 @@ const generatedgeneratedReferencesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
+          "title": "Event",
+          "children": [
+            {
+              "loaded": true,
+              "type": "sub-category",
+              "title": "Workflows",
+              "children": [
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/discardFailedEventsWorkflow",
+                  "title": "discardFailedEventsWorkflow",
+                  "description": "Discard failed events.",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/retryFailedEventsWorkflow",
+                  "title": "retryFailedEventsWorkflow",
+                  "description": "Retry failed events.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "loaded": true,
+              "type": "sub-category",
+              "title": "Steps",
+              "children": [
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/discardFailedEventsStep",
+                  "title": "discardFailedEventsStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/retryFailedEventsStep",
+                  "title": "retryFailedEventsStep",
+                  "description": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "loaded": true,
+          "type": "category",
           "title": "File",
           "children": [
             {
@@ -2072,6 +2125,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "path": "/references/medusa-workflows/updateGiftCardsWorkflow",
                   "title": "updateGiftCardsWorkflow",
                   "description": "Update gift cards.",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/voidOrderGiftCardsWorkflow",
+                  "title": "voidOrderGiftCardsWorkflow",
+                  "description": "Void the gift cards purchased in an order.",
                   "children": []
                 }
               ]
@@ -6899,6 +6960,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/steps/claimAccountStep",
+                  "title": "claimAccountStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/steps/createStoreCreditAccountsStep",
                   "title": "createStoreCreditAccountsStep",
                   "description": "",
@@ -6917,6 +6986,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "type": "link",
                   "path": "/references/medusa-workflows/steps/debitAccountStep",
                   "title": "debitAccountStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/voidAccountsStep",
+                  "title": "voidAccountsStep",
                   "description": "",
                   "children": []
                 },

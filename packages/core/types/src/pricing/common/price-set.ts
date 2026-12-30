@@ -320,3 +320,38 @@ export interface FilterablePriceSetProps
    */
   prices?: FilterableMoneyAmountProps
 }
+
+/**
+ * The attributes to update in the price set with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdatePriceSetWithIdDTO extends UpdatePriceSetDTO {
+  /**
+   * The ID of the price set to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the price sets matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdatePriceSetWithSelectorDTO {
+  /**
+   * The filters specifying which price sets to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterablePriceSetProps
+
+  /**
+   * The attributes to update in the price sets.
+   *
+   * @since 2.25.8
+   */
+  data: UpdatePriceSetDTO
+}

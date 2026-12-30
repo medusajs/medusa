@@ -57,6 +57,7 @@ export const refreshCartGiftCardsWorkflow = createWorkflow(
       fields: [
         "id",
         "currency_code",
+        "customer_id",
         "gift_cards.code",
         "credit_lines.id",
         "credit_lines.reference",
@@ -92,7 +93,7 @@ export const refreshCartGiftCardsWorkflow = createWorkflow(
           id: storeCreditAccountIds,
           currency_code: existingCart.currency_code,
         },
-        fields: ["id"],
+        fields: ["id", "customer_id"],
       }).config({ name: "get-store-credit-account-query" });
     });
 
@@ -103,20 +104,26 @@ export const refreshCartGiftCardsWorkflow = createWorkflow(
           (creditLine) => creditLine.reference === "gift-card"
         );
 
-        const cartCurrencyAccountIds = new Set(
-          (storeCreditAccountQuery?.data ?? []).map((account) => account.id)
+        const usableAccountIds = new Set(
+          (storeCreditAccountQuery?.data ?? [])
+            .filter(
+              (account) =>
+                !!existingCart.customer_id &&
+                account.customer_id === existingCart.customer_id
+            )
+            .map((account) => account.id)
         );
 
-        const otherCurrencyStoreCreditLines = existingCart.credit_lines.filter(
+        const unusableStoreCreditLines = existingCart.credit_lines.filter(
           (creditLine) =>
             creditLine.reference === "store-credit" &&
-            !cartCurrencyAccountIds.has(creditLine.reference_id)
+            !usableAccountIds.has(creditLine.reference_id)
         );
 
         return {
           creditLineIds: [
             ...giftCardCreditLines,
-            ...otherCurrencyStoreCreditLines,
+            ...unusableStoreCreditLines,
           ].map((cl) => cl.id),
           giftCardIds: giftCardCreditLines.map((cl) => cl.reference_id),
         };

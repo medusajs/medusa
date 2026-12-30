@@ -1,0 +1,140 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Pilih wilayah",
+      "chooseSalesChannelHint": "Pilih saluran penjualan",
+      "selectSalesChannel": "Pilih saluran penjualan",
+      "emailHint": "Masukkan email yang akan dikaitkan dengan pesanan",
+      "emailDisabledTooltip": "Anda tidak dapat mengubah email saat pelanggan dipilih",
+      "customerHint": "Pilih pelanggan yang sudah ada",
+      "selectCustomer": "Pilih pelanggan"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Pelanggan atau email harus diisi",
+      "shippingAddressRequired": "Alamat pengiriman wajib diisi",
+      "billingAddressRequired": "Alamat penagihan wajib diisi"
+    },
+    "header": "Draf Pesanan #{{displayId}}",
+    "total": "Total",
+    "deleteDraftOrder": "Hapus draf pesanan",
+    "convertToOrder": "Konversi menjadi pesanan",
+    "convertWarning": "Anda akan mengonversi draf pesanan ini menjadi pesanan. Tindakan ini tidak dapat dibatalkan.",
+    "convertSuccessToast": "Draf pesanan berhasil dikonversi menjadi pesanan",
+    "jsonDescription": "Lihat representasi JSON dari draf pesanan.",
+    "loading": "Memuat data untuk draf pesanan, harap tunggu...",
+    "numberInput": {
+      "decrease": "Kurangi sebesar {{step}}",
+      "increase": "Tambah sebesar {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "Ada edit tertunda pada draf pesanan ini tanpa perubahan. Klik di bawah untuk membatalkannya, atau buka salah satu menu untuk mulai membuat perubahan.",
+      "withChanges": "Ada edit tertunda pada draf pesanan ini dengan perubahan. Klik di bawah untuk membatalkannya, atau lanjutkan untuk menyelesaikan edit."
+    },
+    "edit": {
+      "requestError": "Gagal meminta edit pesanan: {{message}}",
+      "confirmError": "Gagal mengonfirmasi edit pesanan: {{message}}"
+    },
+    "activity": {
+      "created": "Draf pesanan dibuat",
+      "transferred": "Dialihkan",
+      "transferredDescription": "Draf pesanan dialihkan",
+      "customerUpdated": "Pelanggan diperbarui",
+      "salesChannelUpdated": "Saluran penjualan diperbarui",
+      "items": {
+        "updated": "Item diperbarui",
+        "added": "Item ditambahkan",
+        "removed": "Item dihapus",
+        "addedCount_other": "Menambahkan {{count}} item",
+        "removedCount_other": "Menghapus {{count}} item"
+      },
+      "shipping": {
+        "updated": "Metode pengiriman diperbarui",
+        "added": "Metode pengiriman ditambahkan",
+        "removed": "Metode pengiriman dihapus",
+        "addedCount_other": "Menambahkan {{count}} metode pengiriman",
+        "removedCount_other": "Menghapus {{count}} metode pengiriman"
+      },
+      "promotions": {
+        "updated": "Promosi diperbarui",
+        "added": "Promosi ditambahkan",
+        "removed": "Promosi dihapus",
+        "addedCount_other": "Menambahkan {{count}} promosi",
+        "removedCount_other": "Menghapus {{count}} promosi"
+      }
+    },
+    "addresses": {
+      "billing": "Penagihan",
+      "shippingHint": "Alamat yang digunakan untuk pengiriman",
+      "billingHint": "Alamat yang digunakan untuk penagihan",
+      "sameAsShippingHint": "Gunakan alamat yang sama untuk penagihan dan pengiriman",
+      "savedAddressesLabel": "Alamat tersimpan",
+      "savedAddressesHint": "Pilih salah satu alamat tersimpan pelanggan.",
+      "selectShippingAddress": "Pilih alamat pengiriman",
+      "selectBillingAddress": "Pilih alamat penagihan",
+      "editShippingDescription": "Edit alamat pengiriman untuk draf pesanan",
+      "editBillingDescription": "Edit alamat penagihan untuk draf pesanan"
+    },
+    "email": {
+      "description": "Edit email untuk draf pesanan"
+    },
+    "metadata": {
+      "description": "Tambahkan metadata ke draf pesanan."
+    },
+    "salesChannel": {
+      "description": "Perbarui saluran penjualan yang terkait dengan draf pesanan"
+    },
+    "transferOwnership": {
+      "description": "Alihkan kepemilikan draf pesanan ini ke pelanggan baru",
+      "currentOwnerHint": "Pelanggan yang saat ini terkait dengan draf pesanan ini.",
+      "newCustomerLabel": "Pelanggan baru",
+      "newCustomerHint": "Pelanggan yang akan menerima pengalihan draf pesanan ini."
+    },
+    "promotions": {
+      "edit": "Edit promosi",
+      "applyLabel": "Terapkan promosi",
+      "applyHint": "Kelola promosi yang harus diterapkan pada pesanan."
+    },
+    "items": {
+      "edit": "Edit item",
+      "editCustomItems": "Edit item kustom",
+      "description": "Edit item dalam draf pesanan",
+      "hint": "Pilih item dari katalog produk.",
+      "search": "Cari item",
+      "emptyHeading": "Tidak ada item dalam pesanan ini",
+      "emptyDescription": "Tambahkan item ke pesanan untuk memulai.",
+      "notFoundHeading": "Item tidak ditemukan",
+      "notFoundDescription": "Tidak ada item yang ditemukan untuk \"{{query}}\".",
+      "addVariantsHint": "Pilih varian produk untuk ditambahkan ke pesanan.",
+      "update": "Perbarui item",
+      "stock": "Stok",
+      "available": "{{quantity}} tersedia",
+      "customItemDescription": "Tambahkan item kustom ke pesanan. Ini akan menambahkan baris item baru yang tidak terkait dengan produk yang ada.",
+      "titleHint": "Masukkan judul item",
+      "unitPriceHint": "Masukkan harga satuan item",
+      "quantityHint": "Masukkan kuantitas item",
+      "add": "Tambah item"
+    },
+    "shipping": {
+      "edit": "Edit pengiriman",
+      "add": "Tambah pengiriman",
+      "noItems": "Draf pesanan ini saat ini tidak memiliki item. Tambahkan item ke pesanan sebelum menambahkan pengiriman.",
+      "hint": "Pilih metode pengiriman yang akan digunakan untuk item dalam pesanan.",
+      "action": "Tindakan",
+      "addOption": "Tambah opsi pengiriman",
+      "removeOption": "Hapus opsi pengiriman",
+      "update": "Perbarui",
+      "methodHint": "Tambahkan metode pengiriman untuk profil pengiriman yang dipilih. Anda dapat melihat item yang akan dikirim menggunakan metode ini di pratinjau di bawah.",
+      "itemsToShipLabel": "Item yang akan dikirim",
+      "itemsToShipHint": "Item dengan profil pengiriman yang dipilih.",
+      "locationHint": "Pilih lokasi asal pengiriman item.",
+      "selectLocation": "Pilih lokasi",
+      "chooseLocationAndProfileFirst": "Pilih lokasi dan profil pengiriman terlebih dahulu.",
+      "chooseLocationFirst": "Pilih lokasi terlebih dahulu.",
+      "chooseProfileFirst": "Pilih profil pengiriman terlebih dahulu.",
+      "optionHint": "Pilih opsi pengiriman yang akan digunakan.",
+      "selectOption": "Pilih opsi pengiriman",
+      "customAmountLabel": "Jumlah kustom",
+      "customAmountHint": "Atur jumlah kustom untuk opsi pengiriman."
+    }
+  }
+}

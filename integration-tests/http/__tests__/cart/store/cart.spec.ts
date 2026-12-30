@@ -284,6 +284,95 @@ medusaIntegrationTestRunner({
           )
         })
 
+        it("should copy addresses passed by id instead of sharing them", async () => {
+          const createCart = async (data) =>
+            (
+              await api.post(
+                `/store/carts`,
+                {
+                  sales_channel_id: salesChannel.id,
+                  region_id: region.id,
+                  ...data,
+                },
+                storeHeaders
+              )
+            ).data.cart
+
+          const otherCart = await createCart({
+            shipping_address: { ...shippingAddressData, country_code: "us" },
+          })
+          const addressId = otherCart.shipping_address.id
+
+          const newCart = await createCart({
+            shipping_address: addressId,
+            billing_address: addressId,
+          })
+
+          expect(newCart.shipping_address).toEqual(
+            expect.objectContaining({
+              ...shippingAddressData,
+              country_code: "us",
+            })
+          )
+          expect(
+            new Set([
+              addressId,
+              newCart.shipping_address.id,
+              newCart.billing_address.id,
+            ]).size
+          ).toEqual(3)
+
+          await api.post(
+            `/store/carts/${otherCart.id}`,
+            { shipping_address: { id: addressId, province: "NY" } },
+            storeHeaders
+          )
+
+          const cartAfter = (
+            await api.get(`/store/carts/${newCart.id}`, storeHeaders)
+          ).data.cart
+
+          expect(cartAfter.shipping_address.province).toEqual("CA")
+        })
+
+        it("should throw when an address passed by id isn't within the region or doesn't exist", async () => {
+          const otherCart = (
+            await api.post(
+              `/store/carts`,
+              {
+                sales_channel_id: salesChannel.id,
+                region_id: noAutomaticRegion.id,
+                shipping_address: { country_code: "dk" },
+              },
+              storeHeaders
+            )
+          ).data.cart
+
+          const createWithAddress = (shipping_address) =>
+            api
+              .post(
+                `/store/carts`,
+                {
+                  sales_channel_id: salesChannel.id,
+                  region_id: region.id,
+                  shipping_address,
+                },
+                storeHeaders
+              )
+              .catch((e) => e.response)
+
+          const outsideRegion = await createWithAddress(
+            otherCart.shipping_address.id
+          )
+          expect(outsideRegion.status).toEqual(400)
+          expect(outsideRegion.data.message).toEqual(
+            `Country with code dk is not within region ${region.name}`
+          )
+
+          const missing = await createWithAddress("caaddr_missing")
+          expect(missing.status).toEqual(404)
+        })
+
         it("should reject a currency_code that does not match the region's currency", async () => {
           const multiCurrencyProduct = (
             await api.post(
@@ -6058,7 +6147,6 @@ medusaIntegrationTestRunner({
             expect.objectContaining({
               id: cart.id,
               shipping_address: expect.objectContaining({
-                id: otherCart.shipping_address.id,
                 province: "NY",
               }),
               items: [
@@ -6073,6 +6161,108 @@ medusaIntegrationTestRunner({
                 }),
               ],
             })
+          )
+        })
+
+        it("should copy another cart's address with the passed changes, leaving the original untouched", async () => {
+          const otherCart = (
+            await api.post(
+              `/store/carts`,
+              {
+                sales_channel_id: salesChannel.id,
+                region_id: region.id,
+                shipping_address: {
+                  ...shippingAddressData,
+                  country_code: "us",
+                  province: "NY",
+                },
+              },
+              storeHeaders
+            )
+          ).data.cart
+          const otherAddressId = otherCart.shipping_address.id
+
+          const updated = (
+            await api.post(
+              `/store/carts/${cart.id}`,
+              {
+                shipping_address: { id: otherAddressId, city: "Changed" },
+                billing_address: { id: otherAddressId },
+              },
+              storeHeaders
+            )
+          ).data.cart
+
+          expect(updated.shipping_address).toEqual(
+            expect.objectContaining({
+              address_1: shippingAddressData.address_1,
+              city: "Changed",
+              province: "NY",
+            })
+          )
+          expect(updated.billing_address.city).toEqual(shippingAddressData.city)
+          expect(
+            new Set([
+              otherAddressId,
+              updated.shipping_address.id,
+              updated.billing_address.id,
+            ]).size
+          ).toEqual(3)
+
+          const otherCartAfter = (
+            await api.get(`/store/carts/${otherCart.id}`, storeHeaders)
+          ).data.cart
+
+          expect(otherCartAfter.shipping_address).toEqual(
+            otherCart.shipping_address
+          )
+        })
+
+        it("should not change the shipping address when its id is used for the billing address", async () => {
+          const updated = (
+            await api.post(
+              `/store/carts/${cart.id}`,
+              {
+                billing_address: {
+                  id: cart.shipping_address.id,
+                  country_code: "fr",
+                },
+              },
+              storeHeaders
+            )
+          ).data.cart
+
+          expect(updated.shipping_address).toEqual(cart.shipping_address)
+          expect(updated.billing_address.id).not.toEqual(
+            cart.shipping_address.id
+          )
+          expect(updated.billing_address.country_code).toEqual("fr")
+        })
+
+        it("should throw when switching to an address id whose country is not within the region", async () => {
+          const otherCart = (
+            await api.post(
+              `/store/carts`,
+              {
+                sales_channel_id: salesChannel.id,
+                region_id: noAutomaticRegion.id,
+                shipping_address: { country_code: "dk" },
+              },
+              storeHeaders
+            )
+          ).data.cart
+
+          const response = await api
+            .post(
+              `/store/carts/${cart.id}`,
+              { shipping_address: { id: otherCart.shipping_address.id } },
+              storeHeaders
+            )
+            .catch((e) => e.response)
+
+          expect(response.status).toEqual(400)
+          expect(response.data.message).toEqual(
+            `Country with code dk is not within region ${region.name}`
           )
         })
 

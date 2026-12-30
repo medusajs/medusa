@@ -1,5 +1,42 @@
 # @medusajs/pricing
 
+## 2.25.8
+
+### Patch Changes
+
+- [#18651](https://github.com/medusajs/medusa/pull/18651) [`8fe2781`](https://github.com/medusajs/medusa/commit/8fe2781ce5b179dc78414073f74fc656742089b7) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(api-key,fulfillment,order,payment,pricing,product,region,sales-channel,stock-location,types,utils): support object and array inputs in update methods
+
+- Updated dependencies [[`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712)]:
+  - @medusajs/framework@2.25.8
+
+## 2.25.7
+
+### Patch Changes
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e)]:
+  - @medusajs/framework@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/framework@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

@@ -85,12 +85,17 @@ import {
   UpdateOrderItemWithSelectorDTO,
   UpdateOrderLineItemDTO,
   UpdateOrderLineItemTaxLineDTO,
+  UpdateOrderLineItemWithIdDTO,
   UpdateOrderLineItemWithSelectorDTO,
   UpdateOrderReturnReasonDTO,
+  UpdateOrderReturnReasonWithIdDTO,
+  UpdateOrderReturnReasonWithSelectorDTO,
   UpdateOrderReturnWithSelectorDTO,
   UpdateOrderShippingMethodAdjustmentDTO,
   UpdateOrderShippingMethodDTO,
   UpdateOrderShippingMethodTaxLineDTO,
+  UpdateOrderWithIdDTO,
+  UpdateOrderWithSelectorDTO,
   UpdateReturnDTO,
   UpsertOrderLineItemAdjustmentDTO,
 } from "./mutations"
@@ -816,6 +821,76 @@ export interface IOrderModuleService extends IModuleService {
   ): Promise<OrderDTO[]>
 
   /**
+   * This method updates an existing order, identified by the ID in the passed object.
+   *
+   * @param {UpdateOrderWithIdDTO} data - The ID of the order and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<OrderDTO>} The updated order.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const order = await orderModuleService.updateOrders({
+   *   id: "order_123",
+   *   email: "jane@example.com",
+   * })
+   */
+  updateOrders(
+    data: UpdateOrderWithIdDTO,
+    sharedContext?: Context
+  ): Promise<OrderDTO>
+
+  /**
+   * This method updates existing orders matching the filters in the passed object.
+   *
+   * @param {UpdateOrderWithSelectorDTO} data - The filters specifying which orders to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<OrderDTO[]>} The updated orders.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const orders = await orderModuleService.updateOrders({
+   *   selector: {
+   *     id: "order_123",
+   *   },
+   *   data: {
+   *     email: "jane@example.com",
+   *   },
+   * })
+   */
+  updateOrders(
+    data: UpdateOrderWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<OrderDTO[]>
+
+  /**
+   * This method updates multiple orders, each with its own attributes.
+   *
+   * @param {(UpdateOrderWithIdDTO | UpdateOrderWithSelectorDTO)[]} data - The updates to perform. Each identifies orders either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<OrderDTO[]>} The updated orders.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const orders = await orderModuleService.updateOrders([
+   *   {
+   *     id: "order_123",
+   *     email: "jane@example.com",
+   *   },
+   *   {
+   *     id: "order_321",
+   *     email: "john@example.com",
+   *   },
+   * ])
+   */
+  updateOrders(
+    data: (UpdateOrderWithIdDTO | UpdateOrderWithSelectorDTO)[],
+    sharedContext?: Context
+  ): Promise<OrderDTO[]>
+
+  /**
    * This method deletes orders by its ID.
    *
    * @param {string[]} orderIds - The IDs of orders to delete.
@@ -1277,6 +1352,76 @@ export interface IOrderModuleService extends IModuleService {
     data: Partial<UpdateOrderLineItemDTO>,
     sharedContext?: Context
   ): Promise<OrderLineItemDTO>
+
+  /**
+   * This method updates an existing line item, identified by the ID in the passed object.
+   *
+   * @param {UpdateOrderLineItemWithIdDTO} data - The ID of the line item and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<OrderLineItemDTO>} The updated line item.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const lineItem = await orderModuleService.updateOrderLineItems({
+   *   id: "ordli_123",
+   *   quantity: 1,
+   * })
+   */
+  updateOrderLineItems(
+    data: UpdateOrderLineItemWithIdDTO,
+    sharedContext?: Context
+  ): Promise<OrderLineItemDTO>
+
+  /**
+   * This method updates existing line items matching the filters in the passed object.
+   *
+   * @param {UpdateOrderLineItemWithSelectorDTO} data - The filters specifying which line items to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<OrderLineItemDTO[]>} The updated line items.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const lineItems = await orderModuleService.updateOrderLineItems({
+   *   selector: {
+   *     id: "ordli_123",
+   *   },
+   *   data: {
+   *     quantity: 1,
+   *   },
+   * })
+   */
+  updateOrderLineItems(
+    data: UpdateOrderLineItemWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<OrderLineItemDTO[]>
+
+  /**
+   * This method updates multiple line items, each with its own attributes.
+   *
+   * @param {(UpdateOrderLineItemWithIdDTO | UpdateOrderLineItemWithSelectorDTO)[]} data - The updates to perform. Each identifies line items either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<OrderLineItemDTO[]>} The updated line items.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const lineItems = await orderModuleService.updateOrderLineItems([
+   *   {
+   *     id: "ordli_123",
+   *     quantity: 1,
+   *   },
+   *   {
+   *     id: "ordli_321",
+   *     quantity: 2,
+   *   },
+   * ])
+   */
+  updateOrderLineItems(
+    data: (UpdateOrderLineItemWithIdDTO | UpdateOrderLineItemWithSelectorDTO)[],
+    sharedContext?: Context
+  ): Promise<OrderLineItemDTO[]>
 
   /**
    * This method deletes line items by their IDs.
@@ -4072,6 +4217,78 @@ export interface IOrderModuleService extends IModuleService {
     data: Partial<UpdateOrderReturnReasonDTO>,
     sharedContext?: Context
   ): Promise<OrderReturnReasonDTO>
+
+  /**
+   * This method updates an existing return reason, identified by the ID in the passed object.
+   *
+   * @param {UpdateOrderReturnReasonWithIdDTO} data - The ID of the return reason and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<OrderReturnReasonDTO>} The updated return reason.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const returnReason = await orderModuleService.updateReturnReasons({
+   *   id: "rr_123",
+   *   label: "New name",
+   * })
+   */
+  updateReturnReasons(
+    data: UpdateOrderReturnReasonWithIdDTO,
+    sharedContext?: Context
+  ): Promise<OrderReturnReasonDTO>
+
+  /**
+   * This method updates existing return reasons matching the filters in the passed object.
+   *
+   * @param {UpdateOrderReturnReasonWithSelectorDTO} data - The filters specifying which return reasons to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<OrderReturnReasonDTO[]>} The updated return reasons.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const returnReasons = await orderModuleService.updateReturnReasons({
+   *   selector: {
+   *     value: "damaged",
+   *   },
+   *   data: {
+   *     label: "New name",
+   *   },
+   * })
+   */
+  updateReturnReasons(
+    data: UpdateOrderReturnReasonWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<OrderReturnReasonDTO[]>
+
+  /**
+   * This method updates multiple return reasons, each with its own attributes.
+   *
+   * @param {(UpdateOrderReturnReasonWithIdDTO | UpdateOrderReturnReasonWithSelectorDTO)[]} data - The updates to perform. Each identifies return reasons either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<OrderReturnReasonDTO[]>} The updated return reasons.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const returnReasons = await orderModuleService.updateReturnReasons([
+   *   {
+   *     id: "rr_123",
+   *     label: "New name",
+   *   },
+   *   {
+   *     id: "rr_321",
+   *     label: "Another name",
+   *   },
+   * ])
+   */
+  updateReturnReasons(
+    data: (
+      UpdateOrderReturnReasonWithIdDTO | UpdateOrderReturnReasonWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<OrderReturnReasonDTO[]>
 
   /**
    * This method deletes return reasons by their IDs.

@@ -11,6 +11,7 @@ import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { useParams } from "react-router-dom"
 import { z } from "@medusajs/framework/zod"
+import { useTranslation } from "react-i18next"
 import { AdminGiftCard } from "../../../../../types"
 import { Form } from "../../../../components/form"
 import { KeyboundForm } from "../../../../components/keybound-form"
@@ -21,6 +22,7 @@ import {
 } from "../../../../hooks/api/gift-cards"
 
 const GiftCardExpiration = () => {
+  const { t } = useTranslation()
   const { id } = useParams()
   const { gift_card: giftCard, isPending, isError, error } = useGiftCard(id!)
 
@@ -34,12 +36,12 @@ const GiftCardExpiration = () => {
     <RouteDrawer>
       <RouteDrawer.Header>
         <RouteDrawer.Title asChild>
-          <Heading>Edit expiration date</Heading>
+          <Heading>{t("giftCards.expiration.edit")}</Heading>
         </RouteDrawer.Title>
 
         <RouteDrawer.Description asChild>
           <span className="sr-only">
-            Edit the expiration date for the gift card
+            {t("giftCards.expiration.description")}
           </span>
         </RouteDrawer.Description>
       </RouteDrawer.Header>
@@ -54,6 +56,7 @@ interface GiftCardExpirationFormProps {
 }
 
 const GiftCardExpirationForm = ({ giftCard }: GiftCardExpirationFormProps) => {
+  const { t } = useTranslation()
   const form = useForm<z.infer<typeof schema>>({
     defaultValues: {
       expires_at: giftCard.expires_at ? new Date(giftCard.expires_at) : null,
@@ -70,7 +73,7 @@ const GiftCardExpirationForm = ({ giftCard }: GiftCardExpirationFormProps) => {
   const onSubmit = form.handleSubmit(async (data) => {
     if (isSettingExpiration && !data.expires_at) {
       form.setError("expires_at", {
-        message: "Please select an expiration date and time",
+        message: t("giftCards.expiration.required"),
       })
       return
     }
@@ -83,7 +86,7 @@ const GiftCardExpirationForm = ({ giftCard }: GiftCardExpirationFormProps) => {
       },
       {
         onSuccess: () => {
-          toast.success("Expiration date updated successfully")
+          toast.success(t("giftCards.expiration.successToast"))
           handleSuccess()
         },
         onError: (error) => {
@@ -108,13 +111,13 @@ const GiftCardExpirationForm = ({ giftCard }: GiftCardExpirationFormProps) => {
             <RadioGroup.ChoiceBox
               value={"false"}
               description={""}
-              label={"No expiration date"}
+              label={t("giftCards.expiration.none")}
               className={clx("basis-1/2")}
             />
 
             <RadioGroup.ChoiceBox
               value={"true"}
-              label={"Set expiration date"}
+              label={t("giftCards.expiration.set")}
               description={""}
               className={clx("basis-1/2")}
             />
@@ -127,7 +130,7 @@ const GiftCardExpirationForm = ({ giftCard }: GiftCardExpirationFormProps) => {
               render={({ field }) => {
                 return (
                   <Form.Item>
-                    <Form.Label>Expiration date</Form.Label>
+                    <Form.Label>{t("giftCards.expiration.label")}</Form.Label>
 
                     <Form.Control>
                       <DatePicker
@@ -150,11 +153,11 @@ const GiftCardExpirationForm = ({ giftCard }: GiftCardExpirationFormProps) => {
           <div className="flex justify-end gap-2">
             <RouteDrawer.Close asChild>
               <Button size="small" variant="secondary">
-                Cancel
+                {t("actions.cancel")}
               </Button>
             </RouteDrawer.Close>
             <Button size="small" type="submit" isLoading={isPending}>
-              Save
+              {t("actions.save")}
             </Button>
           </div>
         </RouteDrawer.Footer>

@@ -188,6 +188,172 @@ moduleIntegrationTestRunner<IStoreModuleService>({
 
           expect(updateErr).toEqual("Only one default currency is allowed")
         })
+
+        it("should update a store passed as a single object", async function () {
+          const createdStore = await service.createStores(createStoreFixture)
+          const updatedStore = await service.updateStores({
+            id: createdStore.id,
+            name: "Updated store",
+            metadata: { key: "value" },
+          })
+
+          expect(updatedStore).toEqual(
+            expect.objectContaining({
+              id: createdStore.id,
+              name: "Updated store",
+            })
+          )
+
+          const store = await service.retrieveStore(createdStore.id)
+          expect(store.name).toEqual("Updated store")
+          expect(store.metadata).toEqual(
+            expect.objectContaining({ key: "value" })
+          )
+        })
+
+        it("should update stores passed as an array of objects", async function () {
+          const [first, second] = await service.createStores([
+            createStoreFixture,
+            createStoreFixture,
+          ])
+          const updatedStores = await service.updateStores([
+            { id: first.id, name: "First" },
+            { id: second.id, name: "Second" },
+          ])
+
+          expect(updatedStores).toHaveLength(2)
+          expect((await service.retrieveStore(first.id)).name).toEqual("First")
+          expect((await service.retrieveStore(second.id)).name).toEqual(
+            "Second"
+          )
+        })
+
+        it("should update stores passed as a selector and data object", async function () {
+          const [first, second] = await service.createStores([
+            { ...createStoreFixture, name: "First" },
+            { ...createStoreFixture, name: "Second" },
+          ])
+          const updatedStores = await service.updateStores({
+            selector: { name: "First" },
+            data: { name: "Updated" },
+          })
+
+          expect(updatedStores.map(({ id }) => id)).toEqual([first.id])
+          expect((await service.retrieveStore(first.id)).name).toEqual(
+            "Updated"
+          )
+          expect((await service.retrieveStore(second.id)).name).toEqual(
+            "Second"
+          )
+        })
+
+        it("should update stores passed as an array of selector and data objects", async function () {
+          const [first, second] = await service.createStores([
+            { ...createStoreFixture, name: "First" },
+            { ...createStoreFixture, name: "Second" },
+          ])
+          await service.updateStores([
+            { selector: { name: "First" }, data: { name: "Updated first" } },
+            { selector: { id: second.id }, data: { name: "Updated second" } },
+          ])
+
+          expect((await service.retrieveStore(first.id)).name).toEqual(
+            "Updated first"
+          )
+          expect((await service.retrieveStore(second.id)).name).toEqual(
+            "Updated second"
+          )
+        })
+
+        it("should keep updating stores passed as a selector and data arguments", async function () {
+          const createdStore = await service.createStores(createStoreFixture)
+          const updatedStores = await service.updateStores(
+            { id: createdStore.id },
+            { name: "Updated store" }
+          )
+
+          expect(updatedStores).toEqual([
+            expect.objectContaining({
+              id: createdStore.id,
+              name: "Updated store",
+            }),
+          ])
+        })
+
+        it("should not update stores when the data argument is undefined", async function () {
+          const createdStore = await service.createStores(createStoreFixture)
+          const updatedStores = await service.updateStores(
+            { id: createdStore.id },
+            undefined as any
+          )
+
+          expect(updatedStores).toHaveLength(1)
+          expect((await service.retrieveStore(createdStore.id)).name).toEqual(
+            createdStore.name
+          )
+        })
+
+        it("should not update any store when the selector is undefined", async function () {
+          await service.createStores([createStoreFixture, createStoreFixture])
+          const update = {
+            selector: undefined as any,
+            data: { name: "Updated store" },
+          }
+
+          await expect(service.updateStores(update)).rejects.toThrow("selector")
+          await expect(service.updateStores([update])).rejects.toThrow(
+            "selector"
+          )
+
+          const stores = await service.listStores()
+          expect(stores.map(({ name }) => name)).toEqual([
+            createStoreFixture.name,
+            createStoreFixture.name,
+          ])
+        })
+
+        it("should update all stores when the selector is empty", async function () {
+          await service.createStores([createStoreFixture, createStoreFixture])
+          const updatedStores = await service.updateStores({
+            selector: {},
+            data: { name: "Updated store" },
+          })
+
+          expect(updatedStores.map(({ name }) => name)).toEqual([
+            "Updated store",
+            "Updated store",
+          ])
+        })
+
+        it("should fail updating an array of objects without an id", async function () {
+          await expect(
+            service.updateStores([{ name: "Updated store" } as any])
+          ).rejects.toThrow("id")
+        })
+
+        it("should roll back object updates with the shared transaction", async function () {
+          const createdStore = await service.createStores(createStoreFixture)
+
+          await expect(
+            (service as any).baseRepository_.transaction(
+              async (transactionManager) => {
+                await service.updateStores(
+                  { id: createdStore.id, name: "Rolled back" },
+                  { transactionManager }
+                )
+                await service.updateStores(
+                  [{ id: createdStore.id, metadata: { rolled: "back" } }],
+                  { transactionManager }
+                )
+                throw new Error("rollback")
+              }
+            )
+          ).rejects.toThrow("rollback")
+
+          const store = await service.retrieveStore(createdStore.id)
+          expect(store.name).toEqual(createdStore.name)
+          expect(store.metadata).toEqual(createdStore.metadata)
+        })
       })
 
       describe("deleting a store", () => {

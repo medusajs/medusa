@@ -9,6 +9,7 @@ import {
 import { CustomerDTO } from "@medusajs/framework/types"
 
 import { ModuleGiftCard } from "../../../types"
+import { validatePresenceOfStep } from "../../common/steps/validate-presence-of"
 import { claimStoreCreditAccountWorkflow } from "../../store-credit/workflows/claim-store-credit-account"
 
 /**
@@ -130,6 +131,12 @@ export const claimGiftCardWorkflow = createWorkflow(
 
     const customer = transform({ customerData }, ({ customerData }) => {
       return customerData.data[0]
+    })
+
+    validatePresenceOfStep({
+      entity: giftCard,
+      entityName: "Gift card",
+      identifier: input.code,
     })
 
     validateClaimGiftCardInputStep({ giftCard, customer })

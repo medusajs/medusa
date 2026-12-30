@@ -3,6 +3,7 @@ import { logger } from "@medusajs/framework/logger"
 import * as swcCore from "@swc/core"
 import { execFile } from "child_process"
 import path from "path"
+import { getSwcPathsConfig } from "./swc-paths"
 
 export default async function developPlugin({
   directory,
@@ -91,12 +92,12 @@ export default async function developPlugin({
           },
         },
         keepClassNames: true,
-        baseUrl: directory,
+        ...getSwcPathsConfig(parsedConfig!.options, directory),
       },
     })
     return output.code
   }
 
-  await compiler.buildPluginBackend(parsedConfig)
+  await compiler.buildPluginBackend(parsedConfig, transformFile)
   await compiler.developPluginBackend(transformFile, publishChanges)
 }

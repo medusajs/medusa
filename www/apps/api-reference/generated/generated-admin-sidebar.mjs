@@ -1155,6 +1155,134 @@ const generatedgeneratedAdminSidebarSidebar = {
     },
     {
       "type": "category",
+      "title": "Events",
+      "path": "/admin/events",
+      "loaded": true,
+      "children": [
+        {
+          "type": "link",
+          "path": "/admin/events/get-a-delivered-event",
+          "title": "Get a Delivered Event",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/get-a-delivered-events-payload",
+          "title": "Get a Delivered Event's Payload",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/get-a-failed-event",
+          "title": "Get a Failed Event",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/get-a-failed-events-payload",
+          "title": "Get a Failed Event's Payload",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/get-events-summary",
+          "title": "Get Events Summary",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/list-delivered-events",
+          "title": "List Delivered Events",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/list-event-subscribers",
+          "title": "List Event Subscribers",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/list-failed-events",
+          "title": "List Failed Events",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/list-queued-events",
+          "title": "List Queued Events",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/discard-failed-events",
+          "title": "Discard Failed Events",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/preview-failed-events-retry",
+          "title": "Preview Failed Events Retry",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/retry-failed-events",
+          "title": "Retry Failed Events",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        }
+      ]
+    },
+    {
+      "type": "category",
       "title": "Exchanges",
       "path": "/admin/exchanges",
       "loaded": true,
@@ -3119,6 +3247,16 @@ const generatedgeneratedAdminSidebarSidebar = {
           "type": "link",
           "path": "/admin/products/list-options",
           "title": "List Options",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/products/list-variant-images",
+          "title": "List Variant Images",
           "loaded": true,
           "badge": {
             "variant": "green",

@@ -144,6 +144,23 @@ export const specsSitemapData = {
       ]
     },
     {
+      "tagSectionId": "events",
+      "operationSectionIds": [
+        "events_geteventsdelivered",
+        "events_geteventsdeliveredid",
+        "events_geteventsdeliveredidpayload",
+        "events_geteventsfailed",
+        "events_posteventsfaileddiscard",
+        "events_posteventsfailedretry",
+        "events_posteventsfailedretrypreview",
+        "events_geteventsfailedid",
+        "events_geteventsfailedidpayload",
+        "events_geteventsqueue",
+        "events_geteventssubscribers",
+        "events_geteventssummary"
+      ]
+    },
+    {
       "tagSectionId": "exchanges",
       "operationSectionIds": [
         "exchanges_getexchanges",
@@ -451,6 +468,7 @@ export const specsSitemapData = {
         "products_getproductsidvariantsvariant_id",
         "products_postproductsidvariantsvariant_id",
         "products_deleteproductsidvariantsvariant_id",
+        "products_getproductsidvariantsvariant_idimages",
         "products_postproductsidvariantsvariant_idimagesbatch",
         "products_postproductsidvariantsvariant_idinventoryitems",
         "products_postproductsidvariantsvariant_idinventoryitemsinventory_item_id",

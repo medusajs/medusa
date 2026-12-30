@@ -269,7 +269,7 @@ export default class PromotionModuleService
           budget_id: budgetId,
           attribute_value: attributeValue,
         },
-        {},
+        { options: { refresh: true } },
         sharedContext
       )
 
@@ -295,6 +295,53 @@ export default class PromotionModuleService
         },
         sharedContext
       )
+    }
+  }
+
+  protected async lockUsageRows_(
+    promotions: InferEntityType<typeof Promotion>[],
+    methodName: string,
+    sharedContext: Context
+  ): Promise<void> {
+    // Only promotions with a numeric limit have their `used` updated, so only
+    // those rows are locked. Rows are locked in id order to avoid deadlocks.
+    const lockPromotionIds = promotions
+      .filter((promotion) => typeof promotion.limit === "number")
+      .map((promotion) => promotion.id)
+    const lockBudgetIds = Array.from(
+      new Set(
+        promotions
+          .map((promotion) => promotion.campaign?.budget?.id)
+          .filter(Boolean) as string[]
+      )
+    )
+    // The transaction context is required: a FOR UPDATE issued on a pooled
+    // (autocommit) connection would release the lock immediately and silently
+    // stop serializing, so fail explicitly instead of falling back.
+    const manager = sharedContext.transactionManager as SqlEntityManager
+    const knex = manager?.getTransactionContext()
+    if (!knex) {
+      throw new MedusaError(
+        MedusaError.Types.UNEXPECTED_STATE,
+        `${methodName} must run inside a transaction to serialize concurrent usage updates.`
+      )
+    }
+    // Bound the wait for these row locks so a contended usage update fails fast
+    // instead of hanging: `SET LOCAL` scopes the timeout to this transaction.
+    await knex.raw("SET LOCAL lock_timeout = '3s'")
+    if (lockPromotionIds.length) {
+      await knex("promotion")
+        .whereIn("id", lockPromotionIds)
+        .orderBy("id")
+        .forUpdate()
+        .select("id")
+    }
+    if (lockBudgetIds.length) {
+      await knex("promotion_campaign_budget")
+        .whereIn("id", lockBudgetIds)
+        .orderBy("id")
+        .forUpdate()
+        .select("id")
     }
   }
 
@@ -337,56 +384,13 @@ export default class PromotionModuleService
       sharedContext
     )
 
-    // Serialize concurrent usage registration against the same promotions and
-    // budgets. Two concurrent registrations that read the same used value would
-    // both pass the limit guard below and both write, over-spending a spend
-    // budget or exceeding a usage limit. Lock the promotion and budget rows for
-    // the remainder of this transaction, then re-read the usage totals under the
-    // lock so the guards see committed values. Rows are locked in a stable id
-    // order to avoid deadlocks between concurrent multi-promotion registrations,
-    // and the re-read uses `refresh: true` (rather than detaching the identity
-    // map) so a surrounding transaction's pending state is preserved.
-    // Only promotions with a numeric usage limit have their `promotion` row
-    // updated below (see the `typeof promotion.limit === "number"` guard), so
-    // lock only those rows; budgets are locked separately just below.
-    const lockPromotionIds = existingPromotions
-      .filter((promotion) => typeof promotion.limit === "number")
-      .map((promotion) => promotion.id)
-    const lockBudgetIds = Array.from(
-      new Set(
-        existingPromotions
-          .map((promotion) => promotion.campaign?.budget?.id)
-          .filter(Boolean) as string[]
-      )
+    // Re-read under the row locks so the limit guards below see committed values.
+    // `refresh: true` keeps a surrounding transaction's pending state.
+    await this.lockUsageRows_(
+      existingPromotions,
+      "registerUsage",
+      sharedContext
     )
-    // The transaction context is required: a FOR UPDATE issued on a pooled
-    // (autocommit) connection would release the lock immediately and silently
-    // stop serializing, so fail explicitly instead of falling back.
-    const manager = sharedContext.transactionManager as SqlEntityManager
-    const knex = manager?.getTransactionContext()
-    if (!knex) {
-      throw new MedusaError(
-        MedusaError.Types.UNEXPECTED_STATE,
-        "registerUsage must run inside a transaction to serialize concurrent usage registration."
-      )
-    }
-    // Bound the wait for these row locks so a contended registration fails fast
-    // instead of hanging: `SET LOCAL` scopes the timeout to this transaction.
-    await knex.raw("SET LOCAL lock_timeout = '3s'")
-    if (lockPromotionIds.length) {
-      await knex("promotion")
-        .whereIn("id", lockPromotionIds)
-        .orderBy("id")
-        .forUpdate()
-        .select("id")
-    }
-    if (lockBudgetIds.length) {
-      await knex("promotion_campaign_budget")
-        .whereIn("id", lockBudgetIds)
-        .orderBy("id")
-        .forUpdate()
-        .select("id")
-    }
 
     existingPromotions = await this.listActivePromotions_(
       { code: promotionCodes },
@@ -636,13 +640,26 @@ export default class PromotionModuleService
       { attributeValue: string; amount: BigNumberInput }
     >()
 
-    const existingPromotions = await this.listActivePromotions_(
-      {
-        code: computedActions
-          .map((computedAction) => computedAction.code)
-          .filter(Boolean),
-      },
+    const promotionCodes = computedActions
+      .map((computedAction) => computedAction.code)
+      .filter(Boolean)
+
+    let existingPromotions = await this.listActivePromotions_(
+      { code: promotionCodes },
       { relations: ["campaign", "campaign.budget"] },
+      sharedContext
+    )
+
+    // Same locking as `registerUsage`: the decrements below are absolute writes,
+    // so they must be computed from values re-read under the row locks.
+    await this.lockUsageRows_(existingPromotions, "revertUsage", sharedContext)
+
+    existingPromotions = await this.listActivePromotions_(
+      { code: promotionCodes },
+      {
+        relations: ["campaign", "campaign.budget"],
+        options: { refresh: true },
+      },
       sharedContext
     )
 

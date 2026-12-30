@@ -1,5 +1,68 @@
 # @medusajs/workflows-sdk
 
+## 2.25.8
+
+### Patch Changes
+
+- [#18634](https://github.com/medusajs/medusa/pull/18634) [`55c04f6`](https://github.com/medusajs/medusa/commit/55c04f6bca87bc3dd2db7241d01e14e04e5bca2e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(workflows-sdk): name the workflow and files in duplicate hook handler errors
+
+- [#18633](https://github.com/medusajs/medusa/pull/18633) [`b0a5f18`](https://github.com/medusajs/medusa/commit/b0a5f188fee55eeec8a274cd635d78e1f3748044) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(workflows-sdk): throw an Error instance when a workflow fails
+
+  `JSON.stringify` on a caught workflow error no longer includes `message` and `stack`. Read `error.message` and `error.stack` directly instead.
+
+- Updated dependencies [[`8fe2781`](https://github.com/medusajs/medusa/commit/8fe2781ce5b179dc78414073f74fc656742089b7), [`b39d167`](https://github.com/medusajs/medusa/commit/b39d1671e8efde240f3830f5aaff9b4679f10322), [`08e7b25`](https://github.com/medusajs/medusa/commit/08e7b25a917bd81c260459e1bde0b45c55af8e4e), [`1a997e8`](https://github.com/medusajs/medusa/commit/1a997e8901c2ffc34b93f1b2670a65902d063a61), [`b0a5f18`](https://github.com/medusajs/medusa/commit/b0a5f188fee55eeec8a274cd635d78e1f3748044)]:
+  - @medusajs/utils@2.25.8
+  - @medusajs/modules-sdk@2.25.8
+  - @medusajs/orchestration@2.25.8
+  - @medusajs/workflow-engine@2.25.8
+  - @medusajs/deps@2.25.8
+
+## 2.25.7
+
+### Patch Changes
+
+- Updated dependencies [[`c4a6c97`](https://github.com/medusajs/medusa/commit/c4a6c9734e7a6484a380e5cec9420907e930594d), [`f17c114`](https://github.com/medusajs/medusa/commit/f17c114c39508c3ad91db493ee7fe0b865405249)]:
+  - @medusajs/utils@2.25.7
+  - @medusajs/modules-sdk@2.25.7
+  - @medusajs/orchestration@2.25.7
+  - @medusajs/workflow-engine@2.25.7
+  - @medusajs/deps@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- [#18609](https://github.com/medusajs/medusa/pull/18609) [`c4e9ef1`](https://github.com/medusajs/medusa/commit/c4e9ef1a13938cd8eb2f10c4382eff2fc2dbce4a) Thanks [@sradevski](https://github.com/sradevski)! - chore(types,orchestration,workflow-engine,workflows-sdk,workflows,core-flows): deprecate the `store` workflow option in favor of `durability`, and don't save executions with `store: false` because of `retentionTime`
+
+- Updated dependencies [[`c4e9ef1`](https://github.com/medusajs/medusa/commit/c4e9ef1a13938cd8eb2f10c4382eff2fc2dbce4a)]:
+  - @medusajs/orchestration@2.25.6
+  - @medusajs/workflow-engine@2.25.6
+  - @medusajs/modules-sdk@2.25.6
+  - @medusajs/utils@2.25.6
+  - @medusajs/deps@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies [[`611af9c`](https://github.com/medusajs/medusa/commit/611af9c1cb4731ea025bbfd4786d91fc42b49c85)]:
+  - @medusajs/utils@2.25.5
+  - @medusajs/modules-sdk@2.25.5
+  - @medusajs/orchestration@2.25.5
+  - @medusajs/workflow-engine@2.25.5
+  - @medusajs/deps@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/utils@2.25.4
+  - @medusajs/modules-sdk@2.25.4
+  - @medusajs/orchestration@2.25.4
+  - @medusajs/workflow-engine@2.25.4
+  - @medusajs/deps@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

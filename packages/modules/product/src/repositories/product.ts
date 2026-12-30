@@ -5,6 +5,7 @@ import {
   arrayDifference,
   DALUtils,
   deepCopy,
+  generateEntityId,
   isPresent,
   MedusaError,
   mergeMetadata,
@@ -463,6 +464,77 @@ export class ProductRepository extends DALUtils.mikroOrmBaseRepositoryFactory(
         alreadyLinkedOptionIds.includes(id)
       ),
     }
+  }
+
+  /**
+   * Links the images to the variants, keeping the links that already exist.
+   */
+  async linkImagesToVariants(
+    pairs: { variant_id: string; image_id: string }[],
+    context: Context = {}
+  ): Promise<{ id: string }[]> {
+    if (!pairs.length) {
+      return []
+    }
+
+    const manager = this.getActiveManager<SqlEntityManager>(context)
+    const knex = manager.getTransactionContext() ?? manager.getKnex()
+
+    // Insert in a stable order so concurrent calls with the same pairs can't deadlock
+    const links = pairs
+      .map(({ variant_id, image_id }) => ({
+        id: generateEntityId(undefined, "pvpi"),
+        variant_id,
+        image_id,
+      }))
+      .sort((a, b) =>
+        `${a.variant_id}:${a.image_id}` < `${b.variant_id}:${b.image_id}`
+          ? -1
+          : 1
+      )
+
+    await knex("product_variant_product_image")
+      .insert(links)
+      .onConflict()
+      .ignore()
+
+    return await knex("product_variant_product_image")
+      .select("id")
+      .whereIn(
+        ["variant_id", "image_id"],
+        pairs.map(({ variant_id, image_id }) => [variant_id, image_id])
+      )
+      .whereNull("deleted_at")
+  }
+
+  /**
+   * Returns the IDs of the products' images that aren't linked to any variant.
+   */
+  async getGeneralImageIds(
+    productIds: string[],
+    context: Context = {}
+  ): Promise<string[]> {
+    if (!productIds.length) {
+      return []
+    }
+
+    const manager = this.getActiveManager<SqlEntityManager>(context)
+    const knex = manager.getTransactionContext() ?? manager.getKnex()
+
+    const rows = await knex("image")
+      .select("image.id")
+      .whereIn("image.product_id", productIds)
+      .whereNull("image.deleted_at")
+      .whereNotExists(
+        knex("product_variant_product_image as link")
+          .select(knex.raw("1"))
+          .join("product_variant as variant", "variant.id", "link.variant_id")
+          .whereRaw("link.image_id = image.id")
+          .whereNull("link.deleted_at")
+          .whereNull("variant.deleted_at")
+      )
+
+    return rows.map((row) => row.id)
   }
 
   async getOptionIdsByProductIds(

@@ -62,7 +62,7 @@ jobs:
           }
 
           evaluate() {
-            local number="$1" kind="$2" workflow timeline labeled_at age
+            local number="$1" kind="$2" workflow timeline labeled_at edited_at age
 
             case "$kind" in
               issue) workflow="triage" ;;
@@ -82,6 +82,21 @@ jobs:
             if [[ "$age" -lt "$GRACE_SECONDS" ]]; then
               echo "#$number ($kind): waiting on a rewrite, $(( (GRACE_SECONDS - age) / 60 ))m left."
               return 0
+            fi
+
+            # A contributor's rewrite is only reviewed once a maintainer approves
+            # the PR's workflow runs, so don't close it while it waits.
+            if [[ "$kind" == "pr" ]]; then
+              edited_at=$(gh api graphql -F owner="${REPO%/*}" -F name="${REPO#*/}" -F number="$number" -f query='
+                query($owner: String!, $name: String!, $number: Int!) {
+                  repository(owner: $owner, name: $name) {
+                    pullRequest(number: $number) { lastEditedAt }
+                  }
+                }' --jq '.data.repository.pullRequest.lastEditedAt // empty')
+              if [[ "$edited_at" > "$labeled_at" ]]; then
+                echo "#$number ($kind): description edited since the request, leaving it to a maintainer."
+                return 0
+              fi
             fi
 
             echo "#$number ($kind): not rewritten after $((age / 3600))h, closing."

@@ -34,6 +34,8 @@ import {
   ProviderWebhookPayload,
   ReplaceAccountHolderDTO,
   UpdateAccountHolderDTO,
+  UpdatePaymentCollectionWithIdDTO,
+  UpdatePaymentCollectionWithSelectorDTO,
   UpdatePaymentDTO,
   UpdatePaymentSessionDTO,
   UpdateRefundReasonDTO,
@@ -310,6 +312,78 @@ export interface IPaymentModuleService extends IModuleService {
   updatePaymentCollections(
     selector: FilterablePaymentCollectionProps,
     data: PaymentCollectionUpdatableFields,
+    sharedContext?: Context
+  ): Promise<PaymentCollectionDTO[]>
+
+  /**
+   * This method updates an existing payment collection, identified by the ID in the passed object.
+   *
+   * @param {UpdatePaymentCollectionWithIdDTO} data - The ID of the payment collection and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<PaymentCollectionDTO>} The updated payment collection.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const paymentCollection = await paymentModuleService.updatePaymentCollections({
+   *   id: "pay_col_123",
+   *   amount: 20,
+   * })
+   */
+  updatePaymentCollections(
+    data: UpdatePaymentCollectionWithIdDTO,
+    sharedContext?: Context
+  ): Promise<PaymentCollectionDTO>
+
+  /**
+   * This method updates existing payment collections matching the filters in the passed object.
+   *
+   * @param {UpdatePaymentCollectionWithSelectorDTO} data - The filters specifying which payment collections to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<PaymentCollectionDTO[]>} The updated payment collections.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const paymentCollections = await paymentModuleService.updatePaymentCollections({
+   *   selector: {
+   *     id: ["pay_col_123", "pay_col_321"],
+   *   },
+   *   data: {
+   *     amount: 20,
+   *   },
+   * })
+   */
+  updatePaymentCollections(
+    data: UpdatePaymentCollectionWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<PaymentCollectionDTO[]>
+
+  /**
+   * This method updates multiple payment collections, each with its own attributes.
+   *
+   * @param {(UpdatePaymentCollectionWithIdDTO | UpdatePaymentCollectionWithSelectorDTO)[]} data - The updates to perform. Each identifies payment collections either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<PaymentCollectionDTO[]>} The updated payment collections.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const paymentCollections = await paymentModuleService.updatePaymentCollections([
+   *   {
+   *     id: "pay_col_123",
+   *     amount: 20,
+   *   },
+   *   {
+   *     id: "pay_col_321",
+   *     amount: 20,
+   *   },
+   * ])
+   */
+  updatePaymentCollections(
+    data: (
+      UpdatePaymentCollectionWithIdDTO | UpdatePaymentCollectionWithSelectorDTO
+    )[],
     sharedContext?: Context
   ): Promise<PaymentCollectionDTO[]>
 

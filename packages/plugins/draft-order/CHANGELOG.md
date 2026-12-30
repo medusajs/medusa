@@ -1,5 +1,77 @@
 # @medusajs/draft-order
 
+## 2.25.8
+
+### Patch Changes
+
+- Updated dependencies [[`eebb5bb`](https://github.com/medusajs/medusa/commit/eebb5bb28b2c5df885a0847fe177efc41107594f), [`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712), [`850b5a4`](https://github.com/medusajs/medusa/commit/850b5a455b4c9ab161f8ca7d40812d262b80ec6b), [`17d8355`](https://github.com/medusajs/medusa/commit/17d8355c780dbf8c4b4a2c92a2753a08ed2c1b46)]:
+  - @medusajs/dashboard@2.25.8
+  - @medusajs/framework@2.25.8
+  - @medusajs/js-sdk@2.25.8
+  - @medusajs/test-utils@2.25.8
+  - @medusajs/cli@2.25.8
+  - @medusajs/admin-sdk@2.25.8
+  - @medusajs/icons@2.25.8
+  - @medusajs/ui@4.3.15
+
+## 2.25.7
+
+### Patch Changes
+
+- [#18558](https://github.com/medusajs/medusa/pull/18558) [`417bb9d`](https://github.com/medusajs/medusa/commit/417bb9d89b0abb0e440202b5f492d04258fc33a1) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(dashboard,draft-order,loyalty-plugin): translate the admin UI of the draft order and loyalty plugins, and export country helpers from the dashboard
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`c6bcf8c`](https://github.com/medusajs/medusa/commit/c6bcf8c2fe132e44e9dbe807e69e19f5361fca11), [`10f3844`](https://github.com/medusajs/medusa/commit/10f3844f0086cc24b40e4402827d2baf15b07c1a), [`78a5055`](https://github.com/medusajs/medusa/commit/78a50558a35cfa1bbb05323da76057a3a81ae795), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e), [`772d1c1`](https://github.com/medusajs/medusa/commit/772d1c1aba957c9bc0cd281c683f6592bbc47342), [`417bb9d`](https://github.com/medusajs/medusa/commit/417bb9d89b0abb0e440202b5f492d04258fc33a1)]:
+  - @medusajs/framework@2.25.7
+  - @medusajs/dashboard@2.25.7
+  - @medusajs/test-utils@2.25.7
+  - @medusajs/cli@2.25.7
+  - @medusajs/js-sdk@2.25.7
+  - @medusajs/admin-sdk@2.25.7
+  - @medusajs/icons@2.25.7
+  - @medusajs/ui@4.3.14
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/dashboard@2.25.6
+  - @medusajs/framework@2.25.6
+  - @medusajs/js-sdk@2.25.6
+  - @medusajs/test-utils@2.25.6
+  - @medusajs/admin-sdk@2.25.6
+  - @medusajs/cli@2.25.6
+  - @medusajs/icons@2.25.6
+  - @medusajs/ui@4.3.13
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies [[`b92e5a6`](https://github.com/medusajs/medusa/commit/b92e5a6c1e35b091cf663d53bea63500c5761744), [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de)]:
+  - @medusajs/dashboard@2.25.5
+  - @medusajs/js-sdk@2.25.5
+  - @medusajs/cli@2.25.5
+  - @medusajs/framework@2.25.5
+  - @medusajs/test-utils@2.25.5
+  - @medusajs/admin-sdk@2.25.5
+  - @medusajs/icons@2.25.5
+  - @medusajs/ui@4.3.12
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`9a243f0`](https://github.com/medusajs/medusa/commit/9a243f00b722849d30b852628e74b20a52db9506), [`fe3f6c0`](https://github.com/medusajs/medusa/commit/fe3f6c02851df71a5ce14d83ba7d5dea755582d0), [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3), [`d75885d`](https://github.com/medusajs/medusa/commit/d75885d65c2893703a874af8c8ca71c33244042c)]:
+  - @medusajs/dashboard@2.25.4
+  - @medusajs/js-sdk@2.25.4
+  - @medusajs/framework@2.25.4
+  - @medusajs/ui@4.3.11
+  - @medusajs/test-utils@2.25.4
+  - @medusajs/cli@2.25.4
+  - @medusajs/admin-sdk@2.25.4
+  - @medusajs/icons@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

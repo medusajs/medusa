@@ -75,6 +75,10 @@ export interface WorkflowOptions {
   timeoutMs?: number
   retentionTimeMs?: number
   idempotent?: boolean
+  /**
+   * Stores the run with `summary` durability, or `full` when a step can be
+   * compensated.
+   */
   store?: boolean
   durability?: Durability
   schedule?: ScheduleOptions

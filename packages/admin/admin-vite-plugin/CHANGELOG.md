@@ -1,5 +1,40 @@
 # @medusajs/admin-vite-plugin
 
+## 2.25.8
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/admin-shared@2.25.8
+
+## 2.25.7
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/admin-shared@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/admin-shared@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies [[`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de)]:
+  - @medusajs/admin-shared@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/admin-shared@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

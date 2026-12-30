@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 18404,
+	"id": 18897,
 	"name": "stock-location-next-models",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 18443,
+			"id": 18936,
 			"name": "StockLocationAddress",
 			"variant": "declaration",
 			"kind": 32,
@@ -19,7 +19,7 @@
 					"fileName": "stock-location-address.ts",
 					"line": 4,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location-address.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location-address.ts#L4"
 				}
 			],
 			"type": {
@@ -41,14 +41,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 18444,
+									"id": 18937,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 18445,
+											"id": 18938,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -66,7 +66,7 @@
 													"fileName": "stock-location-address.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location-address.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location-address.ts#L6"
 												}
 											],
 											"type": {
@@ -94,7 +94,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18446,
+											"id": 18939,
 											"name": "address_1",
 											"variant": "declaration",
 											"kind": 1024,
@@ -103,7 +103,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The first line of the stock location address"
+														"text": "The first line of the stock location address."
 													}
 												]
 											},
@@ -112,7 +112,7 @@
 													"fileName": "stock-location-address.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location-address.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location-address.ts#L7"
 												}
 											],
 											"type": {
@@ -128,7 +128,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18447,
+											"id": 18940,
 											"name": "address_2",
 											"variant": "declaration",
 											"kind": 1024,
@@ -139,7 +139,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The second line of the stock location address"
+														"text": "The second line of the stock location address."
 													}
 												]
 											},
@@ -148,7 +148,7 @@
 													"fileName": "stock-location-address.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location-address.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location-address.ts#L8"
 												}
 											],
 											"type": {
@@ -164,7 +164,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18448,
+											"id": 18941,
 											"name": "company",
 											"variant": "declaration",
 											"kind": 1024,
@@ -175,7 +175,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The company of the stock location address"
+														"text": "The company of the stock location address."
 													}
 												]
 											},
@@ -184,7 +184,7 @@
 													"fileName": "stock-location-address.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location-address.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location-address.ts#L9"
 												}
 											],
 											"type": {
@@ -200,7 +200,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18449,
+											"id": 18942,
 											"name": "city",
 											"variant": "declaration",
 											"kind": 1024,
@@ -211,7 +211,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The city of the stock location address"
+														"text": "The city of the stock location address."
 													}
 												]
 											},
@@ -220,7 +220,7 @@
 													"fileName": "stock-location-address.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location-address.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location-address.ts#L10"
 												}
 											],
 											"type": {
@@ -236,7 +236,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18450,
+											"id": 18943,
 											"name": "country_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -245,18 +245,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The country code of the stock location address."
-													}
-												],
-												"blockTags": [
-													{
-														"tag": "@example",
-														"content": [
-															{
-																"kind": "text",
-																"text": "us"
-															}
-														]
+														"text": "The ISO 2 country code of the stock location address. For example, `us`."
 													}
 												]
 											},
@@ -265,7 +254,7 @@
 													"fileName": "stock-location-address.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location-address.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location-address.ts#L11"
 												}
 											],
 											"type": {
@@ -281,7 +270,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18451,
+											"id": 18944,
 											"name": "phone",
 											"variant": "declaration",
 											"kind": 1024,
@@ -292,7 +281,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The phone of the stock location address"
+														"text": "The phone number of the stock location address."
 													}
 												]
 											},
@@ -301,7 +290,7 @@
 													"fileName": "stock-location-address.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location-address.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location-address.ts#L12"
 												}
 											],
 											"type": {
@@ -317,7 +306,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18452,
+											"id": 18945,
 											"name": "province",
 											"variant": "declaration",
 											"kind": 1024,
@@ -328,7 +317,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The province of the stock location address"
+														"text": "The province of the stock location address."
 													}
 												]
 											},
@@ -337,7 +326,7 @@
 													"fileName": "stock-location-address.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location-address.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location-address.ts#L13"
 												}
 											],
 											"type": {
@@ -353,7 +342,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18453,
+											"id": 18946,
 											"name": "postal_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -364,7 +353,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The postal code of the stock location address"
+														"text": "The postal code of the stock location address."
 													}
 												]
 											},
@@ -373,7 +362,7 @@
 													"fileName": "stock-location-address.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location-address.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location-address.ts#L14"
 												}
 											],
 											"type": {
@@ -389,7 +378,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18454,
+											"id": 18947,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -409,7 +398,7 @@
 													"fileName": "stock-location-address.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location-address.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location-address.ts#L15"
 												}
 											],
 											"type": {
@@ -459,7 +448,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18455,
+											"id": 18948,
 											"name": "stock_locations",
 											"variant": "declaration",
 											"kind": 1024,
@@ -480,7 +469,7 @@
 													"fileName": "stock-location-address.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location-address.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location-address.ts#L16"
 												}
 											],
 											"type": {
@@ -493,7 +482,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 18405,
+														"target": 18898,
 														"name": "StockLocation"
 													}
 												],
@@ -507,17 +496,17 @@
 										{
 											"title": "Properties",
 											"children": [
-												18445,
-												18446,
-												18447,
-												18448,
-												18449,
-												18450,
-												18451,
-												18452,
-												18453,
-												18454,
-												18455
+												18938,
+												18939,
+												18940,
+												18941,
+												18942,
+												18943,
+												18944,
+												18945,
+												18946,
+												18947,
+												18948
 											]
 										}
 									]
@@ -538,7 +527,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 18405,
+			"id": 18898,
 			"name": "StockLocation",
 			"variant": "declaration",
 			"kind": 32,
@@ -550,7 +539,7 @@
 					"fileName": "stock-location.ts",
 					"line": 4,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location.ts#L4"
 				}
 			],
 			"type": {
@@ -572,14 +561,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 18406,
+									"id": 18899,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 18407,
+											"id": 18900,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -597,7 +586,7 @@
 													"fileName": "stock-location.ts",
 													"line": 5,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location.ts#L5"
 												}
 											],
 											"type": {
@@ -625,7 +614,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18408,
+											"id": 18901,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -634,7 +623,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The name of the stock location"
+														"text": "The name of the stock location."
 													}
 												]
 											},
@@ -643,7 +632,7 @@
 													"fileName": "stock-location.ts",
 													"line": 6,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location.ts#L6"
 												}
 											],
 											"type": {
@@ -659,7 +648,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18409,
+											"id": 18902,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -679,7 +668,7 @@
 													"fileName": "stock-location.ts",
 													"line": 7,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location.ts#L7"
 												}
 											],
 											"type": {
@@ -729,7 +718,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18410,
+											"id": 18903,
 											"name": "address",
 											"variant": "declaration",
 											"kind": 1024,
@@ -752,7 +741,7 @@
 													"fileName": "stock-location.ts",
 													"line": 8,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/modules/stock-location/src/models/stock-location.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/stock-location/src/models/stock-location.ts#L8"
 												}
 											],
 											"type": {
@@ -765,7 +754,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 18443,
+														"target": 18936,
 														"name": "StockLocationAddress"
 													}
 												],
@@ -779,10 +768,10 @@
 										{
 											"title": "Properties",
 											"children": [
-												18407,
-												18408,
-												18409,
-												18410
+												18900,
+												18901,
+												18902,
+												18903
 											]
 										}
 									]
@@ -807,324 +796,324 @@
 		{
 			"title": "Variables",
 			"children": [
-				18443,
-				18405
+				18936,
+				18898
 			]
 		}
 	],
 	"packageName": "@medusajs/stock-location",
 	"symbolIdMap": {
-		"18404": {
+		"18897": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"18405": {
+		"18898": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "StockLocation"
 		},
-		"18406": {
+		"18899": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__object"
 		},
-		"18407": {
+		"18900": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18408": {
+		"18901": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__object.name"
 		},
-		"18409": {
+		"18902": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"18410": {
+		"18903": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__object.address"
 		},
-		"18411": {
+		"18904": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__function"
 		},
-		"18412": {
+		"18905": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__function"
 		},
-		"18413": {
+		"18906": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object"
 		},
-		"18414": {
+		"18907": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18415": {
+		"18908": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.address_1"
 		},
-		"18416": {
+		"18909": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.address_2"
 		},
-		"18417": {
+		"18910": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.company"
 		},
-		"18418": {
+		"18911": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.city"
 		},
-		"18419": {
+		"18912": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.country_code"
 		},
-		"18420": {
+		"18913": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.phone"
 		},
-		"18421": {
+		"18914": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.province"
 		},
-		"18422": {
+		"18915": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.postal_code"
 		},
-		"18423": {
+		"18916": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"18424": {
+		"18917": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.stock_locations"
 		},
-		"18425": {
+		"18918": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__function"
 		},
-		"18426": {
+		"18919": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__function"
 		},
-		"18427": {
+		"18920": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__function"
 		},
-		"18428": {
+		"18921": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__function"
 		},
-		"18429": {
+		"18922": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object"
 		},
-		"18430": {
+		"18923": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18431": {
+		"18924": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.address_1"
 		},
-		"18432": {
+		"18925": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.address_2"
 		},
-		"18433": {
+		"18926": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.company"
 		},
-		"18434": {
+		"18927": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.city"
 		},
-		"18435": {
+		"18928": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.country_code"
 		},
-		"18436": {
+		"18929": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.phone"
 		},
-		"18437": {
+		"18930": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.province"
 		},
-		"18438": {
+		"18931": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.postal_code"
 		},
-		"18439": {
+		"18932": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"18440": {
+		"18933": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.stock_locations"
 		},
-		"18441": {
+		"18934": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__function"
 		},
-		"18442": {
+		"18935": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__function"
 		},
-		"18443": {
+		"18936": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "StockLocationAddress"
 		},
-		"18444": {
+		"18937": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object"
 		},
-		"18445": {
+		"18938": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18446": {
+		"18939": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.address_1"
 		},
-		"18447": {
+		"18940": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.address_2"
 		},
-		"18448": {
+		"18941": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.company"
 		},
-		"18449": {
+		"18942": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.city"
 		},
-		"18450": {
+		"18943": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.country_code"
 		},
-		"18451": {
+		"18944": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.phone"
 		},
-		"18452": {
+		"18945": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.province"
 		},
-		"18453": {
+		"18946": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.postal_code"
 		},
-		"18454": {
+		"18947": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"18455": {
+		"18948": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__object.stock_locations"
 		},
-		"18456": {
+		"18949": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__function"
 		},
-		"18457": {
+		"18950": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location-address.ts",
 			"qualifiedName": "__function"
 		},
-		"18458": {
+		"18951": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__object"
 		},
-		"18459": {
+		"18952": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18460": {
+		"18953": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__object.name"
 		},
-		"18461": {
+		"18954": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"18462": {
+		"18955": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__object.address"
 		},
-		"18463": {
+		"18956": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__function"
 		},
-		"18464": {
+		"18957": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__function"
 		},
-		"18465": {
+		"18958": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__function"
 		},
-		"18466": {
+		"18959": {
 			"packageName": "@medusajs/stock-location",
 			"packagePath": "src/models/stock-location.ts",
 			"qualifiedName": "__function"
@@ -1135,7 +1124,7 @@
 			"1": "../../../../packages/modules/stock-location/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 18404
+			"1": 18897
 		}
 	}
 }

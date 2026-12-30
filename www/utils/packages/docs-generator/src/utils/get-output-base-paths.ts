@@ -9,13 +9,6 @@ export function getOasOutputBasePath() {
 }
 
 /**
- * Retrieves the base path to the `dml-output` directory
- */
-export function getDmlOutputBasePath() {
-  return path.join(getMonorepoRoot(), "www", "utils", "generated", "dml-output")
-}
-
-/**
  * Retrieves the base path to the `events-output` directory.
  */
 export function getEventsOutputBasePath() {

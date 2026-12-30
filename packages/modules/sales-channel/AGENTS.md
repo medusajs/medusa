@@ -26,7 +26,7 @@ const channel = await salesChannelModuleService.createSalesChannels({
 
 ### Service methods (`src/services/sales-channel-module.ts`)
 
-Generated CRUD for `SalesChannel`, with `createSalesChannels`, `updateSalesChannels` (by id or by selector), and `upsertSalesChannels` overridden.
+Generated CRUD for `SalesChannel`, with `createSalesChannels`, `updateSalesChannels` (`(id, data)`, `(selector, data)`, `{ id, ...data }`, `{ selector, data }`, or an array of either object), and `upsertSalesChannels` overridden.
 
 ### Events and links
 
@@ -56,5 +56,5 @@ yarn migration:create           # after any change in src/models
 
 ## Gotchas
 
-- `updateSalesChannels(selector, data)` returns `result[0]` whenever `data` is a single object, so the selector form returns only the first updated channel despite its `SalesChannelDTO[]` signature.
+- `updateSalesChannels(selector, data)` returns `result[0]` whenever `data` is a single object, so the selector form returns only the first updated channel despite its `SalesChannelDTO[]` signature. Use `updateSalesChannels({ selector, data })` to get all of them.
 - `upsertSalesChannels` splits input by presence of `id`: entries with `id` are updated, the rest created.

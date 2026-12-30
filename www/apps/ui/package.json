@@ -13,6 +13,7 @@
     "start:monorepo": "yarn start -p 3005",
     "lint": "eslint app pages components lib src --no-error-on-unmatched-pattern --fix",
     "lint:content": "eslint --no-config-lookup -c .content.eslintrc.mjs app/**/*.mdx --fix --quiet",
+    "test": "vitest",
     "prep": "node ./scripts/prepare.mjs",
     "upload:r2": "node ./scripts/upload-specs-to-r2.mjs",
     "preview": "yarn build:cloudflare && opennextjs-cloudflare preview",
@@ -23,9 +24,9 @@
   "dependencies": {
     "@mdx-js/loader": "^3.1.0",
     "@mdx-js/react": "^3.1.0",
-    "@medusajs/icons": "2.25.3",
-    "@medusajs/ui": "4.3.10",
-    "@medusajs/ui-preset": "2.25.3",
+    "@medusajs/icons": "2.25.8",
+    "@medusajs/ui": "4.3.15",
+    "@medusajs/ui-preset": "2.25.8",
     "@next/mdx": "16.4.6",
     "@stefanprobst/rehype-extract-toc": "^3.0.0",
     "clsx": "^2.1.0",
@@ -61,6 +62,8 @@
     "tsconfig": "*",
     "types": "*",
     "typescript": "^6.0.3",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^2.1.8",
     "wrangler": "^4.151.3"
   },
   "engines": {

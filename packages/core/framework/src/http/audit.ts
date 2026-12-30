@@ -413,8 +413,10 @@ export function createAuditMiddleware({
         const matchedRoute = routesFinder.find(path, method as MiddlewareVerb)
         // Without a route pattern (an unknown route), nothing is deduced from
         // the raw path, which the caller controls.
-        const pattern = (matchedRoute?.matcher ?? req.route?.path) as
-          string | undefined
+        const matcher = matchedRoute?.matcher ?? req.route?.path
+        // A middleware's matcher can be a regular expression, which isn't a
+        // route pattern.
+        const pattern = typeof matcher === "string" ? matcher : undefined
         const route = pattern ?? path
 
         const params = getRouteParams(route, path)

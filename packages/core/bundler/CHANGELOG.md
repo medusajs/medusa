@@ -1,5 +1,21 @@
 # @medusajs/bundler
 
+## 2.25.8
+
+## 2.25.7
+
+### Patch Changes
+
+- [#18602](https://github.com/medusajs/medusa/pull/18602) [`c4a6c97`](https://github.com/medusajs/medusa/commit/c4a6c9734e7a6484a380e5cec9420907e930594d) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler): add the missing-module and bundle.include hints to error stacks only once
+
+- [#18602](https://github.com/medusajs/medusa/pull/18602) [`c4a6c97`](https://github.com/medusajs/medusa/commit/c4a6c9734e7a6484a380e5cec9420907e930594d) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler): support import.meta in TypeScript and JSX sources, and in ES modules declaring their own require
+
+## 2.25.6
+
+## 2.25.5
+
+## 2.25.4
+
 ## 2.25.3
 
 ## 2.25.2

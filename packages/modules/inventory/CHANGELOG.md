@@ -1,5 +1,42 @@
 # @medusajs/inventory-next
 
+## 2.25.8
+
+### Patch Changes
+
+- Updated dependencies [[`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712)]:
+  - @medusajs/framework@2.25.8
+
+## 2.25.7
+
+### Patch Changes
+
+- [#18597](https://github.com/medusajs/medusa/pull/18597) [`4b25d0d`](https://github.com/medusajs/medusa/commit/4b25d0d179e4f0cef889d56125e8e9b1b4649cdf) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(inventory): don't lose stock updates when adjusting a level concurrently
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e)]:
+  - @medusajs/framework@2.25.7
+
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/framework@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

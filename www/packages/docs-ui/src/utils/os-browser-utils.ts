@@ -30,10 +30,11 @@ export function getBrowser():
 }
 
 export function getOsShortcut() {
-  const isMacOs =
-    typeof navigator !== "undefined"
-      ? navigator.userAgent.toLowerCase().indexOf("mac") !== 0
-      : true
+  // Servers such as Node.js also define `navigator`, so check for the operating
+  // systems that use Ctrl rather than for macOS.
+  const usesCtrl =
+    typeof navigator !== "undefined" &&
+    /windows|linux|x11/i.test(navigator.userAgent)
 
-  return isMacOs ? "⌘" : "Ctrl"
+  return usesCtrl ? "Ctrl" : "⌘"
 }

@@ -1,0 +1,140 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "选择地区",
+      "chooseSalesChannelHint": "选择销售渠道",
+      "selectSalesChannel": "选择销售渠道",
+      "emailHint": "输入要与订单关联的邮箱",
+      "emailDisabledTooltip": "选择客户后无法更改邮箱",
+      "customerHint": "选择现有客户",
+      "selectCustomer": "选择客户"
+    },
+    "validation": {
+      "customerOrEmailRequired": "必须提供客户或邮箱",
+      "shippingAddressRequired": "配送地址为必填项",
+      "billingAddressRequired": "账单地址为必填项"
+    },
+    "header": "草稿订单 #{{displayId}}",
+    "total": "总计",
+    "deleteDraftOrder": "删除草稿订单",
+    "convertToOrder": "转换为订单",
+    "convertWarning": "您即将把此草稿订单转换为订单。此操作无法撤消。",
+    "convertSuccessToast": "草稿订单已转换为订单",
+    "jsonDescription": "查看草稿订单的 JSON 表示。",
+    "loading": "正在加载草稿订单数据，请稍候...",
+    "numberInput": {
+      "decrease": "减少 {{step}}",
+      "increase": "增加 {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "该草稿订单有一个待处理的编辑，但尚未做任何更改。点击下方按钮可取消该编辑，或打开任一菜单开始进行更改。",
+      "withChanges": "该草稿订单有一个包含更改的待处理编辑。点击下方按钮可取消该编辑，或继续完成编辑。"
+    },
+    "edit": {
+      "requestError": "请求订单编辑失败：{{message}}",
+      "confirmError": "确认订单编辑失败：{{message}}"
+    },
+    "activity": {
+      "created": "草稿订单已创建",
+      "transferred": "已转移",
+      "transferredDescription": "草稿订单已转移",
+      "customerUpdated": "客户已更新",
+      "salesChannelUpdated": "销售渠道已更新",
+      "items": {
+        "updated": "商品已更新",
+        "added": "已添加商品",
+        "removed": "已移除商品",
+        "addedCount_other": "已添加 {{count}} 件商品",
+        "removedCount_other": "已移除 {{count}} 件商品"
+      },
+      "shipping": {
+        "updated": "配送方式已更新",
+        "added": "已添加配送方式",
+        "removed": "已移除配送方式",
+        "addedCount_other": "已添加 {{count}} 种配送方式",
+        "removedCount_other": "已移除 {{count}} 种配送方式"
+      },
+      "promotions": {
+        "updated": "促销已更新",
+        "added": "已添加促销",
+        "removed": "已移除促销",
+        "addedCount_other": "已添加 {{count}} 项促销",
+        "removedCount_other": "已移除 {{count}} 项促销"
+      }
+    },
+    "addresses": {
+      "billing": "账单",
+      "shippingHint": "用于配送的地址",
+      "billingHint": "用于账单的地址",
+      "sameAsShippingHint": "账单和配送使用相同地址",
+      "savedAddressesLabel": "已保存的地址",
+      "savedAddressesHint": "选择客户已保存的地址之一。",
+      "selectShippingAddress": "选择配送地址",
+      "selectBillingAddress": "选择账单地址",
+      "editShippingDescription": "编辑该草稿订单的配送地址",
+      "editBillingDescription": "编辑该草稿订单的账单地址"
+    },
+    "email": {
+      "description": "编辑该草稿订单的邮箱"
+    },
+    "metadata": {
+      "description": "为草稿订单添加元数据。"
+    },
+    "salesChannel": {
+      "description": "更新该草稿订单关联的销售渠道"
+    },
+    "transferOwnership": {
+      "description": "将此草稿订单的所有权转移给新客户",
+      "currentOwnerHint": "当前与此草稿订单关联的客户。",
+      "newCustomerLabel": "新客户",
+      "newCustomerHint": "要将此草稿订单转移给的客户。"
+    },
+    "promotions": {
+      "edit": "编辑促销",
+      "applyLabel": "应用促销",
+      "applyHint": "管理应用于订单的促销。"
+    },
+    "items": {
+      "edit": "编辑商品",
+      "editCustomItems": "编辑自定义商品",
+      "description": "编辑草稿订单中的商品",
+      "hint": "从产品目录中选择商品。",
+      "search": "搜索商品",
+      "emptyHeading": "此订单中没有商品",
+      "emptyDescription": "添加商品以开始。",
+      "notFoundHeading": "未找到商品",
+      "notFoundDescription": "未找到与“{{query}}”匹配的商品。",
+      "addVariantsHint": "选择要添加到订单中的产品变体。",
+      "update": "更新商品",
+      "stock": "库存",
+      "available": "{{quantity}} 可用",
+      "customItemDescription": "向订单添加自定义商品。这将添加一个不关联现有产品的新订单行项目。",
+      "titleHint": "输入商品标题",
+      "unitPriceHint": "输入商品单价",
+      "quantityHint": "输入商品数量",
+      "add": "添加商品"
+    },
+    "shipping": {
+      "edit": "编辑配送",
+      "add": "添加配送",
+      "noItems": "此草稿订单目前没有商品。请先添加商品，再添加配送。",
+      "hint": "选择用于订单中商品的配送方式。",
+      "action": "操作",
+      "addOption": "添加配送选项",
+      "removeOption": "移除配送选项",
+      "update": "更新",
+      "methodHint": "为所选配送方案添加配送方式。您可以在下方预览中查看将使用此方式配送的商品。",
+      "itemsToShipLabel": "待配送商品",
+      "itemsToShipHint": "使用所选配送方案的商品。",
+      "locationHint": "选择商品的发货库存位置。",
+      "selectLocation": "选择库存位置",
+      "chooseLocationAndProfileFirst": "请先选择库存位置和配送方案。",
+      "chooseLocationFirst": "请先选择库存位置。",
+      "chooseProfileFirst": "请先选择配送方案。",
+      "optionHint": "选择要使用的配送选项。",
+      "selectOption": "选择配送选项",
+      "customAmountLabel": "自定义金额",
+      "customAmountHint": "为配送选项设置自定义金额。"
+    }
+  }
+}
