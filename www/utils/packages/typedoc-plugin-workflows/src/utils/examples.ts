@@ -1,34 +1,20 @@
-import { DeclarationReflection, ParameterReflection } from "typedoc"
-
 export default class Examples {
   generateHookExample({
     hookName,
     workflowName,
     packageName,
-    parameter,
+    inputNames,
   }: {
     hookName: string
     workflowName: string
     packageName: string
-    parameter: ParameterReflection
+    inputNames: string[]
   }): string {
     let str = `import { ${workflowName} } from "${packageName}"\n\n`
 
     str += `${workflowName}.hooks.${hookName}(\n\t(async ({`
 
-    if (
-      parameter.type?.type === "reference" &&
-      parameter.type.reflection instanceof DeclarationReflection &&
-      parameter.type.reflection.children
-    ) {
-      parameter.type.reflection.children.forEach((childParam, index) => {
-        if (index > 0) {
-          str += `,`
-        }
-
-        str += ` ${childParam.name}`
-      })
-    }
+    str += inputNames.map((name) => ` ${name}`).join(",")
 
     str += ` }, { container }) => {\n\t\t//TODO\n\t})\n)`
 
