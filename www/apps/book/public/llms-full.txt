@@ -22326,6 +22326,90 @@ class BlogModuleService extends MedusaService({
 export default BlogModuleService
 ```
 
+### Override the Generated Update Method
+
+If you override a generated update method to add custom logic, it receives the arguments `(idOrSelector, data, sharedContext)`. So, callers can't use the other formats that the generated method accepts, such as `{ id, ...data }`, `{ selector, data }`, or an array of updates.
+
+To keep supporting these formats, use the `NormalizeUpdateArgs` decorator and the `normalizeBulkUpdateInput` utility from `@medusajs/framework/utils`:
+
+The `NormalizeUpdateArgs` decorator and the `normalizeBulkUpdateInput` utility are available since [Medusa v2.25.8](https://github.com/medusajs/medusa/releases/tag/v2.25.8).
+
+```ts title="src/modules/blog/service.ts"
+import {
+  EmitEvents,
+  InjectManager,
+  MedusaContext,
+  MedusaService,
+  normalizeBulkUpdateInput,
+  NormalizeUpdateArgs,
+} from "@medusajs/framework/utils"
+import { Context } from "@medusajs/framework/types"
+import Post from "./models/post"
+
+class BlogModuleService extends MedusaService({
+  Post,
+}){
+  protected postService_: any
+
+  constructor({ postService }) {
+    super(...arguments)
+    this.postService_ = postService
+  }
+
+  @NormalizeUpdateArgs()
+  @InjectManager()
+  @EmitEvents()
+  // @ts-expect-error
+  async updatePosts(
+    idOrSelectorOrData: string | Record<string, any> | any[],
+    data?: Record<string, any>,
+    @MedusaContext() sharedContext: Context = {}
+  ) {
+    let updates: Record<string, any>[] = []
+    if (typeof idOrSelectorOrData === "string") {
+      updates = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      updates = await normalizeBulkUpdateInput(
+        idOrSelectorOrData,
+        this.postService_,
+        sharedContext
+      )
+    } else {
+      const posts = await this.postService_.list(
+        idOrSelectorOrData,
+        {},
+        sharedContext
+      )
+      updates = posts.map((post) => ({ id: post.id, ...data }))
+    }
+
+    // TODO add custom logic, then update the posts
+    const posts = await this.postService_.update(
+      updates,
+      sharedContext
+    )
+
+    return typeof idOrSelectorOrData === "string"
+      ? posts[0]
+      : posts
+  }
+}
+
+export default BlogModuleService
+```
+
+The `NormalizeUpdateArgs` decorator converts the arguments passed to the method:
+
+- `{ id, ...data }` becomes `(id, data, sharedContext)`.
+- `{ selector, data }` becomes `(selector, data, sharedContext)`.
+- An array of updates stays as the first argument, and the decorator moves the shared context to the third argument.
+
+Apply the decorator above the `InjectManager` decorator, since `InjectManager` reads the shared context from its position in the arguments.
+
+The method still handles an array of updates itself. Pass the array to `normalizeBulkUpdateInput` with the data model's [internal service](#generated-internal-services) to resolve each update to an `{ id, ...data }` object. If multiple updates target the same record, the utility merges them, and later updates take precedence.
+
+The example resolves the generated internal service `postService` from the module's container. Learn more about resolving resources in your module's service in the [Module Container](https://docs.medusajs.com/learn/fundamentals/modules/container/index.html.md) chapter.
+
 ***
 
 ## Generated Internal Services
@@ -28130,6 +28214,44 @@ Learn more about error handling in API routes in the [Errors chapter](https://do
 
 This is the default behavior of errors in workflows. However, you can configure workflows to not throw errors, or you can configure a step's internal error handling mechanism to change the default behavior.
 
+### Catch a Workflow's Error
+
+When a workflow fails, its `run` method throws an [Error](https://nodejs.org/docs/latest-v20.x/api/errors.html#class-error) instance. The error keeps the properties of the error that the failed step threw, such as `name`, `message`, `stack`, `type`, and `code`. This applies whether the workflow engine runs the workflow in memory or with Redis.
+
+So, you can catch the error in the workflow's caller and read its properties directly:
+
+```ts title="src/api/workflows/route.ts"
+import type {
+  MedusaRequest,
+  MedusaResponse,
+} from "@medusajs/framework/http"
+import myWorkflow from "../../../workflows/hello-world"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+
+export async function GET(
+  req: MedusaRequest,
+  res: MedusaResponse
+) {
+  try {
+    const { result } = await myWorkflow(req.scope).run({
+      // ...
+    })
+
+    res.send(result)
+  } catch (error) {
+    req.scope.resolve(
+      ContainerRegistrationKeys.LOGGER
+    ).error(error.message)
+
+    res.status(500).send({
+      message: "Something unexpected happened.",
+    })
+  }
+}
+```
+
+Before [Medusa v2.25.8](https://github.com/medusajs/medusa/releases/tag/v2.25.8), the thrown error could be a plain object instead of an `Error` instance. Since that version, `JSON.stringify` on the caught error no longer includes its `message` and `stack`, so read `error.message` and `error.stack` directly instead.
+
 ***
 
 ## Disable Error Throwing in Workflow
@@ -30187,6 +30309,14 @@ You call the hook and pass a step function (the hook handler) as a parameter.
 Now, when a product is created using the [Create Product API route](https://docs.medusajs.com/api/admin/products/create-product), your hook handler runs after the product is created.
 
 A hook can have only one handler. So, you can't consume the same hook multiple times.
+
+If you register a second handler for the same hook, Medusa throws an error that names the hook, the workflow, and the files that register the handlers. For example:
+
+```bash
+Cannot define multiple hook handlers for the productsCreated hook of the "create-products" workflow. Handlers are registered in: src/workflows/hooks/product-created.ts, src/workflows/hooks/other-handler.ts
+```
+
+To fix the error, merge the logic of both handlers into a single hook handler.
 
 Refer to the [createProductsWorkflow reference](https://docs.medusajs.com/resources/references/medusa-workflows/createProductsWorkflow/index.html.md) to see at which point the hook handler is executed.
 
@@ -32551,7 +32681,7 @@ MEDUSA_FF_ANALYTICS=false
 
 In this chapter, you'll learn about updating your Medusa application and packages.
 
-Medusa's current version is v2.25.6. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.6).
+Medusa's current version is v2.25.5. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.5).
 
 ## Medusa Versioning
 
@@ -39959,7 +40089,7 @@ The province code is always in lowercase and in [ISO 3166-2 format](https://en.w
 
 You can restrict shipping options by custom rules, such as the item’s weight or the customer group.
 
-You can also restrict a shipping option's price based on specific conditions. For example, you can make a shipping option's price free based on the cart total. Learn more in the Pricing Module's [Price Rules](https://docs.medusajs.com/resources/commerce-modules/pricing/price-rules/index.html.md#how-to-set-rules-on-a-price) guide.
+You can also restrict a shipping option's price based on specific conditions. For example, you can make a shipping option's price free based on the cart total. Learn more in the Pricing Module's [Price Rules](https://docs.medusajs.com/resources/commerce-modules/pricing/price-rules/index.html.md#how-to-create-prices-with-rules) guide.
 
 These rules are represented by the [ShippingOptionRule data model](https://docs.medusajs.com/resources/references/fulfillment/models/ShippingOptionRule/index.html.md). Its properties define the custom rules:
 
@@ -47021,7 +47151,9 @@ Each price, represented by the [Price data model](https://docs.medusajs.com/reso
 - `min_quantity`: The minimum quantity that must be in the cart for the price to be applied.
 - `max_quantity`: The maximum quantity that can be in the cart for the price to be applied.
 
-This is useful to set tiered pricing for resources like product variants and shipping options.
+This is useful to set tiered pricing for product variants.
+
+The [createShippingOptionsWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/createShippingOptionsWorkflow/index.html.md) ignores the `min_quantity` and `max_quantity` properties, and Medusa doesn't pass a quantity when it calculates a shipping option's price for a cart. To change a shipping option's price based on the cart, use [price rules](#price-rule) instead.
 
 For example, you can set a variant's price to:
 
@@ -47166,6 +47298,19 @@ The `rules_count` property of a `PriceList` indicates how many rules are applied
 
 ![A diagram showcasing the relation between the PriceSet, PriceList, Price, RuleType, and PriceListRuleValue](https://res.cloudinary.com/dza7lstvk/image/upload/v1709641999/Medusa%20Resources/price-list_zd10yd.jpg)
 
+### Supported Rule Operators and Values
+
+A rule compares an attribute in the [price calculation context](https://docs.medusajs.com/resources/commerce-modules/pricing/price-calculation/index.html.md) to a single value. Depending on the value's type, pass the rule to the Pricing Module in one of the following formats:
+
+- **Exact match**: Set the attribute's value to a string. The rule matches if the attribute in the context equals the string. For example, `"shipping_address.postal_code": "10557"`.
+- **Numeric comparison**: Set the attribute's value to an array of objects, each having an `operator` and a numeric `value`. The supported operators are `gte`, `lte`, `gt`, `lt`, and `eq`. For example, `item_total: [{ operator: "gte", value: 100 }]`.
+
+There is no `in` operator. To apply the same amount for multiple values of an attribute, create a price for each value.
+
+The [createShippingOptionsWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/createShippingOptionsWorkflow/index.html.md) and [updateShippingOptionsWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/updateShippingOptionsWorkflow/index.html.md) only support numeric comparison rules, which you pass as an array of objects having `attribute`, `operator`, and `value` properties. The Admin API routes only support the `item_total` attribute.
+
+To set exact match rules on a shipping option's price, such as for a postal code, [use the Pricing Module](#shipping-prices-based-on-geographical-rules).
+
 ### How to Create Prices with Rules?
 
 When you create prices, you can specify rules for each price. This allows you to create complex pricing strategies based on different contexts.
@@ -47231,17 +47376,19 @@ const priceSet = await pricingModule.addPrices({
       currency_code: "usd",
       amount: 0,
       rules: {
-        item_total: {
-          operator: "gte",
-          value: 100,
-        },
+        item_total: [
+          {
+            operator: "gte",
+            value: 100,
+          },
+        ],
       },
     },
   ],
 })
 ```
 
-In this example, you create a shipping option whose default price is `$10`. When the total of the cart or order using this shipping option is greater than `$100`, the shipping option's price becomes free.
+In this example, you create a shipping option whose default price is `$10`. When the total of the cart or order using this shipping option is greater than or equal to `$100`, the shipping option's price becomes free.
 
 Price rules only affect shipping options whose `price_type` is `flat`. For options with a `price_type` of `calculated`, the fulfillment provider determines the price during checkout, so Medusa ignores any price rules you set. To offer free shipping above a threshold, use a flat-rate shipping option.
 
@@ -47256,10 +47403,12 @@ For example, a [cart object](https://docs.medusajs.com/api/store/carts/schema) h
   "currency_code": "usd",
   "amount": 0,
   "rules": {
-    "item_total": {
-      "operator": "gte",
-      "value": 100,
-    }
+    "item_total": [
+      {
+        "operator": "gte",
+        "value": 100
+      }
+    ]
   }
 }
 ```
@@ -47268,24 +47417,19 @@ The shipping option's price is applied when the cart's `item_total` is greater t
 
 The cart's `item_total` is the sum of its line-item totals after discounts and including taxes. It doesn't include shipping, so it can differ from the total shown to the customer at checkout. Set the rule's `value` based on the items' total, not the cart's grand total.
 
-You can also apply the rule on nested relations and properties. For example, to apply a shipping option's price based on the customer's group, you can apply a rule on the `customer.group.id` attribute:
+You can also apply the rule on nested relations and properties. For example, to apply a product variant's price based on the customer's group, you can apply a rule on the `customer.groups.id` attribute:
 
 ```json
 {
   "currency_code": "usd",
   "amount": 0,
   "rules": {
-    "customer.group.id": {
-      "operator": "eq",
-      "value": "cusgrp_123"
-    }
+    "customer.groups.id": "cusgrp_123"
   }
 }
 ```
 
 In this example, the price is only applied if a cart's customer belongs to the customer group of ID `cusgrp_123`.
-
-These same rules apply to product variant prices as well, or any other resource that has a price.
 
 ***
 
@@ -47512,344 +47656,146 @@ const priceSet = await pricingModule.addPrices({
 })
 ```
 
-### Shipping Prices Based on Customer Groups
+### Shipping Prices Based on Geographical Rules
 
-### Using Medusa Workflows
+#### Set Prices by Country, Province, or City
+
+To charge different shipping prices for each country, province, or city, create a [service zone](https://docs.medusajs.com/resources/commerce-modules/fulfillment/shipping-option/index.html.md#service-zone-restrictions) for each area. Then, create a shipping option with its own price in each service zone. Customers only see the shipping options of the service zone that matches their shipping address.
+
+You can also do this without code in the Medusa Admin's [Locations & Shipping settings](https://docs.medusajs.com/user-guide/settings/locations-and-shipping/locations/index.html.md).
+
+For example:
 
 ```ts
+import {
+  createServiceZonesWorkflow,
+  createShippingOptionsWorkflow,
+} from "@medusajs/medusa/core-flows"
+
+// ...
+
+const { result: serviceZones } =
+  await createServiceZonesWorkflow(container)
+    .run({
+      input: {
+        data: [
+          {
+            name: "New York",
+            fulfillment_set_id: "fuset_123",
+            geo_zones: [
+              {
+                type: "province",
+                country_code: "us",
+                province_code: "us-ny",
+              },
+            ],
+          },
+          {
+            name: "California",
+            fulfillment_set_id: "fuset_123",
+            geo_zones: [
+              {
+                type: "province",
+                country_code: "us",
+                province_code: "us-ca",
+              },
+            ],
+          },
+        ],
+      },
+    })
+
+const amounts: Record<string, number> = {
+  "New York": 10,
+  "California": 15,
+}
+
 const { result } = await createShippingOptionsWorkflow(container)
   .run({
-    input: [{
-      name: "Express Shipping",
-      service_zone_id: "serzo_456",
-      shipping_profile_id: "sp_456",
-      provider_id: "prov_456",
+    input: serviceZones.map((serviceZone) => ({
+      name: "Standard Shipping",
+      service_zone_id: serviceZone.id,
+      shipping_profile_id: "sp_123",
+      provider_id: "prov_123",
       type: {
-        label: "Express",
-        description: "Express shipping (1-2 business days)",
-        code: "express",
+        label: "Standard",
+        description: "Standard shipping",
+        code: "standard",
       },
       price_type: "flat",
       prices: [
-        // regular express shipping price
         {
           currency_code: "usd",
-          amount: 20,
-          rules: [],
-        },
-        // discounted express shipping for VIP customers
-        {
-          currency_code: "usd",
-          amount: 15,
-          rules: [
-            {
-              attribute: "customer.groups.id",
-              operator: "in",
-              value: ["cusgrp_vip123"],
-            },
-          ],
-        },
-        // special rate for B2B customers
-        {
-          currency_code: "usd",
-          amount: 13,
-          rules: [
-            {
-              attribute: "customer.groups.id",
-              operator: "in",
-              value: ["cusgrp_b2b789"],
-            },
-          ],
+          amount: amounts[serviceZone.name],
         },
       ],
-    }],
+    })),
   })
 ```
 
-### Using the Pricing Module
+In this example, customers in New York pay `$10` for shipping, and customers in California pay `$15`.
+
+The cart's `shipping_address.province` must match the geo zone's `province_code`, which is in lowercase and in [ISO 3166-2 format](https://en.wikipedia.org/wiki/ISO_3166-2).
+
+#### Set Prices by Postal Code
+
+To change the price of a single shipping option for specific postal codes, add prices with exact match rules to the shipping option's price set using the Pricing Module. Create a price for each postal code:
 
 ```ts
+const { data: [shippingOption] } = await query.graph({
+  entity: "shipping_option",
+  fields: ["price_set_link.price_set_id"],
+  filters: {
+    id: "so_123",
+  },
+})
+
+const postalCodes = ["10001", "10002", "10003"]
+
 const priceSet = await pricingModule.addPrices({
-  priceSetId: "pset_shipping_456",
-  prices: [
-    // regular express shipping
-    {
-      currency_code: "usd",
-      amount: 20,
-      rules: {},
+  priceSetId: shippingOption.price_set_link.price_set_id,
+  prices: postalCodes.map((postalCode) => ({
+    currency_code: "usd",
+    amount: 10,
+    rules: {
+      "shipping_address.postal_code": postalCode,
     },
-    // VIP customer express shipping
-    {
-      currency_code: "usd",
-      amount: 15,
-      rules: {
-        "customer.groups.id": [
-          {
-            operator: "in",
-            value: ["cusgrp_vip123"],
-          },
-        ],
-      },
-    },
-    // B2B customer express shipping
-    {
-      currency_code: "usd",
-      amount: 13,
-      rules: {
-        "customer.groups.id": [
-          {
-            operator: "in",
-            value: ["cusgrp_b2b789"],
-          },
-        ],
-      },
-    },
-  ],
+  })),
 })
 ```
 
-### Combined Tiered and Rule-Based Shipping Pricing
+In this example, the shipping option's price is `$10` for the specified postal codes. For other postal codes, the shipping option's default price applies.
 
-### Using Medusa Workflows
+You can use the same approach with the following attributes:
 
-```ts
-const { result } = await createShippingOptionsWorkflow(container)
-  .run({
-    input: [{
-      name: "Bulk Shipping",
-      service_zone_id: "serzo_789",
-      shipping_profile_id: "sp_789",
-      provider_id: "prov_789",
-      type: {
-        label: "Bulk",
-        description: "Shipping for bulk orders",
-        code: "bulk",
-      },
-      price_type: "flat",
-      prices: [
-        // base shipping price
-        {
-          currency_code: "usd",
-          amount: 20,
-          rules: [],
-        },
-        // discounted shipping for 5-10 items
-        {
-          currency_code: "usd",
-          amount: 18,
-          min_quantity: 5,
-          max_quantity: 10,
-          rules: [],
-        },
-        // heavily discounted shipping for 10+ items
-        {
-          currency_code: "usd",
-          amount: 15,
-          min_quantity: 11,
-          rules: [],
-        },
-        // free shipping for VIP customers with carts over $200
-        {
-          currency_code: "usd",
-          amount: 0,
-          rules: {
-            "customer.groups.id": [
-              {
-                operator: "in",
-                value: ["cusgrp_vip123"],
-              },
-            ],
-            item_total: [
-              {
-                operator: "gte",
-                value: 200,
-              },
-            ],
-          },
-        },
-      ],
-    }],
-  })
-```
+- `shipping_address.country_code`
+- `shipping_address.province`
+- `shipping_address.city`
+- `region_id`
 
-### Using the Pricing Module
+The Medusa Admin only shows a shipping option's default, region, and `item_total` prices. If you edit the shipping option's prices in the Medusa Admin, Medusa replaces all of its prices, which removes the prices you added with the Pricing Module.
+
+### Combine Shipping Price Rules
+
+You can set multiple rules on a price. The price applies only if all of its rules match.
+
+For example, to offer free shipping for a postal code when the cart's items total is `$200` or more:
 
 ```ts
 const priceSet = await pricingModule.addPrices({
   priceSetId: "pset_shipping_789",
   prices: [
-    // base shipping price: $20.00
-    {
-      currency_code: "usd",
-      amount: 20,
-      rules: {},
-    },
-    // 5-10 items: $18.00
-    {
-      currency_code: "usd",
-      amount: 18,
-      min_quantity: 5,
-      max_quantity: 10,
-      rules: {},
-    },
-    // 11+ items: $15.00
-    {
-      currency_code: "usd",
-      amount: 15,
-      min_quantity: 11,
-      rules: {},
-    },
-    // VIP customers with orders over $200: FREE
     {
       currency_code: "usd",
       amount: 0,
-      rules: [
-        {
-          attribute: "customer.groups.id",
-          operator: "in",
-          value: ["cusgrp_vip123"],
-        },
-        {
-          attribute: "item_total",
-          operator: "gte",
-          value: 200,
-        },
-      ],
-    },
-  ],
-})
-```
-
-### Shipping Prices Based on Geographical Rules
-
-### Using Medusa Workflows
-
-```ts
-const { result } = await createShippingOptionsWorkflow(container)
-  .run({
-    input: [{
-      name: "Regional Shipping",
-      service_zone_id: "serzo_geo123",
-      shipping_profile_id: "sp_standard",
-      provider_id: "prov_standard",
-      type: {
-        label: "Standard",
-        description: "Standard shipping with regional pricing",
-        code: "standard_regional",
-      },
-      price_type: "flat",
-      prices: [
-        // default shipping price
-        {
-          currency_code: "usd",
-          amount: 15,
-          rules: [],
-        },
-        // special price for specific zip codes (metropolitan areas)
-        {
-          currency_code: "usd",
-          amount: 10,
-          rules: [
-            {
-              attribute: "shipping_address.postal_code",
-              operator: "in",
-              value: ["10001", "10002", "10003", "90001", "90002", "90003"],
-            },
-          ],
-        },
-        // higher price for remote areas
-        {
-          currency_code: "usd",
-          amount: 25,
-          rules: [
-            {
-              attribute: "shipping_address.postal_code",
-              operator: "in",
-              value: ["99501", "99502", "99503", "00601", "00602", "00603"],
-            },
-          ],
-        },
-        // different price for a specific region
-        {
-          currency_code: "usd",
-          amount: 12,
-          rules: [
-            {
-              attribute: "region.id",
-              operator: "eq",
-              value: "reg_123",
-            },
-          ],
-        },
-        // different price for a specific country
-        {
-          currency_code: "usd",
-          amount: 20,
-          rules: [
-            {
-              attribute: "shipping_address.country_code",
-              operator: "eq",
-              value: "ca",
-            },
-          ],
-        },
-      ],
-    }],
-  })
-```
-
-### Using the Pricing Module
-
-```ts
-const priceSet = await pricingModule.addPrices({
-  priceSetId: "pset_shipping_geo",
-  prices: [
-    // default shipping price: $15.00
-    {
-      currency_code: "usd",
-      amount: 15,
-      rules: {},
-    },
-    // metropolitan areas: $10.00
-    {
-      currency_code: "usd",
-      amount: 10,
       rules: {
-        "shipping_address.postal_code": [
+        "shipping_address.postal_code": "10001",
+        item_total: [
           {
-            operator: "in",
-            value: ["10001", "10002", "10003", "90001", "90002", "90003"],
+            operator: "gte",
+            value: 200,
           },
         ],
-      },
-    },
-    // remote areas: $25.00
-    {
-      currency_code: "usd",
-      amount: 25,
-      rules: {
-        "shipping_address.postal_code": [
-          {
-            operator: "in",
-            value: ["99501", "99502", "99503", "00601", "00602", "00603"],
-          },
-        ],
-      },
-    },
-    // Northeast region: $12.00
-    {
-      currency_code: "usd",
-      amount: 12,
-      rules: {
-        "region.id": "reg_123",
-      },
-    },
-    // Canada: $20.00
-    {
-      currency_code: "usd",
-      amount: 20,
-      rules: {
-        "shipping_address.country_code": "ca",
       },
     },
   ],
@@ -48550,6 +48496,25 @@ When you retrieve a variant's `images`, Medusa returns:
 An image associated with one variant isn't returned for the product's other variants. The product's `images` field still returns all of the product's images, including variant-specific ones.
 
 The Admin API's product routes return the variants' images and thumbnails by default.
+
+### List a Variant's Images
+
+Since Medusa v2.25.8, you can retrieve a paginated list of only the images associated with a variant. Use the `sdk.admin.product.listVariantImages` method, which sends a `GET` request to `/admin/products/:id/variants/:variant_id/images`:
+
+```ts
+const { images, count, limit, offset } =
+  await sdk.admin.product.listVariantImages(
+    "prod_123",
+    "variant_123",
+    {
+      fields: "id,url",
+      order: "rank",
+      limit: 20,
+    }
+  )
+```
+
+Unlike the variant's `images` field, this route doesn't return the product's general images. It accepts the `fields`, `order`, `limit`, and `offset` query parameters, and returns up to 50 images by default.
 
 In the storefront, the Store API's product routes return each variant's `thumbnail`, but not its images. To retrieve the variant images, pass `*variants.images` in the `fields` query parameter of the [List Products](https://docs.medusajs.com/api/store/products/list-products) or [Get Product](https://docs.medusajs.com/api/store/products/get-a-product) API routes:
 

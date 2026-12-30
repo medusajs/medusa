@@ -22,6 +22,53 @@ Learn more about error handling in API routes in the [Errors chapter](../../api-
 
 This is the default behavior of errors in workflows. However, you can configure workflows to not throw errors, or you can configure a step's internal error handling mechanism to change the default behavior.
 
+### Catch a Workflow's Error
+
+When a workflow fails, its `run` method throws an [Error](https://nodejs.org/docs/latest-v20.x/api/errors.html#class-error) instance. The error keeps the properties of the error that the failed step threw, such as `name`, `message`, `stack`, `type`, and `code`. This applies whether the workflow engine runs the workflow in memory or with Redis.
+
+So, you can catch the error in the workflow's caller and read its properties directly:
+
+export const catchErrorHighlights = [
+  ["18", "catch", "Catch the error thrown by the failed workflow."],
+  ["21", "message", "Read the error's properties directly."],
+]
+
+```ts title="src/api/workflows/route.ts" highlights={catchErrorHighlights} collapsibleLines="1-6" expandButtonLabel="Show Imports"
+import type {
+  MedusaRequest,
+  MedusaResponse,
+} from "@medusajs/framework/http"
+import myWorkflow from "../../../workflows/hello-world"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+
+export async function GET(
+  req: MedusaRequest,
+  res: MedusaResponse
+) {
+  try {
+    const { result } = await myWorkflow(req.scope).run({
+      // ...
+    })
+
+    res.send(result)
+  } catch (error) {
+    req.scope.resolve(
+      ContainerRegistrationKeys.LOGGER
+    ).error(error.message)
+
+    res.status(500).send({
+      message: "Something unexpected happened.",
+    })
+  }
+}
+```
+
+<Note title="Good to Know">
+
+Before [Medusa v2.25.8](https://github.com/medusajs/medusa/releases/tag/v2.25.8), the thrown error could be a plain object instead of an `Error` instance. Since that version, `JSON.stringify` on the caught error no longer includes its `message` and `stack`, so read `error.message` and `error.stack` directly instead.
+
+</Note>
+
 ---
 
 ## Disable Error Throwing in Workflow

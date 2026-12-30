@@ -8,6 +8,8 @@ Could not connect to the database while running migrations. ...
 
 This error means Medusa couldn't connect to your database while running migrations. It's usually caused by an incorrect database URL or an SSL configuration issue.
 
+If the connection times out, the error message ends with the last connection error that Medusa received, such as `Last connection error: ...`. Use it to find the cause of the issue.
+
 #### Incorrect Database URL
 
 If the database URL is wrong, Medusa can't connect to the database. For example, the host name, port, or credentials are incorrect.
@@ -25,7 +27,13 @@ Refer to the [databaseUrl configuration documentation](!docs!/learn/configuratio
 
 When your database URL uses a host other than `localhost` or `127.0.0.1` without specifying an SSL mode, Medusa tries to connect to the database over SSL. This also may happen when running Medusa in a Docker container.
 
-If your PostgreSQL server doesn't support SSL, the connection fails. So, disable it explicitly by setting the `ssl` property to `false` in the `databaseDriverOptions.connection` configuration:
+If your PostgreSQL server doesn't support SSL, the connection fails with an error like the following:
+
+```bash
+Could not connect to the database while running migrations: The server does not support SSL connections. Medusa uses SSL by default when the database host isn't localhost. ...
+```
+
+To fix the SSL error, disable SSL explicitly by setting the `ssl` property to `false` in the `databaseDriverOptions.connection` configuration:
 
 ```ts title="medusa-config.ts"
 module.exports = defineConfig({
