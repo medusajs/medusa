@@ -382,11 +382,13 @@ export const parseTabs: ComponentParser = (
   }
   const contents = findTabsElements(node, ["TabsContent"])
 
-  const tabs = triggers.flatMap((trigger, triggerIndex): UnistNode[] => {
+  const tabs = triggers.flatMap((trigger): UnistNode[] => {
     const label = formatNodeText(getTextNode(trigger))
     if (!label) {
       return []
     }
+    const value = getTabValue(trigger)
+    const content = contents.find((item) => getTabValue(item) === value)
 
     return [
       {
@@ -399,7 +401,7 @@ export const parseTabs: ComponentParser = (
           },
         ],
       },
-      ...(contents[triggerIndex]?.children || []),
+      ...(content?.children || []),
     ]
   })
 
@@ -1631,6 +1633,9 @@ const getTextNode = (node: UnistNode): UnistNode | undefined => {
 
   return textNode
 }
+
+const getTabValue = (node: UnistNode) =>
+  node.attributes?.find((attr) => attr.name === "value")?.value
 
 /**
  * Returns the inline content of a table cell, with its blocks joined by spaces,

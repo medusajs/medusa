@@ -130,6 +130,30 @@ Content B
     )
   })
 
+  it("keeps the content of other tabs when a tab has no content", async () => {
+    expect(
+      await clean(`<Tabs>
+  <TabsList>
+    <TabsTrigger value="a">First</TabsTrigger>
+    <TabsTrigger value="b">Second</TabsTrigger>
+    <TabsTrigger value="c">Third</TabsTrigger>
+  </TabsList>
+  <TabsContentWrapper>
+    <TabsContent value="c">
+
+Content C
+
+    </TabsContent>
+    <TabsContent value="a">
+
+Content A
+
+    </TabsContent>
+  </TabsContentWrapper>
+</Tabs>`)
+    ).toBe("### First\n\nContent A\n\n### Second\n\n### Third\n\nContent C")
+  })
+
   it("parses PackageInstall", async () => {
     expect(await clean(`<PackageInstall packageName="@medusajs/ui" />`)).toBe(
       "```bash\nnpm install @medusajs/ui\n```"
