@@ -19,6 +19,7 @@ import {
   BuildManifest,
   ContainerRegistrationKeys,
   DEFINED_WORKFLOWS_KEY,
+  DmlEntity,
   getDefinedFileConfig,
   getResolvedPlugins,
   GraphQLUtils,
@@ -278,6 +279,10 @@ async function main() {
     }
     manifest.lazyModules![key] = { joinerConfig: stored as any }
   }
+
+  // Lazy modules define their data models on first use: the translatable
+  // entities they define are needed at boot (the Translation Module's settings)
+  manifest.translatableEntities = DmlEntity.getTranslatableEntities()
 
   // Where each module's code lives: its providers and loaders load by path
   // when it boots, so the bundle includes them all
