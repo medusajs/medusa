@@ -116,7 +116,8 @@ export function buildWorkflowBlocks(
 /**
  * Parses the `@workflowEvent` block tags of a workflow into a structured
  * `workflowEvents` block, mirroring the tag format the `workflowEvents` helper
- * decodes (`name -- description -- payload -- [deprecated] -- [since: x]`).
+ * decodes (`name -- description -- payload -- [deprecated] -- [message] --
+ * [since: x]`).
  */
 function buildWorkflowEventsBlock(
   signature: SignatureReflection
@@ -136,6 +137,8 @@ function buildWorkflowEventsBlock(
     const rest = parts.slice(3).map((p) => p.trim())
     const deprecatedIndex = rest.findIndex((p) => p === "deprecated")
     const since = rest.find((p) => p.startsWith("since: "))
+    const deprecatedMessage =
+      deprecatedIndex !== -1 ? rest[deprecatedIndex + 1] : undefined
 
     return {
       name: parts[0].trim(),
@@ -147,7 +150,9 @@ function buildWorkflowEventsBlock(
           .replace(/\n```$/, "") || undefined,
       deprecated: deprecatedIndex !== -1 || undefined,
       deprecatedMessage:
-        deprecatedIndex !== -1 ? rest[deprecatedIndex] || undefined : undefined,
+        deprecatedMessage && deprecatedMessage !== since
+          ? deprecatedMessage
+          : undefined,
       since: since ? since.replace("since: ", "").trim() : undefined,
     }
   })

@@ -162,4 +162,59 @@ describe("splitContentBlocks", () => {
       { kind: "markdown", html: "Before < after" },
     ])
   })
+
+  it("doesn't parse headings and components in fenced code blocks", () => {
+    const code = [
+      "```md",
+      "# Title",
+      ":::note",
+      "Hello",
+      ":::",
+      '<SourceCodeLink link="https://x/y.ts" />',
+      "```",
+    ].join("\n")
+
+    expect(splitContentBlocks(`Intro\n\n${code}\n\n## After`)).toEqual([
+      { kind: "markdown", html: `Intro\n\n${code}` },
+      { kind: "heading", level: 2, text: "After", id: "after" },
+    ])
+  })
+
+  it("parses a <TypeList> having quotes and tags in its descriptions", () => {
+    const types = [
+      { name: "id", description: `Pass "a > b" if it's {enabled}` },
+      { name: "title", description: 'A \\ and a "' },
+    ]
+    const content = `<TypeList types={${JSON.stringify(
+      types
+    )}} sectionTitle="Foo"/>\n\nAfter`
+
+    expect(splitContentBlocks(content)).toEqual([
+      { kind: "typeList", sectionTitle: "Foo", expandUrl: undefined, types },
+      { kind: "markdown", html: "After" },
+    ])
+  })
+
+  it("parses an <EnterpriseNotice>", () => {
+    expect(
+      splitContentBlocks(
+        '<EnterpriseNotice featureName="RBAC" featureFlag="rbac" beta />'
+      )
+    ).toEqual([
+      {
+        kind: "enterpriseNotice",
+        featureName: "RBAC",
+        featureFlag: "rbac",
+        featureFlagHref: undefined,
+        beta: true,
+      },
+    ])
+  })
+
+  it("keeps the content of components that aren't closed", () => {
+    expect(splitContentBlocks("<Note>Hello")).toEqual([
+      { kind: "markdown", html: "<" },
+      { kind: "markdown", html: "Note>Hello" },
+    ])
+  })
 })
