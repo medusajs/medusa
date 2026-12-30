@@ -48,7 +48,7 @@ export default async function ({
 
   // create output directory if it doesn't exist
   if (!outputExists) {
-    mkdirSync(output)
+    mkdirSync(output, { recursive: true })
   }
 
   for (const [filePath, fileContent] of fileContents) {
@@ -95,7 +95,9 @@ export default async function ({
 
         // if typedoc isn't disabled, this method will try to fill
         // missing descriptions and types, and add missing props.
-        spec = typedocManager.tryFillWithTypedocData(spec, specNameSplit)
+        spec = typedocManager.normalizeProps(
+          typedocManager.tryFillWithTypedocData(spec, specNameSplit)
+        )
 
         // put the spec in a sub-directory
         filePath = path.join(filePath, specNameSplit[0])

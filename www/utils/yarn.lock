@@ -13590,6 +13590,7 @@ __metadata:
     types: "npm:*"
     typescript: "npm:^6.0.3"
     utils: "npm:*"
+    vitest: "npm:^2.1.8"
   peerDependencies:
     typedoc: 0.28.x
   bin:
