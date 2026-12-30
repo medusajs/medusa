@@ -8,6 +8,7 @@
     "build": "turbo run build --filter=!persona-journeys",
     "watch": "turbo run watch",
     "lint": "turbo run lint",
+    "test": "turbo run test --filter=!persona-journeys --filter=!typedoc-generate-references",
     "generate:references": "turbo run generate:references",
     "generate:oas": "turbo run generate:oas"
   },

@@ -11,6 +11,11 @@
       ]
     },
     "lint": { },
+    "test": {
+      "dependsOn": [
+        "^build"
+      ]
+    },
     "watch": { },
     "generate:references": {
       "dependsOn": [
