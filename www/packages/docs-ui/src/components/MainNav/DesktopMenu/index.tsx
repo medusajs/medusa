@@ -6,7 +6,7 @@ import { Button } from "@/components/Button"
 import { Menu } from "@/components/Menu"
 import { useSidebar } from "@/providers/Sidebar"
 import { useClickOutside } from "@/hooks/use-click-outside"
-import { getOsShortcut } from "@/utils/os-browser-utils"
+import { useOsShortcut } from "@/hooks/use-os-shortcut"
 import clsx from "clsx"
 import { HouseIcon } from "../../Icons/House"
 import { MainNavThemeMenu } from "./ThemeMenu"
@@ -18,6 +18,7 @@ export const MainNavDesktopMenu = () => {
   const { setDesktopSidebarOpen, isSidebarShown, desktopSidebarOpen } =
     useSidebar()
   const { additionalMenuItems } = useMainNav()
+  const osShortcut = useOsShortcut()
   const ref = useRef<HTMLDivElement>(null)
 
   useClickOutside({
@@ -58,7 +59,7 @@ export const MainNavDesktopMenu = () => {
           type: "action",
           title: desktopSidebarOpen ? "Hide Sidebar" : "Show Sidebar",
           icon: <SidebarLeft />,
-          shortcut: `${getOsShortcut()}\\`,
+          shortcut: `${osShortcut}\\`,
           action: () => {
             setDesktopSidebarOpen((prev) => !prev)
             setIsOpen(false)
@@ -78,7 +79,7 @@ export const MainNavDesktopMenu = () => {
     )
 
     return items
-  }, [isSidebarShown, desktopSidebarOpen, additionalMenuItems])
+  }, [isSidebarShown, desktopSidebarOpen, additionalMenuItems, osShortcut])
 
   return (
     <div

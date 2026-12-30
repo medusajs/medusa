@@ -2,7 +2,7 @@
 sidebar_position: 2
 ---
 
-import { getOsShortcut } from "docs-ui"
+import { OsShortcut } from "docs-ui"
 
 export const metadata = {
   title: `Bulk Editor in Medusa Admin`,
@@ -51,7 +51,7 @@ You can select multiple cells to perform an action on them. To do that:
 3. Once you're done selecting, release the hold.
 4. Perform the action on the cells:
     - Press <Kbd>backspace</Kbd> to clear the values of the selected cells.
-    - Press <Kbd>{getOsShortcut()}</Kbd> + <Kbd>Z</Kbd> to undo a change you made on the selected cells.
+    - Press <Kbd><OsShortcut /></Kbd> + <Kbd>Z</Kbd> to undo a change you made on the selected cells.
 
 ![Select multiple cells](https://res.cloudinary.com/dza7lstvk/image/upload/v1739536835/User%20Guide/Screenshot_2025-02-14_at_2.40.17_PM_bcygtk.png)
 
@@ -77,4 +77,4 @@ You can use the following shortcuts while working with the bulk editor:
 
 - <Kbd>tab</Kbd>: Persist the current cell's value and move focus to the next cell.
 - <Kbd>backspace</Kbd>: Delete the value of the selected cell(s).
-- <Kbd>{getOsShortcut()}</Kbd> + <Kbd>Z</Kbd>: Undo a change you made in the currently selected cell(s).
+- <Kbd><OsShortcut /></Kbd> + <Kbd>Z</Kbd>: Undo a change you made in the currently selected cell(s).

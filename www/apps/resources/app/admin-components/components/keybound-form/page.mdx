@@ -2,7 +2,7 @@
 sidebar_label: "Keybound Form"
 ---
 
-import { TypeList, Kbd, getOsShortcut } from "docs-ui"
+import { TypeList, Kbd, OsShortcut } from "docs-ui"
 
 export const metadata = {
   title: `KeyboundForm - Admin Components`,
@@ -16,7 +16,7 @@ This component is available since Medusa [v2.21.0](https://github.com/medusajs/m
 
 </Note>
 
-The `KeyboundForm` component is a `form` element that submits only when the user presses <Kbd>{getOsShortcut()}</Kbd>+<Kbd>Enter</Kbd>. The Medusa Admin uses it in its modals and drawers so that pressing <Kbd>Enter</Kbd> in a field doesn't submit the form by accident.
+The `KeyboundForm` component is a `form` element that submits only when the user presses <Kbd><OsShortcut /></Kbd>+<Kbd>Enter</Kbd>. The Medusa Admin uses it in its modals and drawers so that pressing <Kbd>Enter</Kbd> in a field doesn't submit the form by accident.
 
 ```tsx
 import { KeyboundForm } from "@medusajs/dashboard/components"

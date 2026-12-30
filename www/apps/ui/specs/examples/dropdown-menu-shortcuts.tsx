@@ -3,12 +3,11 @@ import { DropdownMenu, IconButton, toast, Toaster } from "@medusajs/ui"
 import { Keyboard } from "@medusajs/icons"
 
 function getOsShortcut() {
-  const isMacOs =
-    typeof navigator !== "undefined"
-      ? navigator.userAgent.toLowerCase().indexOf("mac") !== 0
-      : true
+  const usesCtrl =
+    typeof navigator !== "undefined" &&
+    /windows|linux|x11/i.test(navigator.userAgent)
 
-  return isMacOs ? "⌘" : "Ctrl"
+  return usesCtrl ? "Ctrl" : "⌘"
 }
 
 export default function DropdownMenuWithShortcuts() {
@@ -27,11 +26,14 @@ export default function DropdownMenuWithShortcuts() {
 
   useEffect(() => {
     function handleKeydown(e: KeyboardEvent) {
-      if (e.metaKey && e.key.toLowerCase() === "e") {
+      if (!e.metaKey && !e.ctrlKey) {
+        return
+      }
+      if (e.key.toLowerCase() === "e") {
         e.preventDefault()
         handleEdit()
       }
-      if (e.metaKey && e.key.toLowerCase() === "d") {
+      if (e.key.toLowerCase() === "d") {
         e.preventDefault()
         handleDelete()
       }

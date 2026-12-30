@@ -1,4 +1,4 @@
-import { TypeList, Prerequisites, Kbd, getOsShortcut } from "docs-ui"
+import { TypeList, Prerequisites, Kbd, OsShortcut } from "docs-ui"
 
 export const metadata = {
   title: `Medusa Admin Dashboard Search`,
@@ -19,7 +19,7 @@ In this guide, you'll learn how the Medusa Admin dashboard's global search works
 
 ## How Admin Search Works
 
-The Medusa Admin dashboard has a global search that admin users open with <Kbd>{getOsShortcut()}</Kbd> + <Kbd>K</Kbd>. It searches records, such as orders or products, and it also lists the dashboard's keyboard shortcuts and navigation entries.
+The Medusa Admin dashboard has a global search that admin users open with <Kbd><OsShortcut /></Kbd> + <Kbd>K</Kbd>. It searches records, such as orders or products, and it also lists the dashboard's keyboard shortcuts and navigation entries.
 
 The route searches one entity at a time and returns a group of results per entity:
 
@@ -226,7 +226,7 @@ Finally, start the Medusa application:
 npm run dev
 ```
 
-Open the dashboard, press <Kbd>{getOsShortcut()}</Kbd> + <Kbd>K</Kbd>, and type a brand's name. The results show under a "Brands" heading, and selecting one opens the brand's page.
+Open the dashboard, press <Kbd><OsShortcut /></Kbd> + <Kbd>K</Kbd>, and type a brand's name. The results show under a "Brands" heading, and selecting one opens the brand's page.
 
 ### Override or Remove Built-In Entities
 
