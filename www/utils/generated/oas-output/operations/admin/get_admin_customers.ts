@@ -3349,13 +3349,13 @@
  *       oneOf:
  *         - type: string
  *           title: phone
- *           description: The customer's phone.
+ *           description: Filter by a customer phone number.
  *         - type: array
- *           description: The customer's phone.
+ *           description: Filter by customer phone numbers.
  *           items:
  *             type: string
  *             title: phone
- *             description: The phone's details.
+ *             description: A customer's phone number.
  *         - type: object
  *           properties:
  *             $and:
@@ -3462,7 +3462,7 @@
  *               title: $exists
  *               description: Filter by whether a value exists or not.
  *           title: phone
- *           description: The customer's phone.
+ *           description: Filter by conditions on the customer phone number.
  * security:
  *   - api_token: []
  *   - cookie_auth: []

@@ -1,8 +1,9 @@
 /**
  * @oas [get] /admin/products/{id}/variants/{variant_id}/images
  * operationId: GetProductsIdVariantsVariant_idImages
- * summary: List Images
- * description: Retrieve a list of images in a product. The images can be filtered by fields like FILTER FIELDS. The images can also be paginated.
+ * summary: List Images of a Product Variant
+ * x-sidebar-summary: List Variant Images
+ * description: Retrieve a list of images associated with a product variant. The product's general images, which aren't associated with any variant, aren't included. The images can be sorted or paginated.
  * x-authenticated: true
  * parameters:
  *   - name: id
@@ -13,7 +14,7 @@
  *       type: string
  *   - name: variant_id
  *     in: path
- *     description: The product's variant id.
+ *     description: The product variant's ID.
  *     required: true
  *     schema:
  *       type: string
@@ -49,12 +50,12 @@
  *         url: "#pagination"
  *   - name: with_deleted
  *     in: query
- *     description: The product's with deleted.
+ *     description: Whether to include deleted records in the result.
  *     required: false
  *     schema:
  *       type: boolean
  *       title: with_deleted
- *       description: The product's with deleted.
+ *       description: Whether to include deleted records in the result.
  *   - name: fields
  *     in: query
  *     description: Comma-separated fields that should be included in the returned data. If a field is prefixed with `+` it will be added to the default fields, using `-` will remove it from the default
@@ -104,7 +105,7 @@
  *         schema:
  *           allOf:
  *             - type: object
- *               description: SUMMARY
+ *               description: The paginated list of images.
  *               required:
  *                 - limit
  *                 - offset
@@ -125,17 +126,17 @@
  *                 estimate_count:
  *                   type: number
  *                   title: estimate_count
- *                   description: The product's estimate count.
+ *                   description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
  *                   deprecated: true
  *                   x-featureFlag: index_engine
  *             - type: object
- *               description: SUMMARY
+ *               description: The paginated list of images.
  *               required:
  *                 - images
  *               properties:
  *                 images:
  *                   type: array
- *                   description: The list of images linked to the variant.
+ *                   description: The list of images associated with the variant.
  *                   items:
  *                     $ref: "#/components/schemas/AdminProductImage"
  *   "400":
