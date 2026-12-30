@@ -9,6 +9,7 @@ import {
   isPresent,
 } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
+import { buildRestoreData } from "../../common/utils/build-restore-data"
 
 /**
  * The data to update a payment collection.
@@ -49,9 +50,17 @@ export const updatePaymentCollectionStep = createStep(
       Modules.PAYMENT
     )
 
-    const { selects, relations } = getSelectsAndRelationsFromObjectArray([
-      data.update,
-    ])
+    // The status isn't restored, since the payment's status in the provider can't be.
+    const { status: _status, ...update } = data.update
+    const updatesAmount = "amount" in update
+
+    const { selects, relations } = getSelectsAndRelationsFromObjectArray(
+      [update],
+      {
+        objectFields: ["metadata", "amount"],
+        requiredFields: updatesAmount ? ["id", "raw_amount"] : ["id"],
+      }
+    )
 
     const prevData = await paymentModuleService.listPaymentCollections(
       data.selector,
@@ -66,7 +75,14 @@ export const updatePaymentCollectionStep = createStep(
       data.update
     )
 
-    return new StepResponse(updated, prevData)
+    return new StepResponse(
+      updated,
+      prevData.map((prev) => ({
+        ...buildRestoreData(prev, update),
+        // The raw amount keeps the full precision
+        ...(updatesAmount ? { amount: prev.raw_amount ?? prev.amount } : {}),
+      }))
+    )
   },
   async (prevData, { container }) => {
     if (!prevData?.length) {
@@ -76,13 +92,6 @@ export const updatePaymentCollectionStep = createStep(
       Modules.PAYMENT
     )
 
-    await paymentModuleService.upsertPaymentCollections(
-      prevData.map((pc) => ({
-        id: pc.id,
-        amount: pc.amount,
-        currency_code: pc.currency_code,
-        metadata: pc.metadata,
-      }))
-    )
+    await paymentModuleService.upsertPaymentCollections(prevData)
   }
 )

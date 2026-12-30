@@ -8,6 +8,7 @@ import {
   getSelectsAndRelationsFromObjectArray,
 } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
+import { buildRestoreData } from "../../common/utils/build-restore-data"
 
 /**
  * The data to update sales channels.
@@ -44,9 +45,10 @@ export const updateSalesChannelsStep = createStep(
       Modules.SALES_CHANNEL
     )
 
-    const { selects, relations } = getSelectsAndRelationsFromObjectArray([
-      data.update,
-    ])
+    const { selects, relations } = getSelectsAndRelationsFromObjectArray(
+      [data.update],
+      { objectFields: ["metadata"] }
+    )
 
     const prevData = await service.listSalesChannels(data.selector, {
       select: selects,
@@ -58,7 +60,10 @@ export const updateSalesChannelsStep = createStep(
       data.update
     )
 
-    return new StepResponse(channels, prevData)
+    return new StepResponse(
+      channels,
+      prevData.map((prev) => buildRestoreData(prev, data.update))
+    )
   },
   async (prevData, { container }) => {
     if (!prevData?.length) {
@@ -69,14 +74,6 @@ export const updateSalesChannelsStep = createStep(
       Modules.SALES_CHANNEL
     )
 
-    await service.upsertSalesChannels(
-      prevData.map((r) => ({
-        id: r.id,
-        name: r.name,
-        description: r.description,
-        is_disabled: r.is_disabled,
-        metadata: r.metadata,
-      }))
-    )
+    await service.upsertSalesChannels(prevData)
   }
 )
