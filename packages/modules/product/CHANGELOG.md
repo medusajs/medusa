@@ -1,5 +1,16 @@
 # @medusajs/product
 
+## 2.25.8
+
+### Patch Changes
+
+- [#18651](https://github.com/medusajs/medusa/pull/18651) [`8fe2781`](https://github.com/medusajs/medusa/commit/8fe2781ce5b179dc78414073f74fc656742089b7) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(api-key,fulfillment,order,payment,pricing,product,region,sales-channel,stock-location,types,utils): support object and array inputs in update methods
+
+- [#18524](https://github.com/medusajs/medusa/pull/18524) [`872ab27`](https://github.com/medusajs/medusa/commit/872ab2785cb1b8f5378cc29d02211ab88cb40203) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(product): speed up loading a variant's images
+
+- Updated dependencies [[`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712)]:
+  - @medusajs/framework@2.25.8
+
 ## 2.25.7
 
 ### Patch Changes
