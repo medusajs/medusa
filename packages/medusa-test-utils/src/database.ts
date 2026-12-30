@@ -18,16 +18,13 @@ import {
 } from "./medusa-test-runner-utils"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 
-const DB_HOST = process.env.DB_HOST ?? "localhost"
-const DB_USERNAME = process.env.DB_USERNAME ?? ""
-const DB_PASSWORD = process.env.DB_PASSWORD ?? ""
-const DB_PORT = process.env.DB_PORT ?? "5432"
-
-const databaseCredentials = {
-  user: DB_USERNAME,
-  password: DB_PASSWORD,
-  host: DB_HOST,
-  port: parseInt(DB_PORT),
+function getDatabaseCredentials() {
+  return {
+    user: process.env.DB_USERNAME ?? "",
+    password: process.env.DB_PASSWORD ?? "",
+    host: process.env.DB_HOST ?? "localhost",
+    port: parseInt(process.env.DB_PORT ?? "5432"),
+  }
 }
 
 export function getDatabaseURL(dbName?: string): string {
@@ -166,8 +163,8 @@ export function getMikroOrmWrapper({
       const migrationPaths = Array.isArray(this.pathToMigrations)
         ? this.pathToMigrations
         : this.pathToMigrations
-        ? [this.pathToMigrations]
-        : []
+          ? [this.pathToMigrations]
+          : []
 
       const OrmConfig = getMikroOrmConfig({
         mikroOrmEntities: this.mikroOrmEntities,
@@ -270,7 +267,7 @@ export const dbTestUtilFactory = (): any => ({
     try {
       await createDatabase(
         { databaseName: dbName, errorIfExist: false },
-        databaseCredentials
+        getDatabaseCredentials()
       )
     } catch (error) {
       logger.error("Error creating database:", error)
@@ -287,6 +284,7 @@ export const dbTestUtilFactory = (): any => ({
   }) {
     try {
       await createPostgresDatabaseTemplate({ databaseName, templateName })
+      disposePoolConnections(this.pgConnection_)
     } catch (error) {
       logger.error(`Error creating database template:\n${formatError(error)}`)
       throw error
@@ -302,6 +300,7 @@ export const dbTestUtilFactory = (): any => ({
   }) {
     try {
       await restorePostgresDatabaseFromTemplate({ databaseName, templateName })
+      disposePoolConnections(this.pgConnection_)
     } catch (error) {
       logger.error(
         `Error restoring database from template:\n${formatError(error)}`
@@ -416,7 +415,7 @@ export const dbTestUtilFactory = (): any => ({
 
       return await dropDatabase(
         { databaseName: dbName, errorIfNonExist: false },
-        databaseCredentials
+        getDatabaseCredentials()
       )
     } catch (error) {
       logger.error("Error during database shutdown:", error)
@@ -432,6 +431,20 @@ export const dbTestUtilFactory = (): any => ({
     }
   },
 })
+
+/**
+ * Snapshots and restores terminate every backend of the database, but knex doesn't
+ * mark a connection that was running a query as disposed until its socket closes.
+ * Mark them all so the pool replaces them instead of handing them out.
+ */
+function disposePoolConnections(pgConnection: any) {
+  const pool = pgConnection?.client?.pool
+
+  for (const { resource } of [...(pool?.free ?? []), ...(pool?.used ?? [])]) {
+    resource.__knex__disposed ??=
+      "Connection terminated by the database snapshot or restore"
+  }
+}
 
 async function closePgConnection(pgConnection: any) {
   if (!pgConnection) {
@@ -466,9 +479,15 @@ async function unregisterFrameworkPgConnection(pgConnection: any) {
     return
   }
 
-  const registeredConnection = container.resolve(
-    ContainerRegistrationKeys.PG_CONNECTION
-  )
+  let registeredConnection: unknown
+  try {
+    registeredConnection = container.resolve(
+      ContainerRegistrationKeys.PG_CONNECTION
+    )
+  } catch {
+    // A disposed container no longer resolves anything
+    return
+  }
 
   if (registeredConnection !== pgConnection) {
     return

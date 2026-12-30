@@ -356,8 +356,7 @@ export interface UpdateOrderAdjustmentDTO {
 /**
  * The line item adjustment to be created.
  */
-export interface CreateOrderLineItemAdjustmentDTO
-  extends CreateOrderAdjustmentDTO {
+export interface CreateOrderLineItemAdjustmentDTO extends CreateOrderAdjustmentDTO {
   /**
    * The associated item's ID.
    */
@@ -367,8 +366,7 @@ export interface CreateOrderLineItemAdjustmentDTO
 /**
  * The attributes to update in the line item adjustment.
  */
-export interface UpdateOrderLineItemAdjustmentDTO
-  extends UpdateOrderAdjustmentDTO {
+export interface UpdateOrderLineItemAdjustmentDTO extends UpdateOrderAdjustmentDTO {
   /**
    * The associated item's ID.
    */
@@ -505,14 +503,12 @@ export interface UpdateOrderTaxLineDTO {
 /**
  * The shipping method tax line to be created.
  */
-export interface CreateOrderShippingMethodTaxLineDTO
-  extends CreateOrderTaxLineDTO {}
+export interface CreateOrderShippingMethodTaxLineDTO extends CreateOrderTaxLineDTO {}
 
 /**
  * The attributes to update in the shipping method tax line.
  */
-export interface UpdateOrderShippingMethodTaxLineDTO
-  extends UpdateOrderTaxLineDTO {}
+export interface UpdateOrderShippingMethodTaxLineDTO extends UpdateOrderTaxLineDTO {}
 
 /**
  * The line item tax line to be created.
@@ -631,6 +627,11 @@ export interface CreateOrderLineItemDTO {
   is_tax_inclusive?: boolean
 
   /**
+   * Whether the line item's unit price is a custom price.
+   */
+  is_custom_price?: boolean
+
+  /**
    * The compare-at unit price of the line item.
    */
   compare_at_unit_price?: BigNumberInput
@@ -684,11 +685,10 @@ export interface UpdateOrderLineItemWithSelectorDTO {
 /**
  * The attributes to update in the line item.
  */
-export interface UpdateOrderLineItemDTO
-  extends Omit<
-    CreateOrderLineItemDTO,
-    "tax_lines" | "adjustments" | "title" | "quantity" | "unit_price"
-  > {
+export interface UpdateOrderLineItemDTO extends Omit<
+  CreateOrderLineItemDTO,
+  "tax_lines" | "adjustments" | "title" | "quantity" | "unit_price"
+> {
   /**
    * The ID of the line item.
    */
@@ -1586,8 +1586,7 @@ interface BaseOrderBundledActionsDTO {
  * The details to register a fulfillment of an order, return,
  * exchange, or claim.
  */
-export interface RegisterOrderFulfillmentDTO
-  extends BaseOrderBundledActionsDTO {
+export interface RegisterOrderFulfillmentDTO extends BaseOrderBundledActionsDTO {
   /**
    * The items of the fulfillment.
    */
@@ -1645,6 +1644,11 @@ export interface CreateOrderReturnDTO extends BaseOrderBundledActionsDTO {
    * The ID of the location to return the items to.
    */
   location_id?: string | null
+
+  /**
+   * The date the return was requested at.
+   */
+  requested_at?: Date
 
   /**
    * The items of the return.
@@ -1717,11 +1721,7 @@ export interface CreateOrderReturnDTO extends BaseOrderBundledActionsDTO {
  * A return's status.
  */
 export type ReturnStatus =
-  | "open"
-  | "requested"
-  | "received"
-  | "partially_received"
-  | "canceled"
+  "open" | "requested" | "received" | "partially_received" | "canceled"
 
 /**
  * The attributes to update in the return.
@@ -2085,10 +2085,7 @@ export type OrderClaimType = "refund" | "replace"
  * A claim's reason.
  */
 export type ClaimReason =
-  | "missing_item"
-  | "wrong_item"
-  | "production_failure"
-  | "other"
+  "missing_item" | "wrong_item" | "production_failure" | "other"
 
 /**
  * The claim to be created.
@@ -2236,8 +2233,10 @@ export interface CancelOrderExchangeDTO extends BaseOrderBundledActionsDTO {
 /**
  * The details of return receival.
  */
-export interface ReceiveOrderReturnDTO
-  extends Omit<BaseOrderBundledActionsDTO, "order_id"> {
+export interface ReceiveOrderReturnDTO extends Omit<
+  BaseOrderBundledActionsDTO,
+  "order_id"
+> {
   /**
    * The items received.
    */
@@ -2379,4 +2378,18 @@ export interface CreateOrderCreditLineDTO {
    * The metadata of the order detail
    */
   metadata?: Record<string, unknown> | null
+}
+
+/**
+ * The attributes to update in the return reason with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateOrderReturnReasonWithIdDTO extends UpdateOrderReturnReasonDTO {
+  /**
+   * The ID of the return reason to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
 }

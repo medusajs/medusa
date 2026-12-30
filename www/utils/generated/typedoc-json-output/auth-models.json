@@ -1,5 +1,6 @@
 {
-	"id": 1013,
+	"schemaVersion": "2.0",
+	"id": 1251,
 	"name": "auth-models",
 	"variant": "project",
 	"kind": 1,
@@ -18,7 +19,7 @@
 	},
 	"children": [
 		{
-			"id": 1014,
+			"id": 1252,
 			"name": "AuthIdentity",
 			"variant": "declaration",
 			"kind": 32,
@@ -30,34 +31,36 @@
 					"fileName": "auth-identity.ts",
 					"line": 8,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-identity.ts#L8"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-identity.ts#L8"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 1015,
+									"id": 1253,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 1016,
+											"id": 1254,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -75,20 +78,22 @@
 													"fileName": "auth-identity.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-identity.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-identity.ts#L10"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -101,7 +106,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1017,
+											"id": 1255,
 											"name": "provider_identities",
 											"variant": "declaration",
 											"kind": 1024,
@@ -110,7 +115,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `ProviderIdentity` records."
+														"text": "The associated provider identities."
 													}
 												],
 												"modifierTags": [
@@ -122,19 +127,20 @@
 													"fileName": "auth-identity.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-identity.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-identity.ts#L11"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 1178,
+														"target": 1416,
 														"name": "ProviderIdentity"
 													}
 												],
@@ -144,7 +150,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1032,
+											"id": 1270,
 											"name": "mfa_factors",
 											"variant": "declaration",
 											"kind": 1024,
@@ -153,7 +159,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `AuthMfaFactor` records."
+														"text": "The associated MFA factors."
 													}
 												],
 												"modifierTags": [
@@ -165,19 +171,20 @@
 													"fileName": "auth-identity.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-identity.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-identity.ts#L14"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 1125,
+														"target": 1363,
 														"name": "AuthMfaFactor"
 													}
 												],
@@ -187,7 +194,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1044,
+											"id": 1282,
 											"name": "mfa_recovery_codes",
 											"variant": "declaration",
 											"kind": 1024,
@@ -196,7 +203,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `AuthMfaRecoveryCode` records."
+														"text": "The associated MFA recovery codes."
 													}
 												],
 												"modifierTags": [
@@ -208,19 +215,20 @@
 													"fileName": "auth-identity.ts",
 													"line": 17,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-identity.ts#L17"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-identity.ts#L17"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 1153,
+														"target": 1391,
 														"name": "AuthMfaRecoveryCode"
 													}
 												],
@@ -230,7 +238,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1053,
+											"id": 1291,
 											"name": "verifications",
 											"variant": "declaration",
 											"kind": 1024,
@@ -251,19 +259,20 @@
 													"fileName": "auth-identity.ts",
 													"line": 20,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-identity.ts#L20"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-identity.ts#L20"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 1220,
+														"target": 1458,
 														"name": "AuthVerification"
 													}
 												],
@@ -273,7 +282,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1068,
+											"id": 1306,
 											"name": "password_reset_tokens",
 											"variant": "declaration",
 											"kind": 1024,
@@ -294,19 +303,20 @@
 													"fileName": "auth-identity.ts",
 													"line": 23,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-identity.ts#L23"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-identity.ts#L23"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 1083,
+														"target": 1321,
 														"name": "AuthPasswordResetToken"
 													}
 												],
@@ -316,7 +326,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1082,
+											"id": 1320,
 											"name": "app_metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -327,7 +337,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The app metadata of the auth identity"
+														"text": "The app metadata of the auth identity."
 													}
 												]
 											},
@@ -336,27 +346,30 @@
 													"fileName": "auth-identity.ts",
 													"line": 26,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-identity.ts#L26"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-identity.ts#L26"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/json.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/json.ts",
 													"qualifiedName": "JSONProperty"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "NoInfer"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.es5.d.ts",
 																	"qualifiedName": "Record"
 																},
 																"typeArguments": [
@@ -387,22 +400,14 @@
 										{
 											"title": "Properties",
 											"children": [
-												1016,
-												1017,
-												1032,
-												1044,
-												1053,
-												1068,
-												1082
+												1254,
+												1255,
+												1270,
+												1282,
+												1291,
+												1306,
+												1320
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "auth-identity.ts",
-											"line": 9,
-											"character": 27,
-											"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-identity.ts#L9"
 										}
 									]
 								}
@@ -422,7 +427,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 1125,
+			"id": 1363,
 			"name": "AuthMfaFactor",
 			"variant": "declaration",
 			"kind": 32,
@@ -434,34 +439,36 @@
 					"fileName": "auth-mfa-factor.ts",
 					"line": 4,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-mfa-factor.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-mfa-factor.ts#L4"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 1126,
+									"id": 1364,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 1127,
+											"id": 1365,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -470,7 +477,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The ID of the auth multifactor authentication factor."
+														"text": "The ID of the auth MFA factor."
 													}
 												]
 											},
@@ -479,20 +486,22 @@
 													"fileName": "auth-mfa-factor.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-mfa-factor.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-mfa-factor.ts#L6"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -505,7 +514,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1128,
+											"id": 1366,
 											"name": "auth_identity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -514,7 +523,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `AuthIdentity`."
+														"text": "The associated auth identity."
 													}
 												],
 												"modifierTags": [
@@ -526,19 +535,20 @@
 													"fileName": "auth-mfa-factor.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-mfa-factor.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-mfa-factor.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 1014,
+														"target": 1252,
 														"name": "AuthIdentity"
 													}
 												],
@@ -548,7 +558,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1149,
+											"id": 1387,
 											"name": "provider",
 											"variant": "declaration",
 											"kind": 1024,
@@ -557,7 +567,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The provider of the auth multifactor authentication"
+														"text": "The provider of the auth MFA factor."
 													}
 												]
 											},
@@ -566,13 +576,14 @@
 													"fileName": "auth-mfa-factor.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-mfa-factor.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-mfa-factor.ts#L10"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -581,7 +592,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1150,
+											"id": 1388,
 											"name": "status",
 											"variant": "declaration",
 											"kind": 1024,
@@ -590,7 +601,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The status of the auth multifactor authentication"
+														"text": "The status of the auth MFA factor."
 													}
 												]
 											},
@@ -599,13 +610,14 @@
 													"fileName": "auth-mfa-factor.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-mfa-factor.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-mfa-factor.ts#L11"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -614,7 +626,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1151,
+											"id": 1389,
 											"name": "provider_metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -625,7 +637,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The provider metadata of the auth multifactor authentication"
+														"text": "The provider metadata of the auth MFA factor."
 													}
 												]
 											},
@@ -634,27 +646,30 @@
 													"fileName": "auth-mfa-factor.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-mfa-factor.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-mfa-factor.ts#L12"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/json.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/json.ts",
 													"qualifiedName": "JSONProperty"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "NoInfer"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.es5.d.ts",
 																	"qualifiedName": "Record"
 																},
 																"typeArguments": [
@@ -681,7 +696,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1152,
+											"id": 1390,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -701,27 +716,30 @@
 													"fileName": "auth-mfa-factor.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-mfa-factor.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-mfa-factor.ts#L13"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/json.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/json.ts",
 													"qualifiedName": "JSONProperty"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "NoInfer"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.es5.d.ts",
 																	"qualifiedName": "Record"
 																},
 																"typeArguments": [
@@ -752,21 +770,13 @@
 										{
 											"title": "Properties",
 											"children": [
-												1127,
-												1128,
-												1149,
-												1150,
-												1151,
-												1152
+												1365,
+												1366,
+												1387,
+												1388,
+												1389,
+												1390
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "auth-mfa-factor.ts",
-											"line": 5,
-											"character": 29,
-											"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-mfa-factor.ts#L5"
 										}
 									]
 								}
@@ -786,7 +796,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 1153,
+			"id": 1391,
 			"name": "AuthMfaRecoveryCode",
 			"variant": "declaration",
 			"kind": 32,
@@ -798,34 +808,36 @@
 					"fileName": "auth-mfa-recovery-code.ts",
 					"line": 4,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-mfa-recovery-code.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-mfa-recovery-code.ts#L4"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 1154,
+									"id": 1392,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 1155,
+											"id": 1393,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -834,7 +846,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The ID of the auth multifactor authentication recovery code."
+														"text": "The ID of the auth MFA recovery code."
 													}
 												]
 											},
@@ -843,20 +855,22 @@
 													"fileName": "auth-mfa-recovery-code.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-mfa-recovery-code.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-mfa-recovery-code.ts#L6"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -869,7 +883,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1156,
+											"id": 1394,
 											"name": "auth_identity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -878,7 +892,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `AuthIdentity`."
+														"text": "The associated auth identity."
 													}
 												],
 												"modifierTags": [
@@ -890,19 +904,20 @@
 													"fileName": "auth-mfa-recovery-code.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-mfa-recovery-code.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-mfa-recovery-code.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 1014,
+														"target": 1252,
 														"name": "AuthIdentity"
 													}
 												],
@@ -912,7 +927,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1177,
+											"id": 1415,
 											"name": "code_hash",
 											"variant": "declaration",
 											"kind": 1024,
@@ -921,7 +936,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The code hash of the auth multifactor authentication recovery code"
+														"text": "The code hash of the auth MFA recovery code."
 													}
 												]
 											},
@@ -930,13 +945,14 @@
 													"fileName": "auth-mfa-recovery-code.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-mfa-recovery-code.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-mfa-recovery-code.ts#L10"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -949,18 +965,10 @@
 										{
 											"title": "Properties",
 											"children": [
-												1155,
-												1156,
-												1177
+												1393,
+												1394,
+												1415
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "auth-mfa-recovery-code.ts",
-											"line": 5,
-											"character": 36,
-											"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-mfa-recovery-code.ts#L5"
 										}
 									]
 								}
@@ -980,7 +988,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 1083,
+			"id": 1321,
 			"name": "AuthPasswordResetToken",
 			"variant": "declaration",
 			"kind": 32,
@@ -992,34 +1000,36 @@
 					"fileName": "auth-password-reset-token.ts",
 					"line": 5,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-password-reset-token.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-password-reset-token.ts#L5"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 1084,
+									"id": 1322,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 1085,
+											"id": 1323,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1037,20 +1047,22 @@
 													"fileName": "auth-password-reset-token.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-password-reset-token.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-password-reset-token.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -1063,7 +1075,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1086,
+											"id": 1324,
 											"name": "auth_identity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1084,19 +1096,20 @@
 													"fileName": "auth-password-reset-token.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-password-reset-token.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-password-reset-token.ts#L8"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 1014,
+														"target": 1252,
 														"name": "AuthIdentity"
 													}
 												],
@@ -1106,7 +1119,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1107,
+											"id": 1345,
 											"name": "provider_identity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1127,19 +1140,20 @@
 													"fileName": "auth-password-reset-token.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-password-reset-token.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-password-reset-token.ts#L11"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 1178,
+														"target": 1416,
 														"name": "ProviderIdentity"
 													}
 												],
@@ -1149,7 +1163,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1122,
+											"id": 1360,
 											"name": "entity_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1158,7 +1172,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The entity ID of the auth password reset token"
+														"text": "The ID of the associated entity."
 													}
 												]
 											},
@@ -1167,13 +1181,14 @@
 													"fileName": "auth-password-reset-token.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-password-reset-token.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-password-reset-token.ts#L14"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1182,7 +1197,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1123,
+											"id": 1361,
 											"name": "token_hash",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1191,7 +1206,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The token hash of the auth password reset token"
+														"text": "The token hash of the auth password reset token."
 													}
 												]
 											},
@@ -1200,13 +1215,14 @@
 													"fileName": "auth-password-reset-token.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-password-reset-token.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-password-reset-token.ts#L15"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1215,7 +1231,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1124,
+											"id": 1362,
 											"name": "expires_at",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1224,7 +1240,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The expiry date of the auth password reset token"
+														"text": "The date the auth password reset token expires."
 													}
 												]
 											},
@@ -1233,13 +1249,14 @@
 													"fileName": "auth-password-reset-token.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-password-reset-token.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-password-reset-token.ts#L16"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/date-time.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/date-time.ts",
 													"qualifiedName": "DateTimeProperty"
 												},
 												"name": "DateTimeProperty",
@@ -1252,21 +1269,13 @@
 										{
 											"title": "Properties",
 											"children": [
-												1085,
-												1086,
-												1107,
-												1122,
-												1123,
-												1124
+												1323,
+												1324,
+												1345,
+												1360,
+												1361,
+												1362
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "auth-password-reset-token.ts",
-											"line": 6,
-											"character": 39,
-											"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-password-reset-token.ts#L6"
 										}
 									]
 								}
@@ -1286,7 +1295,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 1220,
+			"id": 1458,
 			"name": "AuthVerification",
 			"variant": "declaration",
 			"kind": 32,
@@ -1298,34 +1307,36 @@
 					"fileName": "auth-verification.ts",
 					"line": 4,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-verification.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-verification.ts#L4"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 1221,
+									"id": 1459,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 1222,
+											"id": 1460,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1343,20 +1354,22 @@
 													"fileName": "auth-verification.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-verification.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-verification.ts#L6"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -1369,7 +1382,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1223,
+											"id": 1461,
 											"name": "auth_identity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1390,19 +1403,20 @@
 													"fileName": "auth-verification.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-verification.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-verification.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 1014,
+														"target": 1252,
 														"name": "AuthIdentity"
 													}
 												],
@@ -1412,7 +1426,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1244,
+											"id": 1482,
 											"name": "entity_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1421,7 +1435,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The entity ID of the auth verification"
+														"text": "The ID of the associated entity."
 													}
 												]
 											},
@@ -1430,13 +1444,14 @@
 													"fileName": "auth-verification.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-verification.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-verification.ts#L10"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1445,7 +1460,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1245,
+											"id": 1483,
 											"name": "entity_type",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1454,7 +1469,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The entity type of the auth verification"
+														"text": "The entity type of the auth verification."
 													}
 												]
 											},
@@ -1463,13 +1478,14 @@
 													"fileName": "auth-verification.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-verification.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-verification.ts#L11"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1478,7 +1494,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1246,
+											"id": 1484,
 											"name": "code_provider",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1487,7 +1503,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The code provider of the auth verification"
+														"text": "The code provider of the auth verification."
 													}
 												]
 											},
@@ -1496,13 +1512,14 @@
 													"fileName": "auth-verification.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-verification.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-verification.ts#L12"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1511,7 +1528,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1247,
+											"id": 1485,
 											"name": "verified_at",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1522,7 +1539,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The date when the auth verification was verified"
+														"text": "The date the auth verification was verified."
 													}
 												]
 											},
@@ -1531,13 +1548,14 @@
 													"fileName": "auth-verification.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-verification.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-verification.ts#L13"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/date-time.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/date-time.ts",
 													"qualifiedName": "DateTimeProperty"
 												},
 												"name": "DateTimeProperty",
@@ -1546,7 +1564,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1248,
+											"id": 1486,
 											"name": "requested_at",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1555,7 +1573,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The date when the auth verification was requested"
+														"text": "The date the auth verification was requested."
 													}
 												]
 											},
@@ -1564,13 +1582,14 @@
 													"fileName": "auth-verification.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-verification.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-verification.ts#L14"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/date-time.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/date-time.ts",
 													"qualifiedName": "DateTimeProperty"
 												},
 												"name": "DateTimeProperty",
@@ -1579,7 +1598,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1249,
+											"id": 1487,
 											"name": "provider_metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1590,7 +1609,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The provider metadata of the auth verification"
+														"text": "The provider metadata of the auth verification."
 													}
 												]
 											},
@@ -1599,27 +1618,30 @@
 													"fileName": "auth-verification.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-verification.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-verification.ts#L15"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/json.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/json.ts",
 													"qualifiedName": "JSONProperty"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "NoInfer"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.es5.d.ts",
 																	"qualifiedName": "Record"
 																},
 																"typeArguments": [
@@ -1646,7 +1668,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1250,
+											"id": 1488,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1666,27 +1688,30 @@
 													"fileName": "auth-verification.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-verification.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/auth-verification.ts#L16"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/json.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/json.ts",
 													"qualifiedName": "JSONProperty"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "NoInfer"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.es5.d.ts",
 																	"qualifiedName": "Record"
 																},
 																"typeArguments": [
@@ -1717,24 +1742,16 @@
 										{
 											"title": "Properties",
 											"children": [
-												1222,
-												1223,
-												1244,
-												1245,
-												1246,
-												1247,
-												1248,
-												1249,
-												1250
+												1460,
+												1461,
+												1482,
+												1483,
+												1484,
+												1485,
+												1486,
+												1487,
+												1488
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "auth-verification.ts",
-											"line": 5,
-											"character": 31,
-											"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/auth-verification.ts#L5"
 										}
 									]
 								}
@@ -1754,7 +1771,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 1178,
+			"id": 1416,
 			"name": "ProviderIdentity",
 			"variant": "declaration",
 			"kind": 32,
@@ -1766,34 +1783,36 @@
 					"fileName": "provider-identity.ts",
 					"line": 5,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/provider-identity.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/provider-identity.ts#L5"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 1179,
+									"id": 1417,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 1180,
+											"id": 1418,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1811,20 +1830,22 @@
 													"fileName": "provider-identity.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/provider-identity.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/provider-identity.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -1837,7 +1858,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1181,
+											"id": 1419,
 											"name": "entity_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1846,7 +1867,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The entity ID of the provider identity"
+														"text": "The ID of the associated entity."
 													}
 												]
 											},
@@ -1855,13 +1876,14 @@
 													"fileName": "provider-identity.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/provider-identity.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/provider-identity.ts#L8"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1870,7 +1892,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1182,
+											"id": 1420,
 											"name": "provider",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1879,7 +1901,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The ID of the provider that created this identity."
+														"text": "The provider of the provider identity."
 													}
 												]
 											},
@@ -1888,13 +1910,14 @@
 													"fileName": "provider-identity.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/provider-identity.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/provider-identity.ts#L9"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1903,7 +1926,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1183,
+											"id": 1421,
 											"name": "auth_identity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1912,7 +1935,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `AuthIdentity`."
+														"text": "The associated auth identity."
 													}
 												],
 												"modifierTags": [
@@ -1924,19 +1947,20 @@
 													"fileName": "provider-identity.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/provider-identity.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/provider-identity.ts#L10"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 1014,
+														"target": 1252,
 														"name": "AuthIdentity"
 													}
 												],
@@ -1946,7 +1970,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1204,
+											"id": 1442,
 											"name": "password_reset_tokens",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1967,19 +1991,20 @@
 													"fileName": "provider-identity.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/provider-identity.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/provider-identity.ts#L13"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 1083,
+														"target": 1321,
 														"name": "AuthPasswordResetToken"
 													}
 												],
@@ -1989,7 +2014,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1218,
+											"id": 1456,
 											"name": "user_metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2009,27 +2034,30 @@
 													"fileName": "provider-identity.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/provider-identity.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/provider-identity.ts#L16"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/json.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/json.ts",
 													"qualifiedName": "JSONProperty"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "NoInfer"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.es5.d.ts",
 																	"qualifiedName": "Record"
 																},
 																"typeArguments": [
@@ -2056,7 +2084,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 1219,
+											"id": 1457,
 											"name": "provider_metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2076,27 +2104,30 @@
 													"fileName": "provider-identity.ts",
 													"line": 17,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/provider-identity.ts#L17"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/auth/src/models/provider-identity.ts#L17"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/json.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/json.ts",
 													"qualifiedName": "JSONProperty"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "NoInfer"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.es5.d.ts",
 																	"qualifiedName": "Record"
 																},
 																"typeArguments": [
@@ -2127,22 +2158,14 @@
 										{
 											"title": "Properties",
 											"children": [
-												1180,
-												1181,
-												1182,
-												1183,
-												1204,
-												1218,
-												1219
+												1418,
+												1419,
+												1420,
+												1421,
+												1442,
+												1456,
+												1457
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "provider-identity.ts",
-											"line": 6,
-											"character": 31,
-											"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/auth/src/models/provider-identity.ts#L6"
 										}
 									]
 								}
@@ -2166,967 +2189,1205 @@
 		{
 			"title": "Variables",
 			"children": [
-				1014,
-				1125,
-				1153,
-				1083,
-				1220,
-				1178
+				1252,
+				1363,
+				1391,
+				1321,
+				1458,
+				1416
 			]
 		}
 	],
 	"packageName": "@medusajs/auth",
 	"symbolIdMap": {
-		"1013": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/index.ts",
+		"1251": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"1014": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1252": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "AuthIdentity"
 		},
-		"1015": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1253": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object"
 		},
-		"1016": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1254": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1017": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1255": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.provider_identities"
 		},
-		"1018": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1256": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1019": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1257": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1020": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1258": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object"
 		},
-		"1021": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1259": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1022": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1260": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.entity_id"
 		},
-		"1023": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1261": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.provider"
 		},
-		"1024": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1262": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.auth_identity"
 		},
-		"1025": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1263": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1026": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1264": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1027": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1265": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.password_reset_tokens"
 		},
-		"1028": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1266": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1029": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1267": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1030": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1268": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.user_metadata"
 		},
-		"1031": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1269": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.provider_metadata"
 		},
-		"1032": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1270": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.mfa_factors"
 		},
-		"1033": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1271": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1034": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1272": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1035": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1273": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object"
 		},
-		"1036": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1274": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1037": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1275": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object.auth_identity"
 		},
-		"1038": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1276": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__function"
 		},
-		"1039": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1277": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__function"
 		},
-		"1040": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1278": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object.provider"
 		},
-		"1041": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1279": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object.status"
 		},
-		"1042": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1280": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object.provider_metadata"
 		},
-		"1043": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1281": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"1044": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1282": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.mfa_recovery_codes"
 		},
-		"1045": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1283": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1046": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1284": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1047": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-recovery-code.ts",
+		"1285": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-recovery-code.ts",
 			"qualifiedName": "__object"
 		},
-		"1048": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-recovery-code.ts",
+		"1286": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-recovery-code.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1049": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-recovery-code.ts",
+		"1287": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-recovery-code.ts",
 			"qualifiedName": "__object.auth_identity"
 		},
-		"1050": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-recovery-code.ts",
+		"1288": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-recovery-code.ts",
 			"qualifiedName": "__function"
 		},
-		"1051": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-recovery-code.ts",
+		"1289": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-recovery-code.ts",
 			"qualifiedName": "__function"
 		},
-		"1052": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-recovery-code.ts",
+		"1290": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-recovery-code.ts",
 			"qualifiedName": "__object.code_hash"
 		},
-		"1053": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1291": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.verifications"
 		},
-		"1054": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1292": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1055": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1293": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1056": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1294": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object"
 		},
-		"1057": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1295": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1058": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1296": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.auth_identity"
 		},
-		"1059": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1297": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__function"
 		},
-		"1060": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1298": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__function"
 		},
-		"1061": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1299": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.entity_id"
 		},
-		"1062": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1300": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.entity_type"
 		},
-		"1063": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1301": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.code_provider"
 		},
-		"1064": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1302": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.verified_at"
 		},
-		"1065": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1303": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.requested_at"
 		},
-		"1066": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1304": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.provider_metadata"
 		},
-		"1067": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1305": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"1068": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1306": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.password_reset_tokens"
 		},
-		"1069": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1307": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1070": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1308": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1071": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1309": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object"
 		},
-		"1072": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1310": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1073": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1311": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.auth_identity"
 		},
-		"1074": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1312": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__function"
 		},
-		"1075": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1313": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__function"
 		},
-		"1076": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1314": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.provider_identity"
 		},
-		"1077": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1315": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__function"
 		},
-		"1078": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1316": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__function"
 		},
-		"1079": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1317": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.entity_id"
 		},
-		"1080": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1318": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.token_hash"
 		},
-		"1081": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1319": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.expires_at"
 		},
-		"1082": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1320": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.app_metadata"
 		},
-		"1083": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1321": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "AuthPasswordResetToken"
 		},
-		"1084": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1322": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object"
 		},
-		"1085": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1323": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1086": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1324": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.auth_identity"
 		},
-		"1087": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1325": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__function"
 		},
-		"1088": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1326": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__function"
 		},
-		"1089": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1327": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object"
 		},
-		"1090": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1328": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1091": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1329": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.provider_identities"
 		},
-		"1092": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1330": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1093": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1331": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1094": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1332": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.mfa_factors"
 		},
-		"1095": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1333": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1096": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1334": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1097": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1335": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.mfa_recovery_codes"
 		},
-		"1098": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1336": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1099": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1337": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1100": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1338": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.verifications"
 		},
-		"1101": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1339": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1102": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1340": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1103": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1341": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.password_reset_tokens"
 		},
-		"1104": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1342": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1105": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1343": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1106": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1344": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.app_metadata"
 		},
-		"1107": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1345": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.provider_identity"
 		},
-		"1108": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1346": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__function"
 		},
-		"1109": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1347": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__function"
 		},
-		"1110": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1348": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object"
 		},
-		"1111": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1349": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1112": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1350": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.entity_id"
 		},
-		"1113": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1351": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.provider"
 		},
-		"1114": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1352": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.auth_identity"
 		},
-		"1115": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1353": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1116": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1354": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1117": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1355": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.password_reset_tokens"
 		},
-		"1118": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1356": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1119": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1357": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1120": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1358": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.user_metadata"
 		},
-		"1121": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1359": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.provider_metadata"
 		},
-		"1122": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1360": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.entity_id"
 		},
-		"1123": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1361": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.token_hash"
 		},
-		"1124": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1362": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.expires_at"
 		},
-		"1125": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1363": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "AuthMfaFactor"
 		},
-		"1126": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1364": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object"
 		},
-		"1127": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1365": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1128": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1366": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object.auth_identity"
 		},
-		"1129": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1367": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__function"
 		},
-		"1130": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1368": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__function"
 		},
-		"1131": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1369": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object"
 		},
-		"1132": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1370": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1133": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1371": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.provider_identities"
 		},
-		"1134": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1372": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1135": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1373": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1136": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1374": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.mfa_factors"
 		},
-		"1137": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1375": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1138": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1376": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1139": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1377": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.mfa_recovery_codes"
 		},
-		"1140": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1378": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1141": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1379": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1142": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1380": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.verifications"
 		},
-		"1143": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1381": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1144": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1382": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1145": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1383": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.password_reset_tokens"
 		},
-		"1146": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1384": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1147": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1385": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1148": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1386": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.app_metadata"
 		},
-		"1149": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1387": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object.provider"
 		},
-		"1150": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1388": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object.status"
 		},
-		"1151": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1389": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object.provider_metadata"
 		},
-		"1152": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-factor.ts",
+		"1390": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-factor.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"1153": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-recovery-code.ts",
+		"1391": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-recovery-code.ts",
 			"qualifiedName": "AuthMfaRecoveryCode"
 		},
-		"1154": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-recovery-code.ts",
+		"1392": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-recovery-code.ts",
 			"qualifiedName": "__object"
 		},
-		"1155": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-recovery-code.ts",
+		"1393": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-recovery-code.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1156": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-recovery-code.ts",
+		"1394": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-recovery-code.ts",
 			"qualifiedName": "__object.auth_identity"
 		},
-		"1157": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-recovery-code.ts",
+		"1395": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-recovery-code.ts",
 			"qualifiedName": "__function"
 		},
-		"1158": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-recovery-code.ts",
+		"1396": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-recovery-code.ts",
 			"qualifiedName": "__function"
 		},
-		"1159": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1397": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object"
 		},
-		"1160": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1398": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1161": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1399": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.provider_identities"
 		},
-		"1162": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1400": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1163": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1401": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1164": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1402": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.mfa_factors"
 		},
-		"1165": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1403": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1166": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1404": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1167": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1405": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.mfa_recovery_codes"
 		},
-		"1168": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1406": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1169": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1407": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1170": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1408": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.verifications"
 		},
-		"1171": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1409": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1172": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1410": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1173": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1411": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.password_reset_tokens"
 		},
-		"1174": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1412": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1175": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1413": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1176": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1414": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.app_metadata"
 		},
-		"1177": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-mfa-recovery-code.ts",
+		"1415": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-mfa-recovery-code.ts",
 			"qualifiedName": "__object.code_hash"
 		},
-		"1178": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1416": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "ProviderIdentity"
 		},
-		"1179": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1417": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object"
 		},
-		"1180": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1418": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1181": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1419": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.entity_id"
 		},
-		"1182": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1420": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.provider"
 		},
-		"1183": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1421": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.auth_identity"
 		},
-		"1184": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1422": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1185": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1423": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1186": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1424": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object"
 		},
-		"1187": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1425": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1188": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1426": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.provider_identities"
 		},
-		"1189": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1427": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1190": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1428": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1191": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1429": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.mfa_factors"
 		},
-		"1192": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1430": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1193": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1431": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1194": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1432": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.mfa_recovery_codes"
 		},
-		"1195": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1433": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1196": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1434": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1197": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1435": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.verifications"
 		},
-		"1198": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1436": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1199": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1437": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1200": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1438": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.password_reset_tokens"
 		},
-		"1201": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1439": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1202": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1440": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1203": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1441": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.app_metadata"
 		},
-		"1204": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1442": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.password_reset_tokens"
 		},
-		"1205": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1443": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1206": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1444": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1207": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1445": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object"
 		},
-		"1208": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1446": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1209": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1447": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.auth_identity"
 		},
-		"1210": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1448": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__function"
 		},
-		"1211": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1449": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__function"
 		},
-		"1212": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1450": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.provider_identity"
 		},
-		"1213": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1451": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__function"
 		},
-		"1214": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1452": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__function"
 		},
-		"1215": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1453": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.entity_id"
 		},
-		"1216": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1454": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.token_hash"
 		},
-		"1217": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-password-reset-token.ts",
+		"1455": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-password-reset-token.ts",
 			"qualifiedName": "__object.expires_at"
 		},
-		"1218": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1456": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.user_metadata"
 		},
-		"1219": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/provider-identity.ts",
+		"1457": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/provider-identity.ts",
 			"qualifiedName": "__object.provider_metadata"
 		},
-		"1220": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1458": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "AuthVerification"
 		},
-		"1221": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1459": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object"
 		},
-		"1222": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1460": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1223": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1461": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.auth_identity"
 		},
-		"1224": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1462": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__function"
 		},
-		"1225": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1463": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__function"
 		},
-		"1226": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1464": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object"
 		},
-		"1227": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1465": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.id"
 		},
-		"1228": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1466": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.provider_identities"
 		},
-		"1229": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1467": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1230": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1468": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1231": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1469": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.mfa_factors"
 		},
-		"1232": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1470": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1233": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1471": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1234": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1472": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.mfa_recovery_codes"
 		},
-		"1235": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1473": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1236": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1474": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1237": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1475": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.verifications"
 		},
-		"1238": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1476": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1239": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1477": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1240": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1478": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.password_reset_tokens"
 		},
-		"1241": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1479": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1242": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1480": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__function"
 		},
-		"1243": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-identity.ts",
+		"1481": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-identity.ts",
 			"qualifiedName": "__object.app_metadata"
 		},
-		"1244": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1482": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.entity_id"
 		},
-		"1245": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1483": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.entity_type"
 		},
-		"1246": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1484": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.code_provider"
 		},
-		"1247": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1485": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.verified_at"
 		},
-		"1248": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1486": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.requested_at"
 		},
-		"1249": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1487": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.provider_metadata"
 		},
-		"1250": {
-			"sourceFileName": "../../../../packages/modules/auth/src/models/auth-verification.ts",
+		"1488": {
+			"packageName": "@medusajs/auth",
+			"packagePath": "src/models/auth-verification.ts",
 			"qualifiedName": "__object.metadata"
 		}
 	},
@@ -3135,7 +3396,7 @@
 			"1": "../../../../packages/modules/auth/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 1013
+			"1": 1251
 		}
 	}
 }

@@ -8,7 +8,8 @@ jobs:
   docs-test:
     runs-on: ubuntu-latest
     env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      # Fix Bug workflow PRs run model-written code, so they don't get the remote cache token.
+      TURBO_TOKEN: ${{ !(github.event.pull_request.user.type == 'Bot' && startsWith(github.head_ref, 'fix/')) && secrets.TURBO_TOKEN || '' }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
     steps:
       - name: Cancel Previous Runs
@@ -25,6 +26,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          check-latest: true
           cache: "yarn"
 
       - name: Install dependencies

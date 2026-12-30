@@ -25,9 +25,11 @@ import {
   Trash,
   XMark,
 } from "@medusajs/icons";
+import { PermissionGuard } from "@medusajs/dashboard/hooks";
 import { IconButton, Text } from "@medusajs/ui";
 import { useState } from "react";
 import { useFieldArray, UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { ActionMenu } from "../../../../../components/action-menu";
 import { UploadMediaFormItem } from "../../../../../components/upload-media-form-item";
 import { ProductCreateSchemaType } from "./types";
@@ -118,7 +120,9 @@ export const GiftCardProductCreateFormMedia = ({
 
   return (
     <>
-      <UploadMediaFormItem form={form} append={append} showHint={false} />
+      <PermissionGuard permission="file:create">
+        <UploadMediaFormItem form={form} append={append} showHint={false} />
+      </PermissionGuard>
 
       <DndContext
         sensors={sensors}
@@ -169,6 +173,7 @@ type MediaItemProps = {
 };
 
 const MediaItem = ({ field, onDelete, onMakeThumbnail }: MediaItemProps) => {
+  const { t } = useTranslation();
   const {
     attributes,
     listeners,
@@ -234,7 +239,7 @@ const MediaItem = ({ field, onDelete, onMakeThumbnail }: MediaItemProps) => {
             {
               actions: [
                 {
-                  label: "Make thumbnail",
+                  label: t("products.media.makeThumbnail"),
                   icon: <StackPerspective />,
                   onClick: onMakeThumbnail,
                 },
@@ -244,7 +249,7 @@ const MediaItem = ({ field, onDelete, onMakeThumbnail }: MediaItemProps) => {
               actions: [
                 {
                   icon: <Trash />,
-                  label: "Delete",
+                  label: t("actions.delete"),
                   onClick: onDelete,
                 },
               ],

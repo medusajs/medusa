@@ -65,7 +65,7 @@ await createPaymentCollectionForCartWorkflow(container)
 const paymentCollection =
   await paymentModuleService.createPaymentCollections({
     currency_code: "usd",
-    amount: 5000,
+    amount: 50,
   })
 ```
 
@@ -76,13 +76,13 @@ const paymentCollection =
 
 Next, you'll show the customer the available payment providers to choose from.
 
-In the Medusa application, you need to use [Query](!docs!/learn/fundamentals/module-links/query) to retrieve the available payment providers in a region.
+In the Medusa application, you need to use [Query](!docs!/learn/fundamentals/query) to retrieve the available payment providers in a region.
 
 <CodeTabs group="query-service">
   <CodeTab label="Using Query" value="query">
 
 ```ts
-const query = container.resolve("query")
+const query = container.resolve(ContainerRegistrationKeys.QUERY)
 
 const { data: regionPaymentProviders } = await query.graph({
   entryPoint: "region_payment_provider",
@@ -117,6 +117,31 @@ So, once the customer selects a payment provider, create a payment session for t
 
 This will also initialize the payment session in the third-party payment provider.
 
+<Note>
+
+When creating a payment session through `createPaymentSessionsWorkflow`, Medusa validates that the chosen payment provider is enabled in the cart's region. If the provider is not enabled in the region, the workflow throws an error. This validation only applies to payment collections linked to an active (not yet completed) cart; payment collections on orders are not affected.
+
+</Note>
+
+<Note title="Replacing existing payment sessions">
+
+Medusa doesn't support split payments, so `createPaymentSessionsWorkflow` deletes the payment collection's existing payment sessions before it creates the new one. The workflow throws a `not_allowed` error instead of replacing them if an existing payment session:
+
+- Has the `pending_authorization` status, meaning its authorization is in progress.
+- Has an authorized or captured payment that isn't canceled or fully refunded.
+
+This prevents the workflow from detaching an active payment from its payment collection. To change the payment provider in this case, cancel or fully refund the existing payment first.
+
+</Note>
+
+<Note title="Cart locking">
+
+If the payment collection belongs to a cart, `createPaymentSessionsWorkflow` acquires a lock on the cart's ID while it reads the payment collection's amount and creates the payment session. Cart workflows that change the cart's total hold the same lock, so this prevents the workflow from creating a payment session with a stale amount. The workflow doesn't acquire a lock for payment collections of orders.
+
+If you execute `createPaymentSessionsWorkflow` as a nested workflow, the parent workflow must handle this lock. Learn more in the [Locks in Nested Workflows](!docs!/learn/fundamentals/workflows/locks#locks-in-nested-workflows) documentation.
+
+</Note>
+
 For example:
 
 <CodeTabs group="workflow-service">
@@ -146,7 +171,7 @@ const paymentSession =
     {
       provider_id: "pp_stripe_stripe",
       currency_code: "usd",
-      amount: 5000,
+      amount: 50,
       data: {
         // any necessary data for the
         // payment provider
@@ -192,6 +217,18 @@ const payment = await paymentModuleService.authorizePaymentSession(
 </CodeTabs>
 
 When the payment authorization is successful, a payment is created and returned.
+
+#### Payment Session ID in the Provider Context
+
+When the Payment Module calls the payment provider's `authorizePayment` method, it passes the payment session's ID in the `session_id` property of the provider context, along with the `idempotency_key`. A payment provider can use the `session_id` to find the payment in the third-party service when the session's `data` is missing the third-party payment's ID.
+
+For example, the [Stripe Module Provider](../payment-provider/stripe/page.mdx) stores the session ID in the payment intent's metadata. If the session's `data` doesn't have the payment intent's ID, the provider searches Stripe for the payment intent by the `session_id` and authorizes it.
+
+<Note>
+
+The `session_id` property of the provider context is available since Medusa [v2.24.2](https://github.com/medusajs/medusa/releases/tag/v2.24.2).
+
+</Note>
 
 #### Handling Deferred Authorization
 
@@ -304,7 +341,7 @@ await refundPaymentsWorkflow(container)
     input: [
       {
         payment_id: "pay_123",
-        amount: 1000, // refund amount
+        amount: 10, // refund amount
         note: "Customer requested refund", // optional note
         metadata: { // optional custom data
           reason: "damaged_goods",
@@ -321,7 +358,7 @@ await refundPaymentsWorkflow(container)
 ```ts
 const refund = await paymentModuleService.refundPayment({
   payment_id: "pay_123",
-  amount: 1000,
+  amount: 10,
   refund_reason_id: "rr_123",
   note: "Customer requested refund",
   metadata: {
@@ -339,3 +376,171 @@ const refund = await paymentModuleService.refundPayment({
 The `metadata` property is available since Medusa [v2.15.0](https://github.com/medusajs/medusa/releases/tag/v2.15.0).
 
 </Note>
+
+#### Retry Refunds Safely with an Idempotency Key
+
+<Note>
+
+The `idempotency_key` property is available since Medusa [v2.22.0](https://github.com/medusajs/medusa/releases/tag/v2.22.0).
+
+</Note>
+
+To retry a refund, such as when a background job or a return flow issues it, pass an `idempotency_key` to the `refundPaymentWorkflow` or the Payment Module's `refundPayment` method. The Payment Module forwards the key to the payment provider, so retrying a refund with the same key never refunds the customer twice, even when the response of the original request was lost.
+
+Without a key, every request starts a new refund. So, if you retry a refund whose first attempt may have succeeded, the customer can receive the refund twice.
+
+For example:
+
+<CodeTabs group="workflow-service">
+  <CodeTab label="Using Workflow" value="workflow">
+
+```ts
+import { refundPaymentWorkflow } from "@medusajs/medusa/core-flows"
+
+// ...
+
+await refundPaymentWorkflow(container)
+  .run({
+    input: {
+      payment_id: "pay_123",
+      amount: 10,
+      idempotency_key: "return_123_refund",
+    },
+  })
+```
+
+  </CodeTab>
+  <CodeTab label="Using Service" value="service">
+
+```ts
+const payment = await paymentModuleService.refundPayment({
+  payment_id: "pay_123",
+  amount: 10,
+  idempotency_key: "return_123_refund",
+})
+```
+
+  </CodeTab>
+</CodeTabs>
+
+When you pass an `idempotency_key`, the Payment Module handles a retry with the same key as follows:
+
+- If the previous refund with that key succeeded, the Payment Module doesn't send the refund to the payment provider again. The `refundPaymentWorkflow` also doesn't create credit lines or emit the `payment.refunded` event a second time.
+- If the previous refund with that key failed, the Payment Module retries it with the same key.
+- If the previous refund with that key is still waiting for the payment provider's response, the Payment Module throws a conflict error. It only retries the refund if it has been pending for more than 15 minutes.
+- If the amount is different from the amount of the previous refund with that key, the Payment Module throws an error.
+
+You can also pass the `idempotency_key` in the request body of the [Refund Payment API route](!api!/admin/payments/refund-payment).
+
+#### Refunds of Order Payments
+
+<Note>
+
+This behavior is available since Medusa v2.24.0.
+
+</Note>
+
+When the payment belongs to an order, the `refundPaymentWorkflow` creates the order's refund credit line before it refunds the payment at the payment provider, since the workflow can't undo a provider refund:
+
+- If the workflow can't create the credit line, it throws an error before it sends the refund to the payment provider. For example, this happens when the order is canceled or has an active order change, such as an unconfirmed order edit, return, claim, or exchange.
+- If the payment provider fails to refund the payment, the workflow rolls back the credit line.
+
+The workflow also holds a lock on the order while it runs. So, concurrent refunds or order changes on the same order wait until the workflow finishes.
+
+<Note title="Refund Status">
+
+Since Medusa v2.22.0, a refund has a `status` property whose value is `pending` while the payment provider processes the refund, `succeeded` once the provider confirms it, or `failed` if the provider doesn't confirm it. Medusa soft-deletes failed refunds, so they don't count toward the payment's refunded amount.
+
+</Note>
+
+<Note title="Tip">
+
+The `refundPaymentWorkflow` returns the payment, which it retrieves before issuing the refund. So, the payment's `refunds` property doesn't include the new refund. To get the new refund, retrieve the payment again after the workflow finishes.
+
+</Note>
+
+---
+
+### Perform Custom Actions After Capture or Refund
+
+<Note>
+
+The `paymentCaptured` and `paymentRefunded` hooks are available since Medusa [v2.25.4](https://github.com/medusajs/medusa/releases/tag/v2.25.4).
+
+</Note>
+
+The `capturePaymentWorkflow` and `refundPaymentWorkflow` expose hooks that you can consume to perform custom actions, such as syncing the payment to a third-party accounting system:
+
+- `paymentCaptured`: Executed in the `capturePaymentWorkflow` after the payment is captured.
+- `paymentRefunded`: Executed in the `refundPaymentWorkflow` after the payment is refunded.
+
+Both hooks run within the workflow's transaction. So, if a later step in the workflow fails, Medusa rolls back the workflow, including the compensation function you pass to the hook.
+
+<Note title="Tip">
+
+Learn more about consuming hooks in the [Workflow Hooks](!docs!/learn/fundamentals/workflows/workflow-hooks) chapter.
+
+</Note>
+
+#### paymentCaptured Hook
+
+The `paymentCaptured` hook receives the following data:
+
+- `payment`: The captured payment.
+- `order_id`: The ID of the order that the payment belongs to, or `null` if the payment doesn't belong to an order.
+- `amount`: The amount passed to the workflow, or `null` if the workflow captured the full payment amount.
+
+For example, create the file `src/workflows/hooks/payment-captured.ts` with the following content:
+
+```ts title="src/workflows/hooks/payment-captured.ts"
+import { 
+  capturePaymentWorkflow,
+  ContainerRegistrationKeys,
+} from "@medusajs/medusa/core-flows"
+
+capturePaymentWorkflow.hooks.paymentCaptured(
+  async ({ payment, order_id, amount }, { container }) => {
+    const logger = container.resolve(
+      ContainerRegistrationKeys.LOGGER
+    )
+
+    logger.info(
+      `Captured payment ${payment.id} of order ${order_id}`
+    )
+  }
+)
+```
+
+#### paymentRefunded Hook
+
+The `paymentRefunded` hook receives the following data:
+
+- `payment`: The refunded payment.
+- `order_id`: The ID of the order that the payment belongs to, or `null` if the payment doesn't belong to an order.
+- `amount`: The amount passed to the workflow, or `null` if the workflow refunded the full payment amount.
+- `credit_line_amount`: The amount of the order's refund credit line. The workflow only creates the credit line if this amount is greater than `0` and the refund isn't a replay.
+- `refund_reason`: The refund reason's `id`, `label`, and `code`, or `null` if you didn't pass a `refund_reason_id` to the workflow.
+- `is_replay`: Whether the refund is a replay of an earlier refund with the same [idempotency key](#retry-refunds-safely-with-an-idempotency-key). When it's `true`, the payment provider already issued the refund in an earlier run and no funds moved. So, if your hook handler records money movements, skip it in that case.
+
+For example, create the file `src/workflows/hooks/payment-refunded.ts` with the following content:
+
+```ts title="src/workflows/hooks/payment-refunded.ts"
+import { 
+  refundPaymentWorkflow,
+  ContainerRegistrationKeys,
+} from "@medusajs/medusa/core-flows"
+
+refundPaymentWorkflow.hooks.paymentRefunded(
+  async ({ payment, is_replay }, { container }) => {
+    if (is_replay) {
+      return
+    }
+
+    const logger = container.resolve(
+      ContainerRegistrationKeys.LOGGER
+    )
+
+    logger.info(`Refunded payment ${payment.id}`)
+  }
+)
+```

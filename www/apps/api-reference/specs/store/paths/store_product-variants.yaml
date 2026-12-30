@@ -22,8 +22,7 @@ get:
         type: string
         example: en-US
         externalDocs:
-          url: >-
-            https://docs.medusajs.com/resources/commerce-modules/translation/storefront
+          url: https://docs.medusajs.com/resources/commerce-modules/translation/storefront
           description: Learn more in the Serve Translations in Storefront guide.
     - name: locale
       in: query
@@ -33,8 +32,7 @@ get:
         type: string
         example: en-US
         externalDocs:
-          url: >-
-            https://docs.medusajs.com/resources/commerce-modules/translation/storefront
+          url: https://docs.medusajs.com/resources/commerce-modules/translation/storefront
           description: Learn more in the Serve Translations in Storefront guide.
     - name: sku
       in: query
@@ -630,3 +628,38 @@ get:
     '500':
       $ref: ../components/responses/500_error.yaml
   x-since: 2.11.2
+  x-allowed:
+    - id
+    - title
+    - sku
+    - barcode
+    - ean
+    - upc
+    - allow_backorder
+    - manage_inventory
+    - variant_rank
+    - product_id
+    - thumbnail
+    - hs_code
+    - origin_country
+    - mid_code
+    - material
+    - weight
+    - length
+    - height
+    - width
+    - created_at
+    - updated_at
+    - metadata
+    - options
+    - images
+    - product.id
+    - product.type_id
+    - deleted_at
+    - calculated_price
+    - inventory_quantity
+    - options.id
+    - options.value
+    - images.id
+    - images.url
+    - images.rank

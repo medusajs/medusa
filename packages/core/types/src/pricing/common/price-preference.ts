@@ -78,8 +78,7 @@ export interface CreatePricePreferenceDTO {
  *
  * Filters to apply on prices.
  */
-export interface FilterablePricePreferenceProps
-  extends BaseFilterable<FilterablePricePreferenceProps> {
+export interface FilterablePricePreferenceProps extends BaseFilterable<FilterablePricePreferenceProps> {
   /**
    * The IDs to filter the price preferences by.
    */
@@ -92,4 +91,39 @@ export interface FilterablePricePreferenceProps
    * Values to filter price preferences by.
    */
   value?: string | string[] | OperatorMap<string | string[]>
+}
+
+/**
+ * The attributes to update in the price preference with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdatePricePreferenceWithIdDTO extends UpdatePricePreferenceDTO {
+  /**
+   * The ID of the price preference to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the price preferences matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdatePricePreferenceWithSelectorDTO {
+  /**
+   * The filters specifying which price preferences to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterablePricePreferenceProps
+
+  /**
+   * The attributes to update in the price preferences.
+   *
+   * @since 2.25.8
+   */
+  data: UpdatePricePreferenceDTO
 }

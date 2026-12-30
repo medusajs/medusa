@@ -18,7 +18,7 @@ export const metadata = {
 
 In this guide, you'll learn how to build a restaurant-delivery marketplace platform, similar to Uber Eats, with Medusa.
 
-When you install a Medusa application, you get a fully-fledged commerce platform with support for customizations. While Medusa doesn't provide marketeplace functionalities natively, it provides features that you can extend and a Framework to support all your customization needs to build a marketplace.
+When you install a Medusa application, you get a fully-fledged commerce platform with support for customizations. While Medusa doesn't provide marketplace functionalities natively, it provides features that you can extend and a Framework to support all your customization needs to build a marketplace.
 
 In this guide, you'll customize Medusa to build a restaurant-delivery platform with the following features:
 
@@ -47,13 +47,27 @@ This recipe is adapted from [Medusa Eats](https://github.com/medusajs/medusa-eat
 
 </Note>
 
+<Note title="Agent Hand-off">
+
+After you create a Cloud project, your AI agent can perform the rest of the steps in this guide, including setting up the project locally. Run the following prompt in your agent from the directory where you want to set up the project, or from the project's directory if you already set it up:
+
+```bash title="Prompt"
+Fetch https://docs.medusajs.com/resources/recipes/marketplace/examples/restaurant-delivery.md and implement a restaurant-delivery marketplace in my Medusa project
+```
+
+</Note>
+
 ---
 
-## Step 1: Install a Medusa Application
+## Step 1: Create a Cloud Project and Set It Up Locally
 
 <Prerequisites items={[
   {
-    text: "Node.js v20.19.0+ or v22.12.0+",
+    text: "A Medusa account",
+    link: "!cloud!/first-project"
+  },
+  {
+    text: "Node.js v22.22.0+",
     link: "https://nodejs.org/en/download"
   },
   {
@@ -66,23 +80,11 @@ This recipe is adapted from [Medusa Eats](https://github.com/medusajs/medusa-eat
   }
 ]} />
 
-Start by installing the Medusa application on your machine with the following command:
+Start by creating a Cloud project from the DTC starter, which includes the Medusa application and the [Next.js Starter Storefront](../../../../nextjs-starter/page.mdx). Follow the [Create Your First Project](!cloud!/first-project#option-1-choose-a-starter) guide to create the project.
 
-```bash npx2yarnExec
-npx create-medusa-app@latest
-```
+Cloud clones the starter into a GitHub repository in your account or organization. Then, set up the project on your machine by following the [Set Up Medusa Locally](!cloud!/setup-locally) guide. You build and test the customizations in this guide locally, then publish them to Cloud at the end.
 
-You'll first be asked for the project's name. You can also optionally choose to install the [Next.js Starter Storefront](../../../../nextjs-starter/page.mdx).
-
-the installation process will start, which will install the Medusa application as a monorepository in a directory with your project's name. The backend is installed in the `apps/backend` directory. If you chose to install the Next.js Starter Storefront, it'll be in the `apps/storefront` directory.
-
-Once the installation finishes successfully, the Medusa Admin dashboard will open with a form to create a new user. Enter the user's credential and submit the form. Afterwards, you can login with the new user and explore the dashboard.
-
-<Note title="Ran into Errors?">
-
-Check out the [troubleshooting guides](../../../../troubleshooting/create-medusa-app-errors/page.mdx) for help.
-
-</Note>
+The project is a monorepository. The Medusa application is in the `apps/backend` directory, and the Next.js Starter Storefront is in the `apps/storefront` directory.
 
 <Note>
 
@@ -633,7 +635,7 @@ To test the API route out, start the Medusa application:
 npm run dev
 ```
 
-Then, send a `POST` request to `/restaurants` :
+Then, send a `POST` request to `/restaurants`:
 
 ```bash
 curl -X POST 'http://localhost:9000/restaurants' \
@@ -730,7 +732,7 @@ This returns the list of restaurants in the response.
 
 ### Further Reads
 
-- [What is and how to use it](!docs!/learn/fundamentals/module-links/query)
+- [What is and how to use it](!docs!/learn/fundamentals/query)
 - [How to Retrieve Prices for Product Variants](../../../../commerce-modules/product/guides/price/page.mdx)
 
 ---
@@ -1817,6 +1819,9 @@ Create the file `src/workflows/delivery/steps/await-driver-claim.ts` with the fo
 
 ```ts title="src/workflows/delivery/steps/await-driver-claim.ts"
 import { createStep } from "@medusajs/framework/workflows-sdk"
+import {
+  ContainerRegistrationKeys,
+} from "@medusajs/framework/utils"
 
 export const awaitDriverClaimStepId = "await-driver-claim-step"
 export const awaitDriverClaimStep = createStep(
@@ -1827,7 +1832,9 @@ export const awaitDriverClaimStep = createStep(
     maxRetries: 2,
   },
   async function (_, { container }) {
-    const logger = container.resolve("logger")
+    const logger = container.resolve(
+      ContainerRegistrationKeys.LOGGER
+    )
     logger.info("Awaiting driver to claim...")
   }
 )
@@ -1987,12 +1994,17 @@ Create the file `src/workflows/delivery/steps/await-start-preparation.ts` with t
 
 ```ts title="src/workflows/delivery/steps/await-start-preparation.ts"
 import { createStep } from "@medusajs/framework/workflows-sdk"
+import {
+  ContainerRegistrationKeys,
+} from "@medusajs/framework/utils"
 
 export const awaitStartPreparationStepId = "await-start-preparation-step"
 export const awaitStartPreparationStep = createStep(
   { name: awaitStartPreparationStepId, async: true, timeout: 60 * 15 },
   async function (_, { container }) {
-    const logger = container.resolve("logger")
+    const logger = container.resolve(
+      ContainerRegistrationKeys.LOGGER
+    )
     logger.info("Awaiting start of preparation...")
   }
 )
@@ -2006,12 +2018,17 @@ Create the file `src/workflows/delivery/steps/await-preparation.ts` with the fol
 
 ```ts title="src/workflows/delivery/steps/await-preparation.ts"
 import { createStep } from "@medusajs/framework/workflows-sdk"
+import {
+  ContainerRegistrationKeys,
+} from "@medusajs/framework/utils"
 
 export const awaitPreparationStepId = "await-preparation-step"
 export const awaitPreparationStep = createStep(
   { name: awaitPreparationStepId, async: true, timeout: 60 * 15 },
   async function (_, { container }) {
-    const logger = container.resolve("logger")
+    const logger = container.resolve(
+      ContainerRegistrationKeys.LOGGER
+    )
     logger.info("Awaiting preparation...")
   }
 )
@@ -2079,12 +2096,17 @@ Create the file `src/workflows/delivery/steps/await-pick-up.ts` with the followi
 
 ```ts title="src/workflows/delivery/steps/await-pick-up.ts"
 import { createStep } from "@medusajs/framework/workflows-sdk"
+import {
+  ContainerRegistrationKeys,
+} from "@medusajs/framework/utils"
 
 export const awaitPickUpStepId = "await-pick-up-step"
 export const awaitPickUpStep = createStep(
   { name: awaitPickUpStepId, async: true, timeout: 60 * 15 },
   async function (_, { container }) {
-    const logger = container.resolve("logger")
+    const logger = container.resolve(
+      ContainerRegistrationKeys.LOGGER
+    )
     logger.info("Awaiting pick up by driver...")
   }
 )
@@ -2099,12 +2121,17 @@ Create the file `src/workflows/delivery/steps/await-delivery.ts` with the follow
 
 ```ts title="src/workflows/delivery/steps/await-delivery.ts"
 import { createStep } from "@medusajs/framework/workflows-sdk"
+import {
+  ContainerRegistrationKeys,
+} from "@medusajs/framework/utils"
 
 export const awaitDeliveryStepId = "await-delivery-step"
 export const awaitDeliveryStep = createStep(
   { name: awaitDeliveryStepId, async: true, timeout: 60 * 15 },
   async function (_, { container }) {
-    const logger = container.resolve("logger")
+    const logger = container.resolve(
+      ContainerRegistrationKeys.LOGGER
+    )
     logger.info("Awaiting delivery by driver...")
   }
 )
@@ -2117,7 +2144,7 @@ This step is async and its only purpose is to wait until it’s marked as succes
 Finally, create the workflow at `src/workflows/delivery/workflows/handle-delivery.ts`:
 
 export const handleDeliveryWorkflowHighlights = [
-  ["25", "store", "Indicate that the workflow's execution should be stored."],
+  ["25", "durability", "Indicate that the workflow's execution should be stored."],
   ["26", "retentionTime", "Specify the time to keep the workflow's execution stored."]
 ]
 
@@ -2146,7 +2173,7 @@ export const handleDeliveryWorkflowId = "handle-delivery-workflow"
 export const handleDeliveryWorkflow = createWorkflow(
   {
     name: handleDeliveryWorkflowId,
-    store: true,
+    durability: "full",
     retentionTime: TWO_HOURS,
   },
   function (input: WorkflowInput) {
@@ -2181,7 +2208,7 @@ export const handleDeliveryWorkflow = createWorkflow(
 
 In the workflow, you execute the steps in the same order mentioned earlier. The workflow has the following options:
 
-- `store` set to `true` to indicate that this workflow’s executions should be stored.
+- `durability` set to `full` to store every step of this workflow’s executions. If you use a Medusa version before v2.25.6, set the `store` option to `true` instead.
 - `retentionTime` which indicates how long the workflow should be stored. It’s set to two hours.
 
 In the next steps, you’ll execute the workflow and see it in action as you add more API routes to handle the delivery.
@@ -3380,7 +3407,7 @@ As the route sets the status of the `awaitDeliveryStep` to successful in the `ha
 
 In this step, you’ll learn how to implement real-time tracking of a delivery in a Next.js-based storefront.
 
-You can use a custom Next.js project, or use Medusa's Next.js Starter storefront. If you haven't installed the Next.js Starter storefront in the first step, refer to [this documentation](../../../../nextjs-starter/page.mdx#approach-2-install-separately) to learn how to install it.
+You can use a custom Next.js project, or use the Next.js Starter Storefront in the `apps/storefront` directory of your project.
 
 ### Subscribe Route
 
@@ -3536,10 +3563,12 @@ To retrieve the delivery from the Medusa application, replace the first `TODO` w
 
 ```tsx title="Storefront Page"
 // retrieve the delivery
-fetch(`http://localhost:9000/store/deliveries/${id}`, {
+const backendUrl = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL
+fetch(`${backendUrl}/store/deliveries/${id}`, {
   credentials: "include",
   headers: {
-    "x-publishable-api-key": process.env.NEXT_PUBLIC_PAK,
+    "x-publishable-api-key":
+      process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY!,
   },
 })
 .then((res) => res.json())
@@ -3549,14 +3578,15 @@ fetch(`http://localhost:9000/store/deliveries/${id}`, {
 .catch((e) => console.error(e))
 ```
 
-This sends a `GET` request to `/store/deliveries/[id]` to retrieve and set the delivery’s details.
+This sends a `GET` request to `/store/deliveries/[id]` to retrieve and set the delivery’s details. The `NEXT_PUBLIC_MEDUSA_BACKEND_URL` and `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` environment variables are already set in the Next.js Starter Storefront's `.env.local` file, and Cloud injects them into deployed storefronts.
 
 Next, to subscribe to the delivery’s changes in real-time, replace the remaining `TODO` with the following:
 
 ```tsx title="Storefront Page"
 // subscribe to the delivery updates
+const backendUrl = process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL
 const source = new EventSource(
-  `http://localhost:9000/deliveries/${id}/subscribe`
+  `${backendUrl}/deliveries/${id}/subscribe`
 )
 
 source.onmessage = (message) => {
@@ -3587,6 +3617,27 @@ When a new message is set, the new delivery update is extracted from `message.da
 To test it out, create a delivery order as mentioned in this section. Then, open the page in your storefront.
 
 As you change the delivery’s status using API routes such as `accept` and `claim`, the delivery’s status is updated in the storefront page as well.
+
+---
+
+## Step 21: Publish to Cloud
+
+After you test the restaurant-delivery marketplace locally, publish it to your Cloud project.
+
+Create a new branch, commit your changes, and push them to the project's repository:
+
+```bash
+git checkout -b feat/restaurant-delivery
+git add .
+git commit -m "Add restaurant-delivery marketplace"
+git push origin feat/restaurant-delivery
+```
+
+Then, on GitHub, open a pull request from the `feat/restaurant-delivery` branch to your production branch. Cloud deploys the changes to a [preview environment](!cloud!/environments/preview), where you can test them before you merge the pull request. Once you merge it, Cloud deploys the changes to your production environment.
+
+Restaurants, drivers, and deliveries that you created locally aren't copied to deployed environments. So, create them again by sending requests to your deployed backend's URL.
+
+Learn more in the [Publish Customizations to Cloud](!docs!/learn/customization/publish) chapter.
 
 ---
 

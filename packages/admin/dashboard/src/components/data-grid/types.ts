@@ -3,8 +3,10 @@ import {
   ColumnDef,
   ColumnMeta,
   Row,
-  VisibilityState,
+  ColumnVisibilityState,
+  RowData,
 } from "@tanstack/react-table"
+import { DataGridFeatures } from "./data-grid-features"
 import React, { PropsWithChildren, ReactNode, RefObject } from "react"
 import {
   FieldErrors,
@@ -15,23 +17,24 @@ import {
 } from "react-hook-form"
 
 export type DataGridColumnType =
-  | "text"
-  | "multiline-text"
-  | "number"
-  | "boolean"
-  | "togglable-number"
+  "text" | "multiline-text" | "number" | "boolean" | "togglable-number"
 
 export type DataGridCoordinates = {
   row: number
   col: number
 }
 
-export interface DataGridCellProps<TData = unknown, TValue = any> {
-  context: CellContext<TData, TValue>
+export interface DataGridCellProps<
+  TData extends RowData = RowData,
+  TValue = any,
+> {
+  context: CellContext<DataGridFeatures, TData, TValue>
 }
 
-export interface DataGridCellContext<TData = unknown, TValue = any>
-  extends CellContext<TData, TValue> {
+export interface DataGridCellContext<
+  TData extends RowData = RowData,
+  TValue = any,
+> extends CellContext<DataGridFeatures, TData, TValue> {
   /**
    * The index of the column in the grid.
    */
@@ -65,7 +68,7 @@ type InputAttributes = {
 }
 
 export interface InputProps {
-  ref: RefObject<HTMLElement>
+  ref: RefObject<HTMLElement | null>
   onBlur: () => void
   onFocus: () => void
   onChange: (next: any, prev: any) => void
@@ -80,7 +83,7 @@ type InnerAttributes = {
 }
 
 interface InnerProps {
-  ref: RefObject<HTMLDivElement>
+  ref: RefObject<HTMLDivElement | null>
   onMouseOver: ((e: React.MouseEvent<HTMLElement>) => void) | undefined
   onMouseDown: ((e: React.MouseEvent<HTMLElement>) => void) | undefined
   onKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => void
@@ -105,22 +108,26 @@ export interface DataGridCellContainerProps extends PropsWithChildren<{}> {
 }
 
 export type DataGridCellSnapshot<
-  TFieldValues extends FieldValues = FieldValues
+  TFieldValues extends FieldValues = FieldValues,
 > = {
   field: string
   value: PathValue<TFieldValues, Path<TFieldValues>>
 }
 
-export type FieldContext<TData> = {
-  row: Row<TData>
-  column: ColumnDef<TData>
+export type FieldContext<TData extends RowData> = {
+  row: Row<DataGridFeatures, TData>
+  column: ColumnDef<DataGridFeatures, TData>
 }
 
-export type FieldFunction<TData, TFieldValues extends FieldValues> = (
-  context: FieldContext<TData>
-) => FieldPath<TFieldValues> | null
+export type FieldFunction<
+  TData extends RowData,
+  TFieldValues extends FieldValues,
+> = (context: FieldContext<TData>) => FieldPath<TFieldValues> | null
 
-export type InternalColumnMeta<TData, TFieldValues extends FieldValues> = {
+export type InternalColumnMeta<
+  TData extends RowData,
+  TFieldValues extends FieldValues,
+> = {
   name: string
   field?: FieldFunction<TData, TFieldValues>
 } & (
@@ -130,7 +137,7 @@ export type InternalColumnMeta<TData, TFieldValues extends FieldValues> = {
     }
   | { field?: null | undefined; type?: never }
 ) &
-  ColumnMeta<TData, any>
+  ColumnMeta<DataGridFeatures, TData, any>
 
 export type GridCell<TFieldValues extends FieldValues> = {
   field: FieldPath<TFieldValues>
@@ -155,8 +162,8 @@ export type CellErrorMetadata = {
 }
 
 export type VisibilitySnapshot = {
-  rows: VisibilityState
-  columns: VisibilityState
+  rows: ColumnVisibilityState
+  columns: ColumnVisibilityState
 }
 
 export type GridColumnOption = {

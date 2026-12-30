@@ -70,7 +70,8 @@ const SPECIAL_PROPERTIES: {
   [propertyName: string]: (
     MikroORMEntity: EntityConstructor<any>,
     field: PropertyMetadata,
-    tableName: string
+    tableName: string,
+    options?: { skipDeletedAtIndex?: boolean }
   ) => void
 } = {
   created_at: (MikroORMEntity, field) => {
@@ -94,13 +95,17 @@ const SPECIAL_PROPERTIES: {
       onUpdate: () => new Date(),
     })(MikroORMEntity.prototype, field.fieldName)
   },
-  deleted_at: (MikroORMEntity, field, tableName) => {
+  deleted_at: (MikroORMEntity, field, tableName, options) => {
     Property({
       columnType: "timestamptz",
       type: "date",
       nullable: true,
       fieldName: field.fieldName,
     })(MikroORMEntity.prototype, field.fieldName)
+
+    if (options?.skipDeletedAtIndex) {
+      return
+    }
 
     applyEntityIndexes(MikroORMEntity, tableName, [
       {
@@ -117,7 +122,15 @@ const SPECIAL_PROPERTIES: {
 export function defineProperty(
   MikroORMEntity: EntityConstructor<any>,
   property: PropertyType<any>,
-  { tableName, propertyName }: { tableName: string; propertyName: string }
+  {
+    tableName,
+    propertyName,
+    skipDeletedAtIndex,
+  }: {
+    tableName: string
+    propertyName: string
+    skipDeletedAtIndex?: boolean
+  }
 ) {
   const field = property.parse(propertyName)
   /**
@@ -145,7 +158,9 @@ export function defineProperty(
   }
 
   if (SPECIAL_PROPERTIES[field.fieldName]) {
-    SPECIAL_PROPERTIES[field.fieldName](MikroORMEntity, field, tableName)
+    SPECIAL_PROPERTIES[field.fieldName](MikroORMEntity, field, tableName, {
+      skipDeletedAtIndex,
+    })
     return
   }
 

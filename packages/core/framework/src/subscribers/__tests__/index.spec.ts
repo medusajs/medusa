@@ -65,6 +65,7 @@ describe("SubscriberLoader", () => {
       expect.any(Function),
       {
         subscriberId: "product-updater",
+        source: "@medusajs/framework",
       }
     )
 
@@ -81,6 +82,7 @@ describe("SubscriberLoader", () => {
       expect.any(Function),
       {
         subscriberId: "order-notifier",
+        source: "@medusajs/framework",
       }
     )
 
@@ -89,6 +91,7 @@ describe("SubscriberLoader", () => {
       expect.any(Function),
       {
         subscriberId: "order-notifier",
+        source: "@medusajs/framework",
       }
     )
 
@@ -97,6 +100,7 @@ describe("SubscriberLoader", () => {
       expect.any(Function),
       {
         subscriberId: "order-notifier",
+        source: "@medusajs/framework",
       }
     )
 
@@ -112,6 +116,7 @@ describe("SubscriberLoader", () => {
       expect.any(Function),
       {
         subscriberId: "variant-created",
+        source: "@medusajs/framework",
       }
     )
   })

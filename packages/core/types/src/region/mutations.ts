@@ -1,3 +1,4 @@
+import { FilterableRegionProps } from "./common"
 import { MetadataType } from "../common"
 
 /**
@@ -86,4 +87,39 @@ export interface UpdateRegionDTO {
    * Holds custom data in key-value pairs.
    */
   metadata?: MetadataType
+}
+
+/**
+ * The attributes to update in the region with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateRegionWithIdDTO extends UpdateRegionDTO {
+  /**
+   * The ID of the region to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the regions matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateRegionWithSelectorDTO {
+  /**
+   * The filters specifying which regions to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableRegionProps
+
+  /**
+   * The attributes to update in the regions.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateRegionDTO
 }

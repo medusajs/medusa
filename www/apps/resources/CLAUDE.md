@@ -1,5 +1,13 @@
 # Resources app — References architecture
 
+> **Shipping something new?** Add it to the docs homepage's What's New list in
+> `www/apps/book/components/Homepage/WhatsNewSection/data.ts`. See
+> [`www/apps/book/CLAUDE.md`](../book/CLAUDE.md) for the entry format and rules.
+>
+> **Documenting a new feature?** Also add it to the Features page in
+> `www/apps/cloud/app/features/page.mdx`, under the section it belongs to
+> (Cloud, Commerce, or Framework), with a link to its docs page.
+
 This documents how the API **references** (`/references/...`) are generated and
 served. Non-reference pages in this app are ordinary MDX under `app/`; this file
 is only about references.
@@ -38,6 +46,9 @@ Two phases, both TypeDoc:
    converter plugins `typedoc-plugin-custom` (DML, internal-resolve, namespaces,
    events) and `typedoc-plugin-workflows` (workflow/step/hook parsing). These
    are unchanged by the JSON migration.
+   Data model property descriptions come from the TSDocs in the model files.
+   Properties without a TSDoc summary fall back to `docs-generator`'s knowledge
+   base (`typedoc-plugin-custom/src/dml-descriptions.ts`).
 2. **Merge** — read all reflection JSON back in (`entryPointStrategy: "merge"`)
    and render the doc-model into `www/apps/resources/references/` (`page.json`).
 
@@ -103,7 +114,7 @@ the doc-model analogue of `getCleanMd`; app pages still use `getCleanMd`.
   read via the `REFERENCES_R2_BUCKET` binding (see `wrangler.jsonc`).
 - `scripts/upload-references-to-r2.mjs` — full or selective (`--upload`/`--remove`)
   upload of `references/` `page.json`.
-- `.github/workflows/sync-resources-references-to-r2.yml` — syncs changed
+- `.github/workflows/sync-docs-to-r2.yml` (`resources` matrix entry) — syncs changed
   `references/**` `page.json` to R2 on push to `develop`.
 - `.github/workflows/generate-public-references.yml` — regenerates references
   and opens the automated PR (commits `references/**`).
@@ -111,7 +122,8 @@ the doc-model analogue of `getCleanMd`; app pages still use `getCleanMd`.
 ## Gotchas
 
 - Links in the doc-model are final site slugs (`/references/...`); `md-content`
-  absolutizes them with `NEXT_PUBLIC_BASE_URL`.
+  absolutizes them with `NEXT_PUBLIC_BASE_URL` + `NEXT_PUBLIC_BASE_PATH`
+  (`/resources`); dropping the base path makes every link 404.
 - `react-query` reference rendering exists in the theme but is not exercised —
   no reference in the current set produces `UseMutationResult` /
   `UseQueryOptionsWrapper` types.

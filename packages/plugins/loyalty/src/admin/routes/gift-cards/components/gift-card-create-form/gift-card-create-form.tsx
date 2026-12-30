@@ -13,6 +13,7 @@ import {
 import { useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "@medusajs/framework/zod"
+import { useTranslation } from "react-i18next"
 import { Combobox } from "../../../../components/combobox"
 import { Form } from "../../../../components/form"
 import { RouteFocusModal, useRouteModal } from "../../../../components/modals"
@@ -25,6 +26,7 @@ export const GiftCardCreateForm = ({
 }: {
   store: HttpTypes.AdminStore
 }) => {
+  const { t } = useTranslation()
   const { handleSuccess } = useRouteModal()
   const supportedCurrencies = store.supported_currencies.map(
     (currency) => currency.currency_code
@@ -32,7 +34,7 @@ export const GiftCardCreateForm = ({
 
   const form = useForm<z.infer<typeof GiftCardCreateSchema>>({
     defaultValues: {
-      value: undefined,
+      value: { value: "", float: null },
       currency_code: supportedCurrencies?.[0] ?? "eur",
       expires_at: null,
       metadata: {},
@@ -44,15 +46,22 @@ export const GiftCardCreateForm = ({
   const { mutateAsync: createGiftCard, isPending } = useCreateGiftCard()
 
   const handleSubmit = form.handleSubmit(async (data) => {
-    await createGiftCard(data, {
-      onSuccess: (data) => {
-        toast.success("Gift card was successfully created")
-        handleSuccess(`../${data.gift_card.id}`)
+    await createGiftCard(
+      {
+        ...data,
+        value: data.value.float!,
+        expires_at: data.expires_at?.toISOString() ?? null,
       },
-      onError: (error) => {
-        toast.error(error.message)
-      },
-    })
+      {
+        onSuccess: (data) => {
+          toast.success(t("giftCards.createSuccessToast"))
+          handleSuccess(`../${data.gift_card.id}`)
+        },
+        onError: (error) => {
+          toast.error(error.message)
+        },
+      }
+    )
   })
 
   // Set up currency options
@@ -79,7 +88,7 @@ export const GiftCardCreateForm = ({
   }, [selectedCurrency, currencies])
 
   if (!currentCurrency) {
-    return <div>Loading...</div>
+    return <div>{t("labels.loading")}</div>
   }
 
   return (
@@ -92,10 +101,10 @@ export const GiftCardCreateForm = ({
         <div className="flex flex-col items-center p-16">
           <div className="flex w-full max-w-[720px] flex-col gap-y-8">
             <div className="flex flex-col">
-              <Heading level="h1">Create Gift Card</Heading>
+              <Heading level="h1">{t("giftCards.createGiftCard")}</Heading>
 
               <Text className="text-ui-fg-subtle" size="small">
-                Create a new gift card
+                {t("giftCards.createDescription")}
               </Text>
             </div>
 
@@ -107,10 +116,10 @@ export const GiftCardCreateForm = ({
             >
               <div>
                 <Text className="txt-small-plus text-ui-fg-base" weight="plus">
-                  General details
+                  {t("giftCards.generalDetails")}
                 </Text>
                 <Text className="txt-small text-ui-fg-muted">
-                  Provide details about the gift card
+                  {t("giftCards.generalDetailsHint")}
                 </Text>
               </div>
 
@@ -122,7 +131,7 @@ export const GiftCardCreateForm = ({
                     return (
                       <Form.Item className="w-full">
                         <Form.Label className="font-normal">
-                          Currency
+                          {t("fields.currency")}
                         </Form.Label>
 
                         <Form.Control>
@@ -132,7 +141,7 @@ export const GiftCardCreateForm = ({
                             searchValue={currencySearchValue}
                             onSearchValueChange={setCurrencySearchValue}
                             options={currencyOptions}
-                            placeholder="Search for a currency..."
+                            placeholder={t("giftCards.searchCurrency")}
                           />
                         </Form.Control>
                         <Form.ErrorMessage />
@@ -147,10 +156,12 @@ export const GiftCardCreateForm = ({
                   render={({ field }) => {
                     return (
                       <Form.Item className="w-full">
-                        <Form.Label className="font-normal">Value</Form.Label>
+                        <Form.Label className="font-normal">
+                          {t("fields.value")}
+                        </Form.Label>
                         <Form.Control>
                           <CurrencyInput
-                            value={field.value}
+                            value={field.value.value}
                             code={currentCurrency.code}
                             symbol={currentCurrency.symbol_native}
                             decimalScale={currentCurrency.decimal_digits}
@@ -161,7 +172,10 @@ export const GiftCardCreateForm = ({
                             autoComplete="off"
                             tabIndex={-1}
                             onValueChange={(_value, _name, values) => {
-                              field.onChange(values?.value ? values?.value : "")
+                              field.onChange({
+                                value: values?.value ?? "",
+                                float: values?.float ?? null,
+                              })
                             }}
                           />
                         </Form.Control>
@@ -177,7 +191,9 @@ export const GiftCardCreateForm = ({
                   render={({ field }) => {
                     return (
                       <Form.Item>
-                        <Form.Label>Expires at</Form.Label>
+                        <Form.Label>
+                          {t("giftCards.expiration.expiresAt")}
+                        </Form.Label>
 
                         <Form.Control>
                           <DatePicker
@@ -200,10 +216,12 @@ export const GiftCardCreateForm = ({
                   render={({ field }) => {
                     return (
                       <Form.Item className="w-full">
-                        <Form.Label className="font-normal">Note</Form.Label>
+                        <Form.Label className="font-normal">
+                          {t("fields.note")}
+                        </Form.Label>
                         <Form.Control>
                           <Textarea
-                            placeholder="Add a note about this gift card"
+                            placeholder={t("giftCards.notePlaceholder")}
                             {...field}
                           />
                         </Form.Control>
@@ -221,7 +239,7 @@ export const GiftCardCreateForm = ({
       <RouteFocusModal.Footer>
         <RouteFocusModal.Close asChild disabled={isPending}>
           <Button variant="secondary" size="small" disabled={isPending}>
-            Cancel
+            {t("actions.cancel")}
           </Button>
         </RouteFocusModal.Close>
 
@@ -231,7 +249,7 @@ export const GiftCardCreateForm = ({
           onClick={handleSubmit}
           disabled={isPending}
         >
-          Create
+          {t("actions.create")}
         </Button>
       </RouteFocusModal.Footer>
     </RouteFocusModal.Form>

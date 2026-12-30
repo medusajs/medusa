@@ -128,6 +128,13 @@ const generatedgeneratedHowToTutorialsSidebarSidebar = {
             {
               "loaded": true,
               "type": "ref",
+              "title": "Define Custom Policies",
+              "path": "https://docs.medusajs.com/resources/enterprise/rbac/define-policies",
+              "children": []
+            },
+            {
+              "loaded": true,
+              "type": "ref",
               "title": "Enforce Sales Channel Availability",
               "path": "https://docs.medusajs.com/resources/commerce-modules/cart/sales-channel-availability",
               "children": []
@@ -275,6 +282,13 @@ const generatedgeneratedHowToTutorialsSidebarSidebar = {
             {
               "loaded": true,
               "type": "ref",
+              "title": "Use Search Module",
+              "path": "https://docs.medusajs.com/resources/references/search/service",
+              "children": []
+            },
+            {
+              "loaded": true,
+              "type": "ref",
               "title": "Use Workflow Engine Module",
               "path": "https://docs.medusajs.com/resources/infrastructure-modules/workflow-engine/how-to-use",
               "children": []
@@ -292,125 +306,10 @@ const generatedgeneratedHowToTutorialsSidebarSidebar = {
           "children": [
             {
               "loaded": true,
-              "type": "sidebar",
-              "sidebar_id": "admin-components-layouts",
-              "title": "Components & Layouts",
-              "children": [
-                {
-                  "loaded": true,
-                  "type": "link",
-                  "path": "/admin-components",
-                  "title": "Overview",
-                  "children": []
-                },
-                {
-                  "type": "separator"
-                },
-                {
-                  "loaded": true,
-                  "type": "category",
-                  "title": "Layouts",
-                  "autogenerate_path": "/admin-components/layouts",
-                  "children": [
-                    {
-                      "loaded": true,
-                      "type": "link",
-                      "path": "/admin-components/layouts/single-column",
-                      "title": "Single Column",
-                      "description": "",
-                      "children": []
-                    },
-                    {
-                      "loaded": true,
-                      "type": "link",
-                      "path": "/admin-components/layouts/two-column",
-                      "title": "Two Column",
-                      "description": "",
-                      "children": []
-                    }
-                  ]
-                },
-                {
-                  "loaded": true,
-                  "type": "category",
-                  "title": "Components",
-                  "autogenerate_path": "/admin-components/components",
-                  "children": [
-                    {
-                      "loaded": true,
-                      "type": "link",
-                      "path": "/admin-components/components/action-menu",
-                      "title": "Action Menu",
-                      "description": "",
-                      "children": []
-                    },
-                    {
-                      "loaded": true,
-                      "type": "link",
-                      "path": "/admin-components/components/container",
-                      "title": "Container",
-                      "description": "",
-                      "children": []
-                    },
-                    {
-                      "loaded": true,
-                      "type": "link",
-                      "path": "/admin-components/components/data-table",
-                      "title": "Data Table",
-                      "description": "",
-                      "children": []
-                    },
-                    {
-                      "loaded": true,
-                      "type": "link",
-                      "path": "/admin-components/components/forms",
-                      "title": "Forms",
-                      "description": "",
-                      "children": []
-                    },
-                    {
-                      "loaded": true,
-                      "type": "link",
-                      "path": "/admin-components/components/header",
-                      "title": "Header",
-                      "description": "",
-                      "children": []
-                    },
-                    {
-                      "loaded": true,
-                      "type": "link",
-                      "path": "/admin-components/components/json-view-section",
-                      "title": "JSON View",
-                      "description": "",
-                      "children": []
-                    },
-                    {
-                      "loaded": true,
-                      "type": "link",
-                      "path": "/admin-components/components/layout-composer",
-                      "title": "LayoutComposer",
-                      "description": "",
-                      "children": []
-                    },
-                    {
-                      "loaded": true,
-                      "type": "link",
-                      "path": "/admin-components/components/section-row",
-                      "title": "Section Row",
-                      "description": "",
-                      "children": []
-                    },
-                    {
-                      "loaded": true,
-                      "type": "link",
-                      "path": "/admin-components/components/table",
-                      "title": "Table",
-                      "description": "",
-                      "children": []
-                    }
-                  ]
-                }
-              ]
+              "type": "ref",
+              "title": "Check Permissions in Admin Customizations",
+              "path": "https://docs.medusajs.com/resources/enterprise/rbac/admin-customizations",
+              "children": []
             },
             {
               "loaded": true,
@@ -424,6 +323,13 @@ const generatedgeneratedHowToTutorialsSidebarSidebar = {
               "type": "link",
               "title": "Custom Admin Authentication",
               "path": "/how-to-tutorials/how-to/admin/auth",
+              "children": []
+            },
+            {
+              "loaded": true,
+              "type": "ref",
+              "title": "Manage Products with Admin API",
+              "path": "https://docs.medusajs.com/resources/commerce-modules/product/guides/manage-with-admin-api",
               "children": []
             }
           ]
@@ -713,19 +619,10 @@ const generatedgeneratedHowToTutorialsSidebarSidebar = {
         },
         {
           "loaded": true,
-          "type": "sub-category",
-          "title": "Next.js Starter",
-          "autogenerate_path": "/deployment/storefront",
-          "children": [
-            {
-              "loaded": true,
-              "type": "link",
-              "path": "/deployment/storefront/vercel",
-              "title": "Vercel",
-              "description": "",
-              "children": []
-            }
-          ]
+          "type": "link",
+          "title": "Storefront",
+          "path": "https://docs.medusajs.com/cloud/storefront",
+          "children": []
         }
       ]
     }

@@ -36,6 +36,7 @@ export const AdminCustomersParamsFields = z.object({
   company_name: z.union([z.string(), z.array(z.string())]).optional(),
   first_name: z.union([z.string(), z.array(z.string())]).optional(),
   last_name: z.union([z.string(), z.array(z.string())]).optional(),
+  phone: z.union([z.string(), z.array(z.string())]).optional(),
   has_account: booleanString().optional(),
   created_by: z.union([z.string(), z.array(z.string())]).optional(),
   created_at: createOperatorMap().optional(),
@@ -108,7 +109,13 @@ export const AdminCustomerAddressesParams = createFindParams({
   })
 )
 
+export const AdminExportCustomer = z.object({
+  format: z.enum(["csv", "json"]).optional(),
+  batch_size: z.union([z.number(), z.string()]).optional(),
+})
+
 export type AdminCustomerParamsType = z.infer<typeof AdminCustomerParams>
+export type AdminExportCustomerType = z.infer<typeof AdminExportCustomer>
 export type AdminCustomersParamsType = z.infer<typeof AdminCustomersParams>
 export type AdminCreateCustomerType = z.infer<typeof CreateCustomer>
 export type AdminUpdateCustomerType = z.infer<typeof UpdateCustomer>

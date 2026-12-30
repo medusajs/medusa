@@ -248,8 +248,7 @@ export type StockLocationExpandedDTO = StockLocationDTO & {
  *
  * The filters to apply on the retrieved stock locations.
  */
-export interface FilterableStockLocationProps
-  extends BaseFilterable<FilterableStockLocationProps> {
+export interface FilterableStockLocationProps extends BaseFilterable<FilterableStockLocationProps> {
   /**
    * Search parameter for stock location names
    */
@@ -468,10 +467,44 @@ export type UpsertStockLocationAddressInput = StockLocationAddressInput & {
   id?: string
 }
 
-export interface FilterableStockLocationAddressProps
-  extends BaseFilterable<FilterableStockLocationAddressProps> {
+export interface FilterableStockLocationAddressProps extends BaseFilterable<FilterableStockLocationAddressProps> {
   /**
    * The IDs to filter stock location's address by.
    */
   id?: string | string[]
+}
+
+/**
+ * The attributes to update in the stock location with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateStockLocationWithIdInput extends UpdateStockLocationInput {
+  /**
+   * The ID of the stock location to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the stock locations matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateStockLocationWithSelectorInput {
+  /**
+   * The filters specifying which stock locations to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableStockLocationProps
+
+  /**
+   * The attributes to update in the stock locations.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateStockLocationInput
 }

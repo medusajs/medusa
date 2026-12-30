@@ -11,6 +11,7 @@ import {
 } from "@medusajs/framework/utils"
 import * as fs from "fs"
 import { getDatabaseURL, getMikroOrmWrapper, TestDatabase } from "./database"
+import { formatError } from "./medusa-test-runner-utils"
 import { initModules, InitModulesOptions } from "./init-modules"
 import { default as MockEventBusService } from "./mock-event-bus-service"
 import { ulid } from "ulid"
@@ -69,8 +70,8 @@ function createMikroOrmWrapper(options: {
     const modelsPath = fs.existsSync(`${basePath}/dist/models`)
       ? "/dist/models"
       : fs.existsSync(`${basePath}/models`)
-      ? "/models"
-      : ""
+        ? "/models"
+        : ""
 
     if (modelsPath) {
       moduleModels = loadModels(`${basePath}${modelsPath}`)
@@ -183,7 +184,9 @@ class ModuleTestRunner<TService = any> {
         options: {
           database: this.dbConfig,
           ...this.moduleOptions,
-          [isSharedConnectionSymbol]: true,
+          // As in the app: a module given its own database opens its own
+          // connection.
+          [isSharedConnectionSymbol]: !this.moduleOptions.database,
         },
       },
     }
@@ -217,11 +220,33 @@ class ModuleTestRunner<TService = any> {
   }
 
   private createServiceProxy(): any {
+    const boundMethods = new WeakMap<
+      object,
+      Map<PropertyKey, { method: Function; bound: Function }>
+    >()
     return new Proxy(
       {},
       {
         get: (target, prop) => {
-          return this.moduleService?.[prop]
+          const service = this.moduleService
+          const value = service?.[prop]
+          // Methods are bound so that services using private class members
+          // work through the proxy. Jest mocks are returned as they are, so
+          // assertions on them still work.
+          if (typeof value !== "function" || "mock" in value) {
+            return value
+          }
+          let methods = boundMethods.get(service)
+          if (!methods) {
+            methods = new Map()
+            boundMethods.set(service, methods)
+          }
+          let entry = methods.get(prop)
+          if (entry?.method !== value) {
+            entry = { method: value, bound: value.bind(service) }
+            methods.set(prop, entry)
+          }
+          return entry!.bound
         },
       }
     )
@@ -259,7 +284,7 @@ class ModuleTestRunner<TService = any> {
       // Deliberately not cleaning up: the shared connection lives for the whole
       // suite, so destroying it here would replace every later failure with an
       // unrelated "Unable to acquire a connection". `afterAll` still cleans up.
-      logger.error("Error in beforeEach:", error?.message)
+      logger.error(`Error in beforeEach:\n${formatError(error)}`)
       throw error
     }
   }
@@ -273,7 +298,7 @@ class ModuleTestRunner<TService = any> {
       this.moduleService = {}
       this.medusaApp = {}
     } catch (error) {
-      logger.error("Error in afterEach:", error?.message)
+      logger.error(`Error in afterEach:\n${formatError(error)}`)
       throw error
     }
   }
@@ -294,7 +319,7 @@ class ModuleTestRunner<TService = any> {
         global.gc()
       }
     } catch (error) {
-      logger.error("Error during cleanup:", error?.message)
+      logger.error(`Error during cleanup:\n${formatError(error)}`)
     }
   }
 

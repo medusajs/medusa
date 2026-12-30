@@ -2,6 +2,7 @@ import * as path from "path"
 import { AST_NODE_TYPES, TSESTree } from "@typescript-eslint/utils"
 import { createRule } from "../../create-rule"
 import { isUnderApiDir } from "../../util/api-route"
+import { getFileReportLoc } from "../../util/report"
 
 type MessageIds = "wrongFileName" | "noHttpExports"
 
@@ -49,8 +50,8 @@ function collectExportedHttpMethodNodes(
       exported.type === AST_NODE_TYPES.Identifier
         ? exported.name
         : typeof exported.value === "string"
-        ? exported.value
-        : null
+          ? exported.value
+          : null
     if (exportedName && HTTP_METHODS.has(exportedName)) {
       hits.push(exported)
     }
@@ -97,16 +98,16 @@ export const rule = createRule<[], MessageIds>({
         }
       },
 
-      "Program:exit"(node) {
+      "Program:exit"() {
         if (!isRouteFile) {
           for (const hit of httpExports) {
             const name =
               hit.type === AST_NODE_TYPES.Identifier
                 ? hit.name
                 : hit.type === AST_NODE_TYPES.Literal &&
-                  typeof hit.value === "string"
-                ? hit.value
-                : "handler"
+                    typeof hit.value === "string"
+                  ? hit.value
+                  : "handler"
             context.report({
               node: hit,
               messageId: "wrongFileName",
@@ -117,7 +118,10 @@ export const rule = createRule<[], MessageIds>({
         }
 
         if (httpExports.length === 0) {
-          context.report({ node, messageId: "noHttpExports" })
+          context.report({
+            loc: getFileReportLoc(context.sourceCode),
+            messageId: "noHttpExports",
+          })
         }
       },
     }

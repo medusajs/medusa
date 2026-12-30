@@ -38,18 +38,38 @@ export const useReindexSearchIndex = (
   options?: UseMutationOptions<
     HttpTypes.AdminSearchIndexReindexResponse,
     FetchError,
-    string
+    { id: string; body?: HttpTypes.AdminReindexSearchIndex }
   >
 ) => {
   return useMutation({
-    mutationFn: (id: string) => sdk.admin.search.reindex(id),
+    mutationFn: ({ id, body }) => sdk.admin.search.reindex(id, body),
     ...options,
-    onSuccess: (data, variables, context) => {
+    onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({
         queryKey: searchIndexesQueryKeys.lists(),
       })
 
-      options?.onSuccess?.(data, variables, context)
+      options?.onSuccess?.(data, variables, onMutateResult, context)
+    },
+  })
+}
+
+export const useDeleteSearchIndex = (
+  options?: UseMutationOptions<
+    HttpTypes.AdminSearchIndexDeleteResponse,
+    FetchError,
+    string
+  >
+) => {
+  return useMutation({
+    mutationFn: (id) => sdk.admin.search.deleteIndex(id),
+    ...options,
+    onSuccess: (data, variables, onMutateResult, context) => {
+      queryClient.invalidateQueries({
+        queryKey: searchIndexesQueryKeys.lists(),
+      })
+
+      options?.onSuccess?.(data, variables, onMutateResult, context)
     },
   })
 }

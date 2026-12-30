@@ -1,9 +1,17 @@
-import { addExtraToMd, getCleanMd, workerCompatibleFetch } from "docs-utils"
+import {
+  addExtraToMd,
+  getAgentName,
+  getCleanMd,
+  workerCompatibleFetch,
+} from "docs-utils"
 import { unstable_cache } from "next/cache"
 import { notFound } from "next/navigation"
 import { NextRequest, NextResponse } from "next/server"
 import path from "path"
-import { addUrlToRelativeLink } from "remark-rehype-plugins"
+import {
+  addUrlToRelativeLink,
+  localLinksRehypePlugin,
+} from "remark-rehype-plugins"
 import type { Plugin } from "unified"
 import * as Icons from "@medusajs/icons"
 import * as HookValues from "@/specs/hook-values"
@@ -21,6 +29,7 @@ export async function GET(req: NextRequest, { params }: Params) {
 
   const origin = process.env.NEXT_PUBLIC_BASE_URL || new URL(req.url).origin
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ""
+  const appDir = path.join(process.cwd(), "app")
 
   const rawMdxUrl = `${origin}${basePath}/raw-mdx/${[...slug, "page.mdx"].join("/")}`
   const fileContent =
@@ -62,7 +71,17 @@ export async function GET(req: NextRequest, { params }: Params) {
     },
     {
       after: [
-        [addUrlToRelativeLink, { url: process.env.NEXT_PUBLIC_BASE_URL }],
+        [
+          localLinksRehypePlugin,
+          {
+            filePath: path.join(appDir, ...slug, "page.mdx"),
+            basePath: appDir,
+          },
+        ],
+        [
+          addUrlToRelativeLink,
+          { url: `${process.env.NEXT_PUBLIC_BASE_URL || ""}${basePath}` },
+        ],
       ] as unknown as Plugin[],
     }
   )
@@ -85,6 +104,7 @@ export async function GET(req: NextRequest, { params }: Params) {
       properties: {
         $current_url: url,
         $raw_user_agent: req.headers.get("user-agent") || undefined,
+        agent: getAgentName(req.headers.get("user-agent")),
         $ip:
           req.headers.get("cf-connecting-ip") ||
           req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||

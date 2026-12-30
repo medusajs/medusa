@@ -4,6 +4,8 @@ import {
 } from "@medusajs/framework/http"
 import { HttpTypes } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import { filterProductsBySalesChannels } from "../utils/filter-products-by-sales-channels"
+import { publishedProductsContext } from "../utils/published-products-context"
 
 export const GET = async (
   req: AuthenticatedMedusaRequest<HttpTypes.StoreProductTypeListParams>,
@@ -17,11 +19,14 @@ export const GET = async (
       filters: req.filterableFields,
       pagination: req.queryConfig.pagination,
       fields: req.queryConfig.fields,
+      context: publishedProductsContext(),
     },
     {
       locale: req.locale,
     }
   )
+
+  await filterProductsBySalesChannels(req, product_types)
 
   res.json({
     product_types,

@@ -1,4 +1,5 @@
 import { SearchTypes } from "@medusajs/framework/types"
+import { MedusaError } from "@medusajs/framework/utils"
 import { CloudServiceError } from "../../utils"
 import { MedusaSearchService } from "../medusa-search"
 
@@ -31,13 +32,16 @@ const createService = () =>
   )
 
 describe("MedusaSearchService", () => {
-  it("requires Cloud credentials from provider options", () => {
+  it("requires an endpoint, and a handle with a key", () => {
     expect(() => new MedusaSearchService({}, {} as any)).toThrow(
-      /explicit "api_key"/
+      /explicit "endpoint"/
     )
     expect(
-      () => new MedusaSearchService({}, { api_key: "medusa_test" } as any)
-    ).toThrow(/explicit "endpoint"/)
+      () =>
+        new MedusaSearchService({}, {
+          endpoint: "https://search.medusa.example",
+        } as any)
+    ).not.toThrow()
     expect(
       () =>
         new MedusaSearchService({}, {
@@ -45,6 +49,31 @@ describe("MedusaSearchService", () => {
           endpoint: "https://search.medusa.example",
         } as any)
     ).toThrow(/environment_handle/)
+  })
+
+  it("sends requests through an injected fetch", async () => {
+    const fetchImpl = jest.fn(async () => ({
+      ok: true,
+      status: 200,
+      headers: { get: () => null },
+      json: async () => ({ approx_row_count: 3 }),
+    }))
+    const service = new MedusaSearchService(
+      {},
+      {
+        api_key: "medusa_test",
+        endpoint: "https://search.medusa.example",
+        environment_handle: "test-env",
+        fetch: fetchImpl as unknown as typeof fetch,
+      }
+    )
+
+    await service.upsertIndex({ index: definition })
+
+    expect(fetchImpl).toHaveBeenCalledWith(
+      "https://search.medusa.example/indexes/product/metadata",
+      expect.objectContaining({ method: "GET" })
+    )
   })
 
   it("creates missing indexes through the explicit create endpoint", async () => {
@@ -75,19 +104,14 @@ describe("MedusaSearchService", () => {
         title: expect.objectContaining({ full_text_search: true }),
       }),
       distance_metric: undefined,
-      sharding: undefined,
     })
   })
 
-  it("recreates indexes when a vector attribute is added", async () => {
+  it("updates the schema in place on a migration re-run against an already-created namespace", async () => {
+    // Every version gets its own namespace, so finding one that already
+    // exists only happens when a migration re-runs after a crash — against
+    // this same, unchanging schema.
     const service = createService()
-    const withEmbedding: SearchTypes.ResolvedSearchIndexDefinition = {
-      ...definition,
-      fields: {
-        ...definition.fields,
-        embedding: { type: "vector", dimensions: 768, embed: true },
-      },
-    }
     const metadata = jest.fn().mockResolvedValue({
       schema: {
         id: { type: "string" },
@@ -95,48 +119,18 @@ describe("MedusaSearchService", () => {
         status: { type: "string" },
       },
     })
-    const deleteAll = jest.fn().mockResolvedValue(undefined)
-    const updateSchema = jest.fn()
+    const updateSchema = jest.fn().mockResolvedValue(undefined)
     const createIndex = jest.fn().mockResolvedValue(undefined)
-    const index = jest.fn(() => ({ deleteAll, metadata, updateSchema }))
-    ;(service as any).client_ = { createIndex, index }
-
-    await service.upsertIndex({ index: withEmbedding })
-
-    expect(deleteAll).toHaveBeenCalledTimes(1)
-    expect(updateSchema).not.toHaveBeenCalled()
-    expect(createIndex).toHaveBeenCalledWith(
-      expect.objectContaining({
-        name: "product",
-        schema: expect.objectContaining({
-          embedding: expect.objectContaining({ type: "[768]f32" }),
-        }),
-      })
-    )
-  })
-
-  it("recreates indexes with incompatible schemas through the create endpoint", async () => {
-    const service = createService()
-    const metadata = jest.fn().mockResolvedValue({
-      schema: {
-        id: { type: "string" },
-        title: { type: "int" },
-        status: { type: "string" },
-      },
-    })
-    const deleteAll = jest.fn().mockResolvedValue(undefined)
-    const createIndex = jest.fn().mockResolvedValue(undefined)
-    const index = jest.fn(() => ({ deleteAll, metadata }))
+    const index = jest.fn(() => ({ metadata, updateSchema }))
     ;(service as any).client_ = { createIndex, index }
 
     await service.upsertIndex({ index: definition })
 
-    expect(deleteAll).toHaveBeenCalledTimes(1)
-    expect(createIndex).toHaveBeenCalledWith(
+    expect(createIndex).not.toHaveBeenCalled()
+    expect(updateSchema).toHaveBeenCalledWith(
       expect.objectContaining({
-        name: "product",
         schema: expect.objectContaining({
-          title: expect.objectContaining({ type: "string" }),
+          title: expect.objectContaining({ full_text_search: true }),
         }),
       })
     )
@@ -294,6 +288,79 @@ describe("MedusaSearchService", () => {
     expect(facetQuery).not.toHaveProperty("limit")
   })
 
+  it("counts groups rather than documents when results are deduplicated", async () => {
+    const service = createService()
+    const multiQuery = jest.fn().mockResolvedValue({
+      results: [
+        { rows: [{ id: "variant_1" }, { id: "variant_3" }] },
+        {
+          aggregation_groups: [
+            { product_id: "prod_1", count: 2 },
+            { product_id: "prod_2", count: 1 },
+          ],
+        },
+      ],
+      billing: {},
+      performance: { server_total_ms: 3 },
+    })
+    ;(service as any).client_ = {
+      index: jest.fn(() => ({ multiQuery })),
+    }
+
+    const result = await service.search({
+      index: {
+        ...definition,
+        fields: {
+          ...definition.fields,
+          product_id: { type: "keyword", filterable: true },
+        },
+      },
+      attributes_to_retrieve: [],
+      filters: { status: "published" },
+      search_options: { distinct: "product_id" },
+    })
+
+    expect(result.metadata.count).toBe(2)
+
+    const [hitsQuery, countQuery] = multiQuery.mock.calls[0][0].queries
+    expect(hitsQuery.limit).toEqual({
+      total: 20,
+      per: { attributes: ["product_id"], limit: 1 },
+    })
+    expect(countQuery).toEqual({
+      aggregate_by: { count: ["Count"] },
+      group_by: ["product_id"],
+      filters: ["status", "Eq", "published"],
+      top_k: 10000,
+    })
+  })
+
+  it("rejects deduplicating by an unknown or array field", async () => {
+    const service = createService()
+    const index = {
+      ...definition,
+      fields: {
+        ...definition.fields,
+        tags: { type: "keyword" as const, array: true, filterable: true },
+      },
+    }
+
+    await expect(
+      service.search({
+        index,
+        attributes_to_retrieve: [],
+        search_options: { distinct: "missing" },
+      })
+    ).rejects.toThrow(/unknown field "missing"/)
+    await expect(
+      service.search({
+        index,
+        attributes_to_retrieve: [],
+        search_options: { distinct: "tags" },
+      })
+    ).rejects.toThrow(/cannot deduplicate by "tags"/)
+  })
+
   it("boosts typo-tolerant matches into rank_by and surfaces highlighted fragments", async () => {
     const service = createService()
     const multiQuery = jest.fn().mockResolvedValue({
@@ -351,7 +418,7 @@ describe("MedusaSearchService", () => {
     )
   })
 
-  it("maps stats facets from min/max rank queries and separate Count and Sum aggregations", async () => {
+  it("packs stats facet aggregates with the total count into one sub-query", async () => {
     const service = createService()
     const priced: SearchTypes.ResolvedSearchIndexDefinition = {
       ...definition,
@@ -367,11 +434,7 @@ describe("MedusaSearchService", () => {
     const multiQuery = jest.fn().mockResolvedValue({
       results: [
         { rows: [{ id: "prod_1", title: "Red shoe", price: 20 }] },
-        { aggregations: { count: 2 } },
-        { rows: [{ id: "prod_1", price: 10 }] },
-        { rows: [{ id: "prod_2", price: 40 }] },
-        { aggregations: { count: 2 } },
-        { aggregations: { sum: 50 } },
+        { aggregations: { count: 2, min: 10, max: 40, sum: 50, avg: 25 } },
       ],
       billing: {},
       performance: { server_total_ms: 5 },
@@ -390,25 +453,27 @@ describe("MedusaSearchService", () => {
       })
     ).resolves.toMatchObject({
       facets: {
-        price: { type: "stats", min: 10, max: 40, count: 2, sum: 50 },
+        price: {
+          type: "stats",
+          min: 10,
+          max: 40,
+          count: 2,
+          sum: 50,
+          avg: 25,
+        },
       },
       metadata: { count: 2, processing_time_ms: 5 },
     })
 
     const queries = multiQuery.mock.calls[0][0].queries
-    expect(queries).toHaveLength(6)
-    expect(queries[2]).toMatchObject({
-      rank_by: ["price", "asc"],
-      limit: 1,
-      include_attributes: ["price"],
+    expect(queries).toHaveLength(2)
+    expect(queries[1].aggregate_by).toEqual({
+      count: ["Count"],
+      min: ["Min", "price"],
+      max: ["Max", "price"],
+      sum: ["Sum", "price"],
+      avg: ["Avg", "price"],
     })
-    expect(queries[2].filters).toEqual(["price", "NotEq", null])
-    expect(queries[3]).toMatchObject({
-      rank_by: ["price", "desc"],
-      limit: 1,
-    })
-    expect(queries[4].aggregate_by).toEqual({ count: ["Count"] })
-    expect(queries[5].aggregate_by).toEqual({ sum: ["Sum", "price"] })
   })
 
   it("packs searchMany into one multiQuery per index", async () => {
@@ -492,5 +557,114 @@ describe("MedusaSearchService", () => {
     expect(results[1].facets).toMatchObject({
       status: { type: "value" },
     })
+  })
+
+  it("returns an empty result for an index Medusa search has not created yet", async () => {
+    const service = createService()
+    const multiQuery = jest
+      .fn()
+      .mockRejectedValue(
+        new CloudServiceError(
+          "upstream_error",
+          "not_found",
+          {},
+          "namespace not found",
+          404
+        )
+      )
+    ;(service as any).client_ = {
+      index: jest.fn(() => ({ multiQuery })),
+    }
+
+    const result = await service.search({
+      index: definition,
+      q: "a",
+      attributes_to_retrieve: ["title"],
+      search_options: { facets: [{ field: "status" }] },
+    })
+
+    expect(result.hits).toEqual([])
+    expect(result.metadata.count).toBe(0)
+    expect(result.facets).toEqual({ status: { type: "value", values: [] } })
+  })
+
+  it("surfaces a query the engine rejects as invalid data", async () => {
+    const service = createService()
+    const multiQuery = jest
+      .fn()
+      .mockRejectedValue(
+        new CloudServiceError(
+          "upstream_error",
+          "invalid_request",
+          {},
+          "query is too complex",
+          400
+        )
+      )
+    ;(service as any).client_ = {
+      index: jest.fn(() => ({ multiQuery })),
+    }
+
+    await expect(
+      service.search({
+        index: definition,
+        q: "table",
+        attributes_to_retrieve: ["title"],
+      })
+    ).rejects.toMatchObject({
+      type: MedusaError.Types.INVALID_DATA,
+      message: "Medusa search rejected the query: query is too complex",
+    })
+  })
+
+  it("rethrows other Cloud errors unchanged", async () => {
+    const service = createService()
+    const error = new CloudServiceError(
+      "search_rate_limit",
+      "rate_limited",
+      {},
+      "Search engine is rate limiting requests",
+      429
+    )
+    ;(service as any).client_ = {
+      index: jest.fn(() => ({
+        multiQuery: jest.fn().mockRejectedValue(error),
+      })),
+    }
+
+    await expect(
+      service.search({
+        index: definition,
+        q: "table",
+        attributes_to_retrieve: ["title"],
+      })
+    ).rejects.toBe(error)
+  })
+
+  it("asks Cloud for the page with offset and reads it from the first row", async () => {
+    const service = createService()
+    const multiQuery = jest.fn().mockResolvedValue({
+      results: [
+        { rows: [{ id: "prod_11", title: "Eleventh" }] },
+        { aggregations: { count: 11 } },
+      ],
+      billing: {},
+      performance: { server_total_ms: 1 },
+    })
+    ;(service as any).client_ = {
+      index: jest.fn(() => ({ multiQuery })),
+    }
+
+    const result = await service.search({
+      index: definition,
+      attributes_to_retrieve: ["title"],
+      pagination: { skip: 10, take: 1 },
+    })
+
+    expect(result.hits.map((hit) => hit.id)).toEqual(["prod_11"])
+    expect(result.metadata).toMatchObject({ skip: 10, take: 1, count: 11 })
+
+    const [hitsQuery] = multiQuery.mock.calls[0][0].queries
+    expect(hitsQuery).toMatchObject({ limit: 1, offset: 10 })
   })
 })

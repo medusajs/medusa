@@ -26,10 +26,11 @@ When you install a Medusa application, you get a fully-fledged commerce platform
 
 By following this tutorial, you'll learn how to:
 
-- Install and set up Medusa.
+- Create a Cloud project and set it up locally.
 - Create the Avalara Tax Module Provider that calculates taxes using Avalara.
 - Create transactions in Avalara when an order is placed.
 - Sync products to Avalara to manage their tax codes and classifications.
+- Publish the customizations to Cloud.
 
 You can follow this tutorial whether you're new to Medusa or an advanced Medusa developer.
 
@@ -42,13 +43,27 @@ You can follow this tutorial whether you're new to Medusa or an advanced Medusa 
   icon={Github}
 />
 
+<Note title="Agent Hand-off">
+
+After you create a Cloud project, your AI agent can perform the rest of the steps in this guide, including setting up the project locally. Run the following prompt in your agent from the directory where you want to set up the project, or from the project's directory if you already set it up:
+
+```bash title="Prompt"
+Fetch https://docs.medusajs.com/resources/integrations/guides/avalara.md and integrate Avalara with my Medusa project
+```
+
+</Note>
+
 ---
 
-## Step 1: Install a Medusa Application
+## Step 1: Create a Cloud Project and Set It Up Locally
 
 <Prerequisites items={[
   {
-    text: "Node.js v20.19.0+ or v22.12.0+",
+    text: "A Medusa account",
+    link: "!cloud!/first-project"
+  },
+  {
+    text: "Node.js v22.22.0+",
     link: "https://nodejs.org/en/download"
   },
   {
@@ -61,23 +76,11 @@ You can follow this tutorial whether you're new to Medusa or an advanced Medusa 
   }
 ]} />
 
-Start by installing the Medusa application on your machine with the following command:
+Start by creating a Cloud project from the DTC starter, which includes the Medusa application and the [Next.js Starter Storefront](../../../nextjs-starter/page.mdx). Follow the [Create Your First Project](!cloud!/first-project#option-1-choose-a-starter) guide to create the project.
 
-```bash
-npx create-medusa-app@latest
-```
+Cloud clones the starter into a GitHub repository in your account or organization. Then, set up the project on your machine by following the [Set Up Medusa Locally](!cloud!/setup-locally) guide. You build and test the customizations in this tutorial locally, then publish them to Cloud at the end.
 
-You'll first be asked for the project's name. Then, when asked whether you want to install the [Next.js Starter Storefront](../../../nextjs-starter/page.mdx), choose "Yes."
-
-Afterwards, the installation process will start, which will install the Medusa application as a monorepository in a directory with your project's name. The backend is installed in the `apps/backend` directory, and the Next.js Starter Storefront is installed in the `apps/storefront` directory.
-
-Once the installation finishes successfully, the Medusa Admin dashboard will open with a form to create a new user. Enter the user's credentials and submit the form. Afterwards, you can log in with the new user and explore the dashboard.
-
-<Note title="Ran into Errors?">
-
-Check out the [troubleshooting guides](../../../troubleshooting/create-medusa-app-errors/page.mdx) for help.
-
-</Note>
+The project is a monorepository. The Medusa application is in the `apps/backend` directory, and the Next.js Starter Storefront is in the `apps/storefront` directory.
 
 <Note>
 
@@ -501,6 +504,8 @@ You set the following variables:
 
 You can also set other optional environment variables for further configuration. Refer to [Avalara's documentation for more details about these options](https://developer.avalara.com/avatax/client-headers/).
 
+You'll add these variables to your Cloud environment when you [publish to Cloud](#step-6-publish-to-cloud).
+
 ---
 
 ## Step 3: Test Tax Calculation with Avalara
@@ -656,15 +661,16 @@ The `createTransactionStep` creates a transaction in Avalara.
 To create the step, create the file `src/workflows/steps/create-transaction.ts` with the following content:
 
 export const createTransactionStepHighlights = [
-  ["33", "avalaraProviderService", "Retrieve the Avalara Tax Module Provider's service from the Tax Module."],
-  ["37", "createTransaction", "Create a transaction in Avalara using the provider's createTransaction method."],
-  ["50", "uncommitTransaction", "Uncommit the created transaction if an error occurs during the workflow's execution."]
+  ["34", "avalaraProviderService", "Retrieve the Avalara Tax Module Provider's service from the Tax Module."],
+  ["38", "createTransaction", "Create a transaction in Avalara using the provider's createTransaction method."],
+  ["51", "uncommitTransaction", "Uncommit the created transaction if an error occurs during the workflow's execution."]
 ]
 
 ```ts title="src/workflows/steps/create-transaction.ts" highlights={createTransactionStepHighlights}
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import AvalaraTaxModuleProvider from "../../modules/avalara/service"
 import { DocumentType } from "avatax/lib/enums/DocumentType"
+import { Modules } from "@medusajs/framework/utils"
 
 type StepInput = {
   lines: {
@@ -693,7 +699,7 @@ type StepInput = {
 export const createTransactionStep = createStep(
   "create-transaction",
   async (input: StepInput, { container }) => {
-    const taxModuleService = container.resolve("tax")
+    const taxModuleService = container.resolve(Modules.TAX)
     const avalaraProviderService = taxModuleService.getProvider(
       `tp_${AvalaraTaxModuleProvider.identifier}_avalara`
     ) as AvalaraTaxModuleProvider
@@ -706,7 +712,7 @@ export const createTransactionStep = createStep(
     if (!data?.code) {
       return
     }
-    const taxModuleService = container.resolve("tax")
+    const taxModuleService = container.resolve(Modules.TAX)
     const avalaraProviderService = taxModuleService.getProvider(
       `tp_${AvalaraTaxModuleProvider.identifier}_avalara`
     ) as AvalaraTaxModuleProvider
@@ -802,7 +808,7 @@ You create a workflow using `createWorkflow` from the Workflows SDK. It accepts 
 
 As a second parameter, it accepts a constructor function, which is the workflow's implementation. The function can accept input, which in this case is the order ID.
 
-So far, you retrieve the order's details using the `useQueryGraphStep`. It uses [Query](!docs!/learn/fundamentals/module-links/query) under the hood to retrieve data across modules.
+So far, you retrieve the order's details using the `useQueryGraphStep`. It uses [Query](!docs!/learn/fundamentals/query) under the hood to retrieve data across modules.
 
 Next, you'll prepare the transaction input, create the transaction, and update the order with the transaction code. Replace the `// TODO create transaction` comment with the following:
 
@@ -1122,6 +1128,7 @@ To create the step, create the file `src/workflows/steps/create-item.ts` with th
 ```ts title="src/workflows/steps/create-item.ts"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import AvalaraTaxModuleProvider from "../../modules/avalara/service"
+import { Modules } from "@medusajs/framework/utils"
 
 type StepInput = {
   item: {
@@ -1135,7 +1142,7 @@ type StepInput = {
 export const createItemStep = createStep(
   "create-item",
   async ({ item }: StepInput, { container }) => {
-    const taxModuleService = container.resolve("tax")
+    const taxModuleService = container.resolve(Modules.TAX)
     const avalaraProviderService = taxModuleService.getProvider(
       `tp_${AvalaraTaxModuleProvider.identifier}_avalara`
     ) as AvalaraTaxModuleProvider
@@ -1150,7 +1157,7 @@ export const createItemStep = createStep(
     if (!data) {
       return
     }
-    const taxModuleService = container.resolve("tax")
+    const taxModuleService = container.resolve(Modules.TAX)
     const avalaraProviderService = taxModuleService.getProvider(
       `tp_${AvalaraTaxModuleProvider.identifier}_avalara`
     ) as AvalaraTaxModuleProvider
@@ -1341,14 +1348,15 @@ The `updateItemStep` updates an item in Avalara.
 To create the step, create the file `src/workflows/steps/update-item.ts` with the following content:
 
 export const updateItemStepHighlights = [
-  ["23", "getItem", "Retrieve the original item before updating."],
-  ["26", "updateItem", "Update the item in Avalara using the provider's updateItem method."],
-  ["43", "updateItem", "Revert the updates by restoring the original values if an error occurs during the workflow's execution."]
+  ["24", "getItem", "Retrieve the original item before updating."],
+  ["27", "updateItem", "Update the item in Avalara using the provider's updateItem method."],
+  ["44", "updateItem", "Revert the updates by restoring the original values if an error occurs during the workflow's execution."]
 ]
 
 ```ts title="src/workflows/steps/update-item.ts" highlights={updateItemStepHighlights}
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import AvalaraTaxModuleProvider from "../../modules/avalara/service"
+import { Modules } from "@medusajs/framework/utils"
 
 type StepInput = {
   item: {
@@ -1363,7 +1371,7 @@ type StepInput = {
 export const updateItemStep = createStep(
   "update-item",
   async ({ item }: StepInput, { container }) => {
-    const taxModuleService = container.resolve("tax")
+    const taxModuleService = container.resolve(Modules.TAX)
     const avalaraProviderService = taxModuleService.getProvider(
       `tp_${AvalaraTaxModuleProvider.identifier}_avalara`
     ) as AvalaraTaxModuleProvider
@@ -1383,7 +1391,7 @@ export const updateItemStep = createStep(
       return
     }
 
-    const taxModuleService = container.resolve("tax")
+    const taxModuleService = container.resolve(Modules.TAX)
     const avalaraProviderService = taxModuleService.getProvider(
       `tp_${AvalaraTaxModuleProvider.identifier}_avalara`
     ) as AvalaraTaxModuleProvider
@@ -1418,8 +1426,8 @@ export const updateProductItemWorkflowHighlights = [
   ["28", "when", "Check whether product does not have an Avalara item ID in its metadata."],
   ["32", "createProductItemWorkflow", "Create the item in Avalara if it doesn't exist."],
   ["39", "when", "Check whether product has an Avalara item ID in its metadata."],
-  ["43", "updateItemStep", "Update the item in Avalara if it exists."],
-  ["53", "transform", "Return either the created or updated item as the workflow's output."]
+  ["48", "updateItemStep", "Update the item in Avalara if it exists."],
+  ["58", "transform", "Return either the created or updated item as the workflow's output."]
 ]
 
 ```ts title="src/workflows/update-variant-item.ts" highlights={updateProductItemWorkflowHighlights}
@@ -1465,9 +1473,14 @@ export const updateProductItemWorkflow = createWorkflow(
       products.length > 0 && !!products[0].metadata?.avalara_item_id
     )
       .then(() => {
+        const avalaraItemId = transform(
+          { products },
+          ({ products }) => products[0].metadata?.avalara_item_id as number
+        )
+
         return updateItemStep({
           item: {
-            id: products[0].metadata?.avalara_item_id as number,
+            id: avalaraItemId,
             medusaId: products[0].id,
             itemCode: products[0].id,
             description: products[0].title,
@@ -1587,14 +1600,15 @@ The `deleteItemStep` deletes an item from Avalara.
 To create the step, create the file `src/workflows/steps/delete-item.ts` with the following content:
 
 export const deleteItemStepHighlights = [
-  ["18", "getItem", "Retrieve the original item before deleting."],
-  ["20", "deleteItem", "Delete the item in Avalara using the provider's deleteItem method."],
-  ["41", "createItems", "Recreate the item using the original values if an error occurs during the workflow's execution."]
+  ["19", "getItem", "Retrieve the original item before deleting."],
+  ["21", "deleteItem", "Delete the item in Avalara using the provider's deleteItem method."],
+  ["42", "createItems", "Recreate the item using the original values if an error occurs during the workflow's execution."]
 ]
 
 ```ts title="src/workflows/steps/delete-item.ts" highlights={deleteItemStepHighlights}
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import AvalaraTaxModuleProvider from "../../modules/avalara/service"
+import { Modules } from "@medusajs/framework/utils"
 
 type StepInput = {
   item_id: number
@@ -1603,7 +1617,7 @@ type StepInput = {
 export const deleteItemStep = createStep(
   "delete-item",
   async ({ item_id }: StepInput, { container }) => {
-    const taxModuleService = container.resolve("tax")
+    const taxModuleService = container.resolve(Modules.TAX)
     const avalaraProviderService = taxModuleService.getProvider(
       `tp_${AvalaraTaxModuleProvider.identifier}_avalara`
     ) as AvalaraTaxModuleProvider
@@ -1628,7 +1642,7 @@ export const deleteItemStep = createStep(
       return
     }
 
-    const taxModuleService = container.resolve("tax")
+    const taxModuleService = container.resolve(Modules.TAX)
     const avalaraProviderService = taxModuleService.getProvider(
       `tp_${AvalaraTaxModuleProvider.identifier}_avalara`
     ) as AvalaraTaxModuleProvider
@@ -1753,6 +1767,42 @@ Then:
 2. Go to "Products," and delete a product.
 3. After deleting the product, go to your Avalara dashboard.
 4. From the sidebar, click on "Settings" → "What you sell and buy." The product's item should no longer be listed.
+
+---
+
+## Step 6: Publish to Cloud
+
+After you test the Avalara integration locally, publish the customizations to your Cloud project.
+
+Create the environment variables that you added in the `.env` file in your Cloud project:
+
+- `AVALARA_USERNAME`: Add it in the environment's **Backend** variables.
+- `AVALARA_PASSWORD`: Add it in the environment's **Backend** variables.
+- `AVALARA_APP_ENVIRONMENT`: Add it in the environment's **Backend** variables.
+- `AVALARA_COMPANY_ID`: Add it in the environment's **Backend** variables.
+- Any optional `AVALARA_*` variables you set locally, such as `AVALARA_COMPANY_CODE`: Add them in the environment's **Backend** variables.
+
+Add the variables in two places:
+
+1. **Preview environments**: In your project's dashboard, click **Preview Settings** in the sidebar, and add the variables in the environment variables section. Preview environments created afterward inherit them. Learn more in the [Preview Environments](!cloud!/environments/preview#manage-shared-previews-settings) guide.
+2. **Target environment**: In the dashboard of the environment you're publishing to, such as Production, click **Environment variables** in the sidebar, then add the variables and click **Save**. Each environment has its own variables, so repeat this for every environment you publish to.
+
+In both places, enable the **Build** toggle of all the variables, since `medusa-config.ts` reads them. Mark `AVALARA_PASSWORD` as **Sensitive**. Learn more in the [Environment Variables](!cloud!/environments/environment-variables) Cloud guide.
+
+Then, create a new branch, commit your changes, and push them to the project's repository:
+
+```bash
+git checkout -b feat/avalara-integration
+git add .
+git commit -m "Add Avalara integration"
+git push origin feat/avalara-integration
+```
+
+Then, on GitHub, open a pull request from the `feat/avalara-integration` branch to your production branch. Cloud deploys the changes to a [preview environment](!cloud!/environments/preview), where you can test them before you merge the pull request. Once you merge it, Cloud deploys the changes to your production environment.
+
+After you merge the pull request, [set Avalara as the tax provider of your tax regions](#prerequisite-set-regions-provider-to-avalara) in the deployed environment's Medusa Admin, as you did locally.
+
+Learn more in the [Publish Customizations to Cloud](!docs!/learn/customization/publish) chapter.
 
 ---
 

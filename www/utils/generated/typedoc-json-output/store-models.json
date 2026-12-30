@@ -1,5 +1,6 @@
 {
-	"id": 18699,
+	"schemaVersion": "2.0",
+	"id": 19388,
 	"name": "store-models",
 	"variant": "project",
 	"kind": 1,
@@ -18,7 +19,7 @@
 	},
 	"children": [
 		{
-			"id": 18731,
+			"id": 19420,
 			"name": "StoreCurrency",
 			"variant": "declaration",
 			"kind": 32,
@@ -30,34 +31,36 @@
 					"fileName": "currency.ts",
 					"line": 4,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/currency.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/currency.ts#L4"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 18732,
+									"id": 19421,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 18733,
+											"id": 19422,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -66,7 +69,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The ID of the currency."
+														"text": "The ID of the store currency."
 													}
 												]
 											},
@@ -75,20 +78,22 @@
 													"fileName": "currency.ts",
 													"line": 5,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/currency.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/currency.ts#L5"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -101,7 +106,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18734,
+											"id": 19423,
 											"name": "currency_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -110,7 +115,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The ISO 3 currency code. For example, `usd`."
+														"text": "The ISO 3 currency code of the store currency. For example, `usd`."
 													}
 												]
 											},
@@ -119,13 +124,14 @@
 													"fileName": "currency.ts",
 													"line": 6,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/currency.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/currency.ts#L6"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -134,7 +140,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18735,
+											"id": 19424,
 											"name": "is_default",
 											"variant": "declaration",
 											"kind": 1024,
@@ -143,7 +149,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "Whether the currency is the default in the store."
+														"text": "Whether the store currency is the default."
 													}
 												]
 											},
@@ -152,13 +158,14 @@
 													"fileName": "currency.ts",
 													"line": 7,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/currency.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/currency.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/boolean.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/boolean.ts",
 													"qualifiedName": "BooleanProperty"
 												},
 												"name": "BooleanProperty",
@@ -167,7 +174,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18736,
+											"id": 19425,
 											"name": "store",
 											"variant": "declaration",
 											"kind": 1024,
@@ -178,8 +185,11 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The store this currency belongs to."
+														"text": "The associated store."
 													}
+												],
+												"modifierTags": [
+													"@expandable"
 												]
 											},
 											"sources": [
@@ -187,19 +197,20 @@
 													"fileName": "currency.ts",
 													"line": 8,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/currency.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/currency.ts#L8"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 18700,
+														"target": 19389,
 														"name": "Store"
 													}
 												],
@@ -213,19 +224,11 @@
 										{
 											"title": "Properties",
 											"children": [
-												18733,
-												18734,
-												18735,
-												18736
+												19422,
+												19423,
+												19424,
+												19425
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "currency.ts",
-											"line": 4,
-											"character": 52,
-											"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/currency.ts#L4"
 										}
 									]
 								}
@@ -245,7 +248,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 18767,
+			"id": 19456,
 			"name": "StoreLocale",
 			"variant": "declaration",
 			"kind": 32,
@@ -263,15 +266,6 @@
 								"text": "2.12.3"
 							}
 						]
-					},
-					{
-						"tag": "@since",
-						"content": [
-							{
-								"kind": "text",
-								"text": "2.12.3"
-							}
-						]
 					}
 				]
 			},
@@ -280,34 +274,36 @@
 					"fileName": "locale.ts",
 					"line": 7,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/locale.ts#L7"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/locale.ts#L7"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 18768,
+									"id": 19457,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 18769,
+											"id": 19458,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -325,20 +321,22 @@
 													"fileName": "locale.ts",
 													"line": 8,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/locale.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/locale.ts#L8"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -351,7 +349,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18770,
+											"id": 19459,
 											"name": "locale_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -361,10 +359,6 @@
 													{
 														"kind": "text",
 														"text": "The BCP 47 language tag code of the locale."
-													},
-													{
-														"kind": "text",
-														"text": "The locale code in BCP 47 format. For example, `en-US`."
 													}
 												],
 												"blockTags": [
@@ -384,13 +378,14 @@
 													"fileName": "locale.ts",
 													"line": 15,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/locale.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/locale.ts#L15"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -399,7 +394,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18771,
+											"id": 19460,
 											"name": "store",
 											"variant": "declaration",
 											"kind": 1024,
@@ -422,19 +417,20 @@
 													"fileName": "locale.ts",
 													"line": 16,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/locale.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/locale.ts#L16"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 18700,
+														"target": 19389,
 														"name": "Store"
 													}
 												],
@@ -448,18 +444,10 @@
 										{
 											"title": "Properties",
 											"children": [
-												18769,
-												18770,
-												18771
+												19458,
+												19459,
+												19460
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "locale.ts",
-											"line": 7,
-											"character": 48,
-											"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/locale.ts#L7"
 										}
 									]
 								}
@@ -479,7 +467,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 18700,
+			"id": 19389,
 			"name": "Store",
 			"variant": "declaration",
 			"kind": 32,
@@ -491,34 +479,36 @@
 					"fileName": "store.ts",
 					"line": 5,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/store.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/store.ts#L5"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 18701,
+									"id": 19390,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 18702,
+											"id": 19391,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -536,20 +526,22 @@
 													"fileName": "store.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/store.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/store.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -562,7 +554,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18703,
+											"id": 19392,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -571,7 +563,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The name of the store"
+														"text": "The name of the store."
 													}
 												]
 											},
@@ -580,13 +572,14 @@
 													"fileName": "store.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/store.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/store.ts#L8"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -595,7 +588,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18704,
+											"id": 19393,
 											"name": "default_sales_channel_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -606,7 +599,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The ID of the store's default sales channel."
+														"text": "The ID of the associated default sales channel."
 													}
 												]
 											},
@@ -615,13 +608,14 @@
 													"fileName": "store.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/store.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/store.ts#L9"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -630,7 +624,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18705,
+											"id": 19394,
 											"name": "default_region_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -641,7 +635,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The ID of the store's default region."
+														"text": "The ID of the associated default region."
 													}
 												]
 											},
@@ -650,13 +644,14 @@
 													"fileName": "store.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/store.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/store.ts#L10"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -665,7 +660,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18706,
+											"id": 19395,
 											"name": "default_location_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -676,7 +671,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The ID of the store's default stock location."
+														"text": "The ID of the associated default location."
 													}
 												]
 											},
@@ -685,13 +680,14 @@
 													"fileName": "store.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/store.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/store.ts#L11"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -700,7 +696,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18707,
+											"id": 19396,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -720,27 +716,30 @@
 													"fileName": "store.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/store.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/store.ts#L12"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/json.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/json.ts",
 													"qualifiedName": "JSONProperty"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "NoInfer"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.es5.d.ts",
 																	"qualifiedName": "Record"
 																},
 																"typeArguments": [
@@ -767,7 +766,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18708,
+											"id": 19397,
 											"name": "supported_currencies",
 											"variant": "declaration",
 											"kind": 1024,
@@ -776,7 +775,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The supported currencies in the store."
+														"text": "The associated supported currencies."
 													}
 												],
 												"modifierTags": [
@@ -788,19 +787,20 @@
 													"fileName": "store.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/store.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/store.ts#L13"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 18731,
+														"target": 19420,
 														"name": "StoreCurrency"
 													}
 												],
@@ -810,7 +810,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 18720,
+											"id": 19409,
 											"name": "supported_locales",
 											"variant": "declaration",
 											"kind": 1024,
@@ -820,10 +820,6 @@
 													{
 														"kind": "text",
 														"text": "The supported locales of the store."
-													},
-													{
-														"kind": "text",
-														"text": "The supported locales in the store."
 													}
 												],
 												"blockTags": [
@@ -846,19 +842,20 @@
 													"fileName": "store.ts",
 													"line": 21,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/store.ts#L21"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/store/src/models/store.ts#L21"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 18767,
+														"target": 19456,
 														"name": "StoreLocale"
 													}
 												],
@@ -872,23 +869,15 @@
 										{
 											"title": "Properties",
 											"children": [
-												18702,
-												18703,
-												18704,
-												18705,
-												18706,
-												18707,
-												18708,
-												18720
+												19391,
+												19392,
+												19393,
+												19394,
+												19395,
+												19396,
+												19397,
+												19409
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "store.ts",
-											"line": 6,
-											"character": 19,
-											"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/modules/store/src/models/store.ts#L6"
 										}
 									]
 								}
@@ -912,424 +901,527 @@
 		{
 			"title": "Variables",
 			"children": [
-				18731,
-				18767,
-				18700
+				19420,
+				19456,
+				19389
 			]
 		}
 	],
 	"packageName": "@medusajs/store",
 	"symbolIdMap": {
-		"18699": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/index.ts",
+		"19388": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"18700": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19389": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "Store"
 		},
-		"18701": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19390": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object"
 		},
-		"18702": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19391": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18703": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19392": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.name"
 		},
-		"18704": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19393": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_sales_channel_id"
 		},
-		"18705": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19394": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_region_id"
 		},
-		"18706": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19395": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_location_id"
 		},
-		"18707": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19396": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"18708": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19397": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.supported_currencies"
 		},
-		"18709": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19398": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18710": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19399": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18711": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19400": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object"
 		},
-		"18712": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19401": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18713": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19402": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.currency_code"
 		},
-		"18714": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19403": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.is_default"
 		},
-		"18715": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19404": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.store"
 		},
-		"18716": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19405": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__function"
 		},
-		"18717": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19406": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__function"
 		},
-		"18718": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19407": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__function"
 		},
-		"18719": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19408": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__function"
 		},
-		"18720": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19409": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.supported_locales"
 		},
-		"18721": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19410": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18722": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19411": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18723": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19412": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__object"
 		},
-		"18724": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19413": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18725": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19414": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__object.locale_code"
 		},
-		"18726": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19415": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__object.store"
 		},
-		"18727": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19416": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__function"
 		},
-		"18728": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19417": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__function"
 		},
-		"18729": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19418": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__function"
 		},
-		"18730": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19419": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__function"
 		},
-		"18731": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19420": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "StoreCurrency"
 		},
-		"18732": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19421": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object"
 		},
-		"18733": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19422": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18734": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19423": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.currency_code"
 		},
-		"18735": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19424": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.is_default"
 		},
-		"18736": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19425": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.store"
 		},
-		"18737": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19426": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__function"
 		},
-		"18738": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19427": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__function"
 		},
-		"18739": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19428": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object"
 		},
-		"18740": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19429": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18741": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19430": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.name"
 		},
-		"18742": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19431": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_sales_channel_id"
 		},
-		"18743": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19432": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_region_id"
 		},
-		"18744": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19433": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_location_id"
 		},
-		"18745": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19434": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"18746": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19435": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.supported_currencies"
 		},
-		"18747": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19436": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18748": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19437": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18749": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19438": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.supported_locales"
 		},
-		"18750": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19439": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18751": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19440": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18752": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19441": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__function"
 		},
-		"18753": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/currency.ts",
+		"19442": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__function"
 		},
-		"18754": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19443": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object"
 		},
-		"18755": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19444": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18756": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19445": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.name"
 		},
-		"18757": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19446": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_sales_channel_id"
 		},
-		"18758": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19447": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_region_id"
 		},
-		"18759": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19448": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_location_id"
 		},
-		"18760": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19449": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"18761": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19450": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.supported_currencies"
 		},
-		"18762": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19451": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18763": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19452": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18764": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19453": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.supported_locales"
 		},
-		"18765": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19454": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18766": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19455": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18767": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19456": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "StoreLocale"
 		},
-		"18768": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19457": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__object"
 		},
-		"18769": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19458": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18770": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19459": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__object.locale_code"
 		},
-		"18771": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19460": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__object.store"
 		},
-		"18772": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19461": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__function"
 		},
-		"18773": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19462": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__function"
 		},
-		"18774": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19463": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object"
 		},
-		"18775": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19464": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18776": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19465": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.name"
 		},
-		"18777": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19466": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_sales_channel_id"
 		},
-		"18778": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19467": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_region_id"
 		},
-		"18779": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19468": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_location_id"
 		},
-		"18780": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19469": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"18781": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19470": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.supported_currencies"
 		},
-		"18782": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19471": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18783": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19472": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18784": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19473": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.supported_locales"
 		},
-		"18785": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19474": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18786": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19475": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18787": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19476": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__function"
 		},
-		"18788": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/locale.ts",
+		"19477": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__function"
 		},
-		"18789": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19478": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object"
 		},
-		"18790": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19479": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.id"
 		},
-		"18791": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19480": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.name"
 		},
-		"18792": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19481": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_sales_channel_id"
 		},
-		"18793": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19482": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_region_id"
 		},
-		"18794": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19483": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.default_location_id"
 		},
-		"18795": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19484": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"18796": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19485": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.supported_currencies"
 		},
-		"18797": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19486": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18798": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19487": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18799": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19488": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__object.supported_locales"
 		},
-		"18800": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19489": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		},
-		"18801": {
-			"sourceFileName": "../../../../packages/modules/store/src/models/store.ts",
+		"19490": {
+			"packageName": "@medusajs/store",
+			"packagePath": "src/models/store.ts",
 			"qualifiedName": "__function"
 		}
 	},
@@ -1338,7 +1430,7 @@
 			"1": "../../../../packages/modules/store/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 18699
+			"1": 19388
 		}
 	}
 }

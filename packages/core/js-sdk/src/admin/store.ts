@@ -53,7 +53,7 @@ export class Store {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminStoreResponse>(
-      `/admin/stores/${id}`,
+      `/admin/stores/${encodeURIComponent(id)}`,
       {
         method: "GET",
         headers,
@@ -146,7 +146,7 @@ export class Store {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminStoreResponse>(
-      `/admin/stores/${id}`,
+      `/admin/stores/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,

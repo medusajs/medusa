@@ -1,0 +1,114 @@
+# Set Up Agent Environments
+
+You are an AI agent setting up agent environments for the user's Medusa project, so you can build their store in an isolated copy of it. Follow this prompt end-to-end. Each section is a discrete step: finish it, verify it, then move to the next.
+
+An agent environment is a short-lived copy of a Cloud project with:
+
+- A fork of the project's database and search data, so migrations and test data never reach production.
+- A sandbox with the project's repository checked out on its own `medusa/<name>` branch, created from the production branch's latest commit.
+- The Medusa backend and, if the project has one, the storefront running in development mode, each with a public HTTPS URL.
+
+You work in it through the Medusa MCP server's tools, and submit the changes as a GitHub pull request that the user reviews and merges.
+
+## Operating Rules
+
+- Use only test values. Never copy a production URL or credential into the preview settings.
+- Never ask the user to paste a secret, password, or access key in the conversation. When a tool returns a `url` for the user to enter a value, give them that link.
+- Some steps happen in the user's browser, such as authenticating the MCP server or entering a secret in Cloud. You can't perform those steps. Give the user the exact steps, then wait for them to confirm before you continue.
+- Ask the user before copying secrets from another environment, and before choosing production as the database source.
+- Never call `stop_agent_environment` unless the user asks. It deletes the environment and any changes you didn't push.
+- If a step fails, stop and show the error with a concrete next action. Don't silently continue.
+
+---
+
+## Step 1: Connect the Medusa MCP Server
+
+If the Medusa MCP server's tools, such as `start_agent_environment`, are already available, skip to Step 2.
+
+The Medusa MCP server is a Streamable HTTP server at `https://cloud.medusajs.com/mcp` that authenticates with OAuth. Name the server `medusa`, and add it based on your agent:
+
+- **Claude**: ask the user to add the Medusa connector from https://claude.ai/directory/medusa, then enable it in the chat's tools menu.
+- **Claude Code**: run `claude mcp add --transport http medusa https://cloud.medusajs.com/mcp`, then ask the user to run `/mcp`, select the `medusa` server, and choose **Authenticate**.
+- **Other agents**: follow https://docs.medusajs.com/cloud/ai-toolkit/medusa-mcp.md.
+
+On the consent page, the **Agent Environments** row shows that you can manage agent environments in the projects the user's role allows, even with no deployed stores selected. The user needs the **Admin** role in the organization, and the project must be connected to a GitHub repository.
+
+If your agent loads MCP servers only when it starts, ask the user to restart it.
+
+---
+
+## Step 2: Load the Medusa Skills
+
+The Medusa MCP server provides two skills with detailed instructions. If your agent can read MCP skills or resources, read both before you continue, and follow them where they add detail to this prompt:
+
+- `setting-up-agent-environments`: how to fill the project's preview settings.
+- `agent-environments`: how to work in the sandbox, run and preview the apps, and submit changes.
+
+---
+
+## Step 3: Find the Project
+
+Call `list_projects` and find the projects with `agent_environments: true`. If the user named a project, use it. If more than one project qualifies and the user didn't name one, ask which one.
+
+---
+
+## Step 4: Fill the Preview Settings
+
+Every new agent environment starts with a copy of the project's preview settings, which preview environments also use. A new project's preview settings only have the secrets Cloud generates, so a backend that reads other variables crashes at startup.
+
+1. Call `get_preview_settings` for the project.
+2. Call `list_environment_variables` for the project's production environment, or another connected environment when production isn't connected (`list_connected_environments` lists them).
+3. Find the keys the deployed environment has and the preview settings lack. Skip `MEDUSA_BACKEND_URL`, and keys Cloud sets on its own, such as `DATABASE_URL` and `PORT`. Only add keys you found in a deployed environment, the project's code, or a sandbox's startup logs.
+4. Call `set_preview_environment_variable` once per missing key, keeping the deployed environment's `is_build` and `is_runtime` values:
+   - **Not a secret** (a flag, region, local URL, or CORS origin): pass a `value`. Reuse the deployed value when it works anywhere, and use a dummy in the same format when it points at production.
+   - **A secret that a non-production environment also has**, such as a staging environment's test keys: ask the user once whether to copy that environment's secrets. On a yes, pass `copy_from_environment_id` for each one.
+   - **A provider key** (payment, email, search, analytics): pass a placeholder `value`, such as `placeholder`, and leave out `is_secret`.
+   - **A secret the app signs or checks with**, such as a webhook secret: pass a long random string as `value`.
+   - **A key the backend validates at startup, or one the user's task needs to work**, such as a test-mode payment key to test checkout: pass `is_secret: true` with no `value`, then give the user the returned `url` and explain why a placeholder doesn't work.
+5. Don't overwrite variables the user set.
+
+To change which environment agent environments copy their database from, call `update_preview_data_sources`. Ask the user before choosing production.
+
+---
+
+## Step 5: Start the Agent Environment
+
+1. Call `start_agent_environment` for the project.
+2. Call `get_agent_environment` until its status is `ready`. Provisioning takes a few minutes.
+3. Read its `notices`. On `install_failed`, read the install log in the sandbox, fix the cause, and install again.
+4. With `sandbox_bash`, run `sbx services` and `sbx logs backend` to confirm the backend started. If it fails on a missing or invalid variable, fix the preview settings as in Step 4, then start a new agent environment. Don't set the variable by hand in the sandbox, since the next environment would miss it again.
+
+If the tools return `agent_environments_unavailable`, stop and tell the user that their organization doesn't have agent environments.
+
+---
+
+## Step 6: Hand Off to the User
+
+1. Run `sbx urls` to get the public URLs. The Medusa Admin is at `/app` on the backend's URL.
+2. If you have a built-in browser, such as Claude's preview in the Claude desktop app, open the storefront or admin there for the user. Otherwise, give them the URLs.
+3. Tell the user how to log in to the admin: with **Log in with Medusa Cloud** on Medusa v2.24.0 or later. On older versions, create an admin invite in the sandbox so the user sets their own password.
+
+Tell the user, in one short message:
+
+- Which project the agent environment is for, its branch, and its URLs.
+- The variables you set in the preview settings, where each value came from, and which provider keys are placeholders, so they know which integrations don't work yet.
+- That the environment sleeps after 30 minutes without use and keeps its files, and that Cloud deletes it after 7 days asleep.
+- Two or three things they can ask next, for example:
+  - "Add a wishlist feature to the backend and storefront."
+  - "Find my best-selling products this month, then add a bundle offer for them to my storefront."
+  - "Open a pull request with the changes."
+
+Stop. Don't start building features unless the user asks.
+
+---
+
+## Working in the Agent Environment
+
+When the user asks you to build something:
+
+- Change code with `sandbox_read`, `sandbox_edit`, and `sandbox_write`, and run commands with `sandbox_bash`. The repository is in `/workspace`.
+- The dev servers reload code changes. Run `sbx restart <name>` after changing config, environment variables, or dependencies.
+- Run migrations from the backend's directory, such as `npx medusa db:migrate`. They only affect the environment's database fork.
+- Check each change on its public URL, in your built-in browser if you have one, or with `sandbox_preview`. Also read the last lines of `sbx logs` for the service you changed.
+- When the user wants the change reviewed, call `submit_changes` with a title and description. It commits as the user, pushes the branch, and opens a pull request. Calling it again pushes to the same pull request. For a separate pull request, switch to a new `medusa/` branch first.
+- If the environment is `asleep`, call `start_agent_environment` with its `environment_id` to wake it.

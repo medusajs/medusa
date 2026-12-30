@@ -9,6 +9,8 @@ import {
 } from "@medusajs/framework/utils"
 
 import { StoreProductTypeParamsType } from "../validators"
+import { filterProductsBySalesChannels } from "../../utils/filter-products-by-sales-channels"
+import { publishedProductsContext } from "../../utils/published-products-context"
 
 export const GET = async (
   req: AuthenticatedMedusaRequest<StoreProductTypeParamsType>,
@@ -23,6 +25,7 @@ export const GET = async (
         id: req.params.id,
       },
       fields: req.queryConfig.fields,
+      context: publishedProductsContext(),
     },
     {
       locale: req.locale,
@@ -37,6 +40,7 @@ export const GET = async (
   }
 
   const productType = data[0]
+  await filterProductsBySalesChannels(req, productType)
 
   res.json({ product_type: productType })
 }

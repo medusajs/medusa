@@ -85,6 +85,16 @@ if (apiKey && endpoint && environmentHandle) {
           })
         })
 
+        it("counts distinct values when results are deduplicated", async () => {
+          const result = await service.search({
+            entity: productIndex.name,
+            search_options: { distinct: "status" },
+          })
+
+          expect(result.hits).toHaveLength(1)
+          expect(result.metadata.count).toBe(1)
+        })
+
         it("matches text case-insensitively", async () => {
           const result = await service.search({
             entity: productIndex.name,
@@ -111,6 +121,35 @@ if (apiKey && endpoint && environmentHandle) {
           expect(withoutTypo.hits).toHaveLength(0)
         })
 
+        it("returns stats facets from Min, Max, Sum, and Avg aggregates", async () => {
+          const result = await service.search({
+            entity: productIndex.name,
+            search_options: { facets: [{ field: "price", type: "stats" }] },
+          })
+
+          expect(result.facets?.price).toEqual({
+            type: "stats",
+            min: 50,
+            max: 100,
+            count: 2,
+            sum: 150,
+            avg: 75,
+          })
+        })
+
+        it("highlights words matched only through a typo", async () => {
+          const result = await service.search({
+            entity: productIndex.name,
+            filters: { q: "runing" },
+            search_options: { typo_tolerance: true, highlight: true },
+          })
+
+          expect(result.hits.length).toBeGreaterThan(0)
+          for (const hit of result.hits) {
+            expect(hit.highlights?.title?.[0]).toContain("<mark>running</mark>")
+          }
+        })
+
         it("returns highlighted fragments around the matched terms", async () => {
           const result = await service.search({
             entity: productIndex.name,
@@ -123,6 +162,29 @@ if (apiKey && endpoint && environmentHandle) {
           expect(hit?.highlights?.title?.[0].toLowerCase()).toContain(
             "<mark>running</mark>"
           )
+        })
+
+        it("highlights searchable fields when highlight is true", async () => {
+          const result = await service.search({
+            entity: productIndex.name,
+            filters: { q: "running" },
+            search_options: { highlight: true },
+          })
+
+          const hit = result.hits.find((h) => h.id === "prod_medusa_1")
+          expect(hit?.highlights?.title?.[0].toLowerCase()).toContain(
+            "<mark>running</mark>"
+          )
+        })
+
+        it("ignores highlighting and typo tolerance when there is no text query", async () => {
+          const result = await service.search({
+            entity: productIndex.name,
+            search_options: { highlight: true, typo_tolerance: true },
+          })
+
+          expect(result.hits.length).toBeGreaterThan(0)
+          expect(result.hits.every((hit) => !hit.highlights)).toBe(true)
         })
       }),
   })

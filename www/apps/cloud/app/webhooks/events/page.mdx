@@ -9,6 +9,12 @@ export const metadata = {
 
 In this guide, you'll learn how to view webhook event deliveries and retry failed ones.
 
+<Note>
+
+Webhook events are available on the Launch, Scale, and Enterprise plans. Learn more about the different plans in the [Pricing](../../pricing/page.mdx) page.
+
+</Note>
+
 ## What are Webhook Events?
 
 Webhook events are delivery attempts made by Medusa to your configured [webhook endpoint](../endpoints/page.mdx). Each event corresponds to an action in your organization, such as a deployment completing or an environment being created.
@@ -22,6 +28,8 @@ See the [Webhook Reference](../reference/page.mdx) for a complete list of events
 ---
 
 ## View Webhook Events
+
+<RolesBadge roles={["developer"]} />
 
 To view the webhook event log:
 
@@ -39,6 +47,8 @@ The page shows a table of event deliveries with columns for timestamp, event typ
 
 ## Filter Events
 
+<RolesBadge roles={["developer"]} />
+
 You can narrow the event list using the filter controls at the top of the page:
 
 - **Project**: Filter by a specific project, or view events for all projects.
@@ -50,6 +60,8 @@ When you apply a filter, the table updates to show only events that match the se
 ---
 
 ## View Event Details
+
+<RolesBadge roles={["developer"]} />
 
 Click on any row to expand it and see additional information about that delivery attempt:
 
@@ -65,6 +77,8 @@ Click on any row to expand it and see additional information about that delivery
 ---
 
 ## Retry a Failed Event
+
+<RolesBadge roles={["developer"]} />
 
 You can manually retry any event that has not been successfully delivered.
 

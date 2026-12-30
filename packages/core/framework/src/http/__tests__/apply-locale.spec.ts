@@ -93,6 +93,26 @@ describe("applyLocale", () => {
     expect(nextFunction).toHaveBeenCalledTimes(1)
   })
 
+  it.each([
+    ["repeated", ["fr", "de"]],
+    ["nested", { x: "y" }],
+  ])(
+    "should reject a %s locale query parameter with an invalid data error",
+    async (_, locale) => {
+      mockRequest.query = { locale } as MedusaRequest["query"]
+
+      await expect(
+        applyLocale(mockRequest as MedusaRequest, mockResponse, nextFunction)
+      ).rejects.toMatchObject({
+        type: "invalid_data",
+        message: "Invalid locale query parameter. Expected a single string.",
+      })
+
+      expect(mockRequest.locale).toBeUndefined()
+      expect(nextFunction).not.toHaveBeenCalled()
+    }
+  )
+
   it("should handle various locale formats", async () => {
     const locales = ["en", "en-US", "zh-Hans-CN", "pt-BR"]
 

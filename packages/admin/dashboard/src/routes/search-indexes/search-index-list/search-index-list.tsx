@@ -8,19 +8,25 @@ import {
   Heading,
   StatusBadge,
   Text,
-  toast,
   Tooltip,
+  toast,
   usePrompt,
 } from "@medusajs/ui"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router-dom"
 
 import { LayoutComposer } from "../../../components/layout-composer"
+import { useDate } from "../../../hooks/use-date"
 import {
-  useReindexSearchIndex,
+  useDeleteSearchIndex,
   useSearchIndexes,
 } from "../../../hooks/api/search-indexes"
+import {
+  useSearchIndexPermissions,
+  useSearchIndexSyncPermissions,
+} from "../../../hooks/use-resource-permissions"
+import { SearchIndexReindexModal } from "./components/search-index-reindex-modal"
 
 const statusColor = (
   status: HttpTypes.AdminSearchIndexStatus
@@ -49,24 +55,21 @@ const fieldTooltip = (field: HttpTypes.AdminSearchIndexField) => {
   return capabilities.join(" · ")
 }
 
-const SearchIndexCard = ({
-  index,
-}: {
-  index: HttpTypes.AdminSearchIndex
-}) => {
+const SearchIndexCard = ({ index }: { index: HttpTypes.AdminSearchIndex }) => {
   const { t } = useTranslation()
   const prompt = usePrompt()
-  const { mutateAsync, isPending } = useReindexSearchIndex()
+  const { getFullDate, getRelativeDate } = useDate()
+  const { canDelete } = useSearchIndexPermissions()
+  const { canCreate: canReindex } = useSearchIndexSyncPermissions()
+  const [isReindexModalOpen, setIsReindexModalOpen] = useState(false)
+  const { mutateAsync: deleteIndex, isPending: isDeleting } =
+    useDeleteSearchIndex()
 
-  const handleReindex = async () => {
+  const handleDelete = async () => {
     const confirmed = await prompt({
-      title: t("searchIndexes.reindexConfirmationTitle", {
-        name: index.name,
-      }),
-      description: t("searchIndexes.reindexConfirmation", {
-        name: index.name,
-      }),
-      confirmText: t("searchIndexes.reindex"),
+      title: t("general.areYouSure"),
+      description: t("searchIndexes.deleteWarning", { name: index.name }),
+      confirmText: t("actions.delete"),
       cancelText: t("actions.cancel"),
     })
 
@@ -74,9 +77,9 @@ const SearchIndexCard = ({
       return
     }
 
-    await mutateAsync(index.name, {
+    await deleteIndex(index.name, {
       onSuccess: () => {
-        toast.success(t("searchIndexes.reindexSuccess", { name: index.name }))
+        toast.success(t("searchIndexes.deleteSuccess", { name: index.name }))
       },
       onError: (error) => {
         toast.error(error.message)
@@ -92,20 +95,51 @@ const SearchIndexCard = ({
           <Text className="text-ui-fg-subtle" size="small">
             {t("searchIndexes.providerLabel")}: {index.provider}
           </Text>
+          {index.last_synced_at && (
+            <Text className="text-ui-fg-subtle" size="small">
+              {t("searchIndexes.lastSyncedAtLabel")}:{" "}
+              <Tooltip
+                content={getFullDate({
+                  date: index.last_synced_at,
+                  includeTime: true,
+                })}
+              >
+                <span>{getRelativeDate(index.last_synced_at)}</span>
+              </Tooltip>
+            </Text>
+          )}
         </div>
         <div className="flex items-center gap-x-2">
           <StatusBadge color={statusColor(index.status)}>
             {t(`searchIndexes.status.${index.status}`)}
           </StatusBadge>
-          <Button
-            size="small"
-            variant="secondary"
-            onClick={handleReindex}
-            isLoading={isPending}
-            disabled={index.status === "building"}
-          >
-            {t("searchIndexes.reindex")}
-          </Button>
+          {canReindex && (
+            <Button
+              size="small"
+              variant="secondary"
+              onClick={() => setIsReindexModalOpen(true)}
+              disabled={index.status === "building"}
+            >
+              {t("searchIndexes.reindex")}
+            </Button>
+          )}
+          {canDelete && (
+            <Button
+              size="small"
+              variant="danger"
+              onClick={handleDelete}
+              isLoading={isDeleting}
+              disabled={index.status === "building"}
+            >
+              {t("searchIndexes.delete")}
+            </Button>
+          )}
+          {isReindexModalOpen && (
+            <SearchIndexReindexModal
+              index={index}
+              onClose={() => setIsReindexModalOpen(false)}
+            />
+          )}
         </div>
       </div>
       <div className="flex flex-col gap-y-2 px-6 py-4">
@@ -151,7 +185,7 @@ export const SearchIndexList = () => {
   if (isLoading || enabled === false) {
     return (
       <div className="flex items-center justify-center p-8">
-        <Spinner className="text-ui-fg-interactive animate-spin" />
+        <Spinner className="animate-spin text-ui-fg-interactive" />
       </div>
     )
   }

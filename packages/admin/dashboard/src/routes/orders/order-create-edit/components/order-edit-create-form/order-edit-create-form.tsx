@@ -113,8 +113,15 @@ export const OrderEditCreateForm = ({
         <RouteFocusModal.Header />
 
         <RouteFocusModal.Body className="flex size-full justify-center overflow-y-auto">
-          <div className="mt-16 w-[720px] max-w-[100%] px-4 md:p-0">
-            <Heading level="h1">{t("orders.edits.create")}</Heading>
+          <div className="mt-16 w-[720px] max-w-full px-4 md:p-0">
+            <RouteFocusModal.Title asChild>
+              <Heading level="h1">{t("orders.edits.create")}</Heading>
+            </RouteFocusModal.Title>
+            <RouteFocusModal.Description asChild>
+              <span className="sr-only">
+                {t("orders.edits.currentItemsDescription")}
+              </span>
+            </RouteFocusModal.Description>
 
             <OrderEditItemsSection preview={preview} order={order} />
 
@@ -163,11 +170,11 @@ export const OrderEditCreateForm = ({
                     <div className="mt-8 flex">
                       <div className="block flex-1">
                         <Form.Label>{t("fields.note")}</Form.Label>
-                        <Form.Hint className="!mt-1">
+                        <Form.Hint className="mt-1!">
                           {t("orders.edits.noteHint")}
                         </Form.Hint>
                       </div>
-                      <div className="w-full flex-1 flex-grow">
+                      <div className="w-full flex-1 grow">
                         <Form.Control>
                           <Input {...field} placeholder={t("fields.note")} />
                         </Form.Control>
@@ -179,7 +186,7 @@ export const OrderEditCreateForm = ({
             />
 
             {/* SEND NOTIFICATION*/}
-            <div className="bg-ui-bg-field mt-8 rounded-lg border py-2 pl-2 pr-4">
+            <div className="mt-8 rounded-lg border bg-ui-bg-field py-2 pl-2 pr-4">
               <Form.Field
                 control={form.control}
                 name="send_notification"
@@ -200,7 +207,7 @@ export const OrderEditCreateForm = ({
                           <Form.Label>
                             {t("orders.edits.sendNotification")}
                           </Form.Label>
-                          <Form.Hint className="!mt-1">
+                          <Form.Hint className="mt-1!">
                             {t("orders.edits.sendNotificationHint")}
                           </Form.Hint>
                         </div>

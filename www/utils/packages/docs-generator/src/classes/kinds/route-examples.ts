@@ -120,7 +120,18 @@ class RouteExamplesKindGenerator extends DefaultKindGenerator<ts.MethodDeclarati
       }
 
       // replace the remaining template variables with correct OAS syntax
-      str = str.toLowerCase().replace(/\$\{(.+?)\}/g, `{$1}`)
+      str = str
+        .replace(/\$\{(.+?)\}/g, (_, expr: string) => {
+          let unwrapped = expr.trim()
+          let match: RegExpMatchArray | null
+          while (
+            (match = unwrapped.match(/^(?:encodeURIComponent|String)\((.*)\)$/))
+          ) {
+            unwrapped = match[1].trim()
+          }
+          return `{${unwrapped}}`
+        })
+        .toLowerCase()
 
       // remove possible query params in string
       const queryIndex = str.indexOf("?")

@@ -5,6 +5,7 @@ import {
 } from "@medusajs/framework/types"
 import {
   ContainerRegistrationKeys,
+  MedusaError,
   Modules,
   promiseAll,
 } from "@medusajs/framework/utils"
@@ -19,6 +20,19 @@ export interface DeletePaymentSessionStepInput {
    */
   ids: string[]
 }
+
+/**
+ * Codes of provider errors that fail the step instead of being logged and skipped, because the session
+ * must not be replaced, eg. its payment already succeeded. The error reaches the caller as is, so
+ * clients can react to its code.
+ */
+const TERMINAL_DELETE_ERROR_CODES: string[] = [
+  MedusaError.Codes.PAYMENT_SESSION_ALREADY_PAID,
+]
+
+const isTerminalDeleteError = (error: unknown): error is MedusaError =>
+  MedusaError.isMedusaError(error) &&
+  TERMINAL_DELETE_ERROR_CODES.includes(error.code!)
 
 export const deletePaymentSessionsStepId = "delete-payment-sessions"
 /**
@@ -52,6 +66,7 @@ export const deletePaymentSessionsStep = createStep(
     const sessionMap = new Map(sessions.map((s) => [s.id, s]))
 
     const promises: Promise<void>[] = []
+    let terminalError: MedusaError | undefined
 
     for (const id of ids) {
       const session = sessionMap.get(id)!
@@ -65,6 +80,11 @@ export const deletePaymentSessionsStep = createStep(
           deleted.push(session)
         })
         .catch((e) => {
+          if (isTerminalDeleteError(e)) {
+            terminalError ??= e
+            return
+          }
+
           logger.error(
             `Encountered an error when trying to delete payment session - ${id} - ${e}`
           )
@@ -74,6 +94,10 @@ export const deletePaymentSessionsStep = createStep(
     }
 
     await promiseAll(promises)
+
+    if (terminalError) {
+      throw terminalError
+    }
 
     return new StepResponse(
       deleted.map((d) => d.id),

@@ -1,3 +1,4 @@
+import { RowData } from "@tanstack/react-table"
 import { useCallback, useEffect, useState } from "react"
 import {
   Control,
@@ -5,10 +6,12 @@ import {
   ControllerRenderProps,
   useWatch,
 } from "react-hook-form"
+import { useTranslation } from "react-i18next"
 import CurrencyInput, {
   CurrencyInputProps,
   formatValue,
 } from "react-currency-input-field"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { currencies, CurrencyInfo } from "../../../../../lib/data/currencies"
 import { TieredPriceControls } from "./tiered-price-controls"
 import { DataGridCellContainer } from "../../../../../components/data-grid/components/data-grid-cell-container"
@@ -22,14 +25,16 @@ import {
 } from "../../../../../components/data-grid/types"
 import { useCombinedRefs } from "../../../../../hooks/use-combined-refs"
 
-export interface TieredPriceCellProps<TData, TValue = any>
-  extends DataGridCellProps<TData, TValue> {
+export interface TieredPriceCellProps<
+  TData extends RowData,
+  TValue = any,
+> extends DataGridCellProps<TData, TValue> {
   code: string
   onOpenModal: (field: string, currency: CurrencyInfo) => void
   getTieredFieldName: (field: string) => string
 }
 
-export const TieredPriceCell = <TData, TValue = any>({
+export const TieredPriceCell = <TData extends RowData, TValue = any>({
   context,
   code,
   onOpenModal,
@@ -136,6 +141,7 @@ const Inner = ({
     onChange,
     ...attributes
   } = inputProps
+  const { i18n } = useTranslation()
 
   const formatter = useCallback(
     (value?: string | number) => {
@@ -182,7 +188,7 @@ const Inner = ({
   return (
     <div className="relative flex size-full items-center">
       <span
-        className="txt-compact-small text-ui-fg-muted pointer-events-none absolute left-0 w-fit min-w-4"
+        className="txt-compact-small pointer-events-none absolute left-0 w-fit min-w-4 text-ui-fg-muted"
         aria-hidden
         ref={onMeasureSymbol}
       >
@@ -192,7 +198,7 @@ const Inner = ({
         {...rest}
         {...attributes}
         ref={combinedRef}
-        className="txt-compact-small w-full flex-1 cursor-default appearance-none bg-transparent pl-[60px] text-right outline-none"
+        className="txt-compact-small w-full flex-1 cursor-default appearance-none bg-transparent pl-[60px] text-right outline-hidden"
         value={localValue || undefined}
         onValueChange={handleValueChange}
         formatValueOnBlur
@@ -205,6 +211,7 @@ const Inner = ({
         onFocus={onFocus}
         decimalScale={currencyInfo.decimal_digits}
         decimalsLimit={currencyInfo.decimal_digits}
+        intlConfig={{ locale: getCurrencyInputLocale(i18n.language) }}
         autoComplete="off"
         tabIndex={-1}
       />

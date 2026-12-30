@@ -46,13 +46,13 @@ In this tutorial, you'll customize the [Next.js Starter Storefront](../../../../
 
 <Note title="Reminder" forceMultiline>
 
-If you installed the Next.js Starter Storefront with the Medusa backend, the storefront was installed in a separate directory. The directory's name is `{your-project}-storefront`.
-
-So, if your Medusa application's directory is `medusa-ticketing`, you can find the storefront by going back to the parent directory and changing to the `medusa-ticketing-storefront` directory:
+The Next.js Starter Storefront is available in the `apps/storefront` directory of your project:
 
 ```bash
-cd ../medusa-ticketing-storefront # change based on your project name
+cd apps/storefront
 ```
+
+In this tutorial, all file paths are relative to the `apps/storefront` directory.
 
 </Note>
 
@@ -1070,6 +1070,38 @@ This makes the following main changes:
 - Removes the `ProductTabs` component since it's not needed for ticket products.
 - Shows the `TicketLayout` component on the right side of the product images.
 
+### Allow Retrieving Ticket Products
+
+Every Store API route defines the fields that clients can request in the `fields` query parameter. Medusa strips any other field from the response without throwing an error. So, to retrieve ticket products from the `/store/products` route, add the following route object to the array passed to `defineMiddlewares` in the Medusa application's `src/api/middlewares.ts` file:
+
+```ts title="src/api/middlewares.ts"
+import { allowFields } from "@medusajs/framework/http"
+
+export default defineMiddlewares({
+  routes: [
+    // ...
+    {
+      matcher: "/store/products",
+      middlewares: [allowFields("ticket_product")],
+    },
+  ],
+})
+```
+
+<Note>
+
+`allowFields` is available since Medusa [v2.21.0](https://github.com/medusajs/medusa/releases/tag/v2.21.0). In earlier versions, write the middleware yourself, as explained in the [Allowed Fields](!docs!/learn/fundamentals/api-routes/allowed-fields#how-to-override-allowed-fields-of-medusas-api-routes) documentation.
+
+</Note>
+
+<Note title="Important">
+
+The middleware must be global, so don't set a `method` property on the route object. Medusa runs a method-scoped middleware after it validates the `fields` query parameter, which is too late to change the allowed fields.
+
+</Note>
+
+Learn more about this behavior in the [Allowed Fields](!docs!/learn/fundamentals/api-routes/allowed-fields) documentation.
+
 ### Retrieve Ticket Product with Product
 
 Next, you'll update the server function that retrieves products to include ticket products. This allows you to access the ticket product details when fetching a product.
@@ -1909,6 +1941,29 @@ This prevents displaying the quantity for ticket products, as it's redundant.
 If you check the order confirmation page now, you'll see the selected seats and show dates for each ticket item.
 
 ![Order confirmation page showing selected seats and show date for ticket items](https://res.cloudinary.com/dza7lstvk/image/upload/v1757504846/Medusa%20Resources/CleanShot_2025-09-10_at_14.47.16_2x_mfnh3f.png)
+
+---
+
+## Step 6: Publish to Cloud
+
+After you test ticket booking in the storefront locally, publish the storefront customizations to your Cloud project.
+
+You don't need to add environment variables for the storefront in Cloud. Medusa injects the backend URL and publishable API key into your deployed storefront.
+
+Create a new branch, commit your changes, and push them to the project's repository:
+
+```bash
+git checkout -b feat/ticket-booking-storefront
+git add .
+git commit -m "Add ticket booking to the storefront"
+git push origin feat/ticket-booking-storefront
+```
+
+Then, on GitHub, open a pull request from the `feat/ticket-booking-storefront` branch to your production branch. Cloud deploys the changes to a [preview environment](!cloud!/environments/preview), where you can test them before you merge the pull request. Once you merge it, Cloud deploys the changes to your production environment.
+
+To book tickets in the deployed storefront, the deployed environment must have venues and ticket products. If you haven't already, create them in the deployed environment's Medusa Admin, as explained in the [backend tutorial's Publish to Cloud step](../page.mdx#step-14-publish-to-cloud).
+
+Learn more in the [Publish Customizations to Cloud](!docs!/learn/customization/publish) chapter.
 
 ---
 

@@ -1,4 +1,5 @@
 import { FormattingOptionsType } from "types"
+import auditProviderOptions from "./audit-provider.js"
 import authProviderOptions from "./auth-provider.js"
 import cachingOptions from "./caching.js"
 import fileOptions from "./file.js"
@@ -21,10 +22,13 @@ import eventsOptions from "./events.js"
 import analyticsOptions from "./analytics.js"
 import analyticsProviderOptions from "./analytics-provider.js"
 import mfaOptions from "./mfa.js"
+import searchOptions from "./search.js"
+import searchProviderOptions from "./search-provider.js"
 
 const mergerCustomOptions: FormattingOptionsType = {
   ...analyticsOptions,
   ...analyticsProviderOptions,
+  ...auditProviderOptions,
   ...authProviderOptions,
   ...cacheOptions,
   ...cachingOptions,
@@ -44,6 +48,8 @@ const mergerCustomOptions: FormattingOptionsType = {
   ...notificationOptions,
   ...paymentProviderOptions,
   ...taxProviderOptions,
+  ...searchOptions,
+  ...searchProviderOptions,
   ...workflowsOptions,
 }
 

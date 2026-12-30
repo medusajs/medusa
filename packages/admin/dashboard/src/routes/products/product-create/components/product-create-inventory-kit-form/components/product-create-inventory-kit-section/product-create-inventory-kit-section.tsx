@@ -52,9 +52,9 @@ function InventoryItemRow({
   return (
     <li
       key={inventoryItem.id}
-      className="bg-ui-bg-component shadow-elevation-card-rest grid grid-cols-[1fr_28px] items-center gap-1.5 rounded-xl p-1.5"
+      className="grid grid-cols-[1fr_28px] items-center gap-1.5 rounded-xl bg-ui-bg-component p-1.5 shadow-elevation-card-rest"
     >
-      <div className="grid grid-cols-[min-content,1fr] items-center gap-1.5">
+      <div className="grid grid-cols-[min-content_1fr] items-center gap-1.5">
         <div className="flex items-center px-2 py-1.5">
           <Label
             size="xsmall"
@@ -236,8 +236,9 @@ export const ProductCreateInventoryKitSection = ({
       <Heading>{t("products.create.inventory.heading")}</Heading>
 
       {variants.fields
-        .filter((v) => v.inventory_kit)
-        .map((variant, variantIndex) => (
+        .map((variant, variantIndex) => ({ variant, variantIndex }))
+        .filter(({ variant }) => variant.inventory_kit)
+        .map(({ variant, variantIndex }) => (
           <VariantSection
             key={variant.id}
             form={form}

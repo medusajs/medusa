@@ -138,6 +138,7 @@ export const cancelReturnRequestWorkflow = createWorkflow(
           order_id: orderReturn.order_id,
           return_id: orderReturn.id,
           status: [OrderChangeStatus.PENDING, OrderChangeStatus.REQUESTED],
+          change_type: "return_request",
         },
       },
       list: false,
@@ -150,7 +151,7 @@ export const cancelReturnRequestWorkflow = createWorkflow(
       ({ orderChange, input }) => {
         return (orderChange.actions ?? [])
           .filter((a) => a.action === ChangeActionType.SHIPPING_ADD)
-          .map(({ id }) => id)
+          .map(({ reference_id }) => reference_id)
       }
     )
 

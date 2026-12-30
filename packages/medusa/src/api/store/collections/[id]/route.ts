@@ -7,6 +7,8 @@ import {
   ContainerRegistrationKeys,
   MedusaError,
 } from "@medusajs/framework/utils"
+import { filterProductsBySalesChannels } from "../../utils/filter-products-by-sales-channels"
+import { publishedProductsContext } from "../../utils/published-products-context"
 
 export const GET = async (
   req: AuthenticatedMedusaRequest<HttpTypes.SelectParams>,
@@ -19,6 +21,7 @@ export const GET = async (
       entity: "product_collection",
       filters: { id: req.params.id },
       fields: req.queryConfig.fields,
+      context: publishedProductsContext(),
     },
     {
       locale: req.locale,
@@ -32,6 +35,8 @@ export const GET = async (
       `Collection with id: ${req.params.id} was not found`
     )
   }
+
+  await filterProductsBySalesChannels(req, collection)
 
   res.status(200).json({ collection: collection })
 }

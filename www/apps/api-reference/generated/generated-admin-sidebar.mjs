@@ -143,10 +143,58 @@ const generatedgeneratedAdminSidebarSidebar = {
     },
     {
       "type": "category",
+      "title": "Audit Logs",
+      "path": "/admin/audit-logs",
+      "loaded": true,
+      "children": [
+        {
+          "type": "link",
+          "path": "/admin/audit-logs/schema",
+          "title": "AuditLog Object",
+          "loaded": true,
+          "badge": {
+            "variant": "neutral",
+            "text": "Schema"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/audit-logs/get-an-audit-log",
+          "title": "Get an Audit Log",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/audit-logs/list-audit-logs",
+          "title": "List Audit Logs",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        }
+      ]
+    },
+    {
+      "type": "category",
       "title": "Auth",
       "path": "/admin/auth",
       "loaded": true,
       "children": [
+        {
+          "type": "link",
+          "path": "/admin/auth/list-providers",
+          "title": "List Providers",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
         {
           "type": "link",
           "path": "/admin/auth/authenticate-user",
@@ -817,6 +865,16 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
+          "path": "/admin/customers/export-customers",
+          "title": "Export Customers",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
           "path": "/admin/customers/manage-customer-groups",
           "title": "Manage Customer Groups",
           "loaded": true,
@@ -1091,6 +1149,134 @@ const generatedgeneratedAdminSidebarSidebar = {
           "badge": {
             "variant": "red",
             "text": "Del"
+          }
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "title": "Events",
+      "path": "/admin/events",
+      "loaded": true,
+      "children": [
+        {
+          "type": "link",
+          "path": "/admin/events/get-a-delivered-event",
+          "title": "Get a Delivered Event",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/get-a-delivered-events-payload",
+          "title": "Get a Delivered Event's Payload",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/get-a-failed-event",
+          "title": "Get a Failed Event",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/get-a-failed-events-payload",
+          "title": "Get a Failed Event's Payload",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/get-events-summary",
+          "title": "Get Events Summary",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/list-delivered-events",
+          "title": "List Delivered Events",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/list-event-subscribers",
+          "title": "List Event Subscribers",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/list-failed-events",
+          "title": "List Failed Events",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/list-queued-events",
+          "title": "List Queued Events",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/discard-failed-events",
+          "title": "Discard Failed Events",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/preview-failed-events-retry",
+          "title": "Preview Failed Events Retry",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/retry-failed-events",
+          "title": "Retry Failed Events",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
           }
         }
       ]
@@ -1619,8 +1805,8 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
-          "path": "/admin/inventory-items/create-inventory-item-2",
-          "title": "Create Inventory Item",
+          "path": "/admin/inventory-items/create-inventory-level",
+          "title": "Create Inventory Level",
           "loaded": true,
           "badge": {
             "variant": "blue",
@@ -1629,8 +1815,8 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
-          "path": "/admin/inventory-items/create-inventory-level",
-          "title": "Create Inventory Level",
+          "path": "/admin/inventory-items/export-inventory-items",
+          "title": "Export Inventory Items",
           "loaded": true,
           "badge": {
             "variant": "blue",
@@ -1855,6 +2041,34 @@ const generatedgeneratedAdminSidebarSidebar = {
           "type": "link",
           "path": "/admin/locales/list-locales",
           "title": "List Locales",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "title": "Modules",
+      "path": "/admin/modules",
+      "loaded": true,
+      "children": [
+        {
+          "type": "link",
+          "path": "/admin/modules/schema",
+          "title": "Module Object",
+          "loaded": true,
+          "badge": {
+            "variant": "neutral",
+            "text": "Schema"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/modules/list-modules",
+          "title": "List Modules",
           "loaded": true,
           "badge": {
             "variant": "green",
@@ -3041,6 +3255,16 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
+          "path": "/admin/products/list-variant-images",
+          "title": "List Variant Images",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
           "path": "/admin/products/list-products",
           "title": "List Products",
           "loaded": true,
@@ -4063,12 +4287,60 @@ const generatedgeneratedAdminSidebarSidebar = {
       "children": [
         {
           "type": "link",
-          "path": "/admin/search/list-search",
-          "title": "List Search",
+          "path": "/admin/search/search-admin",
+          "title": "Search Admin",
           "loaded": true,
           "badge": {
             "variant": "green",
             "text": "Get"
+          }
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "title": "Search Indexes",
+      "path": "/admin/search-indexes",
+      "loaded": true,
+      "children": [
+        {
+          "type": "link",
+          "path": "/admin/search-indexes/schema",
+          "title": "SearchIndex Object",
+          "loaded": true,
+          "badge": {
+            "variant": "neutral",
+            "text": "Schema"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/search-indexes/list-search-indexes",
+          "title": "List Search Indexes",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/search-indexes/reindex-a-search-index",
+          "title": "Reindex a Search Index",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/search-indexes/delete-a-search-index",
+          "title": "Delete a Search Index",
+          "loaded": true,
+          "badge": {
+            "variant": "red",
+            "text": "Del"
           }
         }
       ]
@@ -4445,6 +4717,16 @@ const generatedgeneratedAdminSidebarSidebar = {
           "type": "link",
           "path": "/admin/store-credit-accounts/create-store-credit-account",
           "title": "Create Store Credit Account",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/store-credit-accounts/debit-a-store-credit-account",
+          "title": "Debit a Store Credit Account",
           "loaded": true,
           "badge": {
             "variant": "blue",
@@ -4849,12 +5131,52 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
+          "path": "/admin/users/list-auth-providers",
+          "title": "List Auth Providers",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/users/list-users-roles",
+          "title": "List User's Roles",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
           "path": "/admin/users/list-users",
           "title": "List Users",
           "loaded": true,
           "badge": {
             "variant": "green",
             "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/users/add-roles-to-user",
+          "title": "Add Roles to User",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/users/generate-reset-password-token",
+          "title": "Generate Reset Password Token",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
           }
         },
         {
@@ -4869,8 +5191,38 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
+          "path": "/admin/users/update-logged-in-user",
+          "title": "Update Logged-In User",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
           "path": "/admin/users/delete-a-user",
           "title": "Delete a User",
+          "loaded": true,
+          "badge": {
+            "variant": "red",
+            "text": "Del"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/users/remove-role-from-user",
+          "title": "Remove Role from User",
+          "loaded": true,
+          "badge": {
+            "variant": "red",
+            "text": "Del"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/users/remove-roles-from-user",
+          "title": "Remove Roles from User",
           "loaded": true,
           "badge": {
             "variant": "red",
@@ -5045,6 +5397,16 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
+          "path": "/admin/workflows-executions/cancel-a-workflow-execution",
+          "title": "Cancel a Workflow Execution",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
           "path": "/admin/workflows-executions/execute-a-workflow",
           "title": "Execute a Workflow",
           "loaded": true,
@@ -5057,6 +5419,16 @@ const generatedgeneratedAdminSidebarSidebar = {
           "type": "link",
           "path": "/admin/workflows-executions/fail-a-step",
           "title": "Fail a Step",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/workflows-executions/retry-a-workflow-executions-compensation",
+          "title": "Retry a Workflow Execution's Compensation",
           "loaded": true,
           "badge": {
             "variant": "blue",

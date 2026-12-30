@@ -1,7 +1,6 @@
 import { BigNumberInput } from "@medusajs/types"
 import { isDefined } from "../../common"
-import { defaultCurrencies } from "../../defaults/currencies"
-import { BigNumber, getEpsilonFromDecimalPrecision } from "../big-number"
+import { BigNumber, MEDUSA_EPSILON } from "../big-number"
 import { MathBN } from "../math"
 
 export function calculateCreditLinesTotal({
@@ -49,12 +48,7 @@ export function calculateCreditLinesTotal({
     }
   }
 
-  const upperCurCode = currencyCode?.toUpperCase() as string
-  const currencyEpsilon = getEpsilonFromDecimalPrecision(
-    defaultCurrencies[upperCurCode]?.decimal_digits
-  )
-
-  const isZero = MathBN.lte(MathBN.abs(creditLinesTotal), currencyEpsilon)
+  const isZero = MathBN.lte(MathBN.abs(creditLinesTotal), MEDUSA_EPSILON)
   return {
     creditLinesTotal: isZero ? MathBN.convert(0) : creditLinesTotal,
     creditLinesSubtotal: isZero ? MathBN.convert(0) : creditLinesSubtotal,

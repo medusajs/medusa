@@ -25,13 +25,7 @@ function resolveProperty(property: any, transactionContext: any) {
   ) {
     res = property.__resolver(transactionContext)
   } else if (property.__type === OrchestrationUtils.SymbolWorkflowStep) {
-    const output =
-      invokeRes[property.__step__]?.output ?? invokeRes[property.__step__]
-    if (output?.__type === OrchestrationUtils.SymbolWorkflowStepResponse) {
-      res = output.output
-    } else {
-      res = output
-    }
+    res = invokeRes[property.__step__]
   } else if (
     property.__type === OrchestrationUtils.SymbolWorkflowStepResponse
   ) {
@@ -111,7 +105,11 @@ function unwrapInput({
   }
 
   const keys = Object.keys(inputTOUnwrap)
-  const promises: { promise: Promise<any>; keyIndex: number }[] = []
+  const promises: {
+    promise: Promise<any>
+    keyIndex: number
+    isUnwrapped?: boolean
+  }[] = []
 
   for (let i = 0; i < keys.length; i++) {
     const key = keys[i]
@@ -136,8 +134,9 @@ function unwrapInput({
         })
         if (unwrapped instanceof Promise) {
           promises.push({
-            promise: unwrapped.then((r) => ({ key, value: r })),
+            promise: unwrapped,
             keyIndex: i,
+            isUnwrapped: true,
           })
         } else {
           parentRef[key] = unwrapped
@@ -151,26 +150,26 @@ function unwrapInput({
       (resolvedPromises) => {
         for (let i = 0; i < promises.length; i++) {
           const resolved = resolvedPromises[i]
-          if (resolved && typeof resolved === "object" && "key" in resolved) {
-            parentRef[resolved.key] = resolved.value
-          } else {
-            const key = keys[promises[i].keyIndex]
-            parentRef[key] = resolved
+          const key = keys[promises[i].keyIndex]
+          parentRef[key] = resolved
 
-            if (resolved != null && typeof resolved === "object") {
-              const unwrapped = unwrapInput({
-                inputTOUnwrap: resolved,
-                parentRef: {},
-                transactionContext,
+          if (
+            !promises[i].isUnwrapped &&
+            resolved != null &&
+            typeof resolved === "object"
+          ) {
+            const unwrapped = unwrapInput({
+              inputTOUnwrap: resolved,
+              parentRef: {},
+              transactionContext,
+            })
+            if (unwrapped instanceof Promise) {
+              return unwrapped.then((r) => {
+                parentRef[key] = r
+                return parentRef
               })
-              if (unwrapped instanceof Promise) {
-                return unwrapped.then((r) => {
-                  parentRef[key] = r
-                  return parentRef
-                })
-              }
-              parentRef[key] = unwrapped
             }
+            parentRef[key] = unwrapped
           }
         }
         return parentRef

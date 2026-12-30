@@ -32,12 +32,13 @@ Product rentals allow customers to rent products for a specified period. This fe
 
 By following this tutorial, you'll learn how to:
 
-- Install and set up Medusa with the Next.js Starter Storefront.
+- Create a Cloud project and set it up locally.
 - Define and manage data models useful for product rentals.
 - Allow admin users to manage rental configurations of products.
 - Allow customers to rent products for specified periods through the storefront.
 - Allow admin users to manage rented items in orders.
 - Handle events like order cancellation and fulfillment for rented products.
+- Publish the customizations to Cloud.
 
 You can follow this tutorial whether you're new to Medusa or an advanced Medusa developer.
 
@@ -58,13 +59,27 @@ You can follow this tutorial whether you're new to Medusa or an advanced Medusa 
   },
 ]} />
 
+<Note title="Agent Hand-off">
+
+After you create a Cloud project, your AI agent can perform the rest of the steps in this guide, including setting up the project locally. Run the following prompt in your agent from the directory where you want to set up the project, or from the project's directory if you already set it up:
+
+```bash title="Prompt"
+Fetch https://docs.medusajs.com/resources/how-to-tutorials/tutorials/product-rentals.md and implement product rentals in my Medusa project
+```
+
+</Note>
+
 ---
 
-## Step 1: Install a Medusa Application
+## Step 1: Create a Cloud Project and Set It Up Locally
 
 <Prerequisites items={[
   {
-    text: "Node.js v20.19.0+ or v22.12.0+",
+    text: "A Medusa account",
+    link: "!cloud!/first-project"
+  },
+  {
+    text: "Node.js v22.22.0+",
     link: "https://nodejs.org/en/download"
   },
   {
@@ -77,23 +92,11 @@ You can follow this tutorial whether you're new to Medusa or an advanced Medusa 
   }
 ]} />
 
-Start by installing the Medusa application on your machine with the following command:
+Start by creating a Cloud project from the DTC starter, which includes the Medusa application and the [Next.js Starter Storefront](../../../nextjs-starter/page.mdx). Follow the [Create Your First Project](!cloud!/first-project#option-1-choose-a-starter) guide to create the project.
 
-```bash npx2yarnExec
-npx create-medusa-app@latest
-```
+Cloud clones the starter into a GitHub repository in your account or organization. Then, set up the project on your machine by following the [Set Up Medusa Locally](!cloud!/setup-locally) guide. You build and test the customizations in this tutorial locally, then publish them to Cloud at the end.
 
-You'll first be asked for the project's name. Then, when asked whether you want to install the [Next.js Starter Storefront](../../../nextjs-starter/page.mdx), choose Yes.
-
-Afterward, the installation process will start, which will install the Medusa application as a monorepository in a directory with your project's name. The backend is installed in the `apps/backend` directory, and the Next.js Starter Storefront is installed in the `apps/storefront` directory.
-
-Once the installation finishes successfully, the Medusa Admin dashboard will open with a form to create a new user. Enter the user's credentials and submit the form. Afterward, you can log in with the new user and explore the dashboard.
-
-<Note title="Ran into Errors?">
-
-Check out the [troubleshooting guides](../../../troubleshooting/create-medusa-app-errors/page.mdx) for help.
-
-</Note>
+The project is a monorepository. The Medusa application is in the `apps/backend` directory, and the Next.js Starter Storefront is in the `apps/storefront` directory.
 
 <Note>
 
@@ -708,9 +711,11 @@ export const upsertRentalConfigWorkflow = createWorkflow(
     })
 
     // If rental config doesn't exist, create it and link
-    const createdConfig = when({ products }, (data) => {
-      return !data.products[0]?.rental_configuration
-    }).then(() => {
+    const createdConfig = when(
+      "create-rental-configuration",
+      { products },
+      (data) => !data.products[0]?.rental_configuration
+    ).then(() => {
       const newConfig = createRentalConfigurationStep({
         product_id: input.product_id,
         min_rental_days: input.min_rental_days,
@@ -771,7 +776,7 @@ The function accepts an input object holding the rental configuration's details.
 
 In the workflow, you:
 
-1. Retrieve the product's details with its rental configuration using the `useQueryGraphStep`. This step uses [Query](!docs!/learn/fundamentals/module-links/query) under the hood, which retrieves data across modules.
+1. Retrieve the product's details with its rental configuration using the `useQueryGraphStep`. This step uses [Query](!docs!/learn/fundamentals/query) under the hood, which retrieves data across modules.
     - You enable the `throwIfKeyNotFound` option to throw an error if the product doesn't exist.
 2. Use [when-then](!docs!/learn/fundamentals/workflows/conditions) to check if the product doesn't have a rental configuration. If true, you:
     - Create a rental configuration using the `createRentalConfigurationStep`.
@@ -903,7 +908,9 @@ In `src/api/admin/products/[id]/rental-config/route.ts`, add the following at th
 ```ts title="src/api/admin/products/[id]/rental-config/route.ts"
 export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
   const { id } = req.params
-  const query = req.scope.resolve("query")
+  const query = req.scope.resolve(
+    ContainerRegistrationKeys.QUERY
+  )
 
   // Query rental configuration for the product
   const { data: rentalConfigs } = await query.graph({
@@ -916,7 +923,7 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
 }
 ```
 
-You expose a `GET` API route at `/admin/products/:id/rental-config`. In the route handler, you resolve [Query](!docs!/learn/fundamentals/module-links/query) from the Medusa container and use it to query the rental configuration for the product.
+You expose a `GET` API route at `/admin/products/:id/rental-config`. In the route handler, you resolve [Query](!docs!/learn/fundamentals/query) from the Medusa container and use it to query the rental configuration for the product.
 
 Then, you return the rental configuration in the response.
 
@@ -955,8 +962,8 @@ export const sdkHighlights = [
 import Medusa from "@medusajs/js-sdk"
 
 export const sdk = new Medusa({
-  baseUrl: process.env.MEDUSA_BACKEND_URL || "http://localhost:9000",
-  debug: process.env.NODE_ENV === "development",
+  baseUrl: import.meta.env.MEDUSA_BACKEND_URL || "http://localhost:9000",
+  debug: import.meta.env.NODE_ENV === "development",
   auth: {
     type: "session",
   },
@@ -1397,9 +1404,13 @@ Next, you'll create the API route to retrieve the rental availability of a produ
 
 To create the API route, create the file `src/api/store/products/[id]/rental-availability/route.ts` with the following content:
 
-```ts title="src/api/store/products/[id]/rental-availability/route.ts" collapsibleLines="1-6" expandButtonLabel="Show Imports"
+```ts title="src/api/store/products/[id]/rental-availability/route.ts" collapsibleLines="1-10" expandButtonLabel="Show Imports"
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-import { MedusaError, QueryContext } from "@medusajs/framework/utils"
+import {
+  MedusaError,
+  QueryContext,
+  ContainerRegistrationKeys,
+} from "@medusajs/framework/utils"
 import { z } from "@medusajs/framework/zod"
 import { RENTAL_MODULE } from "../../../../../modules/rental"
 import RentalModuleService from "../../../../../modules/rental/service"
@@ -1432,7 +1443,9 @@ export const GET = async (
     currency_code,
   } = req.validatedQuery
 
-  const query = req.scope.resolve("query")
+  const query = req.scope.resolve(
+    ContainerRegistrationKeys.QUERY
+  )
   const rentalModuleService: RentalModuleService = req.scope.resolve(
     RENTAL_MODULE
   )
@@ -1612,7 +1625,43 @@ export interface RentalAvailabilityResponse {
 
 You'll use these types in the next sections.
 
-### b. Fetch Rental Configuration with Product Details
+### b. Allow Retrieving Rental Configuration
+
+Every Store API route defines the fields that clients can request in the `fields` query parameter. Medusa strips any other field from the response without throwing an error. So, before the storefront can retrieve the rental configuration, you must add `rental_configuration` to the allowed fields of the `/store/products` route.
+
+You do that with a middleware that pushes the field to the request's `allowed` array.
+
+In `src/api/middlewares.ts`, add the following route object to the array passed to `defineMiddlewares`:
+
+```ts title="src/api/middlewares.ts" badgeLabel="Medusa Application" badgeColor="green"
+import { allowFields } from "@medusajs/framework/http"
+
+export default defineMiddlewares({
+  routes: [
+    // ...
+    {
+      matcher: "/store/products",
+      middlewares: [allowFields("rental_configuration")],
+    },
+  ],
+})
+```
+
+<Note>
+
+`allowFields` is available since Medusa [v2.21.0](https://github.com/medusajs/medusa/releases/tag/v2.21.0). In earlier versions, write the middleware yourself, as explained in the [Allowed Fields](!docs!/learn/fundamentals/api-routes/allowed-fields#how-to-override-allowed-fields-of-medusas-api-routes) documentation.
+
+</Note>
+
+<Note title="Important">
+
+The middleware must be global, so don't set a `method` property on the route object. Medusa runs a method-scoped middleware after it validates the `fields` query parameter, which is too late to change the allowed fields.
+
+</Note>
+
+Learn more about this behavior in the [Allowed Fields](!docs!/learn/fundamentals/api-routes/allowed-fields) documentation.
+
+### c. Fetch Rental Configuration with Product Details
 
 Next, you'll ensure that the rental configuration is fetched when retrieving the product details. You can retrieve linked data models by passing its name in the `fields` query parameter when fetching the product.
 
@@ -1645,7 +1694,7 @@ export const listProducts = async ({
 
 You pass `*rental_configuration` at the end of the `fields` parameter. This will attach a `rental_configuration` object to each product returned by the API if it has one.
 
-### c. Add Rental Availability Function
+### d. Add Rental Availability Function
 
 Next, you'll add a server function that retrieves the rental availability of a product by calling the Rental Availability API route you created earlier.
 
@@ -1713,7 +1762,7 @@ In the function, you send a `GET` request to the Rental Availability API route, 
 
 The function returns the rental availability response.
 
-### d. Create Rental Date Picker Component
+### e. Create Rental Date Picker Component
 
 Next, you'll create the component that shows start and end date pickers for selecting rental dates. You'll show this component for rentable products only.
 
@@ -1954,7 +2003,7 @@ If the product does not have an active rental configuration, you return `null` t
 
 Otherwise, you render two date pickers for selecting the rental start and end dates. You also show error messages, loading indicators, and the calculated rental period.
 
-### e. Customize Product Price Component
+### f. Customize Product Price Component
 
 Next, you'll customize the product price component to show the rental price for rental products.
 
@@ -2050,7 +2099,7 @@ You make the following key changes:
 
 For non-rentable products, the price is shown as usual.
 
-### f. Show Rental Options on Product Details Page
+### g. Show Rental Options on Product Details Page
 
 Finally, you'll customize the product actions component shown on the product details page to display the rental date picker and pass the rental price to the product price component.
 
@@ -2177,7 +2226,7 @@ Finally, update the "Add to Cart" button to be disabled if rental dates are requ
 </Button>
 ```
 
-### g. Test Rental Options in Storefront
+### h. Test Rental Options in Storefront
 
 You can now view and select the rental options in the Next.js Starter Storefront.
 
@@ -2550,6 +2599,11 @@ export const addToCartWithRentalWorkflow = createWorkflow(
       },
     }).config({ name: "retrieve-variant" })
 
+    const rentalConfiguration = transform(
+      { variants },
+      ({ variants }) => variants[0].product?.rental_configuration || null
+    )
+
     const rentalData = when({ variants }, (data) => {
       return data.variants[0].product?.rental_configuration?.status === "active"
     }).then(() => {
@@ -2557,7 +2611,7 @@ export const addToCartWithRentalWorkflow = createWorkflow(
         variant: variants[0],
         quantity: input.quantity,
         metadata: input.metadata,
-        rental_configuration: variants[0].product?.rental_configuration || null,
+        rental_configuration: rentalConfiguration,
         existing_cart_items: carts[0].items,
       } as unknown as ValidateRentalCartItemInput)
     })
@@ -2858,25 +2912,32 @@ The workflow will have the following steps:
         depth: 2
       },
       {
+        type: "step",
+        name: "acquireLockStep",
+        description: "Acquire a lock on the rental variants to prevent double booking.",
+        link: "/references/medusa-workflows/steps/acquireLockStep",
+        depth: 3
+      },
+      {
         type: "workflow",
         name: "completeCartWorkflow",
         description: "Complete the cart and create the order.",
         link: "/references/medusa-workflows/completeCartWorkflow",
-        depth: 3
+        depth: 4
       },
       {
         type: "step",
         name: "useQueryGraphStep",
         description: "Retrieve order details.",
         link: "/references/helper-steps/useQueryGraphStep",
-        depth: 4
+        depth: 5
       },
       {
         type: "step",
         name: "useQueryGraphStep",
         description: "Retrieve existing rentals for the order to ensure idempotency.",
         link: "/references/helper-steps/useQueryGraphStep",
-        depth: 5
+        depth: 6
       },
       {
         type: "when",
@@ -2886,23 +2947,30 @@ The workflow will have the following steps:
             type: "step",
             name: "validateRentalStep",
             description: "Validate rental items in the cart.",
-            depth: 3
+            depth: 1
           },
           {
             type: "step",
             name: "createRentalsForOrderStep",
             description: "Create rental records for rental items in the order.",
-            depth: 6
+            depth: 2
           },
         ],
-        depth: 6,
+        depth: 7,
+      },
+      {
+        type: "step",
+        name: "releaseLockStep",
+        description: "Release the lock on the rental variants.",
+        link: "/references/medusa-workflows/steps/releaseLockStep",
+        depth: 8
       },
       {
         type: "step",
         name: "releaseLockStep",
         description: "Release the lock on the cart.",
         link: "/references/medusa-workflows/steps/releaseLockStep",
-        depth: 7
+        depth: 9
       }
     ]
   }}
@@ -2933,11 +3001,11 @@ export type ValidateRentalInput = {
     variant_id: string
     quantity: number
     rental_configuration: InferTypeOf<typeof RentalConfiguration>
-    rental_start_date: Date
-    rental_end_date: Date
+    rental_start_date: Date | string
+    rental_end_date: Date | string
     rental_days: number
-    order_id: string
   }[]
+  order_id: string
 }
 
 export const validateRentalStep = createStep(
@@ -2997,16 +3065,16 @@ export const validateRentalStep = createStep(
       const hasCartOverlapResult = hasCartOverlap(
         {
           variant_id,
-          rental_start_date,
-          rental_end_date,
+          rental_start_date: startDate,
+          rental_end_date: endDate,
           rental_days,
         },
         rental_items.slice(i + 1).map((item) => ({
           id: item.line_item_id,
           variant_id: item.variant_id,
           metadata: {
-            rental_start_date: item.rental_start_date.toISOString(),
-            rental_end_date: item.rental_end_date.toISOString(),
+            rental_start_date: item.rental_start_date,
+            rental_end_date: item.rental_end_date,
             rental_days: item.rental_days,
           },
         }))
@@ -3027,12 +3095,12 @@ export const validateRentalStep = createStep(
       }
     }
 
-    return new StepResponse({ validated: true, order_id })
+    return new StepResponse({ validated: true }, order_id)
   },
   async (order_id, { container, context }) => {
     if (!order_id) {return}
 
-    cancelOrderWorkflow(container).run({
+    await cancelOrderWorkflow(container).run({
       input: {
         order_id,
       },
@@ -3209,11 +3277,26 @@ export const createRentalsWorkflow = createWorkflow(
       return rentalItemsList
     })
 
+    const rentalLockKeys = transform({ rentalItems }, (data) => {
+      const keys = data.rentalItems.map(
+        (item) => `rental:${item.variant_id}`
+      )
+
+      return [...new Set<string>(keys)].sort()
+    })
+
     acquireLockStep({
       key: cart_id,
-      timeout: 2,
-      ttl: 10,
+      timeout: 30,
+      ttl: 120,
     })
+
+    acquireLockStep({
+      key: rentalLockKeys,
+      ownerId: cart_id,
+      timeout: 30,
+      ttl: 120,
+    }).config({ name: "acquire-rentals-lock" })
 
     const order = completeCartWorkflow.runAsStep({
       input: { id: cart_id },
@@ -3256,6 +3339,11 @@ export const createRentalsWorkflow = createWorkflow(
     })
 
     releaseLockStep({
+      key: rentalLockKeys,
+      ownerId: cart_id,
+    }).config({ name: "release-rentals-lock" })
+
+    releaseLockStep({
       key: cart_id,
     })
 
@@ -3274,15 +3362,17 @@ In the workflow, you:
 1. Retrieve the cart details using the `useQueryGraphStep`.
 2. Extract the rental items from the cart.
 3. Acquire a lock on the cart to prevent race conditions.
-4. Complete the cart and create the order using the existing `completeCartWorkflow`.
-5. Retrieve the created order details using the `useQueryGraphStep`.
-6. Retrieve existing rentals for the order to ensure idempotency.
+4. Acquire a lock on each rental variant in the cart. This ensures that two carts with the same variant can't be completed at the same time, so the second cart is validated after the first cart's rentals are created. This prevents double booking.
+    - You sort the keys so that carts with the same variants acquire the locks in the same order.
+5. Complete the cart and create the order using the existing `completeCartWorkflow`.
+6. Retrieve the created order details using the `useQueryGraphStep`.
+7. Retrieve existing rentals for the order to ensure idempotency.
     - This is essential to avoid creating duplicate rentals if the workflow is retried.
-7. Perform a condition with `when` to check that there are no existing rentals for the order and there are rental items in the cart. If the condition is met, you:
+8. Perform a condition with `when` to check that there are no existing rentals for the order and there are rental items in the cart. If the condition is met, you:
     1. Validate the rental items in the cart using the `validateRentalStep`.
     2. Create rental records for the rental items in the order using the `createRentalsForOrderStep`.
-8. Release the lock on the cart.
-9. Return the created order in the workflow response.
+9. Release the locks on the rental variants and the cart.
+10. Return the created order in the workflow response.
 
 ### b. Create Rental Orders API Route
 
@@ -3412,10 +3502,13 @@ Create the file `src/api/admin/orders/[id]/rentals/route.ts` with the following 
 
 ```ts title="src/api/admin/orders/[id]/rentals/route.ts" badgeLabel="Medusa Application" badgeColor="green"
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 
 export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
   const { id } = req.params
-  const query = req.scope.resolve("query")
+  const query = req.scope.resolve(
+    ContainerRegistrationKeys.QUERY
+  )
 
   const { data: rentals } = await query.graph({
     entity: "rental",
@@ -4025,13 +4118,16 @@ To create the subscriber, create the file `src/subscribers/order-canceled.ts` wi
 ```ts title="src/subscribers/order-canceled.ts" badgeLabel="Medusa Application" badgeColor="green"
 import { SubscriberArgs, type SubscriberConfig } from "@medusajs/framework"
 import { updateRentalWorkflow } from "../workflows/update-rental"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 
 export default async function orderCanceledHandler({
   event: { data },
   container,
 }: SubscriberArgs<{ id: string }>) {
-  const logger = container.resolve("logger")
-  const query = container.resolve("query")
+  const logger = container.resolve(
+    ContainerRegistrationKeys.LOGGER
+  )
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
 
   logger.info(`Processing rental cancellations for order ${data.id}`)
 
@@ -4132,7 +4228,9 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { updateRentalWorkflow } from "../workflows/update-rental"
 
 export default async function activateRentalsJob(container: MedusaContainer) {
-  const logger = container.resolve("logger")
+  const logger = container.resolve(
+    ContainerRegistrationKeys.LOGGER
+  )
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
 
   // Get current date at start of day for comparison
@@ -4235,7 +4333,9 @@ export default async function shipmentCreatedHandler({
   event: { data },
   container,
 }: SubscriberArgs<{ id: string; no_notification?: boolean }>) {
-  const logger = container.resolve("logger")
+  const logger = container.resolve(
+    ContainerRegistrationKeys.LOGGER
+  )
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
 
   logger.info(`Processing rental activations for shipment ${data.id}`)
@@ -4428,6 +4528,25 @@ export const updateRentalWorkflow = createWorkflow(
   }
 )
 ```
+
+---
+
+## Step 15: Publish to Cloud
+
+After you test the product rentals feature locally, publish it to your Cloud project.
+
+Create a new branch, commit your changes, and push them to the project's repository:
+
+```bash
+git checkout -b feat/product-rentals
+git add .
+git commit -m "Add product rentals"
+git push origin feat/product-rentals
+```
+
+Then, on GitHub, open a pull request from the `feat/product-rentals` branch to your production branch. Cloud deploys the changes to a [preview environment](!cloud!/environments/preview), where you can test them before you merge the pull request. Once you merge it, Cloud deploys the changes to your production environment.
+
+Learn more in the [Publish Customizations to Cloud](!docs!/learn/customization/publish) chapter.
 
 ---
 

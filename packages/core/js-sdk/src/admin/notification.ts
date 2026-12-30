@@ -53,7 +53,7 @@ export class Notification {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminNotificationResponse>(
-      `/admin/notifications/${id}`,
+      `/admin/notifications/${encodeURIComponent(id)}`,
       {
         method: "GET",
         headers,

@@ -1,15 +1,19 @@
 export const auth = [
   {
+    "title": "Reset Password",
+    "path": "https://docs.medusajs.com/user-guide/reset-password"
+  },
+  {
     "title": "Create Actor Type",
     "path": "https://docs.medusajs.com/resources/commerce-modules/auth/create-actor-type"
   },
   {
-    "title": "Link Auth Provider to Existing Actor",
-    "path": "https://docs.medusajs.com/resources/commerce-modules/auth/link-provider-identity"
+    "title": "Login Options",
+    "path": "https://docs.medusajs.com/user-guide/tips/login-options"
   },
   {
-    "title": "Reset Password",
-    "path": "https://docs.medusajs.com/user-guide/reset-password"
+    "title": "Link Auth Provider to Existing Actor",
+    "path": "https://docs.medusajs.com/resources/commerce-modules/auth/link-provider-identity"
   },
   {
     "title": "Restrict Order Retrieval",
@@ -80,6 +84,10 @@ export const auth = [
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/setAuthAppMetadataStep"
   },
   {
+    "title": "validateAuthCallbackStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validateAuthCallbackStep"
+  },
+  {
     "title": "generateResetPasswordTokenWorkflow",
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/generateResetPasswordTokenWorkflow"
   },
@@ -90,6 +98,10 @@ export const auth = [
   {
     "title": "setAuthAppMetadataWorkflow",
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/setAuthAppMetadataWorkflow"
+  },
+  {
+    "title": "validateAuthCallbackWorkflow",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/validateAuthCallbackWorkflow"
   },
   {
     "title": "createCustomerAccountWorkflow",

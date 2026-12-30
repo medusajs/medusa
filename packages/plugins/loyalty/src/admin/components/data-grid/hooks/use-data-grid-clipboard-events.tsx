@@ -1,3 +1,4 @@
+import { DataTableRowData } from "@medusajs/ui"
 import { useCallback } from "react"
 import { FieldValues, Path, PathValue } from "react-hook-form"
 
@@ -5,8 +6,8 @@ import { DataGridBulkUpdateCommand, DataGridMatrix } from "../models"
 import { DataGridCoordinates } from "../types"
 
 type UseDataGridClipboardEventsOptions<
-  TData,
-  TFieldValues extends FieldValues
+  TData extends DataTableRowData,
+  TFieldValues extends FieldValues,
 > = {
   matrix: DataGridMatrix<TData, TFieldValues>
   isEditing: boolean
@@ -23,8 +24,8 @@ type UseDataGridClipboardEventsOptions<
 }
 
 export const useDataGridClipboardEvents = <
-  TData,
-  TFieldValues extends FieldValues
+  TData extends DataTableRowData,
+  TFieldValues extends FieldValues,
 >({
   matrix,
   anchor,

@@ -41,8 +41,8 @@ function getDefaultDriverOptions(clientUrl: string) {
   return process.env.NODE_ENV?.match(/prod/i)
     ? remoteOptions
     : process.env.NODE_ENV?.match(/dev/i)
-    ? localOptions
-    : {}
+      ? localOptions
+      : {}
 }
 
 function getDatabaseUrl(
@@ -75,13 +75,14 @@ export function loadDatabaseConfig(
     options?.database?.clientUrl ?? getEnv("DATABASE_URL", moduleName)
 
   const poolEnvConfig = getEnv("DATABASE_POOL", moduleName)
+  const driverOptionsEnvConfig = getEnv("DATABASE_DRIVER_OPTIONS", moduleName)
+  const envDriverOptions = driverOptionsEnvConfig
+    ? JSON.parse(driverOptionsEnvConfig)
+    : undefined
   const database = {
     clientUrl,
     schema: getEnv("DATABASE_SCHEMA", moduleName) ?? "public",
-    driverOptions: JSON.parse(
-      getEnv("DATABASE_DRIVER_OPTIONS", moduleName) ||
-        JSON.stringify(getDefaultDriverOptions(clientUrl))
-    ),
+    driverOptions: envDriverOptions ?? getDefaultDriverOptions(clientUrl),
     pool: poolEnvConfig ? JSON.parse(poolEnvConfig) : undefined,
     debug: false,
     connection: undefined,
@@ -94,6 +95,7 @@ export function loadDatabaseConfig(
     database.schema = options.database!.schema ?? database.schema
     database.driverOptions =
       options.database!.driverOptions ??
+      envDriverOptions ??
       getDefaultDriverOptions(database.clientUrl)
     database.pool = options.database!.pool ?? database.pool
     database.debug = options.database!.debug ?? database.debug
@@ -107,19 +109,22 @@ export function loadDatabaseConfig(
     )
   }
 
-  /**
-   * Remove the ssl_mode parameter since it is not supported by
-   * the database
-   * driver but rather an internal parameter used by us.
-   */
-  database.clientUrl = database.clientUrl?.replace(
+  database.clientUrl = stripSslMode(database.clientUrl)
+  return database
+}
+
+/**
+ * Removes the `ssl_mode` query parameter from a database URL. It is Medusa's
+ * own parameter, which the database driver rejects.
+ */
+export function stripSslMode<T extends string | undefined>(url: T): T {
+  return url?.replace(
     /(\?|&)ssl_mode=[^&]*(&|$)/gi,
-    (match, prefix, suffix) => {
+    (_match, prefix: string, suffix: string) => {
       if (prefix === "?" && suffix === "&") return "?"
       if (prefix === "?" && suffix === "") return ""
       if (prefix === "&") return suffix
       return ""
     }
-  )
-  return database
+  ) as T
 }

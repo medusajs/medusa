@@ -16,6 +16,8 @@ This command is available starting Medusa mcloud CLI v0.1.10. Make sure to updat
 
 ## local build
 
+<RolesBadge roles={["developer"]} />
+
 <Prerequisites
   items={[
     {
@@ -90,6 +92,8 @@ mcloud local build \
   --env-file .env \
   -v NODE_ENV=production
 ```
+
+The CLI can't read the values of secret variables. If the build requires secret variables, the CLI prints a warning that lists their names. Supply their values with `--var KEY=VALUE` or `--env-file`. The CLI skips this warning when you pass `--env-file`.
 
 ### Build the Storefront
 

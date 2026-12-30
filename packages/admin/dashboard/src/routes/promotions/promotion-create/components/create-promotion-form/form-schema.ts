@@ -34,10 +34,14 @@ export const CreatePromotionSchema = z
       value: z.number().min(0).or(z.string().min(1)),
       currency_code: z.string().optional(),
       max_quantity: z.number().optional().nullable(),
+      line_item_min_quantity: z.number().int().min(1).optional().nullable(),
       target_rules: RuleSchema,
       buy_rules: RuleSchema,
       type: z.enum(["fixed", "percentage"]),
       target_type: z.enum(["order", "shipping_methods", "items"]),
+      target_selection_strategy: z
+        .enum(["most_expensive_first", "cheapest_first"])
+        .optional(),
     }),
     campaign: CreateCampaignSchema.optional(),
   })

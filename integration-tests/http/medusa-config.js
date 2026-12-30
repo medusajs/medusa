@@ -58,7 +58,11 @@ const modules = {
     resolve: "@medusajs/payment",
     /** @type {import('@medusajs/payment').PaymentModuleOptions} */
     options: {
-      providers: [customPaymentProvider, customPaymentProviderAccountHolder, customPendingAuthPaymentProvider],
+      providers: [
+        customPaymentProvider,
+        customPaymentProviderAccountHolder,
+        customPendingAuthPaymentProvider,
+      ],
       webhook_delay: 0,
       webhook_retries: 0,
     },
@@ -124,7 +128,11 @@ const modules = {
   },
   [Modules.RBAC]: {
     resolve: "@medusajs/rbac",
-    disable: process.env.MEDUSA_FF_RBAC !== "true",
+    disable: process.env.ENABLE_RBAC_MODULE !== "true",
+  },
+  [Modules.AUDIT]: {
+    resolve: "@medusajs/audit",
+    disable: process.env.ENABLE_AUDIT_MODULE !== "true",
   },
   [Modules.AUTH]: {
     options: {
@@ -141,9 +149,23 @@ const modules = {
   },
 }
 
-if (process.env.MEDUSA_FF_TRANSLATION === "true") {
-  modules[Modules.TRANSLATION] = {
-    resolve: "@medusajs/translation",
+// The default event bus keeps no events, so specs for stored ones opt in.
+if (process.env.ENABLE_POSTGRES_EVENT_BUS === "true") {
+  modules[Modules.EVENT_BUS] = {
+    resolve: "@medusajs/medusa/event-bus-postgres",
+    /** @type {import('@medusajs/event-bus-postgres').EventBusPostgresModuleOptions} */
+    options: { pollIntervalMs: 50, deliveredRetentionMinutes: 60 },
+  }
+}
+
+// The Caching Module isn't a default module, so specs
+// enabling the caching feature flag get it with the built-in memory provider.
+if (process.env.MEDUSA_FF_CACHING === "true") {
+  modules[Modules.CACHING] = {
+    resolve: "@medusajs/caching",
+    options: {
+      in_memory: { enable: true },
+    },
   }
 }
 
@@ -154,18 +176,31 @@ module.exports = defineConfig({
   projectConfig: {
     http: {
       jwtSecret: "test",
+      // `user` defaults to ["emailpass"], so the SSO provider the auth tests
+      // drive has to be opted in explicitly.
+      authMethodsPerActor: {
+        user: ["emailpass", "oidc-okta"],
+      },
+      storeRelationsLimit: process.env.STORE_RELATIONS_LIMIT
+        ? Number(process.env.STORE_RELATIONS_LIMIT)
+        : undefined,
     },
   },
   featureFlags: {
     index_engine: process.env.ENABLE_INDEX_MODULE === "true",
-    translation: process.env.MEDUSA_FF_TRANSLATION === "true",
-    rbac: process.env.MEDUSA_FF_RBAC === "true",
   },
   modules,
   plugins: [
     {
       resolve: "@medusajs/loyalty-plugin",
       options: {},
+    },
+    {
+      resolve: "@medusajs/cloud",
+      options: {
+        apiUrl: "http://cloud-api.test",
+        organizationId: "org_test",
+      },
     },
   ],
 })

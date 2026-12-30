@@ -1,5 +1,4 @@
 import { MedusaError } from "@medusajs/framework/utils"
-import { Issuer } from "openid-client"
 import { OidcEngine } from "../../src/engine/engine"
 import { OidcEngineOptions } from "../../src/engine/types"
 
@@ -8,6 +7,28 @@ const AUTHORIZATION_ENDPOINT = "https://idp.example.com/authorize"
 const TOKEN_ENDPOINT = "https://idp.example.com/token"
 const JWKS_URI = "https://idp.example.com/jwks"
 const CALLBACK_URL = "https://app.example.com/callback"
+const DISCOVERY_URL = `${ISSUER}/.well-known/openid-configuration`
+
+const discoveryDocument = {
+  issuer: ISSUER,
+  authorization_endpoint: AUTHORIZATION_ENDPOINT,
+  token_endpoint: TOKEN_ENDPOINT,
+  jwks_uri: JWKS_URI,
+}
+
+const jsonResponse = (body: unknown) =>
+  new Response(JSON.stringify(body), {
+    status: 200,
+    headers: { "content-type": "application/json" },
+  })
+
+const requestUrl = (input: RequestInfo | URL) =>
+  input instanceof Request ? input.url : input.toString()
+
+const mockFetch = () => jest.spyOn(globalThis, "fetch")
+
+const discoveryCalls = (fetchSpy: jest.SpyInstance) =>
+  fetchSpy.mock.calls.filter(([input]) => requestUrl(input) === DISCOVERY_URL)
 
 const baseOptions = (
   overrides: Partial<OidcEngineOptions> = {}
@@ -99,12 +120,12 @@ describe("OidcEngine", () => {
 
   describe("buildAuthorizationUrl", () => {
     it("builds an authorization URL with PKCE, nonce, and state (no discovery when endpoints are set)", async () => {
-      const discoverSpy = jest.spyOn(Issuer, "discover")
+      const fetchSpy = mockFetch()
       const engine = new OidcEngine(baseOptions())
 
       const result = await engine.buildAuthorizationUrl({ state: "state-key" })
 
-      expect(discoverSpy).not.toHaveBeenCalled()
+      expect(fetchSpy).not.toHaveBeenCalled()
 
       const url = new URL(result.url)
       expect(`${url.origin}${url.pathname}`).toBe(AUTHORIZATION_ENDPOINT)
@@ -175,12 +196,9 @@ describe("OidcEngine", () => {
 
       // Simulate a token endpoint response without an id_token, which happens
       // when the 'openid' scope isn't requested.
-      jest.spyOn(engine as any, "getClient_").mockResolvedValue({
-        callback: jest.fn().mockResolvedValue({
-          access_token: "access-token",
-          token_type: "Bearer",
-        }),
-      })
+      mockFetch().mockResolvedValue(
+        jsonResponse({ access_token: "access-token", token_type: "Bearer" })
+      )
 
       const error = await engine
         .exchangeCode({
@@ -193,8 +211,161 @@ describe("OidcEngine", () => {
       expect(error).toBeInstanceOf(MedusaError)
       expect(error.type).toBe(MedusaError.Types.UNAUTHORIZED)
       expect(error.message).toMatch(
-        /did not return an ID token.*'openid' scope/
+        /Could not validate the identity provider's response: .*"id_token"/
       )
+    })
+
+    it("sends the callback URL's query string in the token request's redirect_uri", async () => {
+      const engine = new OidcEngine(baseOptions())
+      const callbackUrl = `${CALLBACK_URL}?auth_provider=oidc-google`
+
+      const fetchSpy = mockFetch().mockResolvedValue(
+        jsonResponse({ access_token: "access-token", token_type: "Bearer" })
+      )
+
+      await engine
+        .exchangeCode({
+          params: { code: "code-123" },
+          nonce: "nonce",
+          codeVerifier: "verifier",
+          callbackUrl,
+        })
+        .catch(() => undefined)
+
+      const [, init] = fetchSpy.mock.calls[0]
+      const body = new URLSearchParams(String(init?.body))
+      expect(body.get("redirect_uri")).toBe(callbackUrl)
+    })
+
+    it("includes the OAuth error and description when the token endpoint rejects the request", async () => {
+      const engine = new OidcEngine(baseOptions())
+
+      mockFetch().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            error: "redirect_uri_mismatch",
+            error_description: "Bad Request",
+          }),
+          { status: 400, headers: { "content-type": "application/json" } }
+        )
+      )
+
+      const error = await engine
+        .exchangeCode({
+          params: { code: "code-123" },
+          nonce: "nonce",
+          codeVerifier: "verifier",
+        })
+        .catch((e) => e)
+
+      expect(error.message).toMatch(/\(redirect_uri_mismatch: Bad Request\)/)
+    })
+  })
+
+  describe("token endpoint client authentication", () => {
+    const tokenRequest = async (options: Partial<OidcEngineOptions>) => {
+      const engine = new OidcEngine(baseOptions(options))
+      const fetchSpy = mockFetch().mockResolvedValue(
+        jsonResponse({ access_token: "access-token", token_type: "Bearer" })
+      )
+
+      await engine
+        .exchangeCode({
+          params: { code: "code-123" },
+          nonce: "nonce",
+          codeVerifier: "verifier",
+        })
+        .catch(() => undefined)
+
+      const [, init] = fetchSpy.mock.calls[0]
+      return {
+        authorization: new Headers(init?.headers).get("authorization"),
+        body: new URLSearchParams(String(init?.body)),
+      }
+    }
+
+    it("sends the client secret in the request body by default (client_secret_post)", async () => {
+      const { authorization, body } = await tokenRequest({})
+
+      expect(authorization).toBeNull()
+      expect(body.get("client_id")).toBe("client-123")
+      expect(body.get("client_secret")).toBe("super-secret")
+    })
+
+    it("sends the client secret in the request body with client_secret_post", async () => {
+      const { authorization, body } = await tokenRequest({
+        token_endpoint_auth_method: "client_secret_post",
+      })
+
+      expect(authorization).toBeNull()
+      expect(body.get("client_secret")).toBe("super-secret")
+    })
+
+    it("sends HTTP Basic credentials and no secret in the body with client_secret_basic", async () => {
+      const { authorization, body } = await tokenRequest({
+        token_endpoint_auth_method: "client_secret_basic",
+      })
+
+      // Unencoded, unlike RFC 6749 section 2.3.1: Google and Okta don't decode it
+      expect(authorization).toBe(
+        `Basic ${Buffer.from("client-123:super-secret").toString("base64")}`
+      )
+      expect(body.has("client_secret")).toBe(false)
+    })
+
+    it("sends credentials made of safe characters unencoded with client_secret_basic", async () => {
+      // Every character here decodes to itself, so raw works for providers that
+      // decode (Keycloak, Spring) and for those that don't (Google, Okta)
+      const { authorization } = await tokenRequest({
+        client_id: "123-abc.apps.example.com",
+        client_secret: "GOCSPX-a_b~c.d/e",
+        token_endpoint_auth_method: "client_secret_basic",
+      })
+
+      expect(authorization).toBe(
+        `Basic ${Buffer.from(
+          "123-abc.apps.example.com:GOCSPX-a_b~c.d/e"
+        ).toString("base64")}`
+      )
+    })
+
+    it.each([
+      ["a '+' in the secret", "client-123", "se+cret"],
+      ["a '%' in the secret", "client-123", "se%41cret"],
+      ["a non-ASCII secret", "client-123", "sécret"],
+      ["a ':' in the client id", "urn:client:123", "super-secret"],
+    ])(
+      "form-urlencodes the credentials per RFC 6749 with %s",
+      async (_, clientId, clientSecret) => {
+        const { authorization } = await tokenRequest({
+          client_id: clientId,
+          client_secret: clientSecret,
+          token_endpoint_auth_method: "client_secret_basic",
+        })
+
+        const decoded = Buffer.from(
+          authorization!.replace(/^Basic /, ""),
+          "base64"
+        ).toString()
+        // Decode like a compliant provider: application/x-www-form-urlencoded
+        const formDecode = (value: string) =>
+          decodeURIComponent(value.replace(/\+/g, " "))
+        const [id, secret] = decoded.split(":")
+        expect(decoded).toMatch(/^[\x21-\x7e]+$/)
+        expect(decoded.split(":")).toHaveLength(2)
+        expect(formDecode(id)).toBe(clientId)
+        expect(formDecode(secret)).toBe(clientSecret)
+      }
+    )
+
+    it("sends only the client_id for a public client", async () => {
+      const { authorization, body } = await tokenRequest({
+        client_secret: undefined,
+      })
+
+      expect(authorization).toBeNull()
+      expect(body.get("client_id")).toBe("client-123")
+      expect(body.has("client_secret")).toBe(false)
     })
   })
 
@@ -227,15 +398,9 @@ describe("OidcEngine", () => {
     })
 
     it("rebuilds the client after the discovery TTL lapses", async () => {
-      const discoveredIssuer = new Issuer({
-        issuer: ISSUER,
-        authorization_endpoint: AUTHORIZATION_ENDPOINT,
-        token_endpoint: TOKEN_ENDPOINT,
-        jwks_uri: JWKS_URI,
-      })
-      const discoverSpy = jest
-        .spyOn(Issuer, "discover")
-        .mockResolvedValue(discoveredIssuer)
+      const fetchSpy = mockFetch().mockImplementation(async () =>
+        jsonResponse(discoveryDocument)
+      )
 
       const ttlMs = 1000
 
@@ -257,7 +422,7 @@ describe("OidcEngine", () => {
       const cachedClient = await (engine as any).getClient_()
       expect(cachedClient).toBe(firstClient)
       expect(buildSpy).toHaveBeenCalledTimes(1)
-      expect(discoverSpy).toHaveBeenCalledTimes(1)
+      expect(discoveryCalls(fetchSpy)).toHaveLength(1)
 
       // Advance past the TTL: both the client and discovery caches expire.
       nowSpy.mockReturnValue(start + ttlMs + 1)
@@ -265,21 +430,13 @@ describe("OidcEngine", () => {
       const rebuiltClient = await (engine as any).getClient_()
       expect(rebuiltClient).not.toBe(firstClient)
       expect(buildSpy).toHaveBeenCalledTimes(2)
-      expect(discoverSpy).toHaveBeenCalledTimes(2)
+      expect(discoveryCalls(fetchSpy)).toHaveLength(2)
     })
 
     it("does not cache a failed client build", async () => {
-      jest
-        .spyOn(Issuer, "discover")
+      mockFetch()
         .mockRejectedValueOnce(new Error("network down"))
-        .mockResolvedValueOnce(
-          new Issuer({
-            issuer: ISSUER,
-            authorization_endpoint: AUTHORIZATION_ENDPOINT,
-            token_endpoint: TOKEN_ENDPOINT,
-            jwks_uri: JWKS_URI,
-          })
-        )
+        .mockResolvedValueOnce(jsonResponse(discoveryDocument))
 
       const engine = new OidcEngine({
         issuer: ISSUER,
@@ -295,15 +452,7 @@ describe("OidcEngine", () => {
     })
   })
 
-  describe("discovery caching via the cache module", () => {
-    const discoveredIssuer = () =>
-      new Issuer({
-        issuer: ISSUER,
-        authorization_endpoint: AUTHORIZATION_ENDPOINT,
-        token_endpoint: TOKEN_ENDPOINT,
-        jwks_uri: JWKS_URI,
-      })
-
+  describe("discovery caching via the caching module", () => {
     const options: OidcEngineOptions = {
       issuer: ISSUER,
       client_id: "client-123",
@@ -311,45 +460,51 @@ describe("OidcEngine", () => {
       discovery_cache_ttl_ms: 3600_000,
     }
 
-    it("stores the discovery document in the cache module on a miss", async () => {
-      const discoverSpy = jest
-        .spyOn(Issuer, "discover")
-        .mockResolvedValue(discoveredIssuer())
+    it("stores the discovery document in the caching module on a miss", async () => {
+      const fetchSpy = mockFetch().mockResolvedValue(
+        jsonResponse(discoveryDocument)
+      )
 
-      const cache = {
+      const caching = {
         get: jest.fn().mockResolvedValue(null),
         set: jest.fn().mockResolvedValue(undefined),
-        invalidate: jest.fn().mockResolvedValue(undefined),
+        clear: jest.fn().mockResolvedValue(undefined),
       }
 
-      const engine = new OidcEngine(options, cache as any)
+      const engine = new OidcEngine(options, caching as any)
       await engine.buildAuthorizationUrl({ state: "one" })
 
-      expect(cache.get).toHaveBeenCalledWith(`oidc:discovery:${ISSUER}`)
-      expect(discoverSpy).toHaveBeenCalledTimes(1)
-      // TTL is passed to the cache module in seconds.
-      expect(cache.set).toHaveBeenCalledWith(
-        `oidc:discovery:${ISSUER}`,
-        expect.objectContaining({ issuer: ISSUER }),
-        3600
-      )
+      expect(caching.get).toHaveBeenCalledWith({
+        key: `oidc:discovery:${ISSUER}`,
+      })
+      expect(discoveryCalls(fetchSpy)).toHaveLength(1)
+      // TTL is passed to the caching module in seconds.
+      expect(caching.set).toHaveBeenCalledWith({
+        key: `oidc:discovery:${ISSUER}`,
+        data: expect.objectContaining({ issuer: ISSUER }),
+        ttl: 3600,
+        tags: [],
+        options: { autoInvalidate: false },
+      })
     })
 
     it("uses the cached discovery document and skips network discovery on a hit", async () => {
-      const discoverSpy = jest.spyOn(Issuer, "discover")
+      const fetchSpy = mockFetch()
 
-      const cache = {
-        get: jest.fn().mockResolvedValue(discoveredIssuer().metadata),
+      const caching = {
+        get: jest.fn().mockResolvedValue(discoveryDocument),
         set: jest.fn().mockResolvedValue(undefined),
-        invalidate: jest.fn().mockResolvedValue(undefined),
+        clear: jest.fn().mockResolvedValue(undefined),
       }
 
-      const engine = new OidcEngine(options, cache as any)
+      const engine = new OidcEngine(options, caching as any)
       await engine.buildAuthorizationUrl({ state: "one" })
 
-      expect(cache.get).toHaveBeenCalledWith(`oidc:discovery:${ISSUER}`)
-      expect(discoverSpy).not.toHaveBeenCalled()
-      expect(cache.set).not.toHaveBeenCalled()
+      expect(caching.get).toHaveBeenCalledWith({
+        key: `oidc:discovery:${ISSUER}`,
+      })
+      expect(fetchSpy).not.toHaveBeenCalled()
+      expect(caching.set).not.toHaveBeenCalled()
     })
   })
 

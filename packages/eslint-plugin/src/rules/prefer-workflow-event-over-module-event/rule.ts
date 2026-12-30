@@ -216,12 +216,9 @@ export const rule = createRule<[], MessageIds>({
           }
           return
         }
-        // Ignore non-expression shapes (`AssignmentPattern`, empty-body method)
-        // that can't be an event name.
-        if (
-          value.type !== AST_NODE_TYPES.AssignmentPattern &&
-          value.type !== AST_NODE_TYPES.TSEmptyBodyFunctionExpression
-        ) {
+        // Ignore `AssignmentPattern`, the one non-expression shape left that
+        // can't be an event name.
+        if (value.type !== AST_NODE_TYPES.AssignmentPattern) {
           checkEventExpression(value)
         }
       },

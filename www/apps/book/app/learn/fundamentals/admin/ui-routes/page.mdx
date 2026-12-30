@@ -22,7 +22,7 @@ You can create a UI route directly in your Medusa application, or in a [plugin](
 
 <Prerequisites
   items={[{
-    link: "/learn/installation",
+    link: "!cloud!/setup-locally",
     text: "Medusa application installed"
   }]}
 />
@@ -263,6 +263,8 @@ The `nested` property passed to `defineRouteConfig` specifies which route this c
 Nested UI routes also accept the [rank](#specify-ui-route-sidebar-rank) configuration. It allows you to specify the order that the nested UI routes are shown in the sidebar under the parent item.
 
 For example:
+
+{/* eslint-disable @medusajs/ui-route-config-via-define-route-config */}
 
 ```tsx title="src/admin/routes/orders/insights/page.tsx"
 // In nested UI route 1 at src/admin/routes/orders/insights/page.tsx

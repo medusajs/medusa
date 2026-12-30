@@ -13,12 +13,20 @@ export const specsSitemapData = {
       ]
     },
     {
+      "tagSectionId": "audit-logs",
+      "operationSectionIds": [
+        "audit-logs_getauditlogs",
+        "audit-logs_getauditlogsid"
+      ]
+    },
+    {
       "tagSectionId": "auth",
       "operationSectionIds": [
         "auth_deletemfafactorsid",
         "auth_postsession",
         "auth_deletesession",
         "auth_postadminauthtokenrefresh",
+        "auth_getuserproviders",
         "auth_postactor_typeauth_provider",
         "auth_postactor_typeauth_providercallback",
         "auth_postactor_typeauth_provider_register",
@@ -97,6 +105,7 @@ export const specsSitemapData = {
       "operationSectionIds": [
         "customers_getcustomers",
         "customers_postcustomers",
+        "customers_postcustomersexport",
         "customers_getcustomersid",
         "customers_postcustomersid",
         "customers_deletecustomersid",
@@ -132,6 +141,23 @@ export const specsSitemapData = {
         "draft-orders_deletedraftordersideditshippingmethodsmethodmethod_id",
         "draft-orders_postdraftordersideditshippingmethodsaction_id",
         "draft-orders_deletedraftordersideditshippingmethodsaction_id"
+      ]
+    },
+    {
+      "tagSectionId": "events",
+      "operationSectionIds": [
+        "events_geteventsdelivered",
+        "events_geteventsdeliveredid",
+        "events_geteventsdeliveredidpayload",
+        "events_geteventsfailed",
+        "events_posteventsfaileddiscard",
+        "events_posteventsfailedretry",
+        "events_posteventsfailedretrypreview",
+        "events_geteventsfailedid",
+        "events_geteventsfailedidpayload",
+        "events_geteventsqueue",
+        "events_geteventssubscribers",
+        "events_geteventssummary"
       ]
     },
     {
@@ -247,6 +273,12 @@ export const specsSitemapData = {
       "operationSectionIds": [
         "locales_getlocales",
         "locales_getlocalescode"
+      ]
+    },
+    {
+      "tagSectionId": "modules",
+      "operationSectionIds": [
+        "modules_getmodules"
       ]
     },
     {
@@ -436,6 +468,7 @@ export const specsSitemapData = {
         "products_getproductsidvariantsvariant_id",
         "products_postproductsidvariantsvariant_id",
         "products_deleteproductsidvariantsvariant_id",
+        "products_getproductsidvariantsvariant_idimages",
         "products_postproductsidvariantsvariant_idimagesbatch",
         "products_postproductsidvariantsvariant_idinventoryitems",
         "products_postproductsidvariantsvariant_idinventoryitemsinventory_item_id",
@@ -554,6 +587,14 @@ export const specsSitemapData = {
       ]
     },
     {
+      "tagSectionId": "search-indexes",
+      "operationSectionIds": [
+        "search-indexes_getsearchindexes",
+        "search-indexes_deletesearchindexesid",
+        "search-indexes_postsearchindexesidreindex"
+      ]
+    },
+    {
       "tagSectionId": "shipping-option-types",
       "operationSectionIds": [
         "shipping-option-types_getshippingoptiontypes",
@@ -604,6 +645,7 @@ export const specsSitemapData = {
         "store-credit-accounts_poststorecreditaccounts",
         "store-credit-accounts_getstorecreditaccountsid",
         "store-credit-accounts_poststorecreditaccountsidcredit",
+        "store-credit-accounts_poststorecreditaccountsiddebit",
         "store-credit-accounts_getstorecreditaccountsidtransactions"
       ]
     },
@@ -668,9 +710,16 @@ export const specsSitemapData = {
       "operationSectionIds": [
         "users_getusers",
         "users_getusersme",
+        "users_postusersme",
         "users_getusersid",
         "users_postusersid",
-        "users_deleteusersid"
+        "users_deleteusersid",
+        "users_getusersidauthproviders",
+        "users_postusersidresetpassword",
+        "users_getusersidroles",
+        "users_postusersidroles",
+        "users_deleteusersidroles",
+        "users_deleteusersidrolesrole_id"
       ]
     },
     {
@@ -692,6 +741,8 @@ export const specsSitemapData = {
       "operationSectionIds": [
         "workflows-executions_getworkflowsexecutions",
         "workflows-executions_getworkflowsexecutionsid",
+        "workflows-executions_postworkflowsexecutionsworkflow_idcancel",
+        "workflows-executions_postworkflowsexecutionsworkflow_idcompensationretry",
         "workflows-executions_postworkflowsexecutionsworkflow_idrun",
         "workflows-executions_postworkflowsexecutionsworkflow_idstepsfailure",
         "workflows-executions_postworkflowsexecutionsworkflow_idstepssuccess",
@@ -706,6 +757,7 @@ export const specsSitemapData = {
       "tagSectionId": "auth",
       "operationSectionIds": [
         "auth_postactor_typeauth_providerverificationconfirm",
+        "auth_getcustomerproviders",
         "auth_postactor_typeauth_provider",
         "auth_postactor_typeauth_providercallback",
         "auth_postactor_typeauth_provider_register",
@@ -803,7 +855,8 @@ export const specsSitemapData = {
       "tagSectionId": "payment-collections",
       "operationSectionIds": [
         "payment-collections_postpaymentcollections",
-        "payment-collections_postpaymentcollectionsidpaymentsessions"
+        "payment-collections_postpaymentcollectionsidpaymentsessions",
+        "payment-collections_postpaymentcollectionsidpaymentsessionssession_id"
       ]
     },
     {
@@ -871,6 +924,12 @@ export const specsSitemapData = {
       "tagSectionId": "returns",
       "operationSectionIds": [
         "returns_postreturns"
+      ]
+    },
+    {
+      "tagSectionId": "search",
+      "operationSectionIds": [
+        "search_postsearch"
       ]
     },
     {

@@ -33,7 +33,7 @@ Projects created with Medusa [v2.16.0](https://github.com/medusajs/medusa/releas
 <Prerequisites
   items={[
     {
-      text: "Node.js v20.19.0+ or v22.12.0+",
+      text: "Node.js v22.22.0+",
       link: "https://nodejs.org/en/download",
     },
     {
@@ -93,7 +93,7 @@ export default defineConfig([...medusa.configs.recommended])
 
 This setup is necessary to support both `medusa lint` command and code editor hints.
 
-You can add overide rules in the application package's configuration file to customize linting, as explained in the [usage guidelines](#usage-guidelines).
+You can add override rules in the application package's configuration file to customize linting, as explained in the [usage guidelines](#usage-guidelines).
 
 To avoid type errors on this file, make sure to add it to `apps/backend/tsconfig.json`'s `exclude` array:
 
@@ -326,6 +326,10 @@ Or disable a rule for a whole file:
 /* eslint-disable @medusajs/admin-env-vars-import-meta */
 // The rest of the file's code
 ```
+
+The file-level comment doesn't have to be on the first line. You can place it after other comments, such as a license header, as long as it comes before the file's first line of code.
+
+Some rules report a problem with the whole file rather than a specific line, such as a subscriber file missing its `config` export or a middlewares file in the wrong location. These rules report the problem at the file's first line of code, so use a file-level comment to disable them.
 
 ### Don't Disable Error Rules
 

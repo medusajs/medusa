@@ -1,0 +1,68 @@
+import { Note } from "docs-ui"
+
+export const metadata = {
+  title: `How Compute Hours Accrue`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn how your running environments accrue Compute usage, and how that usage maps to your plan.
+
+## What is a Compute Hour?
+
+Cloud measures Compute usage in **vCPU-hours**. One vCPU-hour is the equivalent of one virtual CPU core running for one hour.
+
+Cloud meters Compute for the resources that run your Medusa application:
+
+- The [server](../../monitoring/servers/page.mdx) and [worker](../../monitoring/workers/page.mdx) processes of each environment.
+- The environment's [database](../../database/page.mdx), for the time it's active.
+
+The environment's Compute usage is the sum of these resources' usage.
+
+---
+
+## How Compute Hours Accrue
+
+Compute hours are based on the **CPU allocated to your environment**, not on the CPU your application uses at any moment:
+
+- Cloud samples the CPU allocated to each of your running environments every hour.
+- Cloud multiplies the allocated CPU by the time the environment runs to calculate the compute hours consumed in that hour.
+- An environment accrues compute hours **even when it's idle**. As long as it's running, its allocated CPU is billable. Traffic levels don't change the accrual, but keeping the environment online does.
+- An environment with no running processes, such as a preview environment scaled to zero after inactivity, doesn't accrue compute hours.
+- A database accrues compute hours only while it's active. Depending on the environment's infrastructure specs, Medusa suspends the database after a period without queries, as explained in the [Database Suspension](../../database/page.mdx#database-suspension-on-cloud) section. So, your application's database activity, such as frequent scheduled jobs, affects your Compute usage even when the server's allocated CPU doesn't change.
+
+---
+
+## Example: Calculate Compute Hours
+
+Consider a production environment whose server has 1 vCPU allocated and runs continuously:
+
+- 1 vCPU × 24 hours = 24 vCPU-hours per day.
+- Over a 30-day month, that's roughly **720 vCPU-hours per month** for that environment. This is the standing cost of keeping it online around the clock.
+
+If the same environment also runs a worker with 1 vCPU allocated, the worker adds its own ~720 vCPU-hours per month. So, the environment's total is ~1,440 vCPU-hours per month.
+
+Each additional environment adds its own compute hours. For example, four always-on environments of ~1 vCPU each consume around 2,880 vCPU-hours per month.
+
+---
+
+## How Compute Hours Map to Your Plan
+
+Your [plan](../../pricing/page.mdx) includes a monthly amount of compute hours, applied across all projects in your organization. The [Plans & Pricing](../../pricing/page.mdx) page lists the included amount for each plan.
+
+- Your plan covers usage up to its included amount.
+- Compute usage beyond the included amount is [Flex Usage](../page.mdx#what-is-flex-usage). Cloud bills it on your next invoice, as explained in the [Billing](../../billing/page.mdx) guide.
+
+You can monitor your Compute usage over time, along with forecasted usage, in the [Usage settings](../page.mdx#usage-chart-per-resource). Forecasts focus on your production and long-lived environments, since preview environment usage is sporadic.
+
+---
+
+## Reduce Compute Usage
+
+To reduce your organization's Compute usage:
+
+- **Delete long-lived environments you no longer need.** Cloud doesn't provide an option to pause a long-lived environment, so it accrues compute hours as long as it exists. Deleting an environment also permanently deletes its database and settings, and you can't delete the Production environment. Refer to the [Delete an Environment](../../environments/long-lived/page.mdx#delete-an-environment) section to delete one.
+- **Use preview environments for testing.** Medusa scales [preview environments](../../environments/preview/page.mdx) to zero after ten minutes of inactivity, so they don't accrue compute hours while idle. Close or merge pull requests you no longer need to delete their preview environments.
+- **Right-size your environments.** Since billing follows allocated CPU, an environment with more CPU allocated accrues proportionally more compute hours. Learn how to change a long-lived environment's specs in the [Long-Lived Environments](../../environments/long-lived/page.mdx#change-infrastructure-specifications-for-long-lived-environment) guide.
+- **Let the database suspend.** Run scheduled jobs and other recurring queries less often than the database's idle period, so the database can suspend between runs. Learn more in the [Database Suspension](../../database/page.mdx#database-suspension-on-cloud) section.
+- **Consolidate projects.** Each always-on environment in the organization adds to the total Compute usage.

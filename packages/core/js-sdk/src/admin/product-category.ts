@@ -74,7 +74,7 @@ export class ProductCategory {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminProductCategoryResponse>(
-      `/admin/product-categories/${id}`,
+      `/admin/product-categories/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -181,7 +181,7 @@ export class ProductCategory {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminProductCategoryResponse>(
-      `/admin/product-categories/${id}`,
+      `/admin/product-categories/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -206,7 +206,7 @@ export class ProductCategory {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminProductCategoryDeleteResponse>(
-      `/admin/product-categories/${id}`,
+      `/admin/product-categories/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -241,7 +241,7 @@ export class ProductCategory {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminProductCategoryResponse>(
-      `/admin/product-categories/${id}/products`,
+      `/admin/product-categories/${encodeURIComponent(id)}/products`,
       {
         method: "POST",
         headers,

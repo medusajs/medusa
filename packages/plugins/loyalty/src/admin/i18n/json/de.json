@@ -1,0 +1,154 @@
+{
+  "giftCards": {
+    "createDescription": "Eine neue Geschenkkarte erstellen",
+    "viewMore": "Mehr anzeigen",
+    "notFound": "Geschenkkarte nicht gefunden",
+    "giftCardProduct": "Geschenkkartenprodukt",
+    "customGiftCard": "Benutzerdefinierte Geschenkkarte",
+    "creationDate": "Erstellungsdatum",
+    "generalDetails": "Allgemeine Details",
+    "generalDetailsHint": "Geben Sie Details zur Geschenkkarte an",
+    "notePlaceholder": "Fügen Sie eine Notiz zu dieser Geschenkkarte hinzu",
+    "searchCurrency": "Währung suchen ...",
+    "createSuccessToast": "Geschenkkarte wurde erfolgreich erstellt",
+    "orderNumber": "Bestellung #{{displayId}}",
+    "expiration": {
+      "label": "Ablaufdatum",
+      "expiresAt": "Läuft ab am",
+      "edit": "Ablaufdatum bearbeiten",
+      "description": "Bearbeiten Sie das Ablaufdatum der Geschenkkarte",
+      "none": "Kein Ablaufdatum",
+      "set": "Ablaufdatum festlegen",
+      "required": "Bitte wählen Sie ein Ablaufdatum und eine Uhrzeit aus",
+      "successToast": "Ablaufdatum erfolgreich aktualisiert"
+    },
+    "note": {
+      "edit": "Notiz bearbeiten",
+      "description": "Bearbeiten Sie die Notiz zur Geschenkkarte"
+    },
+    "validation": {
+      "currencyRequired": "Währung ist erforderlich"
+    },
+    "list": {
+      "empty": {
+        "heading": "Keine Geschenkkarten gefunden",
+        "description": "Erstellen Sie eine Geschenkkarte, um loszulegen."
+      },
+      "filtered": {
+        "description": "Keine Geschenkkarten entsprechen Ihren Filterkriterien."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Geschenkkarten, die auf diese Bestellung angewendet wurden",
+      "tooltip": "Eine Kreditlinie „Erstattung“ wird immer zuerst versuchen, das Guthaben dem Shop-Guthabenkonto des Kunden gutzuschreiben. Hat der Kunde kein Shop-Guthabenkonto, wird ein neues erstellt.",
+      "emptyHeading": "Keine Geschenkkarten",
+      "emptyDescription": "Für diese Bestellung gibt es keine Geschenkkarten"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Geschenkkartenprodukte",
+    "create": "Geschenkkartenprodukt erstellen",
+    "createDescription": "Ein neues Geschenkkartenprodukt erstellen",
+    "edit": "Geschenkkartenprodukt bearbeiten",
+    "editDescription": "Bearbeiten Sie das Geschenkkartenprodukt",
+    "generalDetailsHint": "Geben Sie Details zum Geschenkkartenprodukt an",
+    "titlePlaceholder": "Medusa-Geschenkkarte",
+    "subtitlePlaceholder": "Geschenkkarte für Ihre Freunde & Familie",
+    "descriptionPlaceholder": "Bereiten Sie Ihren Freunden und Ihrer Familie in dieser Feiertagssaison mit der Medusa-Geschenkkarte Freude",
+    "deleteWarning": "Sind Sie sicher, dass Sie das Geschenkkartenprodukt {{title}} löschen möchten?",
+    "removeWarning_one": "Sind Sie sicher, dass Sie {{count}} Geschenkkartenprodukt aus {{salesChannel}} entfernen möchten?",
+    "removeWarning_other": "Sind Sie sicher, dass Sie {{count}} Geschenkkartenprodukte aus {{salesChannel}} entfernen möchten?",
+    "removeSuccessToast": "Geschenkkartenprodukt(e) entfernt",
+    "section": {
+      "emptyHeading": "Keine Geschenkkartenprodukte",
+      "emptyDescription": "Es sind keine Geschenkkartenprodukte zum Anzeigen vorhanden. Erstellen Sie eines, um loszulegen."
+    },
+    "list": {
+      "empty": {
+        "heading": "Keine Geschenkkartenprodukte gefunden",
+        "description": "Erstellen Sie ein neues Geschenkkartenprodukt, um loszulegen."
+      },
+      "filtered": {
+        "description": "Keine Geschenkkartenprodukte entsprechen Ihren Filterkriterien."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Nicht konfiguriert",
+      "availableIn": "Verfügbar in {{available}} von {{total}}"
+    },
+    "media": {
+      "title": "Produktmedien",
+      "edit": "Produktmedien bearbeiten",
+      "uploadHint": "Laden Sie Bilder für das Geschenkkartenprodukt hoch"
+    },
+    "denominations": {
+      "label": "Stückelungen",
+      "singular": "Stückelung",
+      "hint": "Stückelungen sind die verschiedenen Werte, die für das Geschenkkartenprodukt ausgewählt werden können.",
+      "add": "Stückelung hinzufügen",
+      "edit": "Stückelungen bearbeiten",
+      "editDescription": "Bearbeiten Sie die Stückelungen der Geschenkkarte",
+      "required": "Bitte fügen Sie mindestens eine Stückelung hinzu.",
+      "emptyHeading": "Keine Stückelungen",
+      "emptyDescription": "Fügen Sie eine Stückelung hinzu, um loszulegen",
+      "deleteWarning": "Sind Sie sicher, dass Sie die Stückelung {{title}} löschen möchten?",
+      "missingOption": "Das Produkt hat keine Option „{{option}}“, zu der Stückelungen hinzugefügt werden könnten.",
+      "successToast": "Stückelungen erfolgreich aktualisiert",
+      "count_one": "{{count}} Stückelung",
+      "count_other": "{{count}} Stückelungen"
+    }
+  },
+  "storeCredits": {
+    "domain": "Shop-Guthaben",
+    "accounts": "Shop-Guthabenkonten",
+    "create": "Shop-Guthabenkonto erstellen",
+    "createDescription": "Ein neues Shop-Guthabenkonto erstellen",
+    "createHint": "Ein neues Shop-Guthabenkonto für einen Kunden erstellen",
+    "createSuccessToast": "Shop-Guthabenkonto wurde erfolgreich erstellt.",
+    "searchCustomer": "Kunden suchen ...",
+    "loadingCustomers": "Kunden werden geladen ...",
+    "noCustomers": "Keine Kunden gefunden",
+    "accountCode": "Kontocode",
+    "credits": "Gutschriften",
+    "debits": "Lastschriften",
+    "currencyAccount": "{{currency}}-Konto",
+    "credit": {
+      "title": "Shop-Guthabenkonto gutschreiben",
+      "description": "Das Shop-Guthabenkonto gutschreiben",
+      "action": "Konto gutschreiben"
+    },
+    "debit": {
+      "title": "Shop-Guthabenkonto belasten",
+      "description": "Das Shop-Guthabenkonto belasten",
+      "action": "Konto belasten"
+    },
+    "validation": {
+      "currencyRequired": "Bitte wählen Sie eine Währung aus",
+      "amountPositive": "Der Betrag muss größer als 0 sein",
+      "amountExceedsBalance": "Der Betrag darf nicht größer als das aktuelle Guthaben sein"
+    },
+    "list": {
+      "empty": {
+        "heading": "Keine Shop-Guthabenkonten gefunden",
+        "description": "Erstellen Sie ein neues Shop-Guthabenkonto, um loszulegen."
+      },
+      "filtered": {
+        "description": "Keine Shop-Guthabenkonten entsprechen Ihren Filterkriterien."
+      }
+    },
+    "transactions": {
+      "title": "Transaktionen",
+      "empty": {
+        "heading": "Keine Transaktionen gefunden"
+      },
+      "filtered": {
+        "description": "Keine Transaktionen entsprechen Ihren Filterkriterien."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Keine Shop-Guthabenkonten",
+      "emptyDescription": "Erstellen Sie ein Konto, um diesem Kunden Guthaben gutzuschreiben",
+      "emptyDescriptionReadOnly": "Dieser Kunde hat keine Shop-Guthabenkonten"
+    }
+  }
+}

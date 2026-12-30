@@ -4,47 +4,71 @@ import { HttpTypes } from "@medusajs/types"
 import { PencilSquare, ThumbnailBadge } from "@medusajs/icons"
 
 import { ActionMenu } from "../../../../../components/common/action-menu"
+import { Skeleton } from "../../../../../components/common/skeleton"
+import { useProductVariantImages } from "../../../../../hooks/api/products"
+import { usePermissions } from "../../../../../providers/permissions-provider"
+import { VARIANT_IMAGES_QUERY } from "../../constants"
 
 type VariantMediaSectionProps = {
-  variant: Omit<HttpTypes.AdminProductVariant, "images"> & {
-    images?: (HttpTypes.AdminProductImage & {
-      variants?: HttpTypes.AdminProductVariant[]
-    })[]
-  }
+  variant: Pick<
+    HttpTypes.AdminProductVariant,
+    "id" | "product_id" | "thumbnail"
+  >
 }
 
 export const VariantMediaSection = ({ variant }: VariantMediaSectionProps) => {
   const { t } = useTranslation()
+  const { hasAllPermissions } = usePermissions()
+  const canUpdate = hasAllPermissions([
+    "product:update",
+    "product_variant:update",
+  ])
 
-  // show only variant scoped images
-  const media = (variant.images || []).filter((image) =>
-    image.variants?.some((imageVariant) => imageVariant.id === variant.id)
+  const {
+    images: media = [],
+    isPending,
+    isError,
+    error,
+  } = useProductVariantImages(
+    variant.product_id!,
+    variant.id,
+    VARIANT_IMAGES_QUERY
   )
+
+  if (isError) {
+    throw error
+  }
 
   return (
     <Container className="divide-y p-0">
       <div className="flex items-center justify-between px-6 py-4">
         <Heading level="h2">{t("products.media.label")}</Heading>
-        <ActionMenu
-          groups={[
-            {
-              actions: [
-                {
-                  label: t("actions.editImages"),
-                  to: "media",
-                  icon: <PencilSquare />,
-                },
-              ],
-            },
-          ]}
-        />
+        {canUpdate && (
+          <ActionMenu
+            groups={[
+              {
+                actions: [
+                  {
+                    label: t("actions.editImages"),
+                    to: "media",
+                    icon: <PencilSquare />,
+                  },
+                ],
+              },
+            ]}
+          />
+        )}
       </div>
-      {media.length > 0 ? (
+      {isPending ? (
+        <div className="px-6 py-4">
+          <Skeleton className="size-24 rounded-[8px]" />
+        </div>
+      ) : media.length > 0 ? (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-4 px-6 py-4">
           {media.map((i) => {
             return (
               <div
-                className="shadow-elevation-card-rest hover:shadow-elevation-card-hover transition-fg group relative aspect-square size-full overflow-hidden rounded-[8px]"
+                className="group relative aspect-square size-full overflow-hidden rounded-[8px] shadow-elevation-card-rest transition-fg hover:shadow-elevation-card-hover"
                 key={i.id}
               >
                 {i.url === variant.thumbnail && (

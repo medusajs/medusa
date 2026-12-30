@@ -39,6 +39,7 @@ export type SectionKey =
   | "reflection_implementedBy"
   | "reflection_callable"
   | "reflection_indexable"
+  | "feature_flag"
 
 export type Sections = {
   [k in SectionKey]?: boolean
@@ -303,22 +304,6 @@ export declare module "typedoc" {
   }
 }
 
-export declare type DmlObject = Record<string, string>
-
-export declare type DmlFile = {
-  [k: string]: {
-    filePath: string
-    properties: DmlObject
-    since?: string
-    deprecated?: {
-      is_deprecated: boolean
-      description?: string
-    }
-    featureFlag?: string
-    example?: string
-  }
-}
-
 export declare type RouteExamples = {
   [k: string]: {
     [k: string]: string
@@ -471,6 +456,13 @@ export declare type DocBlock =
       kind: "sourceCodeLink"
       link: string
       text?: string
+    }
+  | {
+      kind: "enterpriseNotice"
+      featureName?: string
+      featureFlag?: string
+      featureFlagHref?: string
+      beta?: boolean
     }
   | {
       kind: "table"

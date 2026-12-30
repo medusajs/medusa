@@ -7,14 +7,21 @@ export const changeLinksToHtmlMdPlugin = (): Transformer => {
 
     visit(tree as UnistTree, ["link"], (node: UnistNode) => {
       if (
-        node.type === "link" &&
-        node.url?.startsWith("https://docs.medusajs.com") &&
-        !node.url.endsWith("index.html.md") &&
-        !node.url.includes("/api/store") &&
-        !node.url.includes("/api/admin")
+        !node.url?.startsWith("https://docs.medusajs.com") ||
+        node.url.includes("/api/store") ||
+        node.url.includes("/api/admin")
       ) {
-        node.url += `/index.html.md`
+        return
       }
+
+      const [pageUrl] = node.url.split(/[?#]/)
+      const suffix = node.url.slice(pageUrl.length)
+
+      if (pageUrl.endsWith("index.html.md")) {
+        return
+      }
+
+      node.url = `${pageUrl.replace(/\/$/, "")}/index.html.md${suffix}`
     })
   }
 }

@@ -94,10 +94,17 @@ export const productSidebar = [
         sort_sidebar: "alphabetize",
         description:
           "Learn how to utilize administative features of the Product Module.",
+        children: [
+          {
+            type: "link",
+            path: "/commerce-modules/product/guides/manage-with-admin-api",
+            title: "Manage Products with Admin API",
+          },
+        ],
       },
       {
         type: "category",
-        title: "Admin User Guides",
+        title: "Merchant Guides",
         autogenerate_tags: "userGuide+product",
         autogenerate_as_ref: true,
         sort_sidebar: "alphabetize",

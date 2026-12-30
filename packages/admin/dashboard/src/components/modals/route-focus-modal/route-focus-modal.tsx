@@ -1,5 +1,12 @@
 import { FocusModal, clx } from "@medusajs/ui"
-import { PropsWithChildren, useEffect, useState } from "react"
+import {
+  ComponentPropsWithoutRef,
+  PropsWithChildren,
+  forwardRef,
+  useEffect,
+  useState,
+} from "react"
+import { useTranslation } from "react-i18next"
 import { Path, useNavigate } from "react-router-dom"
 import { useStateAwareTo } from "../hooks/use-state-aware-to"
 import { RouteModalForm } from "../route-modal-form"
@@ -75,7 +82,7 @@ const Content = ({ stackedModalOpen, children }: ContentProps) => {
           : undefined
       }
       className={clx({
-        "!bg-ui-bg-disabled !inset-x-5 !inset-y-3": stackedModalOpen,
+        "inset-x-5! inset-y-3! bg-ui-bg-disabled!": stackedModalOpen,
       })}
     >
       {children}
@@ -83,7 +90,20 @@ const Content = ({ stackedModalOpen, children }: ContentProps) => {
   )
 }
 
-const Header = FocusModal.Header
+const Header = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+  (props, ref) => {
+    const { t } = useTranslation()
+
+    return (
+      <FocusModal.Header
+        ref={ref}
+        translations={{ close: t("actions.close") }}
+        {...props}
+      />
+    )
+  }
+)
+Header.displayName = "RouteFocusModal.Header"
 const Title = FocusModal.Title
 const Description = FocusModal.Description
 const Footer = FocusModal.Footer
@@ -97,7 +117,17 @@ const Form = RouteModalForm
  * Typically used for forms creating a resource or forms that require
  * a lot of space.
  */
-export const RouteFocusModal = Object.assign(Root, {
+type RouteFocusModalComponent = typeof Root & {
+  Header: typeof Header
+  Title: typeof FocusModal.Title
+  Body: typeof FocusModal.Body
+  Description: typeof FocusModal.Description
+  Footer: typeof FocusModal.Footer
+  Close: typeof FocusModal.Close
+  Form: typeof RouteModalForm
+}
+
+export const RouteFocusModal: RouteFocusModalComponent = Object.assign(Root, {
   Header,
   Title,
   Body,

@@ -48,6 +48,7 @@ medusaIntegrationTestRunner({
           await api.post(
             "/admin/regions",
             {
+              payment_providers: ["pp_system_default"],
               name: "United States",
               currency_code: "usd",
               countries: ["us"],
@@ -183,6 +184,22 @@ medusaIntegrationTestRunner({
           }),
         ])
       })
+
+      it("should return 404 when the payment collection does not exist", async () => {
+        const error = await api
+          .post(
+            `/store/payment-collections/pay_col_does_not_exist/payment-sessions`,
+            { provider_id: "pp_system_default" },
+            storeHeaders
+          )
+          .catch((e) => e)
+
+        expect(error.response.status).toEqual(404)
+        expect(error.response.data).toEqual({
+          type: "not_found",
+          message: "PaymentCollection id not found: pay_col_does_not_exist",
+        })
+      })
     })
 
     describe("POST /admin/payment-collections/:id/payment-sessions", () => {
@@ -218,6 +235,22 @@ medusaIntegrationTestRunner({
             amount: 100,
           }),
         ])
+      })
+
+      it("should return 404 when the payment collection does not exist", async () => {
+        const error = await api
+          .post(
+            `/admin/payment-collections/pay_col_does_not_exist/payment-sessions`,
+            { provider_id: "pp_system_default" },
+            adminHeaders
+          )
+          .catch((e) => e)
+
+        expect(error.response.status).toEqual(404)
+        expect(error.response.data).toEqual({
+          type: "not_found",
+          message: "PaymentCollection id not found: pay_col_does_not_exist",
+        })
       })
     })
   },

@@ -383,7 +383,9 @@ moduleIntegrationTestRunner<IWorkflowEngineService>({
           "RACE_step1",
           async (_) => {
             step1InvokeMock()
-            await setTimeout(1000)
+            // Long enough for every awaiting retry to start the step again
+            // before the first run fails and compensation stops the retries
+            await setTimeout(3000)
             throw new Error("error from step 1")
           },
           () => {

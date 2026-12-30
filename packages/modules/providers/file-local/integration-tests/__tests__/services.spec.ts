@@ -116,4 +116,76 @@ describe("Local File Plugin", () => {
     await localService.delete({ fileKey: resp.key })
     await expect(fs.access(filePath)).rejects.toThrow()
   })
+
+  it("doesn't create directories outside the upload directory", async () => {
+    const escapedDir = path.join(uploadDir, "../../escaped-dir")
+
+    await expect(
+      localService.upload({
+        filename: "../../escaped-dir/evil.svg",
+        mimeType: "image/svg+xml",
+        content: "<svg></svg>",
+        access: "public",
+      })
+    ).rejects.toThrow("Invalid file key")
+
+    await expect(
+      localService.getUploadStream({
+        filename: "../../escaped-dir/evil.svg",
+        mimeType: "image/svg+xml",
+        access: "public",
+      })
+    ).rejects.toThrow("Invalid file key")
+
+    await expect(fs.access(escapedDir)).rejects.toThrow()
+  })
+
+  describe("with a separate private upload dir", () => {
+    const publicDir = path.join(uploadDir, "public")
+    const privateDir = path.join(uploadDir, "private")
+    let service: LocalFileService
+
+    beforeAll(() => {
+      service = new LocalFileService(
+        { logger: console as any },
+        {
+          upload_dir: publicDir,
+          private_upload_dir: privateDir,
+          backend_url: "http://localhost:9000/static",
+        }
+      )
+    })
+
+    it("should read and delete a private file uploaded to a subdirectory", async () => {
+      const content = Buffer.from("hello")
+
+      const resp = await service.upload({
+        filename: "invoices/test.txt",
+        mimeType: "text/plain",
+        content: content.toString("base64"),
+        access: "private",
+      })
+
+      expect(resp.key).toMatch(/^invoices[\\/]private-\d+-test\.txt$/)
+
+      const filePath = path.join(privateDir, resp.key)
+      expect(await fs.readFile(filePath)).toEqual(content)
+
+      expect(await service.getAsBuffer({ fileKey: resp.key })).toEqual(content)
+
+      const stream = await service.getDownloadStream({ fileKey: resp.key })
+      const chunks: Buffer[] = []
+      for await (const chunk of stream) {
+        chunks.push(chunk as Buffer)
+      }
+      expect(Buffer.concat(chunks)).toEqual(content)
+
+      await expect(
+        service.getPresignedDownloadUrl({ fileKey: resp.key })
+      ).resolves.toEqual(resp.url)
+
+      await service.delete({ fileKey: resp.key })
+      await expect(fs.access(filePath)).rejects.toThrow()
+    })
+  })
 })

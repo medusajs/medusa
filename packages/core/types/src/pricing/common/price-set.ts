@@ -222,8 +222,10 @@ export interface RuleWithOperator {
  * Each key of the object is a the attribute, and its value
  * is the values of the rule.
  */
-export interface CreatePriceSetPriceRules
-  extends Record<string, string | RuleWithOperator[]> {}
+export interface CreatePriceSetPriceRules extends Record<
+  string,
+  string | RuleWithOperator[]
+> {}
 
 /**
  * @interface
@@ -308,8 +310,7 @@ export interface UpdatePriceSetDTO {
  * Filters to apply on price sets.
  */
 export interface FilterablePriceSetProps
-  extends BaseFilterable<FilterablePriceSetProps>,
-    PricingContext {
+  extends BaseFilterable<FilterablePriceSetProps>, PricingContext {
   /**
    * IDs to filter price sets by.
    */
@@ -318,4 +319,39 @@ export interface FilterablePriceSetProps
    * Filters to apply on a price set's associated money amounts.
    */
   prices?: FilterableMoneyAmountProps
+}
+
+/**
+ * The attributes to update in the price set with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdatePriceSetWithIdDTO extends UpdatePriceSetDTO {
+  /**
+   * The ID of the price set to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the price sets matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdatePriceSetWithSelectorDTO {
+  /**
+   * The filters specifying which price sets to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterablePriceSetProps
+
+  /**
+   * The attributes to update in the price sets.
+   *
+   * @since 2.25.8
+   */
+  data: UpdatePriceSetDTO
 }

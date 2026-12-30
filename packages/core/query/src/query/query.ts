@@ -3,6 +3,7 @@ import {
   IIndexService,
   ISearchModuleService,
   LoadedModule,
+  Logger,
   MedusaContainer,
   ModuleJoinerConfig,
   RemoteJoinerOptions,
@@ -13,10 +14,13 @@ import {
   RemoteQueryInput,
   RemoteQueryObjectConfig,
   RemoteQueryObjectFromStringResult,
+  QueryContextType,
   SearchResultSet,
   SearchTypes,
 } from "@medusajs/types"
 import {
+  ContainerRegistrationKeys,
+  INDEX_MODULE_DEPRECATION_MESSAGE,
   MedusaError,
   applyTranslations,
   Cached,
@@ -55,6 +59,8 @@ export class Query {
   #indexModule: IIndexService
   #searchModule?: ISearchModuleService
   protected container: MedusaContainer
+
+  static #hasWarnedIndexDeprecation = false
 
   static traceGraphQuery?: (
     queryFn: () => Promise<any>,
@@ -157,8 +163,7 @@ export class Query {
     const normalizedQuery = toRemoteQuery(queryOptions, this.#joinerConfigs)
 
     let response:
-      | any[]
-      | { rows: any[]; metadata: RemoteQueryFunctionReturnPagination }
+      any[] | { rows: any[]; metadata: RemoteQueryFunctionReturnPagination }
 
     if (Query.traceGraphQuery) {
       response = await Query.traceGraphQuery(
@@ -212,8 +217,7 @@ export class Query {
   ): Promise<SearchResultSet<TEntry>>
   async search<const TEntry extends string>(
     queryOptions:
-      | SearchTypes.SearchQuery<TEntry>
-      | SearchTypes.SearchQuery<TEntry>[],
+      SearchTypes.SearchQuery<TEntry> | SearchTypes.SearchQuery<TEntry>[],
     options?: RemoteJoinerOptions
   ): Promise<SearchResultSet<TEntry> | SearchResultSet<TEntry>[]> {
     if (!this.#searchModule) {
@@ -246,6 +250,7 @@ export class Query {
     entity: string
     engineQuery: SearchTypes.SearchQuery<TEntry>
     graphFields: string[]
+    context?: QueryContextType
   } {
     const entity = queryOptions.entity
     const retrievableFields = this.#searchModule!.listRetrievableFields(entity)
@@ -253,10 +258,15 @@ export class Query {
     const requested = queryOptions.fields ?? retrievableFields
     const retrievable = new Set(retrievableFields)
 
+    // `context` shapes the hydration, not the engine query — the provider
+    // never sees it.
+    const { context, ...engineQuery } = queryOptions
+
     return {
       entity,
+      context,
       engineQuery: {
-        ...queryOptions,
+        ...engineQuery,
         fields: requested.filter((field) => retrievable.has(field)),
       },
       graphFields: requested.filter((field) => !retrievable.has(field)),
@@ -264,7 +274,11 @@ export class Query {
   }
 
   private async hydrateSearchResult<const TEntry extends string>(
-    prepared: { entity: string; graphFields: string[] },
+    prepared: {
+      entity: string
+      graphFields: string[]
+      context?: QueryContextType
+    },
     searchResult: SearchTypes.SearchResult,
     options?: RemoteJoinerOptions
   ): Promise<SearchResultSet<TEntry>> {
@@ -288,6 +302,7 @@ export class Query {
           filters: {
             [primaryKey]: searchResult.hits.map((hit) => hit.id),
           } as any,
+          context: prepared.context,
           // `take` forces the select-in strategy, as in `index`.
           pagination: { take: searchResult.hits.length },
         } as RemoteQueryInput<TEntry>,
@@ -302,6 +317,9 @@ export class Query {
     return { data, search_result: searchResult } as SearchResultSet<TEntry>
   }
 
+  /**
+   * @deprecated The Index Module is deprecated and will be removed in a future release. Use `query.graph()` instead, which filters across linked modules: https://docs.medusajs.com/learn/fundamentals/query#filter-by-linked-data-models-property
+   */
   @Cached(queryCacheDecoratorOptions)
   async index<const TEntry extends string>(
     queryOptions: RemoteQueryInput<TEntry> & {
@@ -314,6 +332,15 @@ export class Query {
         MedusaError.Types.INVALID_DATA,
         "Index module is not loaded."
       )
+    }
+
+    if (!Query.#hasWarnedIndexDeprecation) {
+      Query.#hasWarnedIndexDeprecation = true
+      const logger: Logger =
+        this.container?.resolve(ContainerRegistrationKeys.LOGGER, {
+          allowUnregistered: true,
+        }) ?? (console as unknown as Logger)
+      logger.warn(INDEX_MODULE_DEPRECATION_MESSAGE)
     }
 
     const mainEntity = queryOptions.entity

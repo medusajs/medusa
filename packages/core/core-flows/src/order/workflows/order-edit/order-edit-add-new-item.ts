@@ -129,6 +129,7 @@ export const orderEditAddNewItemWorkflow = createWorkflow(
       filters: {
         order_id: input.order_id,
         status: [OrderChangeStatus.PENDING, OrderChangeStatus.REQUESTED],
+        change_type: "edit",
       },
     }).config({ name: "order-change-query" })
 
@@ -183,6 +184,7 @@ export const orderEditAddNewItemWorkflow = createWorkflow(
             compare_at_unit_price:
               item.compare_at_unit_price ??
               lineItems[index].compare_at_unit_price,
+            allow_backorder: item.allow_backorder,
             metadata: item.metadata,
           },
         }))

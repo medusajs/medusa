@@ -1,5 +1,9 @@
 import { BigNumberInput } from "../totals"
-import { PaymentCollectionStatus, PaymentSessionStatus } from "./common"
+import {
+  FilterablePaymentCollectionProps,
+  PaymentCollectionStatus,
+  PaymentSessionStatus,
+} from "./common"
 import {
   PaymentAccountHolderDTO,
   PaymentCustomerDTO,
@@ -192,6 +196,16 @@ export interface CreateRefundDTO {
    * Holds custom data in key-value pairs.
    */
   metadata?: Record<string, unknown>
+
+  /**
+   * A caller-supplied key that makes the refund idempotent at the payment
+   * provider. Retrying a refund with the same key never moves funds twice,
+   * even when the response of the original request was lost.
+   *
+   * When omitted, every request starts a new refund, so a retry after a lost
+   * response can refund twice.
+   */
+  idempotency_key?: string
 }
 
 /**
@@ -332,6 +346,31 @@ export interface UpdateAccountHolderDTO {
 }
 
 /**
+ * The details of the account holder to replace.
+ */
+export interface ReplaceAccountHolderDTO {
+  /**
+   * The ID of the account holder.
+   */
+  id: string
+
+  /**
+   * The provider's ID.
+   */
+  provider_id: string
+
+  /**
+   * Necessary context data for the associated payment provider.
+   */
+  context: PaymentProviderContext & {
+    /**
+     * The customer information from Medusa.
+     */
+    customer: PaymentCustomerDTO
+  }
+}
+
+/**
  * The details of the webhook event payload.
  */
 export interface ProviderWebhookPayload {
@@ -444,4 +483,39 @@ export interface DeletePaymentMethodDTO {
    * Necessary context data for the associated payment provider.
    */
   context?: PaymentProviderContext
+}
+
+/**
+ * The attributes to update in the payment collection with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdatePaymentCollectionWithIdDTO extends PaymentCollectionUpdatableFields {
+  /**
+   * The ID of the payment collection to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the payment collections matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdatePaymentCollectionWithSelectorDTO {
+  /**
+   * The filters specifying which payment collections to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterablePaymentCollectionProps
+
+  /**
+   * The attributes to update in the payment collections.
+   *
+   * @since 2.25.8
+   */
+  data: PaymentCollectionUpdatableFields
 }

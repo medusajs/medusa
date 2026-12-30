@@ -8,12 +8,14 @@ import {
 } from "@medusajs/framework/types"
 import { Modules, ProductStatus } from "@medusajs/framework/utils"
 import { moduleIntegrationTestRunner } from "@medusajs/test-utils"
+import { setTimeout } from "timers/promises"
+import { trackOverlappingQueries } from "../../__fixtures__/track-overlapping-queries"
 
 jest.setTimeout(30000)
 
 moduleIntegrationTestRunner<IProductModuleService>({
   moduleName: Modules.PRODUCT,
-  testSuite: ({ service }) => {
+  testSuite: ({ service, MikroOrmWrapper }) => {
     describe("ProductModuleService product variants", () => {
       let variantOne: ProductVariantDTO
       let variantTwo: ProductVariantDTO
@@ -57,6 +59,171 @@ moduleIntegrationTestRunner<IProductModuleService>({
         } as CreateProductVariantDTO)
 
         jest.clearAllMocks()
+      })
+
+      describe("variant images", () => {
+        let product: ProductDTO
+        let variants: ProductVariantDTO[]
+
+        const listImages = async (variantId: string) => {
+          const [variant] = await service.listProductVariants(
+            { id: variantId },
+            { relations: ["images"] }
+          )
+          return variant.images!
+        }
+
+        beforeEach(async () => {
+          product = await service.createProducts({
+            title: "product with variant images",
+            options: [{ title: "size", values: ["s", "m"] }],
+            images: [
+              { url: "https://via.placeholder.com/100" },
+              { url: "https://via.placeholder.com/200" },
+            ],
+          } as CreateProductDTO)
+
+          variants = await service.createProductVariants(
+            ["s", "m"].map((size) => ({
+              title: size,
+              product_id: product.id,
+              options: { size },
+            })) as CreateProductVariantDTO[]
+          )
+
+          await service.addImageToVariant([
+            { variant_id: variants[1].id, image_id: product.images[1].id },
+          ])
+        })
+
+        it("should not load the variants linked to the images", async () => {
+          const images = await listImages(variants[1].id)
+
+          expect(images).toHaveLength(2)
+          for (const image of images) {
+            expect(image).not.toHaveProperty("variants")
+          }
+        })
+
+        it("should return an image to all variants when it's only linked to a deleted variant", async () => {
+          expect(await listImages(variants[0].id)).toHaveLength(1)
+
+          await service.softDeleteProductVariants([variants[1].id])
+
+          expect(await listImages(variants[0].id)).toHaveLength(2)
+        })
+
+        it("should return an image to all variants when its link is soft-deleted", async () => {
+          await MikroOrmWrapper.forkManager().execute(
+            `update product_variant_product_image set deleted_at = now()`
+          )
+
+          expect(await listImages(variants[0].id)).toHaveLength(2)
+        })
+      })
+
+      describe("variant image associations", () => {
+        let product: ProductDTO
+        let variants: ProductVariantDTO[]
+
+        const getLinks = async () =>
+          await MikroOrmWrapper.forkManager().execute(
+            `select id, variant_id, image_id from product_variant_product_image where deleted_at is null`
+          )
+
+        beforeEach(async () => {
+          product = await service.createProducts({
+            title: "product with variant images",
+            options: [{ title: "size", values: ["s", "m"] }],
+            images: [
+              { url: "https://via.placeholder.com/100" },
+              { url: "https://via.placeholder.com/200" },
+              { url: "https://via.placeholder.com/300" },
+            ],
+          } as CreateProductDTO)
+
+          variants = await service.createProductVariants([
+            {
+              title: "s",
+              product_id: product.id,
+              options: { size: "s" },
+            },
+            {
+              title: "m",
+              product_id: product.id,
+              options: { size: "m" },
+            },
+          ] as CreateProductVariantDTO[])
+        })
+
+        it("should not create another link when adding an image the variant already has", async () => {
+          const pair = {
+            variant_id: variants[0].id,
+            image_id: product.images[1].id,
+          }
+          const newPair = {
+            variant_id: variants[0].id,
+            image_id: product.images[2].id,
+          }
+
+          const [first] = await service.addImageToVariant([pair])
+          const repeated = await service.addImageToVariant([pair])
+          const mixed = await service.addImageToVariant([newPair, pair])
+
+          const links = await getLinks()
+          expect(links).toHaveLength(2)
+          expect(links).toEqual(
+            expect.arrayContaining([
+              { id: first.id, ...pair },
+              expect.objectContaining(newPair),
+            ])
+          )
+          expect(repeated).toEqual([first])
+          expect(mixed.map((link) => link.id).sort()).toEqual(
+            links.map((link) => link.id).sort()
+          )
+        })
+
+        it("should reuse the link that a concurrent request is creating for the same pair", async () => {
+          const pair = {
+            variant_id: variants[0].id,
+            image_id: product.images[1].id,
+          }
+
+          const manager = MikroOrmWrapper.forkManager()
+          await manager.begin()
+          await manager.execute(
+            `insert into product_variant_product_image (id, variant_id, image_id) values ('pvpi_concurrent', ?, ?)`,
+            [pair.variant_id, pair.image_id]
+          )
+
+          const pendingAdd = service.addImageToVariant([pair])
+          await setTimeout(200)
+          await manager.commit()
+
+          expect(await pendingAdd).toEqual([{ id: "pvpi_concurrent" }])
+          expect(await getLinks()).toEqual([{ id: "pvpi_concurrent", ...pair }])
+        })
+
+        it("should throw when the image doesn't exist", async () => {
+          await expect(
+            service.addImageToVariant([
+              { variant_id: variants[0].id, image_id: "img_missing" },
+            ])
+          ).rejects.toThrow("such entity does not exist")
+        })
+
+        it("should create a single link when the same pair is passed more than once", async () => {
+          const pair = {
+            variant_id: variants[0].id,
+            image_id: product.images[1].id,
+          }
+
+          const result = await service.addImageToVariant([pair, pair])
+
+          expect(await getLinks()).toEqual([{ id: result[0].id, ...pair }])
+          expect(result).toHaveLength(1)
+        })
       })
 
       describe("listAndCountVariants", () => {
@@ -516,6 +683,67 @@ moduleIntegrationTestRunner<IProductModuleService>({
           )
         })
 
+        it("should keep the options of a variant when updating with an empty options map", async () => {
+          await service.updateProductVariants(
+            { id: variantOne.id, product_id: productOne.id },
+            { title: "updated variant", options: {} }
+          )
+
+          const productVariant = await service.retrieveProductVariant(
+            variantOne.id,
+            { relations: ["options"] }
+          )
+
+          expect(productVariant.title).toEqual("updated variant")
+          expect(productVariant.options).toHaveLength(2)
+        })
+
+        it("should update the variant matched by the selector even when the data contains another id", async () => {
+          const otherVariant = await service.createProductVariants({
+            title: "other variant",
+            product_id: productOne.id,
+            options: { size: "small", color: "blue" },
+          } as CreateProductVariantDTO)
+
+          const updated = await service.updateProductVariants(
+            { id: variantOne.id, product_id: productOne.id },
+            { id: otherVariant.id, title: "updated" } as UpdateProductVariantDTO
+          )
+
+          expect(updated).toEqual([
+            expect.objectContaining({ id: variantOne.id, title: "updated" }),
+          ])
+
+          const [selected, other] = await Promise.all([
+            service.retrieveProductVariant(variantOne.id),
+            service.retrieveProductVariant(otherVariant.id),
+          ])
+
+          expect(selected.title).toEqual("updated")
+          expect(other.title).toEqual("other variant")
+        })
+
+        it("should update the variant matching the given id even when the data contains another id", async () => {
+          const otherVariant = await service.createProductVariants({
+            title: "other variant",
+            product_id: productOne.id,
+            options: { size: "small", color: "blue" },
+          } as CreateProductVariantDTO)
+
+          await service.updateProductVariants(variantOne.id, {
+            id: otherVariant.id,
+            title: "updated",
+          } as UpdateProductVariantDTO)
+
+          const [selected, other] = await Promise.all([
+            service.retrieveProductVariant(variantOne.id),
+            service.retrieveProductVariant(otherVariant.id),
+          ])
+
+          expect(selected.title).toEqual("updated")
+          expect(other.title).toEqual("other variant")
+        })
+
         it("should throw an error when an id does not exist", async () => {
           let error
 
@@ -557,6 +785,33 @@ moduleIntegrationTestRunner<IProductModuleService>({
               ]),
             })
           )
+        })
+
+        it("should create variants without running overlapping queries on the transaction client", async () => {
+          const tracker = trackOverlappingQueries()
+          let variants: ProductVariantDTO[]
+          try {
+            variants = await service.createProductVariants([
+              {
+                title: "variant 3",
+                product_id: productOne.id,
+                options: { size: "small", color: "blue" },
+              },
+              {
+                title: "variant 4",
+                product_id: productOne.id,
+                options: { size: "large", color: "blue" },
+              },
+            ])
+          } finally {
+            tracker.restore()
+          }
+
+          expect(tracker.overlapping).toEqual([])
+          expect(variants).toEqual([
+            expect.objectContaining({ title: "variant 3" }),
+            expect.objectContaining({ title: "variant 4" }),
+          ])
         })
 
         it("should correctly associate variants with own product options", async () => {
@@ -767,6 +1022,47 @@ moduleIntegrationTestRunner<IProductModuleService>({
           for (const variantOption of deletedVariants[0].options) {
             expect(variantOption?.deleted_at).toBeNull()
           }
+        })
+
+        it("should soft delete and restore the variant's image links, but not the images", async () => {
+          const product = await service.createProducts({
+            title: "product with images",
+            options: [{ title: "size", values: ["s", "m"] }],
+            images: [{ url: "image-1" }, { url: "image-2" }],
+          } as CreateProductDTO)
+          const [variant, otherVariant] = await service.createProductVariants(
+            ["s", "m"].map((size) => ({
+              title: size,
+              product_id: product.id,
+              options: { size },
+            })) as CreateProductVariantDTO[]
+          )
+          await service.addImageToVariant([
+            { variant_id: variant.id, image_id: product.images[0].id },
+            { variant_id: variant.id, image_id: product.images[1].id },
+            { variant_id: otherVariant.id, image_id: product.images[0].id },
+          ])
+
+          const countActiveLinks = async (variantId: string) => {
+            const links = await MikroOrmWrapper.forkManager().execute(
+              `select id from product_variant_product_image where variant_id = ? and deleted_at is null`,
+              [variantId]
+            )
+            return links.length
+          }
+
+          await service.softDeleteProductVariants([variant.id])
+
+          expect(await countActiveLinks(variant.id)).toEqual(0)
+          expect(await countActiveLinks(otherVariant.id)).toEqual(1)
+          expect(
+            await service.listProductImages({ product_id: product.id })
+          ).toHaveLength(2)
+
+          await service.restoreProductVariants([variant.id])
+
+          expect(await countActiveLinks(variant.id)).toEqual(2)
+          expect(await countActiveLinks(otherVariant.id)).toEqual(1)
         })
       })
     })

@@ -92,7 +92,7 @@ export class FulfillmentProvider {
    */
   async listFulfillmentOptions(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminFulfillmentProviderOptionsListResponse>(
-      `/admin/fulfillment-providers/${id}/options`,
+      `/admin/fulfillment-providers/${encodeURIComponent(id)}/options`,
       {
         method: "GET",
         headers,

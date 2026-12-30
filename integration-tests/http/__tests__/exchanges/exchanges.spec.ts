@@ -586,6 +586,77 @@ medusaIntegrationTestRunner({
         expect(result.total).toBe(62) // +1 is from taxes of the new item
       })
 
+      it("should fail to add inbound shipping when the option has no price in the order's currency", async () => {
+        const unpricedOption = (
+          await api.post(
+            "/admin/shipping-options",
+            {
+              name: "Unpriced return shipping",
+              service_zone_id: fulfillmentSet.service_zones[0].id,
+              shipping_profile_id: shippingProfile.id,
+              provider_id: shippingProviderId,
+              price_type: "flat",
+              type: {
+                label: "Test type",
+                description: "Test description",
+                code: "test-code",
+              },
+              prices: [],
+              rules: [
+                {
+                  operator: RuleOperator.EQ,
+                  attribute: "is_return",
+                  value: "true",
+                },
+              ],
+            },
+            adminHeaders
+          )
+        ).data.shipping_option
+
+        const exchangeId = (
+          await api.post(
+            "/admin/exchanges",
+            { order_id: order.id },
+            adminHeaders
+          )
+        ).data.exchange.id
+
+        await api.post(
+          `/admin/exchanges/${exchangeId}/inbound/items`,
+          { items: [{ id: order.items[0].id, quantity: 1 }] },
+          adminHeaders
+        )
+
+        const { response } = await api
+          .post(
+            `/admin/exchanges/${exchangeId}/inbound/shipping-method`,
+            { shipping_option_id: unpricedOption.id },
+            adminHeaders
+          )
+          .catch((e) => e)
+
+        expect(response.status).toBe(400)
+        expect(response.data.message).toBe(
+          `Shipping option ${unpricedOption.name} does not have a price for this order`
+        )
+
+        const { data } = await api.post(
+          `/admin/exchanges/${exchangeId}/inbound/shipping-method`,
+          { shipping_option_id: unpricedOption.id, custom_amount: 5 },
+          adminHeaders
+        )
+
+        expect(data.order_preview.shipping_methods).toEqual(
+          expect.arrayContaining([
+            expect.objectContaining({
+              shipping_option_id: unpricedOption.id,
+              amount: 5,
+            }),
+          ])
+        )
+      })
+
       it("Full flow with 2 orders", async () => {
         let result = await api.post(
           "/admin/exchanges",
@@ -822,6 +893,63 @@ medusaIntegrationTestRunner({
           ).data.order
         })
 
+        it.each([
+          ["post", "request"],
+          ["delete", "request"],
+          ["post", "request-items"],
+          ["post", "shipping-method"],
+          ["delete", "receive"],
+          ["post", "receive/confirm"],
+          ["post", "receive-items"],
+          ["post", "dismiss-items"],
+        ])(
+          "should not change the draft exchange through %s /admin/returns/:id/%s",
+          async (method, path) => {
+            const { return_id: returnId } = (
+              await api.get(`/admin/exchanges/${exchange.id}`, adminHeaders)
+            ).data.exchange
+
+            const getActiveChange = async () =>
+              (await api.get(`/admin/orders/${order.id}/preview`, adminHeaders))
+                .data.order.order_change
+
+            const orderChange = await getActiveChange()
+            expect(orderChange.change_type).toEqual("exchange")
+
+            const data = {
+              "request-items": {
+                items: [{ id: order.items[0].id, quantity: 1 }],
+              },
+              "receive-items": {
+                items: [{ id: order.items[0].id, quantity: 1 }],
+              },
+              "dismiss-items": {
+                items: [{ id: order.items[0].id, quantity: 1 }],
+              },
+              "shipping-method": {
+                shipping_option_id: returnShippingOption.id,
+              },
+            }[path]
+
+            const error = await api
+              .request({
+                method,
+                url: `/admin/returns/${returnId}/${path}`,
+                data: data ?? {},
+                ...adminHeaders,
+              })
+              .catch((e) => e)
+
+            expect(error.response?.status).toEqual(400)
+            expect(error.response.data.message).toEqual(
+              "An active Order Change is required to proceed"
+            )
+
+            const updatedOrderChange = await getActiveChange()
+            expect(updatedOrderChange).toEqual(orderChange)
+          }
+        )
+
         it("should remove outbound shipping method when outbound items are completely removed", async () => {
           orderPreview = (
             await api.get(`/admin/orders/${order.id}/preview`, adminHeaders)
@@ -991,9 +1119,8 @@ medusaIntegrationTestRunner({
           // @ts-ignore
           orderWithPromotion = await orderModule.createOrders({
             email: "foo@bar.com",
-            region_id: (
-              await api.get("/admin/regions", adminHeaders)
-            ).data.regions[0].id,
+            region_id: (await api.get("/admin/regions", adminHeaders)).data
+              .regions[0].id,
             sales_channel_id: (
               await api.get("/admin/sales-channels", adminHeaders)
             ).data.sales_channels[0].id,

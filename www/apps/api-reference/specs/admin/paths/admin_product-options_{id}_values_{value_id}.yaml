@@ -42,13 +42,11 @@ get:
     - lang: JavaScript
       label: JS SDK
       source:
-        $ref: >-
-          ../code_samples/JavaScript/admin_product-options_{id}_values_{value_id}/get.js
+        $ref: ../code_samples/JavaScript/admin_product-options_{id}_values_{value_id}/get.js
     - lang: Shell
       label: cURL
       source:
-        $ref: >-
-          ../code_samples/Shell/admin_product-options_{id}_values_{value_id}/get.sh
+        $ref: ../code_samples/Shell/admin_product-options_{id}_values_{value_id}/get.sh
   tags:
     - Product Options
   responses:
@@ -102,13 +100,11 @@ post:
     - lang: JavaScript
       label: JS SDK
       source:
-        $ref: >-
-          ../code_samples/JavaScript/admin_product-options_{id}_values_{value_id}/post.js
+        $ref: ../code_samples/JavaScript/admin_product-options_{id}_values_{value_id}/post.js
     - lang: Shell
       label: cURL
       source:
-        $ref: >-
-          ../code_samples/Shell/admin_product-options_{id}_values_{value_id}/post.sh
+        $ref: ../code_samples/Shell/admin_product-options_{id}_values_{value_id}/post.sh
   tags:
     - Product Options
   responses:
@@ -131,7 +127,17 @@ post:
     '500':
       $ref: ../components/responses/500_error.yaml
   x-workflow: updateProductOptionValuesWorkflow
-  x-events: []
+  x-events:
+    - name: product-option-value.updated
+      payload: |-
+        ```ts
+        {
+          id, // The ID of the product option value
+        }
+        ```
+      description: Emitted when product option values are updated.
+      deprecated: false
+      since: 2.20.0
   x-since: 2.17.0
 delete:
   operationId: DeleteProductOptionsIdValuesValue_id
@@ -159,13 +165,11 @@ delete:
     - lang: JavaScript
       label: JS SDK
       source:
-        $ref: >-
-          ../code_samples/JavaScript/admin_product-options_{id}_values_{value_id}/delete.js
+        $ref: ../code_samples/JavaScript/admin_product-options_{id}_values_{value_id}/delete.js
     - lang: Shell
       label: cURL
       source:
-        $ref: >-
-          ../code_samples/Shell/admin_product-options_{id}_values_{value_id}/delete.sh
+        $ref: ../code_samples/Shell/admin_product-options_{id}_values_{value_id}/delete.sh
   tags:
     - Product Options
   responses:
@@ -188,5 +192,15 @@ delete:
     '500':
       $ref: ../components/responses/500_error.yaml
   x-workflow: deleteProductOptionValuesWorkflow
-  x-events: []
+  x-events:
+    - name: product-option-value.deleted
+      payload: |-
+        ```ts
+        {
+          id, // The ID of the product option value
+        }
+        ```
+      description: Emitted when product option values are deleted.
+      deprecated: false
+      since: 2.20.0
   x-since: 2.17.0

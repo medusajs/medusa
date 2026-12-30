@@ -2,7 +2,7 @@ import { HttpTypes } from "@medusajs/types"
 import { UIMatch } from "react-router-dom"
 
 import { useTaxRegion } from "../../../hooks/api"
-import { getCountryByIso2 } from "../../../lib/data/countries"
+import { getCountryDisplayName } from "../../../lib/data/countries"
 
 type TaxRegionDetailBreadcrumbProps = UIMatch<HttpTypes.AdminTaxRegionResponse>
 
@@ -20,12 +20,7 @@ export const TaxRegionDetailBreadcrumb = (
     return null
   }
 
-  return (
-    <span>
-      {getCountryByIso2(tax_region.country_code)?.display_name ||
-        tax_region.country_code?.toUpperCase()}
-    </span>
-  )
+  return <span>{getCountryDisplayName(tax_region.country_code)}</span>
 }
 
 export const seo = (match: UIMatch<HttpTypes.AdminTaxRegionResponse>) => {
@@ -33,8 +28,7 @@ export const seo = (match: UIMatch<HttpTypes.AdminTaxRegionResponse>) => {
 
   return {
     title: taxRegion
-      ? getCountryByIso2(taxRegion.country_code)?.display_name ||
-        taxRegion.country_code?.toUpperCase()
+      ? getCountryDisplayName(taxRegion.country_code)
       : undefined,
   }
 }

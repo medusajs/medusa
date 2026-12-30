@@ -42,4 +42,32 @@ describe("unflattenWhereClauses", () => {
       created_at: "ASC",
     })
   })
+
+  it("does not pollute the object prototype through a __proto__ key", () => {
+    expect(Object.prototype["polluted"]).toBeUndefined()
+
+    const result = unflattenObjectKeys(
+      JSON.parse(
+        '{"__proto__.polluted": "yes", "__proto__": { "polluted": "yes" }}'
+      )
+    )
+
+    expect(Object.prototype["polluted"]).toBeUndefined()
+    expect({}["polluted"]).toBeUndefined()
+    expect(result["polluted"]).toBeUndefined()
+    expect(result).toEqual({})
+  })
+
+  it("skips constructor and prototype keys", () => {
+    const result = unflattenObjectKeys({
+      "constructor.prototype.polluted": "yes",
+      "items.prototype.polluted": "yes",
+      prototype: "yes",
+      id: "ASC",
+    })
+
+    expect(Object.prototype["polluted"]).toBeUndefined()
+    expect(Object.getOwnPropertyNames(result)).toEqual(["id"])
+    expect(result.id).toEqual("ASC")
+  })
 })

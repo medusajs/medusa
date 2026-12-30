@@ -37,10 +37,11 @@ Twilio is just one option to deliver the OTP to the customer. You can integrate 
 
 By following this tutorial, you will learn how to:
 
-- Install and set up Medusa.
+- Create a Cloud project and set it up locally.
 - Implement a custom phone authentication provider.
 - Integrate Twilio to send OTPs by SMS.
 - Customize the Next.js Starter Storefront to allow customers to log in with their phone numbers.
+- Publish the customizations to Cloud.
 
 You can follow this tutorial whether you're new to Medusa or an advanced Medusa developer.
 
@@ -67,13 +68,27 @@ While this tutorial focuses on supporting phone authentication for customers, yo
   },
 ]} />
 
+<Note title="Agent Hand-off">
+
+After you create a Cloud project, your AI agent can perform the rest of the steps in this guide, including setting up the project locally. Run the following prompt in your agent from the directory where you want to set up the project, or from the project's directory if you already set it up:
+
+```bash title="Prompt"
+Fetch https://docs.medusajs.com/resources/how-to-tutorials/tutorials/phone-auth.md and implement phone authentication with Twilio SMS in my Medusa project
+```
+
+</Note>
+
 ---
 
-## Step 1: Install a Medusa Application
+## Step 1: Create a Cloud Project and Set It Up Locally
 
 <Prerequisites items={[
   {
-    text: "Node.js v20.19.0+ or v22.12.0+",
+    text: "A Medusa account",
+    link: "!cloud!/first-project"
+  },
+  {
+    text: "Node.js v22.22.0+",
     link: "https://nodejs.org/en/download"
   },
   {
@@ -86,23 +101,11 @@ While this tutorial focuses on supporting phone authentication for customers, yo
   }
 ]} />
 
-Start by installing the Medusa application on your machine with the following command:
+Start by creating a Cloud project from the DTC starter, which includes the Medusa application and the [Next.js Starter Storefront](../../../nextjs-starter/page.mdx). Follow the [Create Your First Project](!cloud!/first-project#option-1-choose-a-starter) guide to create the project.
 
-```bash npx2yarnExec
-npx create-medusa-app@latest
-```
+Cloud clones the starter into a GitHub repository in your account or organization. Then, set up the project on your machine by following the [Set Up Medusa Locally](!cloud!/setup-locally) guide. You build and test the customizations in this tutorial locally, then publish them to Cloud at the end.
 
-You'll first be asked for the project's name. Then, when asked whether you want to install the [Next.js Starter Storefront](../../../nextjs-starter/page.mdx), choose Yes.
-
-Afterward, the installation process will start, which will install the Medusa application as a monorepository in a directory with your project's name. The backend is installed in the `apps/backend` directory, and the Next.js Starter Storefront is installed in the `apps/storefront` directory.
-
-Once the installation finishes successfully, the Medusa Admin dashboard will open with a form to create a new user. Enter the user's credentials and submit the form. Afterward, you can log in with the new user and explore the dashboard.
-
-<Note title="Ran into Errors?">
-
-Check out the [troubleshooting guides](../../../troubleshooting/create-medusa-app-errors/page.mdx) for help.
-
-</Note>
+The project is a monorepository. The Medusa application is in the `apps/backend` directory, and the Next.js Starter Storefront is in the `apps/storefront` directory.
 
 <Note>
 
@@ -160,7 +163,7 @@ import {
 } from "@medusajs/framework/utils"
 import { 
   Logger, 
-} from "@medusajs/types"
+} from "@medusajs/framework/types"
 
 type InjectedDependencies = {
   logger: Logger
@@ -253,7 +256,7 @@ In the method, you throw an error if the `jwtSecret` option is not set.
 
 ### d. Implement register Method
 
-When a customer (or another actor type) registers in your application, they must also have an [auth identity](../../../commerce-modules/auth/auth-identity-and-actor-types/page.mdx) that allows them to login.
+When a customer (or another actor type) registers in your application, they must also have an [auth identity](../../../commerce-modules/auth/auth-identity-and-actor-types/page.mdx) that allows them to log in.
 
 The `register` method of an auth provider uses custom logic to create the auth identity for the actor type (such as customer). In the method, you can perform custom validation and specify the custom authentication details to store for the user's auth identity.
 
@@ -275,7 +278,7 @@ import {
   AuthenticationInput, 
   AuthIdentityProviderService, 
   AuthenticationResponse, 
-} from "@medusajs/types"
+} from "@medusajs/framework/types"
 
 class PhoneAuthService extends AbstractAuthModuleProvider {
   // ...
@@ -373,7 +376,7 @@ export const authenticateHighlights = [
 // other imports...
 import { 
   AuthIdentityDTO,
-} from "@medusajs/types"
+} from "@medusajs/framework/types"
 import jwt from "jsonwebtoken"
 
 class PhoneAuthService extends AbstractAuthModuleProvider {
@@ -484,14 +487,16 @@ You can use this method to verify the OTP that the user entered. If valid, you r
 So, add the `validateCallback` method to the `PhoneAuthService` class:
 
 export const validateCallbackHighlights = [
-  ["7", "phone", "Extract phone from request query."],
-  ["7", "otp", "Extract OTP from request query."],
-  ["16", "retrieve", "Check that the user exists."],
-  ["37", "verify", "Verify that the OTP is correct and hasn't expired."],
-  ["52", "update", "Remove OTP from provider metadata."],
+  ["9", "phone", "Extract phone from request query."],
+  ["9", "otp", "Extract OTP from request query."],
+  ["18", "retrieve", "Check that the user exists."],
+  ["39", "verify", "Verify that the OTP is correct and hasn't expired."],
+  ["57", "update", "Remove OTP from provider metadata."],
 ]
 
 ```ts title="src/modules/phone-auth/service.ts" highlights={validateCallbackHighlights}
+import { MedusaError } from "@medusajs/framework/utils"
+
 class PhoneAuthService extends AbstractAuthModuleProvider {
   // ...
   async validateCallback(
@@ -534,7 +539,10 @@ class PhoneAuthService extends AbstractAuthModuleProvider {
       ) as { otp: string }
   
       if (decodedOTP.otp !== otp) {
-        throw new Error("Invalid OTP")
+        throw new MedusaError(
+          MedusaError.Types.UNAUTHORIZED,
+          "Invalid OTP"
+        )
       }
     } catch (error) {
       return {
@@ -633,8 +641,9 @@ module.exports = defineConfig({
     {
       resolve: "@medusajs/medusa/auth",
       dependencies: [
-        Modules.CACHE, 
-        ContainerRegistrationKeys.LOGGER, 
+        ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
         Modules.EVENT_BUS,
       ],
       options: {
@@ -660,7 +669,7 @@ module.exports = defineConfig({
 
 To pass an Auth Module Provider to the Auth Module, you add the `modules` property to the Medusa configuration and pass the Auth Module in its value.
 
-The Auth Module accepts a `dependencies` option, allowing you to inject dependencies into the containers of the module and its providers. The Auth Module requires passing the [Cache Module](../../../infrastructure-modules/cache/page.mdx) and Logger, but you also inject the `event_bus` dependency to use the Event Module's service in the Phone Authentication Module Provider.
+The Auth Module accepts a `dependencies` option, allowing you to inject dependencies into the containers of the module and its providers. The Auth Module depends on the Logger, the [Caching Module](../../../infrastructure-modules/caching/page.mdx), and the [Locking Module](../../../infrastructure-modules/locking/page.mdx), but you also inject the `event_bus` dependency to use the Event Module's service in the Phone Authentication Module Provider.
 
 The Auth Module also accepts a `providers` option, which is an array of Auth Module Providers to register. You register the `emailpass` provider, which is registered by default when you don't provide any other providers.
 
@@ -987,17 +996,28 @@ The `validateOptions` method is used to validate the options passed to the modul
 So, add the `validateOptions` method to the `TwilioSmsService` class:
 
 ```ts title="src/modules/twilio-sms/service.ts"
+import { MedusaError } from "@medusajs/framework/utils"
+
 class TwilioSmsService extends AbstractNotificationProviderService {
   // ...
   static validateOptions(options: Record<any, any>): void | never {
     if (!options.accountSid) {
-      throw new Error("Account SID is required")
+      throw new MedusaError(
+        MedusaError.Types.INVALID_ARGUMENT,
+        "Account SID is required"
+      )
     }
     if (!options.authToken) {
-      throw new Error("Auth token is required")
+      throw new MedusaError(
+        MedusaError.Types.INVALID_ARGUMENT,
+        "Auth token is required"
+      )
     }
     if (!options.from) {
-      throw new Error("From is required")
+      throw new MedusaError(
+        MedusaError.Types.INVALID_ARGUMENT,
+        "From is required"
+      )
     }
   }
 }
@@ -1014,14 +1034,14 @@ The only required method for a Notification Module Provider is the `send` method
 So, add the `send` method to the `TwilioSmsService` class:
 
 export const sendHighlights = [
-  ["12", "to", "Extract the phone number to send the SMS to."],
-  ["12", "content", "Extract the content of the SMS."],
-  ["12", "template", "Extract the template to use for the SMS."],
-  ["12", "data", "Extract the data to use in the template."],
-  ["13", "contentText", "Set the content text to either the text or template content."],
-  ["13", "getTemplateContent", "Get the content for the template."],
-  ["17", "message", "Send the SMS using Twilio's client."],
-  ["28", "getTemplateContent", "A method to get the content for the template."],
+  ["13", "to", "Extract the phone number to send the SMS to."],
+  ["13", "content", "Extract the content of the SMS."],
+  ["13", "template", "Extract the template to use for the SMS."],
+  ["13", "data", "Extract the data to use in the template."],
+  ["14", "contentText", "Set the content text to either the text or template content."],
+  ["14", "getTemplateContent", "Get the content for the template."],
+  ["18", "message", "Send the SMS using Twilio's client."],
+  ["29", "getTemplateContent", "A method to get the content for the template."],
 ]
 
 ```ts title="src/modules/twilio-sms/service.ts" highlights={sendHighlights}
@@ -1029,7 +1049,8 @@ export const sendHighlights = [
 import { 
   ProviderSendNotificationDTO, 
   ProviderSendNotificationResultsDTO,
-} from "@medusajs/types"
+} from "@medusajs/framework/types"
+import { MedusaError } from "@medusajs/framework/utils"
 
 class TwilioSmsService extends AbstractNotificationProviderService {
   // ...
@@ -1059,12 +1080,18 @@ class TwilioSmsService extends AbstractNotificationProviderService {
     switch (template) {
       case "otp-template":
         if (!data?.otp) {
-          throw new Error("OTP is required for OTP template")
+          throw new MedusaError(
+            MedusaError.Types.INVALID_DATA,
+            "OTP is required for OTP template"
+          )
         }
 
         return `Your OTP is ${data.otp}`
       default:
-        throw new Error(`Template ${template} not found`)
+        throw new MedusaError(
+          MedusaError.Types.NOT_FOUND,
+          `Template ${template} not found`
+        )
     }
   }
 }
@@ -1198,6 +1225,8 @@ Where:
 You can retrieve these information from the Twilio Console homepage.
 
 ![Twilio console homepage showing the account SID, phone number, and auth token](https://res.cloudinary.com/dza7lstvk/image/upload/v1747736641/Medusa%20Resources/CleanShot_2025-05-20_at_13.22.55_2x_sztmfo.png)
+
+You only use the `.env` file locally. You'll add these variables to your Cloud project when you [publish your changes](#step-6-publish-to-cloud).
 
 ### i. Handle OTP Generated Event
 
@@ -1483,7 +1512,7 @@ Then, after setting the registration token in the cookies, you create a customer
 - `last_name`: The last name of the customer.
 - `phone`: The phone number of the customer.
 
-Finally, you call the `authenticateWithPhone` function to authenticate the customer using their phone number. At this step, the customer would receive an OTP to login.
+Finally, you call the `authenticateWithPhone` function to authenticate the customer using their phone number. At this step, the customer would receive an OTP to log in.
 
 ### e. Add OTP Form
 
@@ -2119,7 +2148,7 @@ You can also switch to the registration form by clicking on the "Join" link belo
 
 ![Registration form with phone number input](https://res.cloudinary.com/dza7lstvk/image/upload/v1747739988/Medusa%20Resources/CleanShot_2025-05-20_at_14.19.35_2x_btlc2s.png)
 
-You can try to login with the account you created before, or register with a new one. Once successful, you'll see the OTP form to enter the OTP you received as SMS.
+You can try to log in with the account you created before, or register with a new one. Once successful, you'll see the OTP form to enter the OTP you received as SMS.
 
 ![OTP form](https://res.cloudinary.com/dza7lstvk/image/upload/v1747740102/Medusa%20Resources/CleanShot_2025-05-20_at_14.21.18_2x_yrkuyg.png)
 
@@ -2239,6 +2268,43 @@ Each object in `routes` has the following properties:
 - `middlewares`: An array of middlewares to apply on the route. You add a middleware that throws an error if the request body contains a `phone` property. This prevents customers from updating their phone number using the API.
 
 Any `POST` request to the `/store/customers/me` route will now be validated to ensure it's not updating the phone number.
+
+---
+
+## Step 6: Publish to Cloud
+
+After you test the phone authentication locally, publish it to your Cloud project.
+
+### Add Environment Variables to Cloud
+
+Create the environment variables that you added in `.env` in your Cloud project, along with `PHONE_AUTH_JWT_SECRET`:
+
+- `TWILIO_ACCOUNT_SID`: The Twilio account SID.
+- `TWILIO_AUTH_TOKEN`: The Twilio auth token.
+- `TWILIO_FROM`: The Twilio phone number to send the SMS from.
+- `PHONE_AUTH_JWT_SECRET`: A strong, random secret to sign and verify OTPs. Without it, the provider uses the insecure `supersecret` fallback.
+
+Add the variables in two places:
+
+1. **Preview environments**: In your project's dashboard, click **Preview Settings** in the sidebar, and add the variables in the environment variables section. Preview environments created afterward inherit them. Learn more in the [Preview Environments](!cloud!/environments/preview#manage-shared-previews-settings) guide.
+2. **Target environment**: In the dashboard of the environment you're publishing to, such as Production, click **Environment variables** in the sidebar, then add the variables and click **Save**. Each environment has its own variables, so repeat this for every environment you publish to.
+
+In both places, enable each variable's **Build** toggle, since `medusa-config.ts` reads them during the build. Learn more in the [Environment Variables](!cloud!/environments/environment-variables) guide.
+
+### Push Changes to Cloud
+
+Create a new branch, commit your changes, and push them to the project's repository:
+
+```bash
+git checkout -b feat/phone-auth
+git add .
+git commit -m "Add phone authentication"
+git push origin feat/phone-auth
+```
+
+Then, on GitHub, open a pull request from the `feat/phone-auth` branch to your production branch. Cloud deploys the changes to a [preview environment](!cloud!/environments/preview), where you can test them before you merge the pull request. Once you merge it, Cloud deploys the changes to your production environment.
+
+Learn more in the [Publish Customizations to Cloud](!docs!/learn/customization/publish) chapter.
 
 ---
 

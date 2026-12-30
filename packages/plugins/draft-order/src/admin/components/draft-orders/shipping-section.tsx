@@ -4,6 +4,7 @@ import {
   TriangleRightMini,
   TruckFast,
 } from "@medusajs/icons"
+import { usePermissions } from "@medusajs/dashboard/hooks"
 import { HttpTypes } from "@medusajs/types"
 import {
   Badge,
@@ -21,17 +22,23 @@ import { Accordion } from "radix-ui"
 import { Link } from "react-router-dom"
 
 import { useShippingOptions } from "../../hooks/api/shipping-options"
+import { EDIT_DRAFT_ORDER_SHIPPING_PERMISSIONS } from "../../lib/permissions"
 import { getUniqueShippingProfiles } from "../../lib/utils/order-utils"
-import { pluralize } from "../../lib/utils/string-utils"
 import { Thumbnail } from "../common/thumbnail"
 import { useMemo } from "react"
+import { useTranslation } from "react-i18next"
 
 interface ShippingSectionProps {
   order: HttpTypes.AdminOrder
 }
 
 export const ShippingSection = ({ order }: ShippingSectionProps) => {
+  const { t } = useTranslation()
   const orderHasShipping = order.shipping_methods.length > 0
+  const { hasAllPermissions } = usePermissions()
+  const canEditShipping = hasAllPermissions(
+    EDIT_DRAFT_ORDER_SHIPPING_PERMISSIONS
+  )
 
   const {
     shipping_options = [],
@@ -101,7 +108,7 @@ export const ShippingSection = ({ order }: ShippingSectionProps) => {
   return (
     <Container className="p-0 overflow-hidden">
       <div className="px-6 py-4">
-        <Heading>Shipping</Heading>
+        <Heading>{t("fields.shipping")}</Heading>
       </div>
       <Divider variant="dashed" />
       <Accordion.Root type="multiple">
@@ -117,8 +124,12 @@ export const ShippingSection = ({ order }: ShippingSectionProps) => {
           ))}
       </Accordion.Root>
 
-      <Divider variant="dashed" />
-      <Footer isSomeProfilesAssigned={isSomeProfilesAssigned} />
+      {canEditShipping && (
+        <>
+          <Divider variant="dashed" />
+          <Footer isSomeProfilesAssigned={isSomeProfilesAssigned} />
+        </>
+      )}
     </Container>
   )
 }
@@ -156,6 +167,7 @@ const ProfileWithShipping = ({
   shippingOption,
   isLast,
 }: ProfileWithShipping) => {
+  const { t } = useTranslation()
   const hasItems = profile.items.length > 0
 
   return (
@@ -191,11 +203,12 @@ const ProfileWithShipping = ({
                 >
                   <Shopping className="shrink-0" />
                   <span className="truncate">
-                    {profile.items.reduce(
-                      (acc, item) => acc + item.quantity,
-                      0
-                    )}
-                    x {pluralize(profile.items.length, "items", "item")}
+                    {t("general.items", {
+                      count: profile.items.reduce(
+                        (acc, item) => acc + item.quantity,
+                        0
+                      ),
+                    })}
                   </span>
                 </Badge>
               </Tooltip>
@@ -245,6 +258,7 @@ const ProfileWithoutShipping = ({
   profile,
   isLast,
 }: ProfileWithoutShippingProps) => {
+  const { t } = useTranslation()
   return (
     <div>
       <Accordion.Item value={profile.id}>
@@ -270,17 +284,15 @@ const ProfileWithoutShipping = ({
                   leading="compact"
                   className="text-ui-fg-subtle"
                 >
-                  {`${profile.items.length} ${pluralize(
-                    profile.items.length,
-                    "item",
-                    "items"
-                  )}`}
+                  {t("general.items", { count: profile.items.length })}
                 </Text>
               </div>
             </div>
           </div>
           <div>
-            <StatusBadge color="orange">Requires shipping</StatusBadge>
+            <StatusBadge color="orange">
+              {t("fields.requiresShipping")}
+            </StatusBadge>
           </div>
         </div>
         <ShippingProfileItems profile={profile} />
@@ -345,11 +357,14 @@ interface FooterProps {
 }
 
 const Footer = ({ isSomeProfilesAssigned }: FooterProps) => {
+  const { t } = useTranslation()
   return (
     <div className="px-6 py-4 flex items-center justify-end bg-ui-bg-component">
       <Button size="small" variant="secondary" asChild>
         <Link to="shipping">
-          {isSomeProfilesAssigned ? "Edit shipping" : "Add shipping"}
+          {isSomeProfilesAssigned
+            ? t("draftOrders.shipping.edit")
+            : t("draftOrders.shipping.add")}
         </Link>
       </Button>
     </div>
@@ -368,7 +383,7 @@ const ShippingBadge = ({ className }: ShippingBadgeProps) => {
         className
       )}
     >
-      <div className="size-6 rounded bg-ui-bg-component-hover flex items-center justify-center">
+      <div className="size-6 rounded-sm bg-ui-bg-component-hover flex items-center justify-center">
         <Shopping className="text-ui-fg-subtle" />
       </div>
     </div>

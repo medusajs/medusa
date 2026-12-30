@@ -156,14 +156,20 @@
  *     description: Filter by a collection's ID to retrieve the products in it.
  *     required: false
  *     schema:
+ *       oneOf:
+ *         - type: string
+ *           title: collection_id
+ *           description: Filter by a collection's ID.
+ *         - type: array
+ *           description: Filter by collection IDs.
+ *           items:
+ *             type: string
+ *             title: collection_id
+ *             description: A collection's ID.
  *       description: Filter by a collection's ID to retrieve the products in it.
  *       externalDocs:
  *         url: https://docs.medusajs.com/resources/storefront-development/products/collections/products
  *         description: "Storefront guide: Retrieve a collection's products."
- *       items:
- *         type: string
- *         title: collection_id
- *         description: A collection's ID.
  *   - name: tag_id
  *     in: query
  *     description: Filter by a tag's ID to retrieve the products in it.
@@ -1304,6 +1310,96 @@
  *     $ref: "#/components/responses/invalid_request_error"
  *   "500":
  *     $ref: "#/components/responses/500_error"
+ * x-allowed:
+ *   - id
+ *   - title
+ *   - subtitle
+ *   - description
+ *   - handle
+ *   - is_giftcard
+ *   - discountable
+ *   - thumbnail
+ *   - collection_id
+ *   - type_id
+ *   - weight
+ *   - length
+ *   - height
+ *   - width
+ *   - hs_code
+ *   - origin_country
+ *   - mid_code
+ *   - material
+ *   - created_at
+ *   - updated_at
+ *   - type
+ *   - collection
+ *   - options
+ *   - options.values
+ *   - tags
+ *   - images
+ *   - variants
+ *   - variants.options
+ *   - metadata
+ *   - categories
+ *   - status
+ *   - external_id
+ *   - deleted_at
+ *   - variants.calculated_price
+ *   - variants.inventory_quantity
+ *   - variants.manage_inventory
+ *   - variants.allow_backorder
+ *   - variants.images
+ *   - variants.thumbnail
+ *   - variants.options.option
+ *   - variants.inventory_items
+ *   - variants.inventory_items.inventory_item_id
+ *   - variants.inventory_items.required_quantity
+ *   - variants.inventory_items.inventory
+ *   - variants.inventory_items.inventory.location_levels
+ *   - variants.prices
+ *   - variants.id
+ *   - variants.title
+ *   - variants.sku
+ *   - variants.barcode
+ *   - variants.ean
+ *   - variants.upc
+ *   - variants.hs_code
+ *   - variants.origin_country
+ *   - variants.mid_code
+ *   - variants.material
+ *   - variants.weight
+ *   - variants.length
+ *   - variants.height
+ *   - variants.width
+ *   - variants.created_at
+ *   - variants.updated_at
+ *   - variants.deleted_at
+ *   - variants.options.id
+ *   - variants.options.value
+ *   - options.id
+ *   - options.title
+ *   - options.is_exclusive
+ *   - options.values.id
+ *   - options.values.value
+ *   - options.values.rank
+ *   - images.id
+ *   - images.url
+ *   - images.rank
+ *   - type.id
+ *   - type.value
+ *   - type.created_at
+ *   - type.updated_at
+ *   - tags.id
+ *   - tags.value
+ *   - tags.created_at
+ *   - tags.updated_at
+ *   - collection.id
+ *   - collection.title
+ *   - collection.handle
+ *   - collection.created_at
+ *   - collection.updated_at
+ *   - collection.deleted_at
+ *   - collection.metadata
  * 
 */
 

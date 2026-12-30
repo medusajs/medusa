@@ -115,7 +115,7 @@ const DrawerContent = React.forwardRef<
       <RadixDialog.Content
         ref={ref}
         className={clx(
-          "bg-ui-bg-base shadow-elevation-modal border-ui-border-base fixed inset-y-2 flex w-full flex-1 flex-col rounded-lg border outline-none max-sm:inset-x-2 max-sm:w-[calc(100%-16px)] sm:right-2 sm:max-w-[560px]",
+          "bg-ui-bg-base shadow-elevation-modal border-ui-border-base fixed inset-y-2 flex w-full flex-1 flex-col rounded-lg border outline-hidden max-sm:inset-x-2 max-sm:w-[calc(100%-16px)] sm:right-2 sm:max-w-[560px]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:slide-out-to-right-1/2 data-[state=open]:slide-in-from-right-1/2 duration-200",
           className
         )}
@@ -126,7 +126,18 @@ const DrawerContent = React.forwardRef<
 })
 DrawerContent.displayName = "Drawer.Content"
 
-interface DrawerHeaderProps extends React.ComponentPropsWithoutRef<"div"> {}
+interface DrawerHeaderProps extends React.ComponentPropsWithoutRef<"div"> {
+  /**
+   * An optional object of words to use in the header.
+   * Use this to override the default words, or translate them into another language.
+   */
+  translations?: {
+    /**
+     * The accessible label of the close button.
+     */
+    close?: string
+  }
+}
 
 /**
  * This component is used to wrap the header content of the drawer.
@@ -135,7 +146,7 @@ interface DrawerHeaderProps extends React.ComponentPropsWithoutRef<"div"> {}
 const DrawerHeader = React.forwardRef<
   HTMLDivElement,
   DrawerHeaderProps
->(({ children, className, ...props }: DrawerHeaderProps, ref) => {
+>(({ children, className, translations, ...props }: DrawerHeaderProps, ref) => {
   return (
     <div
       ref={ref}
@@ -146,7 +157,12 @@ const DrawerHeader = React.forwardRef<
       <div className="flex items-center gap-x-2">
         <Kbd>esc</Kbd>
         <RadixDialog.Close asChild>
-          <IconButton size="small" type="button" variant="transparent">
+          <IconButton
+            size="small"
+            type="button"
+            variant="transparent"
+            aria-label={translations?.close ?? "Close"}
+          >
             <XMark />
           </IconButton>
         </RadixDialog.Close>
@@ -185,7 +201,7 @@ const DrawerFooter = ({
   return (
     <div
       className={clx(
-        "border-ui-border-base flex items-center justify-end space-x-2 overflow-y-auto border-t px-6 py-4",
+        "border-ui-border-base flex items-center justify-end gap-x-2 overflow-y-auto border-t px-6 py-4",
         className
       )}
       {...props}

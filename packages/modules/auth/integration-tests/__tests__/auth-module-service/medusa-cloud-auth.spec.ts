@@ -78,20 +78,22 @@ const server = setupServer(
   })
 )
 
-beforeAll(() => server.listen({ onUnhandledRequest: "warn" }))
+beforeAll(() => server.listen({ onUnhandledFrame: "warn" }))
 afterAll(() => server.close())
 
 const mockCache = new Map()
-const inMemoryCache = {
-  get: async (key: string) => mockCache.get(key) ?? null,
-  set: async (key: string, data: any, ttl?: number) => {
+const inMemoryCaching = {
+  get: async ({ key }: { key?: string }) =>
+    key ? (mockCache.get(key) ?? null) : null,
+  set: async ({ key, data }: { key: string; data: any; ttl?: number }) => {
     mockCache.set(key, data)
   },
-  invalidate: async (key: string) => {
-    mockCache.delete(key)
-  },
-  clear: async () => {
-    mockCache.clear()
+  clear: async ({ key }: { key?: string }) => {
+    if (key) {
+      mockCache.delete(key)
+    } else {
+      mockCache.clear()
+    }
   },
 }
 
@@ -108,9 +110,9 @@ moduleIntegrationTestRunner<IAuthModuleService>({
       environment_handle: "test-environment",
     },
   },
-  moduleDependencies: [Modules.CACHE],
+  moduleDependencies: [Modules.CACHING],
   injectedDependencies: {
-    [Modules.CACHE]: inMemoryCache,
+    [Modules.CACHING]: inMemoryCaching,
   },
   testSuite: ({ service }) =>
     describe("Medusa Cloud Auth provider", () => {
@@ -360,9 +362,9 @@ moduleIntegrationTestRunner<IAuthModuleService>({
 moduleIntegrationTestRunner<IAuthModuleService>({
   moduleName: Modules.AUTH,
   moduleOptions: {},
-  moduleDependencies: [Modules.CACHE],
+  moduleDependencies: [Modules.CACHING],
   injectedDependencies: {
-    [Modules.CACHE]: inMemoryCache,
+    [Modules.CACHING]: inMemoryCaching,
   },
   testSuite: ({ service }) =>
     describe("Medusa Cloud Auth provider - when cloud options are not provided", () => {
@@ -398,9 +400,9 @@ moduleIntegrationTestRunner<IAuthModuleService>({
       disabled: true,
     },
   },
-  moduleDependencies: [Modules.CACHE],
+  moduleDependencies: [Modules.CACHING],
   injectedDependencies: {
-    [Modules.CACHE]: inMemoryCache,
+    [Modules.CACHING]: inMemoryCaching,
   },
   testSuite: ({ service }) =>
     describe("Medusa Cloud Auth provider - when cloud auth is disabled", () => {
@@ -418,6 +420,53 @@ moduleIntegrationTestRunner<IAuthModuleService>({
             "Unable to retrieve the auth provider with id: cloud"
           ),
         })
+      })
+    }),
+})
+
+moduleIntegrationTestRunner<IAuthModuleService>({
+  moduleName: Modules.AUTH,
+  moduleOptions: {
+    cloud: {
+      oauth_authorize_endpoint: "https://medusa.cloud/oauth/authorize",
+      oauth_token_endpoint: TOKEN_ENDPOINT,
+      oauth_jwks_uri: JWKS_URI,
+      oauth_audience: "test-environment",
+      oauth_client_secret: "test-oauth-client-secret",
+      api_key: "test-api-key",
+      callback_url: "https://store.app/oauth/callback",
+      environment_handle: "test-environment",
+    },
+  },
+  moduleDependencies: [Modules.CACHING],
+  injectedDependencies: {
+    [Modules.CACHING]: inMemoryCaching,
+  },
+  testSuite: ({ service }) =>
+    describe("Medusa Cloud Auth provider - with an OAuth client secret", () => {
+      afterEach(() => {
+        mockCache.clear()
+        nextTokenResponse = null
+        lastTokenRequest = null
+      })
+
+      it("should send the OAuth client secret instead of the API key", async () => {
+        const authResponse = await service.authenticate("cloud", {
+          query: {},
+          body: {},
+        })
+        const state = new URL(authResponse.location!).searchParams.get("state")!
+
+        nextTokenResponse = { body: { id_token: createMockIdToken() } }
+
+        const response = await service.validateCallback("cloud", {
+          query: { code: "code1", state },
+        })
+
+        expect(response.success).toBe(true)
+        expect(lastTokenRequest!.body.get("client_secret")).toBe(
+          "test-oauth-client-secret"
+        )
       })
     }),
 })

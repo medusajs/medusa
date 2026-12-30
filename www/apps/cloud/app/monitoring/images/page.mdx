@@ -1,0 +1,159 @@
+import { InlineIcon, Note, Table } from "docs-ui"
+import { ArrowPath } from "@medusajs/icons"
+
+export const metadata = {
+  title: `Images Monitoring`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn about monitoring image requests and transformations of your environment's storefront in Cloud.
+
+## Images Monitoring Overview
+
+The Images monitoring dashboard provides insights into the images that your environment's [storefront](../../storefront/image-transformation/page.mdx) serves, allowing you to track metrics such as request volume, cache rate, image transformations, image sizes, and response times.
+
+By monitoring these metrics, you can ensure that your storefront serves images efficiently, and identify issues such as low cache rates or large images that slow down your storefront's pages.
+
+<Note>
+
+The Images monitoring dashboard is only available for environments that have a storefront. If your environment doesn't have a storefront, the dashboard shows a notice instead of the metrics.
+
+</Note>
+
+---
+
+## Troubleshooting Common Image Issues
+
+The following table outlines common image performance issues, their potential causes, and the metrics you can monitor to identify them.
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Issue
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Potential Cause
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Metric to Check
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+        Slow image loading
+      </Table.Cell>
+      <Table.Cell>
+        Many requests aren't served from the cache, or images are large.
+      </Table.Cell>
+      <Table.Cell>
+        [Requests](#monitor-image-requests), [Image Size](#monitor-image-size), and [Time to First Byte](#monitor-time-to-first-byte)
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        High number of unique transformations
+      </Table.Cell>
+      <Table.Cell>
+        Your storefront requests images with many different option combinations, such as varying widths or formats.
+      </Table.Cell>
+      <Table.Cell>
+        [Summary Statistics](#summary-statistics) and [Top Transformations](#monitor-top-transformations)
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+---
+
+## View Images Metrics
+
+<RolesBadge roles={["developer"]} />
+
+To view your project environment's images metrics:
+
+1. Go to the [environment's dashboard](../../environments/long-lived/page.mdx#open-environment-dashboard).
+2. Click **Monitoring** > **Images** in the sidebar.
+
+This opens the Images monitoring dashboard, where you can analyze your storefront's image performance across any time range.
+
+### Change Time Range
+
+<RolesBadge roles={["developer"]} />
+
+To change the time range of the dashboard's metrics:
+
+1. Click on the time range selector at the top right of the dashboard.
+2. Either choose a preset time range (for example, last 24 hours) or set a custom time range.
+
+The charts update to show metrics for the selected time range.
+
+### Refresh Metrics
+
+<RolesBadge roles={["developer"]} />
+
+To refresh the metrics displayed on the dashboard, click the <InlineIcon Icon={ArrowPath} alt="refresh" /> button.
+
+---
+
+## Summary Statistics
+
+At the top of the [Images monitoring dashboard](#view-images-metrics), the summary statistics panel shows:
+
+- **Total requests**: The total number of image requests in the selected time range.
+- **Cache rate**: The percentage of image requests served from the cache in the selected time range.
+- **Total transformations**: The total number of image transformations in the selected time range.
+- **Unique transformations this month**: The number of unique image transformations in the current month.
+
+---
+
+## Monitor Image Requests
+
+The Requests chart shows the number of image requests to your storefront over time, split into two series:
+
+- **Cached**: Requests served from the cache.
+- **Uncached**: Requests that weren't served from the cache.
+
+A high share of uncached requests can slow down image loading on your storefront.
+
+---
+
+## Monitor Image Transformations
+
+The Transformations chart shows the number of image transformations over time, such as resizing an image or converting it to a different format.
+
+This chart helps you spot spikes in transformations, for example, after you change the image sizes your storefront requests.
+
+---
+
+## Monitor Image Size
+
+The Image Size chart shows the size of the images your storefront serves over time, in KB or MB:
+
+- **P50**: The 50th percentile image size, meaning 50% of images are smaller than this size.
+- **P90**: The 90th percentile image size, meaning 90% of images are smaller than this size.
+
+Large image sizes can slow down your storefront's pages, especially on mobile devices.
+
+---
+
+## Monitor Time to First Byte
+
+The Time to First Byte chart shows how long it takes to start receiving an image's response over time, in milliseconds (ms):
+
+- **P50**: The 50th percentile time to first byte, meaning 50% of image requests start responding faster than this time.
+- **P90**: The 90th percentile time to first byte, meaning 90% of image requests start responding faster than this time.
+
+---
+
+## Monitor Top Transformations
+
+The Top Transformations table lists the most-used image transformation option combinations, along with the number of requests for each. The table has the following columns:
+
+- **Options**: The combination of transformation options.
+- **Count**: The number of requests that used the combination.
+
+The table is paginated, so you can browse through all transformation combinations in the selected time range.

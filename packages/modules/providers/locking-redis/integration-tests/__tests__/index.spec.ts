@@ -216,5 +216,107 @@ moduleIntegrationTestRunner<ILockingModule>({
       expect(fn_2).toHaveBeenCalledTimes(0)
       expect(fn_3).toHaveBeenCalledTimes(1)
     })
+
+    it("should release the keys it took when timing out on another key", async () => {
+      await service.acquire("busy_key", { ownerId: "someone_else" })
+
+      const job = jest.fn(async () => {})
+
+      await expect(
+        service.execute(["a_free_key", "busy_key", "z_free_key"], job, {
+          timeout: 1,
+        })
+      ).rejects.toThrow("Timed-out acquiring lock.")
+
+      expect(job).not.toHaveBeenCalled()
+
+      // The keys are handed back once the pending retry notices the timeout,
+      // which takes at most one retry interval.
+      await setTimeout(1100)
+
+      await expect(
+        service.acquire(["a_free_key", "z_free_key"], { ownerId: "next" })
+      ).resolves.toBeUndefined()
+
+      await expect(
+        service.release("busy_key", { ownerId: "someone_else" })
+      ).resolves.toBe(true)
+      await service.release(["a_free_key", "z_free_key"], { ownerId: "next" })
+    })
+
+    it.each([
+      ["the same order", ["key_a", "key_b"]],
+      ["opposite orders", ["key_b", "key_a"]],
+    ])(
+      "should not deadlock concurrent calls locking several keys in %s",
+      async (_, otherKeys) => {
+        const job = jest.fn(async () => {
+          await setTimeout(10)
+        })
+
+        const results = await Promise.allSettled(
+          Array.from({ length: 10 }, (_, i) =>
+            service.execute(i % 2 ? ["key_a", "key_b"] : otherKeys, job, {
+              timeout: 4,
+            })
+          )
+        )
+
+        expect(results.filter((r) => r.status === "rejected")).toEqual([])
+        expect(job).toHaveBeenCalledTimes(10)
+      }
+    )
+
+    it("should not wait on itself when a key is repeated", async () => {
+      await expect(
+        service.execute(["same_key", "same_key"], async () => "done", {
+          timeout: 1,
+        })
+      ).resolves.toBe("done")
+    })
+
+    it("should hold the keys until the job is done", async () => {
+      const result = await service.execute("held_key", async () => {
+        // No wait needed to see this: an acquisition that isn't queueing is
+        // refused as soon as it finds the keys taken.
+        await expect(
+          service.acquire("held_key", { ownerId: "someone_else" })
+        ).rejects.toThrow()
+
+        return "done"
+      })
+
+      expect(result).toEqual("done")
+
+      // And the job being done is what frees them, under the same owner that
+      // took them — a release under a different owner would leave them locked.
+      await service.acquire("held_key", { ownerId: "someone_else" })
+
+      await expect(
+        service.release("held_key", { ownerId: "someone_else" })
+      ).resolves.toBe(true)
+    })
+
+    it("should renew the lease of a job that outlives it", async () => {
+      // One second is the shortest lease the provider allows, and the only way
+      // to watch a lease being extended is to outlast it, so this test waits
+      // out one. Everything else about renewal is covered by the unit tests.
+      const result = await service.execute(
+        "renewed_key",
+        async () => {
+          await setTimeout(1200)
+
+          // Still exclusively held, well past the lease it was acquired with.
+          await expect(
+            service.acquire("renewed_key", { ownerId: "someone_else" })
+          ).rejects.toThrow()
+
+          return "done"
+        },
+        { expire: 1 }
+      )
+
+      expect(result).toEqual("done")
+    })
   },
 })

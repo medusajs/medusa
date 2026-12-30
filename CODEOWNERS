@@ -1,10 +1,2 @@
 # All files not owned by other teams must be reviewed by the core team
-*                                               @medusajs/core 
-package.json                                    @medusajs/core
-yarn.lock                                       @medusajs/os
-/.changeset/                                    @medusajs/os
-/packages/                                      @medusajs/os
-/integration-tests/                             @medusajs/os
-/docs-util/                                     @medusajs/docs
-/www/                                           @medusajs/docs
-/packages/design-system/                        @medusajs/ui
+*                                               @medusajs/core

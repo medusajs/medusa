@@ -34,7 +34,8 @@ export const getLastPaymentStatus = (order: OrderDetailDTO) => {
     if (
       MathBN.gt(paymentCollection.captured_amount ?? 0, 0) ||
       (isDefined(paymentCollection.amount) &&
-        MathBN.eq(paymentCollection.amount, 0))
+        MathBN.eq(paymentCollection.amount, 0) &&
+        paymentCollection.status !== PaymentStatus.CANCELED)
     ) {
       const isGte = MathBN.lte(
         MathBN.sub(

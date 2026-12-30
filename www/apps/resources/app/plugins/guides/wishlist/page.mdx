@@ -49,11 +49,12 @@ Customers browsing your store may be interested in a product but not ready to bu
 
 This guide will teach you how to:
 
-- Install and set up a Medusa application project.
+- Create a Cloud project and set it up locally.
 - Install and set up a Medusa plugin.
 - Implement the wishlist features in the plugin.
   - Features include allowing customers to add products to a wishlist, view and manage their wishlist, and share their wishlist.
 - Test and use the wishlist plugin in your Medusa application.
+- Publish the customizations to Cloud.
 
 You can follow this guide whether you're new to Medusa or an advanced Medusa developer.
 
@@ -72,15 +73,29 @@ You can follow this guide whether you're new to Medusa or an advanced Medusa dev
   },
 ]} />
 
+<Note title="Agent Hand-off">
+
+After you create a Cloud project, your AI agent can perform the rest of the steps in this guide, including setting up the project locally. Run the following prompt in your agent from the directory where you want to set up the project, or from the project's directory if you already set it up:
+
+```bash title="Prompt"
+Fetch https://docs.medusajs.com/resources/plugins/guides/wishlist.md and build a wishlist plugin for my Medusa project
+```
+
+</Note>
+
 ---
 
-## Step 1: Install a Medusa Application
+## Step 1: Create a Cloud Project and Set It Up Locally
 
-You'll first install a Medusa application that exposes core commerce features through REST APIs. You'll later install the wishlist plugin in this application to test it out.
+You'll first create a Medusa application that exposes core commerce features through REST APIs. You'll later install the wishlist plugin in this application to test it out.
 
 <Prerequisites items={[
   {
-    text: "Node.js v20.19.0+ or v22.12.0+",
+    text: "A Medusa account",
+    link: "!cloud!/first-project"
+  },
+  {
+    text: "Node.js v22.22.0+",
     link: "https://nodejs.org/en/download"
   },
   {
@@ -93,23 +108,11 @@ You'll first install a Medusa application that exposes core commerce features th
   }
 ]} />
 
-Start by installing the Medusa application on your machine with the following command:
+Start by creating a Cloud project from the DTC starter, which includes the Medusa application and the [Next.js Starter Storefront](../../../nextjs-starter/page.mdx). Follow the [Create Your First Project](!cloud!/first-project#option-1-choose-a-starter) guide to create the project.
 
-```bash npx2yarnExec
-npx create-medusa-app@latest
-```
+Cloud clones the starter into a GitHub repository in your account or organization. Then, set up the project on your machine by following the [Set Up Medusa Locally](!cloud!/setup-locally) guide. You build and test the customizations in this guide locally, then publish them to Cloud at the end.
 
-You'll be asked for the project's name. You can also optionally choose to install the [Next.js Starter Storefront](../../../nextjs-starter/page.mdx).
-
-Afterward, the installation process will start, which will install the Medusa application as a monorepository in a directory with your project's name. The backend is installed in the `apps/backend` directory. If you chose to install the Next.js Starter Storefront, it'll be in the `apps/storefront` directory.
-
-Once the installation finishes successfully, the Medusa Admin dashboard will open with a form to create a new user. Enter the user's credentials and submit the form. Afterward, you can log in with the new user and explore the dashboard.
-
-<Note title="Ran into Errors">
-
-Check out the [troubleshooting guides](../../../troubleshooting/create-medusa-app-errors/page.mdx) for help.
-
-</Note>
+The project is a monorepository. The Medusa application is in the `apps/backend` directory, and the Next.js Starter Storefront is in the `apps/storefront` directory. This guide only uses the Medusa application.
 
 <Note>
 
@@ -147,7 +150,7 @@ Once the installation process is done, a new directory named `medusa-plugin-wish
 
 ## Step 3: Set up Plugin in Medusa Application
 
-Before you start your development, you'll set up the plugin in the Medusa application you installed in the first step. This will allow you to test the plugin during your development process.
+Before you start your development, you'll set up the plugin in the Medusa application you set up in the first step. This will allow you to test the plugin during your development process.
 
 In the plugin's directory, run the following command to publish the plugin to the local package registry:
 
@@ -428,7 +431,7 @@ export default defineLink(
     linkable: WishlistModule.linkable.wishlist.id,
     field: "customer_id",
   },
-  CustomerModule.linkable.customer.id,
+  CustomerModule.linkable.customer,
   {
     readOnly: true,
   }
@@ -539,14 +542,17 @@ To create the step, create the file `src/workflows/steps/validate-customer-creat
 ![Directory structure after adding the step file](https://res.cloudinary.com/dza7lstvk/image/upload/v1737467678/Medusa%20Resources/wishlist-9_lzlifn.jpg)
 
 export const validateCustomerWishlistHighlights = [
-  ["13", "graph", "Retrieve the wishlist based on the specified customer ID."],
-  ["21", "", "Throw an error if the customer already has a wishlist."],
-  ["29", "graph", "Retrieve the customer based on the specified customer ID."],
-  ["28", "", "Throw an error if the customer doesn't exist."],
+  ["18", "graph", "Retrieve the wishlist based on the specified customer ID."],
+  ["26", "", "Throw an error if the customer already has a wishlist."],
+  ["34", "graph", "Retrieve the customer based on the specified customer ID."],
+  ["33", "", "Throw an error if the customer doesn't exist."],
 ]
 
 ```ts title="src/workflows/steps/validate-customer-create-wishlist.ts" highlights={validateCustomerWishlistHighlights}
-import { MedusaError } from "@medusajs/framework/utils"
+import {
+  MedusaError,
+  ContainerRegistrationKeys,
+} from "@medusajs/framework/utils"
 import { createStep } from "@medusajs/framework/workflows-sdk"
 
 type ValidateCustomerCreateWishlistStepInput = {
@@ -556,7 +562,9 @@ type ValidateCustomerCreateWishlistStepInput = {
 export const validateCustomerCreateWishlistStep = createStep(
   "validate-customer-create-wishlist",
   async ({ customer_id }: ValidateCustomerCreateWishlistStepInput, { container }) => {
-    const query = container.resolve("query")
+    const query = container.resolve(
+      ContainerRegistrationKeys.QUERY
+    )
 
     const { data } = await query.graph({
       entity: "wishlist",
@@ -599,7 +607,7 @@ You create a step using `createStep` from the Workflows SDK. It accepts two para
    - The input data for the step, which in this case is an object having a `customer_id` property.
    - An object holding the workflow's context, including the [Medusa Container](!docs!/learn/fundamentals/medusa-container) that allows you to resolve Framework and commerce tools.
 
-In the step function, you use [Query](!docs!/learn/fundamentals/module-links/query) to retrieve the wishlist based on the specified customer ID. If a wishlist exists, you throw an error, stopping the workflow's execution.
+In the step function, you use [Query](!docs!/learn/fundamentals/query) to retrieve the wishlist based on the specified customer ID. If a wishlist exists, you throw an error, stopping the workflow's execution.
 
 You also try to retrieve the customer, and if they don't exist, you throw an error.
 
@@ -783,7 +791,7 @@ In the route handler function, you execute the `createWishlistWorkflow`, passing
 
 ### Test API Route
 
-You'll now test that this API route defined in the plugin is working as expected using the Medusa application you installed in the first step.
+You'll now test that this API route defined in the plugin is working as expected using the Medusa application you set up in the first step.
 
 <Note>
 
@@ -874,7 +882,9 @@ export async function GET(
   req: AuthenticatedMedusaRequest,
   res: MedusaResponse
 ) {
-  const query = req.scope.resolve("query")
+  const query = req.scope.resolve(
+    ContainerRegistrationKeys.QUERY
+  )
 
   const { data } = await query.graph({
     entity: "wishlist",
@@ -897,7 +907,7 @@ export async function GET(
 }
 ```
 
-In this route handler function, you use [Query](!docs!/learn/fundamentals/module-links/query) to retrieve the wishlist of the authenticated customer. For each wishlist, you retrieve its items, and the product variants of those items.
+In this route handler function, you use [Query](!docs!/learn/fundamentals/query) to retrieve the wishlist of the authenticated customer. For each wishlist, you retrieve its items, and the product variants of those items.
 
 If the wishlist doesn't exist, you throw an error. Otherwise, you return the wishlist in the response.
 
@@ -1030,6 +1040,7 @@ To create the step, create the file `src/workflows/steps/validate-wishlist-sales
 import { createStep } from "@medusajs/framework/workflows-sdk"
 import { InferTypeOf } from "@medusajs/framework/types"
 import { Wishlist } from "../../modules/wishlist/models/wishlist"
+import { MedusaError } from "@medusajs/framework/utils"
 
 type ValidateWishlistSalesChannelStepInput = {
   wishlist: InferTypeOf<typeof Wishlist>
@@ -1042,7 +1053,10 @@ export const validateWishlistSalesChannelStep = createStep(
     const { wishlist, sales_channel_id } = input
 
     if (wishlist.sales_channel_id !== sales_channel_id) {
-      throw new Error("Wishlist does not belong to the current sales channel")
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        "Wishlist does not belong to the current sales channel"
+      )
     }
   }
 )
@@ -1065,16 +1079,19 @@ Create the file `src/workflows/steps/validate-variant-wishlist.ts` with the foll
 ![Directory structure after adding the step file](https://res.cloudinary.com/dza7lstvk/image/upload/v1737470156/Medusa%20Resources/wishlist-14_ckoesz.jpg)
 
 export const validateVariantWishlistHighlights = [
-  ["20", "isInWishlist", "Check whether the variant is already in the wishlist."],
-  ["33", "graph", "Retrieve the variant's details along with the sales channels that its product is available in."],
-  ["45", "variantInSalesChannel", "Throw an error if the variant isn't in the wishlist's sales channel."]
+  ["23", "isInWishlist", "Check whether the variant is already in the wishlist."],
+  ["38", "graph", "Retrieve the variant's details along with the sales channels that its product is available in."],
+  ["50", "variantInSalesChannel", "Throw an error if the variant isn't in the wishlist's sales channel."]
 ]
 
 ```ts title="src/workflows/steps/validate-variant-wishlist.ts" highlights={validateVariantWishlistHighlights}
 import { InferTypeOf } from "@medusajs/framework/types"
 import { Wishlist } from "../../modules/wishlist/models/wishlist"
 import { createStep } from "@medusajs/framework/workflows-sdk"
-import { MedusaError } from "@medusajs/framework/utils"
+import {
+  MedusaError,
+  ContainerRegistrationKeys,
+} from "@medusajs/framework/utils"
 
 type ValidateVariantWishlistStepInput = {
   variant_id: string
@@ -1102,7 +1119,9 @@ export const validateVariantWishlistStep = createStep(
     }
 
     // validate that the variant is available in the specified sales channel
-    const query = container.resolve("query")
+    const query = container.resolve(
+      ContainerRegistrationKeys.QUERY
+    )
     const { data } = await query.graph({
       entity: "variant",
       fields: ["product.sales_channels.*"],
@@ -1762,7 +1781,10 @@ Then, to create the API route, create the file `src/api/store/customers/me/wishl
 
 ```ts title="src/api/store/customers/me/wishlists/share/route.ts"
 import { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework"
-import { MedusaError } from "@medusajs/framework/utils"
+import {
+  MedusaError,
+  ContainerRegistrationKeys,
+} from "@medusajs/framework/utils"
 import jwt from "jsonwebtoken"
 
 export async function POST(
@@ -1776,7 +1798,9 @@ export async function POST(
     )
   }
 
-  const query = req.scope.resolve("query")
+  const query = req.scope.resolve(
+    ContainerRegistrationKeys.QUERY
+  )
 
   const { data } = await query.graph({
     entity: "wishlist",
@@ -1809,7 +1833,9 @@ This route exposes a `POST` endpoint at `/store/customers/me/wishlists/share`. I
 You'll now generate a token that contains the wishlist ID. To do this, replace the `TODO` in the route handler function with the following:
 
 ```ts title="src/api/store/customers/me/wishlists/share/route.ts"
-const { http } = req.scope.resolve("configModule").projectConfig
+const { http } = req.scope.resolve(
+  ContainerRegistrationKeys.CONFIG_MODULE
+).projectConfig
 
 const wishlistToken = jwt.sign({
   wishlist_id: data[0].id,
@@ -1861,7 +1887,10 @@ Create the file `src/api/store/wishlists/[token]/route.ts` with the following co
 
 ```ts title="src/api/store/wishlists/[token]/route.ts"
 import { MedusaResponse, MedusaStoreRequest } from "@medusajs/framework"
-import { MedusaError } from "@medusajs/framework/utils"
+import {
+  MedusaError,
+  ContainerRegistrationKeys,
+} from "@medusajs/framework/utils"
 import { decode, JwtPayload } from "jsonwebtoken"
 
 export async function GET(
@@ -1884,7 +1913,9 @@ export async function GET(
     )
   }
 
-  const query = req.scope.resolve("query")
+  const query = req.scope.resolve(
+    ContainerRegistrationKeys.QUERY
+  )
 
   const { data } = await query.graph({
     entity: "wishlist",
@@ -2006,16 +2037,19 @@ Create the file `src/api/store/products/[id]/wishlist/route.ts` with the followi
 ![Directory structure after adding the route file](https://res.cloudinary.com/dza7lstvk/image/upload/v1737630927/Medusa%20Resources/wishlist-26_ervnfg.jpg)
 
 export const wishlistCountRouteHighlights = [
-  ["17", "graph", "Retrieve the product and its variants."],
-  ["25", "", "If product doesn't exist, throw an error."],
-  ["32", "count", "Retrieve the number of wishlists that the product is in."]
+  ["22", "graph", "Retrieve the product and its variants."],
+  ["30", "", "If product doesn't exist, throw an error."],
+  ["37", "count", "Retrieve the number of wishlists that the product is in."]
 ]
 
 ```ts title="src/api/store/products/[id]/wishlist/route.ts" highlights={wishlistCountRouteHighlights}
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework"
 import WishlistModuleService from "../../../../../modules/wishlist/service"
 import { WISHLIST_MODULE } from "../../../../../modules/wishlist"
-import { MedusaError } from "@medusajs/framework/utils"
+import {
+  MedusaError,
+  ContainerRegistrationKeys,
+} from "@medusajs/framework/utils"
 
 export async function GET(
   req: MedusaRequest,
@@ -2023,7 +2057,9 @@ export async function GET(
 ) {
   const { id } = req.params
 
-  const query = req.scope.resolve("query")
+  const query = req.scope.resolve(
+    ContainerRegistrationKeys.QUERY
+  )
   const wishlistModuleService: WishlistModuleService = req.scope.resolve(
     WISHLIST_MODULE
   )
@@ -2182,9 +2218,46 @@ Then:
 
 ---
 
+## Step 14: Publish to Cloud
+
+After you test the wishlist plugin locally, publish the plugin and the Medusa application's changes to your Cloud project.
+
+### Publish the Plugin
+
+Cloud can't install a plugin that you only published to the local package registry with `plugin:publish`. So, publish the plugin to npm, or to a private registry that your Cloud project can access.
+
+Build and publish the plugin as explained in the [Publish Plugin to NPM](!docs!/learn/fundamentals/plugins/create#5-publish-plugin-to-npm) chapter.
+
+Next, in the `apps/backend` directory of your Medusa application, install the published plugin to replace the version from the local package registry:
+
+```bash npm2yarn
+npm install medusa-plugin-wishlist
+```
+
+Where `medusa-plugin-wishlist` is the name of your plugin as published on npm. If you published it under a different name, also change the plugin's `resolve` property in `medusa-config.ts` to that name.
+
+### Push the Changes
+
+Then, create a new branch, commit your changes in the Medusa application, and push them to the project's repository:
+
+```bash
+git checkout -b feat/wishlist
+git add .
+git commit -m "Add wishlist plugin"
+git push origin feat/wishlist
+```
+
+Then, on GitHub, open a pull request from the `feat/wishlist` branch to your production branch. Cloud deploys the changes to a [preview environment](!cloud!/environments/preview), where you can test them before you merge the pull request. Once you merge it, Cloud deploys the changes to your production environment.
+
+Cloud runs the plugin's migrations when it deploys the application, so the wishlist tables are created in the deployed environment's database.
+
+Learn more in the [Publish Customizations to Cloud](!docs!/learn/customization/publish) chapter.
+
+---
+
 ## Next Steps
 
-You've now implemented the wishlist functionality in a Medusa plugin. You can publish that plugin as explained in [this documentation](!docs!/learn/fundamentals/plugins/create#5-publish-plugin-to-npm) to NPM and install it in any Medusa application. This will allow you to re-use your plugin or share it with the community.
+You've now implemented the wishlist functionality in a Medusa plugin and published it to npm. You can install it in any Medusa application, allowing you to re-use your plugin or share it with the community.
 
 If you're new to Medusa, check out the [main documentation](!docs!/learn), where you'll get a more in-depth learning of all the concepts you've used in this guide and more.
 

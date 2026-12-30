@@ -53,7 +53,7 @@ export class Promotion {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminPromotionResponse>(
-      `/admin/promotions/${id}`,
+      `/admin/promotions/${encodeURIComponent(id)}`,
       {
         headers,
         query,
@@ -180,7 +180,7 @@ export class Promotion {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminPromotionResponse>(
-      `/admin/promotions/${id}`,
+      `/admin/promotions/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -206,7 +206,7 @@ export class Promotion {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.DeleteResponse<"promotion">>(
-      `/admin/promotions/${id}`,
+      `/admin/promotions/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -253,7 +253,7 @@ export class Promotion {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminPromotionResponse>(
-      `/admin/promotions/${id}/${ruleType}/batch`,
+      `/admin/promotions/${encodeURIComponent(id)}/${encodeURIComponent(ruleType)}/batch`,
       {
         method: "POST",
         headers,
@@ -300,7 +300,7 @@ export class Promotion {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminPromotionResponse>(
-      `/admin/promotions/${id}/${ruleType}/batch`,
+      `/admin/promotions/${encodeURIComponent(id)}/${encodeURIComponent(ruleType)}/batch`,
       {
         method: "POST",
         headers,
@@ -342,7 +342,7 @@ export class Promotion {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminPromotionResponse>(
-      `/admin/promotions/${id}/${ruleType}/batch`,
+      `/admin/promotions/${encodeURIComponent(id)}/${encodeURIComponent(ruleType)}/batch`,
       {
         method: "POST",
         headers,
@@ -379,7 +379,7 @@ export class Promotion {
   ) {
     // eslint-disable-next-line max-len
     return await this.client.fetch<HttpTypes.AdminPromotionRuleListResponse>(
-      `/admin/promotions/${id}/${ruleType}`,
+      `/admin/promotions/${encodeURIComponent(String(id))}/${encodeURIComponent(ruleType)}`,
       {
         headers,
         query,
@@ -417,7 +417,7 @@ export class Promotion {
   ) {
     // eslint-disable-next-line max-len
     return await this.client.fetch<HttpTypes.AdminRuleAttributeOptionsListResponse>(
-      `/admin/promotions/rule-attribute-options/${ruleType}`,
+      `/admin/promotions/rule-attribute-options/${encodeURIComponent(ruleType)}`,
       {
         headers,
         query: {
@@ -455,7 +455,7 @@ export class Promotion {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRuleValueOptionsListResponse>(
-      `/admin/promotions/rule-value-options/${ruleType}/${ruleValue}`,
+      `/admin/promotions/rule-value-options/${encodeURIComponent(ruleType)}/${encodeURIComponent(ruleValue)}`,
       {
         headers,
         query,

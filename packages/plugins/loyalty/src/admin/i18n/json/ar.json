@@ -1,0 +1,162 @@
+{
+  "giftCards": {
+    "createDescription": "إنشاء بطاقة هدايا جديدة",
+    "viewMore": "عرض المزيد",
+    "notFound": "لم يتم العثور على بطاقة الهدايا",
+    "giftCardProduct": "منتج بطاقة هدايا",
+    "customGiftCard": "بطاقة هدايا مخصصة",
+    "creationDate": "تاريخ الإنشاء",
+    "generalDetails": "التفاصيل العامة",
+    "generalDetailsHint": "أدخل تفاصيل بطاقة الهدايا",
+    "notePlaceholder": "أضف ملاحظة حول بطاقة الهدايا هذه",
+    "searchCurrency": "البحث عن عملة...",
+    "createSuccessToast": "تم إنشاء بطاقة الهدايا بنجاح",
+    "orderNumber": "الطلب #{{displayId}}",
+    "expiration": {
+      "label": "تاريخ الانتهاء",
+      "expiresAt": "ينتهي في",
+      "edit": "تحرير تاريخ الانتهاء",
+      "description": "تحرير تاريخ انتهاء بطاقة الهدايا",
+      "none": "لا يوجد تاريخ انتهاء",
+      "set": "تعيين تاريخ الانتهاء",
+      "required": "يرجى اختيار تاريخ ووقت الانتهاء",
+      "successToast": "تم تحديث تاريخ الانتهاء بنجاح"
+    },
+    "note": {
+      "edit": "تحرير الملاحظة",
+      "description": "تحرير ملاحظة بطاقة الهدايا"
+    },
+    "validation": {
+      "currencyRequired": "العملة مطلوبة"
+    },
+    "list": {
+      "empty": {
+        "heading": "لم يتم العثور على بطاقات هدايا",
+        "description": "أنشئ بطاقة هدايا للبدء."
+      },
+      "filtered": {
+        "description": "لا توجد بطاقات هدايا تطابق معايير التصفية."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "بطاقات الهدايا التي تم تطبيقها على هذا الطلب",
+      "tooltip": "سيحاول خط الائتمان «استرداد» دائمًا تطبيق الرصيد على حساب رصيد المتجر الخاص بالعميل أولًا. إذا لم يكن لدى العميل حساب رصيد متجر، فسيتم إنشاء حساب جديد.",
+      "emptyHeading": "لا توجد بطاقات هدايا",
+      "emptyDescription": "لا توجد بطاقات هدايا في هذا الطلب"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "منتجات بطاقات الهدايا",
+    "create": "إنشاء منتج بطاقة هدايا",
+    "createDescription": "إنشاء منتج بطاقة هدايا جديد",
+    "edit": "تحرير منتج بطاقة الهدايا",
+    "editDescription": "تحرير منتج بطاقة الهدايا",
+    "generalDetailsHint": "أدخل تفاصيل منتج بطاقة الهدايا",
+    "titlePlaceholder": "بطاقة هدايا Medusa",
+    "subtitlePlaceholder": "بطاقة هدايا لأصدقائك وعائلتك",
+    "descriptionPlaceholder": "أسعد أصدقاءك وعائلتك في موسم الأعياد هذا ببطاقة هدايا Medusa",
+    "deleteWarning": "هل أنت متأكد من أنك تريد حذف منتج بطاقة الهدايا {{title}}؟",
+    "removeWarning_zero": "هل أنت متأكد من أنك تريد إزالة {{count}} منتجات بطاقات هدايا من {{salesChannel}}؟",
+    "removeWarning_one": "هل أنت متأكد من أنك تريد إزالة {{count}} منتج بطاقة هدايا من {{salesChannel}}؟",
+    "removeWarning_two": "هل أنت متأكد من أنك تريد إزالة منتجي بطاقات هدايا ({{count}}) من {{salesChannel}}؟",
+    "removeWarning_few": "هل أنت متأكد من أنك تريد إزالة {{count}} منتجات بطاقات هدايا من {{salesChannel}}؟",
+    "removeWarning_many": "هل أنت متأكد من أنك تريد إزالة {{count}} منتج بطاقة هدايا من {{salesChannel}}؟",
+    "removeWarning_other": "هل أنت متأكد من أنك تريد إزالة {{count}} منتجات بطاقات هدايا من {{salesChannel}}؟",
+    "removeSuccessToast": "تمت إزالة منتجات بطاقات الهدايا",
+    "section": {
+      "emptyHeading": "لا توجد منتجات بطاقات هدايا",
+      "emptyDescription": "لا توجد منتجات بطاقات هدايا لعرضها. أنشئ منتجًا للبدء."
+    },
+    "list": {
+      "empty": {
+        "heading": "لم يتم العثور على منتجات بطاقات هدايا",
+        "description": "أنشئ منتج بطاقة هدايا جديدًا للبدء."
+      },
+      "filtered": {
+        "description": "لا توجد منتجات بطاقات هدايا تطابق معايير التصفية."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "غير مُهيّأ",
+      "availableIn": "متوفر في {{available}} من أصل {{total}}"
+    },
+    "media": {
+      "title": "وسائط المنتج",
+      "edit": "تحرير وسائط المنتج",
+      "uploadHint": "ارفع صورًا لمنتج بطاقة الهدايا"
+    },
+    "denominations": {
+      "label": "الفئات",
+      "singular": "فئة",
+      "hint": "الفئات هي القيم المختلفة التي يمكن اختيارها لمنتج بطاقة الهدايا.",
+      "add": "إضافة فئة",
+      "edit": "تحرير الفئات",
+      "editDescription": "تحرير فئات بطاقة الهدايا",
+      "required": "يرجى إضافة فئة واحدة على الأقل.",
+      "emptyHeading": "لا توجد فئات",
+      "emptyDescription": "أضف فئة للبدء",
+      "deleteWarning": "هل أنت متأكد من أنك تريد حذف الفئة {{title}}؟",
+      "missingOption": "لا يحتوي المنتج على خيار «{{option}}» لإضافة الفئات إليه.",
+      "successToast": "تم تحديث الفئات بنجاح",
+      "count_zero": "{{count}} فئات",
+      "count_one": "{{count}} فئة",
+      "count_two": "فئتان ({{count}})",
+      "count_few": "{{count}} فئات",
+      "count_many": "{{count}} فئة",
+      "count_other": "{{count}} فئات"
+    }
+  },
+  "storeCredits": {
+    "domain": "أرصدة المتجر",
+    "accounts": "حسابات رصيد المتجر",
+    "create": "إنشاء حساب رصيد متجر",
+    "createDescription": "إنشاء حساب رصيد متجر جديد",
+    "createHint": "إنشاء حساب رصيد متجر جديد لعميل",
+    "createSuccessToast": "تم إنشاء حساب رصيد المتجر بنجاح.",
+    "searchCustomer": "البحث عن عميل...",
+    "loadingCustomers": "جارٍ تحميل العملاء...",
+    "noCustomers": "لم يتم العثور على عملاء",
+    "accountCode": "رمز الحساب",
+    "credits": "الإضافات",
+    "debits": "الخصومات",
+    "currencyAccount": "حساب {{currency}}",
+    "credit": {
+      "title": "إضافة رصيد إلى حساب رصيد المتجر",
+      "description": "إضافة رصيد إلى حساب رصيد المتجر",
+      "action": "إضافة الرصيد إلى الحساب"
+    },
+    "debit": {
+      "title": "خصم من حساب رصيد المتجر",
+      "description": "خصم من حساب رصيد المتجر",
+      "action": "خصم من الحساب"
+    },
+    "validation": {
+      "currencyRequired": "يرجى اختيار عملة",
+      "amountPositive": "يجب أن يكون المبلغ أكبر من 0",
+      "amountExceedsBalance": "لا يمكن أن يكون المبلغ أكبر من الرصيد الحالي"
+    },
+    "list": {
+      "empty": {
+        "heading": "لم يتم العثور على حسابات رصيد متجر",
+        "description": "أنشئ حساب رصيد متجر جديد للبدء."
+      },
+      "filtered": {
+        "description": "لا توجد حسابات رصيد متجر تطابق معايير التصفية."
+      }
+    },
+    "transactions": {
+      "title": "المعاملات",
+      "empty": {
+        "heading": "لم يتم العثور على معاملات"
+      },
+      "filtered": {
+        "description": "لا توجد معاملات تطابق معايير التصفية."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "لا توجد حسابات رصيد متجر",
+      "emptyDescription": "أنشئ حسابًا لإضافة رصيد إلى هذا العميل",
+      "emptyDescriptionReadOnly": "هذا العميل ليس لديه أي حسابات رصيد متجر"
+    }
+  }
+}

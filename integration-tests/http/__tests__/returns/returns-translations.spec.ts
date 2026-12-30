@@ -11,8 +11,6 @@ import { setupTaxStructure } from "../../../modules/__tests__/fixtures"
 
 jest.setTimeout(300000)
 
-process.env.MEDUSA_FF_TRANSLATION = "true"
-
 const shippingAddressData = {
   address_1: "test address 1",
   address_2: "test address 2",
@@ -73,7 +71,12 @@ medusaIntegrationTestRunner({
         region = (
           await api.post(
             "/admin/regions",
-            { name: "US", currency_code: "usd", countries: ["us"] },
+            {
+              payment_providers: ["pp_system_default"],
+              name: "US",
+              currency_code: "usd",
+              countries: ["us"],
+            },
             adminHeaders
           )
         ).data.region

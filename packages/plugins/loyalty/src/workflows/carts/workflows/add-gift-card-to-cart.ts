@@ -1,12 +1,16 @@
 import { CreateCartCreditLineDTO } from "@medusajs/framework/types";
 import { MathBN, MedusaError, Modules } from "@medusajs/framework/utils";
 import {
+  acquireLockStep,
   createCartCreditLinesWorkflow,
   createLinksWorkflow,
   refreshCartItemsWorkflow,
+  releaseLockStep,
   useQueryGraphStep,
+  validateCartStep,
 } from "@medusajs/medusa/core-flows";
 import {
+  createHook,
   createStep,
   createWorkflow,
   StepResponse,
@@ -214,19 +218,48 @@ export interface AddGiftCardToCartWorkflowInput {
  * @summary
  *
  * Apply a gift card to a cart.
+ *
+ * @property hooks.validate - This hook is executed after the gift card's built-in
+ * validations and before any credit line is created. You can consume this hook to
+ * perform any custom validation. If validation fails, you can throw an error to stop
+ * the workflow execution.
+ *
+ * @example
+ * import { addGiftCardToCartWorkflow } from "@medusajs/loyalty-plugin/workflows";
+ *
+ * addGiftCardToCartWorkflow.hooks.validate(
+ *   async ({ input, cart, giftCards }, { container }) => {
+ *     // throw an error to reject the gift card
+ *   }
+ * );
  */
 export const addGiftCardToCartWorkflow = createWorkflow(
   "add-gift-card-to-cart",
   function (input: AddGiftCardToCartWorkflowInput) {
+    acquireLockStep({
+      key: input.cart_id,
+      timeout: 2,
+      ttl: 10,
+    });
+
     const cartQuery = useQueryGraphStep({
       entity: "cart",
       filters: { id: input.cart_id },
-      fields: ["id", "currency_code", "total", "gift_cards.code"],
+      fields: [
+        "id",
+        "completed_at",
+        "currency_code",
+        "total",
+        "gift_cards.code",
+      ],
+      options: { throwIfKeyNotFound: true },
     }).config({ name: "get-cart-query" });
 
     const cart = transform({ cartQuery }, ({ cartQuery }) => {
       return cartQuery.data[0];
     });
+
+    validateCartStep({ cart });
 
     const giftCardQuery = useQueryGraphStep({
       entity: "gift_card",
@@ -245,6 +278,12 @@ export const addGiftCardToCartWorkflow = createWorkflow(
     });
 
     validateCartGiftCardStep({ cart, giftCards });
+
+    const validate = createHook("validate", {
+      input,
+      cart,
+      giftCards,
+    });
 
     const giftCardStoreCreditAccountQuery = useQueryGraphStep({
       entity: "gift_card_store_credit_account",
@@ -334,6 +373,12 @@ export const addGiftCardToCartWorkflow = createWorkflow(
       input: { cart_id: input.cart_id },
     });
 
-    return new WorkflowResponse(creditLines);
+    releaseLockStep({
+      key: input.cart_id,
+    });
+
+    return new WorkflowResponse(creditLines, {
+      hooks: [validate],
+    });
   }
 );

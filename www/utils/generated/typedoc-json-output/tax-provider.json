@@ -1,12 +1,13 @@
 {
-	"id": 47724,
+	"schemaVersion": "2.0",
+	"id": 54021,
 	"name": "tax-provider",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 47725,
+			"id": 54022,
 			"name": "ShippingTaxCalculationLine",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -19,113 +20,97 @@
 					}
 				]
 			},
+			"children": [
+				{
+					"id": 54024,
+					"name": "shipping_line",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The shipping method to calculate taxes for."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "provider.ts",
+							"line": 18,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/tax/provider.ts#L18"
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "@medusajs/types",
+							"packagePath": "src/tax/common.ts",
+							"qualifiedName": "TaxableShippingDTO"
+						},
+						"name": "TaxableShippingDTO",
+						"package": "@medusajs/types"
+					}
+				},
+				{
+					"id": 54025,
+					"name": "rates",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The rates applicable on the shipping method."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "provider.ts",
+							"line": 22,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/tax/provider.ts#L22"
+						}
+					],
+					"type": {
+						"type": "array",
+						"elementType": {
+							"type": "reference",
+							"target": {
+								"packageName": "@medusajs/types",
+								"packagePath": "src/tax/common.ts",
+								"qualifiedName": "TaxRateDTO"
+							},
+							"name": "TaxRateDTO",
+							"package": "@medusajs/types"
+						}
+					}
+				}
+			],
+			"groups": [
+				{
+					"title": "Properties",
+					"children": [
+						54024,
+						54025
+					]
+				}
+			],
 			"sources": [
 				{
 					"fileName": "provider.ts",
 					"line": 14,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/core/types/src/tax/provider.ts#L14"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/tax/provider.ts#L14"
 				}
-			],
-			"type": {
-				"type": "reflection",
-				"declaration": {
-					"id": 47726,
-					"name": "__type",
-					"variant": "declaration",
-					"kind": 65536,
-					"flags": {},
-					"children": [
-						{
-							"id": 47727,
-							"name": "shipping_line",
-							"variant": "declaration",
-							"kind": 1024,
-							"flags": {},
-							"comment": {
-								"summary": [
-									{
-										"kind": "text",
-										"text": "The shipping method to calculate taxes for."
-									}
-								]
-							},
-							"sources": [
-								{
-									"fileName": "provider.ts",
-									"line": 18,
-									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/core/types/src/tax/provider.ts#L18"
-								}
-							],
-							"type": {
-								"type": "reference",
-								"target": {
-									"sourceFileName": "../../../../packages/core/types/src/tax/common.ts",
-									"qualifiedName": "TaxableShippingDTO"
-								},
-								"name": "TaxableShippingDTO",
-								"package": "@medusajs/types"
-							}
-						},
-						{
-							"id": 47728,
-							"name": "rates",
-							"variant": "declaration",
-							"kind": 1024,
-							"flags": {},
-							"comment": {
-								"summary": [
-									{
-										"kind": "text",
-										"text": "The rates applicable on the shipping method."
-									}
-								]
-							},
-							"sources": [
-								{
-									"fileName": "provider.ts",
-									"line": 22,
-									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/core/types/src/tax/provider.ts#L22"
-								}
-							],
-							"type": {
-								"type": "array",
-								"elementType": {
-									"type": "reference",
-									"target": {
-										"sourceFileName": "../../../../packages/core/types/src/tax/common.ts",
-										"qualifiedName": "TaxRateDTO"
-									},
-									"name": "TaxRateDTO",
-									"package": "@medusajs/types"
-								}
-							}
-						}
-					],
-					"groups": [
-						{
-							"title": "Properties",
-							"children": [
-								47727,
-								47728
-							]
-						}
-					],
-					"sources": [
-						{
-							"fileName": "provider.ts",
-							"line": 14,
-							"character": 41,
-							"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/core/types/src/tax/provider.ts#L14"
-						}
-					]
-				}
-			}
+			]
 		},
 		{
-			"id": 47729,
+			"id": 54026,
 			"name": "ItemTaxCalculationLine",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -138,113 +123,97 @@
 					}
 				]
 			},
+			"children": [
+				{
+					"id": 54028,
+					"name": "line_item",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The line item to calculate taxes for."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "provider.ts",
+							"line": 33,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/tax/provider.ts#L33"
+						}
+					],
+					"type": {
+						"type": "reference",
+						"target": {
+							"packageName": "@medusajs/types",
+							"packagePath": "src/tax/common.ts",
+							"qualifiedName": "TaxableItemDTO"
+						},
+						"name": "TaxableItemDTO",
+						"package": "@medusajs/types"
+					}
+				},
+				{
+					"id": 54029,
+					"name": "rates",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "The rates applicable on the item."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "provider.ts",
+							"line": 37,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/tax/provider.ts#L37"
+						}
+					],
+					"type": {
+						"type": "array",
+						"elementType": {
+							"type": "reference",
+							"target": {
+								"packageName": "@medusajs/types",
+								"packagePath": "src/tax/common.ts",
+								"qualifiedName": "TaxRateDTO"
+							},
+							"name": "TaxRateDTO",
+							"package": "@medusajs/types"
+						}
+					}
+				}
+			],
+			"groups": [
+				{
+					"title": "Properties",
+					"children": [
+						54028,
+						54029
+					]
+				}
+			],
 			"sources": [
 				{
 					"fileName": "provider.ts",
 					"line": 29,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/core/types/src/tax/provider.ts#L29"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/tax/provider.ts#L29"
 				}
-			],
-			"type": {
-				"type": "reflection",
-				"declaration": {
-					"id": 47730,
-					"name": "__type",
-					"variant": "declaration",
-					"kind": 65536,
-					"flags": {},
-					"children": [
-						{
-							"id": 47731,
-							"name": "line_item",
-							"variant": "declaration",
-							"kind": 1024,
-							"flags": {},
-							"comment": {
-								"summary": [
-									{
-										"kind": "text",
-										"text": "The line item to calculate taxes for."
-									}
-								]
-							},
-							"sources": [
-								{
-									"fileName": "provider.ts",
-									"line": 33,
-									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/core/types/src/tax/provider.ts#L33"
-								}
-							],
-							"type": {
-								"type": "reference",
-								"target": {
-									"sourceFileName": "../../../../packages/core/types/src/tax/common.ts",
-									"qualifiedName": "TaxableItemDTO"
-								},
-								"name": "TaxableItemDTO",
-								"package": "@medusajs/types"
-							}
-						},
-						{
-							"id": 47732,
-							"name": "rates",
-							"variant": "declaration",
-							"kind": 1024,
-							"flags": {},
-							"comment": {
-								"summary": [
-									{
-										"kind": "text",
-										"text": "The rates applicable on the item."
-									}
-								]
-							},
-							"sources": [
-								{
-									"fileName": "provider.ts",
-									"line": 37,
-									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/core/types/src/tax/provider.ts#L37"
-								}
-							],
-							"type": {
-								"type": "array",
-								"elementType": {
-									"type": "reference",
-									"target": {
-										"sourceFileName": "../../../../packages/core/types/src/tax/common.ts",
-										"qualifiedName": "TaxRateDTO"
-									},
-									"name": "TaxRateDTO",
-									"package": "@medusajs/types"
-								}
-							}
-						}
-					],
-					"groups": [
-						{
-							"title": "Properties",
-							"children": [
-								47731,
-								47732
-							]
-						}
-					],
-					"sources": [
-						{
-							"fileName": "provider.ts",
-							"line": 29,
-							"character": 37,
-							"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/core/types/src/tax/provider.ts#L29"
-						}
-					]
-				}
-			}
+			]
 		},
 		{
-			"id": 47733,
+			"id": 54030,
 			"name": "ITaxProvider",
 			"variant": "declaration",
 			"kind": 256,
@@ -315,7 +284,7 @@
 			},
 			"children": [
 				{
-					"id": 47734,
+					"id": 54031,
 					"name": "getIdentifier",
 					"variant": "declaration",
 					"kind": 2048,
@@ -325,12 +294,12 @@
 							"fileName": "provider.ts",
 							"line": 119,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/core/types/src/tax/provider.ts#L119"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/tax/provider.ts#L119"
 						}
 					],
 					"signatures": [
 						{
-							"id": 47735,
+							"id": 54032,
 							"name": "getIdentifier",
 							"variant": "signature",
 							"kind": 4096,
@@ -368,7 +337,7 @@
 									"fileName": "provider.ts",
 									"line": 119,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/core/types/src/tax/provider.ts#L119"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/tax/provider.ts#L119"
 								}
 							],
 							"type": {
@@ -379,7 +348,7 @@
 					]
 				},
 				{
-					"id": 47736,
+					"id": 54033,
 					"name": "getTaxLines",
 					"variant": "declaration",
 					"kind": 2048,
@@ -389,12 +358,12 @@
 							"fileName": "provider.ts",
 							"line": 177,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/core/types/src/tax/provider.ts#L177"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/tax/provider.ts#L177"
 						}
 					],
 					"signatures": [
 						{
-							"id": 47737,
+							"id": 54034,
 							"name": "getTaxLines",
 							"variant": "signature",
 							"kind": 4096,
@@ -468,12 +437,12 @@
 									"fileName": "provider.ts",
 									"line": 177,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/core/types/src/tax/provider.ts#L177"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/tax/provider.ts#L177"
 								}
 							],
 							"parameters": [
 								{
-									"id": 47738,
+									"id": 54035,
 									"name": "itemLines",
 									"variant": "param",
 									"kind": 32768,
@@ -490,14 +459,14 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 47729,
+											"target": 54026,
 											"name": "ItemTaxCalculationLine",
 											"package": "@medusajs/types"
 										}
 									}
 								},
 								{
-									"id": 47739,
+									"id": 54036,
 									"name": "shippingLines",
 									"variant": "param",
 									"kind": 32768,
@@ -514,14 +483,14 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 47725,
+											"target": 54022,
 											"name": "ShippingTaxCalculationLine",
 											"package": "@medusajs/types"
 										}
 									}
 								},
 								{
-									"id": 47740,
+									"id": 54037,
 									"name": "context",
 									"variant": "param",
 									"kind": 32768,
@@ -537,7 +506,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/tax/common.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/tax/common.ts",
 											"qualifiedName": "TaxCalculationContext"
 										},
 										"name": "TaxCalculationContext",
@@ -548,7 +518,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -560,7 +531,8 @@
 												{
 													"type": "reference",
 													"target": {
-														"sourceFileName": "../../../../packages/core/types/src/tax/common.ts",
+														"packageName": "@medusajs/types",
+														"packagePath": "src/tax/common.ts",
 														"qualifiedName": "ItemTaxLineDTO"
 													},
 													"name": "ItemTaxLineDTO",
@@ -569,7 +541,8 @@
 												{
 													"type": "reference",
 													"target": {
-														"sourceFileName": "../../../../packages/core/types/src/tax/common.ts",
+														"packageName": "@medusajs/types",
+														"packagePath": "src/tax/common.ts",
 														"qualifiedName": "ShippingTaxLineDTO"
 													},
 													"name": "ShippingTaxLineDTO",
@@ -590,8 +563,8 @@
 				{
 					"title": "Methods",
 					"children": [
-						47734,
-						47736
+						54031,
+						54033
 					]
 				}
 			],
@@ -600,7 +573,7 @@
 					"fileName": "provider.ts",
 					"line": 104,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/87d77fa1b56ec287aa6655aaa2f54245387aa2f2/packages/core/types/src/tax/provider.ts#L104"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/tax/provider.ts#L104"
 				}
 			]
 		}
@@ -609,85 +582,92 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				47733
+				54030
 			]
 		},
 		{
 			"title": "Type Aliases",
 			"children": [
-				47725,
-				47729
+				54022,
+				54026
 			]
 		}
 	],
 	"packageName": "@medusajs/types",
 	"symbolIdMap": {
-		"47724": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54021": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": ""
 		},
-		"47725": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54022": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ShippingTaxCalculationLine"
 		},
-		"47726": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
-			"qualifiedName": "__type"
-		},
-		"47727": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54024": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "__type.shipping_line"
 		},
-		"47728": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54025": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "__type.rates"
 		},
-		"47729": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54026": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ItemTaxCalculationLine"
 		},
-		"47730": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
-			"qualifiedName": "__type"
-		},
-		"47731": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54028": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "__type.line_item"
 		},
-		"47732": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54029": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "__type.rates"
 		},
-		"47733": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54030": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ITaxProvider"
 		},
-		"47734": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54031": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ITaxProvider.getIdentifier"
 		},
-		"47735": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54032": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ITaxProvider.getIdentifier"
 		},
-		"47736": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54033": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ITaxProvider.getTaxLines"
 		},
-		"47737": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54034": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ITaxProvider.getTaxLines"
 		},
-		"47738": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54035": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "itemLines"
 		},
-		"47739": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54036": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "shippingLines"
 		},
-		"47740": {
-			"sourceFileName": "../../../../packages/core/types/src/tax/provider.ts",
+		"54037": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "context"
 		}
 	},
@@ -696,7 +676,7 @@
 			"1": "../../../../packages/core/types/src/tax/provider.ts"
 		},
 		"reflections": {
-			"1": 47724
+			"1": 54021
 		}
 	}
 }

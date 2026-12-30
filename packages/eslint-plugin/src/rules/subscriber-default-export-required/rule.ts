@@ -1,5 +1,6 @@
 import { AST_NODE_TYPES, TSESTree } from "@typescript-eslint/utils"
 import { createRule } from "../../create-rule"
+import { getFileReportLoc } from "../../util/report"
 
 type MessageIds = "missingDefaultExport"
 
@@ -36,12 +37,12 @@ export const rule = createRule<[], MessageIds>({
           }
         }
       },
-      "Program:exit"(node: TSESTree.Program) {
+      "Program:exit"() {
         if (hasDefaultExport) {
           return
         }
         context.report({
-          node,
+          loc: getFileReportLoc(context.sourceCode),
           messageId: "missingDefaultExport",
         })
       },

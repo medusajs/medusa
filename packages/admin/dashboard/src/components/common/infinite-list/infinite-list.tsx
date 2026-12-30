@@ -16,7 +16,7 @@ type InfiniteListProps<TResponse, TEntity, TParams> = {
 export const InfiniteList = <
   TResponse extends { count: number; offset: number; limit: number },
   TEntity extends { id: string },
-  TParams extends { offset?: number; limit?: number }
+  TParams extends { offset?: number; limit?: number },
 >({
   queryKey,
   queryFn,
@@ -63,8 +63,8 @@ export const InfiniteList = <
   }, [data, responseKey])
 
   const parentRef = useRef<HTMLDivElement>(null)
-  const startObserver = useRef<IntersectionObserver>()
-  const endObserver = useRef<IntersectionObserver>()
+  const startObserver = useRef<IntersectionObserver>(undefined)
+  const endObserver = useRef<IntersectionObserver>(undefined)
   const fetchNextPageRef = useRef(fetchNextPage)
   const fetchPreviousPageRef = useRef(fetchPreviousPage)
 

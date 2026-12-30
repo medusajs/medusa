@@ -24,6 +24,7 @@ import {
   dynamicImport,
   executeWithConcurrency,
   FeatureFlag,
+  getBuildManifest,
   GraphQLUtils,
   isObject,
   isSharedConnectionSymbol,
@@ -37,6 +38,7 @@ import {
   withDbTroubleshootingLink,
   DBTroubleshootingSection,
 } from "@medusajs/utils"
+import { createHash } from "crypto"
 import { Link } from "./link"
 import {
   MedusaModule,
@@ -48,6 +50,8 @@ import { createQuery } from "./remote-query"
 import { MODULE_SCOPE } from "./types"
 
 const LinkModulePackage = MODULE_PACKAGE_NAMES[Modules.LINK]
+
+const SSL_NOT_SUPPORTED_REGEX = /server does not support SSL/i
 
 function getMigrationConnectionTimeout(): number {
   return process.env.MEDUSA_DB_MIGRATION_CONNECTION_TIMEOUT
@@ -61,12 +65,28 @@ function getMigrationConnectionTimeout(): number {
  * database URL or an SSL handshake that never completes) hangs the migrator
  * indefinitely with no error. This fails fast with an actionable message
  * instead.
+ *
+ * The pool retries failed connections and only reports them through its
+ * `createFail` event, so the underlying error is read from there.
  */
 export async function verifyMigrationConnection(
   knex: ReturnType<typeof ModulesSdkUtils.createPgConnection>
 ): Promise<void> {
   const connectionTimeout = getMigrationConnectionTimeout()
+  const pool = knex.client?.pool
   let timeoutHandle: ReturnType<typeof setTimeout> | undefined
+  let lastConnectionError: Error | undefined
+  let onCreateFail: ((eventId: unknown, error: Error) => void) | undefined
+
+  const sslNotSupported = new Promise<never>((_, reject) => {
+    onCreateFail = (_eventId, error) => {
+      lastConnectionError = error
+      if (SSL_NOT_SUPPORTED_REGEX.test(error?.message)) {
+        reject(error)
+      }
+    }
+    pool?.on?.("createFail", onCreateFail)
+  })
 
   const timeout = new Promise<never>((_, reject) => {
     timeoutHandle = setTimeout(() => {
@@ -76,7 +96,11 @@ export async function verifyMigrationConnection(
           withDbTroubleshootingLink(
             `Could not connect to the database while running migrations. The connection timed out after ${
               connectionTimeout / 1000
-            } seconds, which usually indicates an incorrect database URL or an SSL configuration issue.`,
+            } seconds, which usually indicates an incorrect database URL or an SSL configuration issue.${
+              lastConnectionError
+                ? ` Last connection error: ${lastConnectionError.message}`
+                : ""
+            }`,
             DBTroubleshootingSection.MIGRATIONS
           )
         )
@@ -85,18 +109,22 @@ export async function verifyMigrationConnection(
   })
 
   try {
-    await Promise.race([knex.raw("SELECT 1"), timeout])
+    await Promise.race([knex.raw("SELECT 1"), timeout, sslNotSupported])
   } catch (error) {
     if (error instanceof MedusaError) {
       throw error
     }
+
+    const hint = SSL_NOT_SUPPORTED_REGEX.test(error?.message)
+      ? `Medusa uses SSL by default when the database host isn't localhost. To disable SSL, add "sslmode=disable" to the database URL's query parameters, or set "projectConfig.databaseDriverOptions.connection.ssl" to false in medusa-config.ts.`
+      : "This usually indicates an incorrect database URL or an SSL configuration issue."
 
     throw new MedusaError(
       MedusaError.Types.DB_ERROR,
       withDbTroubleshootingLink(
         `Could not connect to the database while running migrations: ${
           error?.message ?? error
-        }. This usually indicates an incorrect database URL or an SSL configuration issue.`,
+        }. ${hint}`,
         DBTroubleshootingSection.MIGRATIONS
       )
     )
@@ -104,6 +132,7 @@ export async function verifyMigrationConnection(
     if (timeoutHandle) {
       clearTimeout(timeoutHandle)
     }
+    pool?.removeListener?.("createFail", onCreateFail)
   }
 }
 
@@ -333,7 +362,11 @@ function isMedusaModule(mod) {
   return typeof mod?.initialize === "function"
 }
 
-function cleanAndMergeSchema(loadedSchema) {
+/**
+ * Cleans and merges the modules' schemas into the query graph's type
+ * definitions. Also run at build time, to precompute them.
+ */
+export function mergeLoadedSchema(loadedSchema: string) {
   const defaultMedusaSchema = `
     scalar DateTime
     scalar JSON
@@ -342,14 +375,82 @@ function cleanAndMergeSchema(loadedSchema) {
   const { schema: cleanedSchema, notFound } = GraphQLUtils.cleanGraphQLSchema(
     defaultMedusaSchema + loadedSchema
   )
-  const mergedSchema = GraphQLUtils.mergeTypeDefs(cleanedSchema)
   return {
-    schema: GraphQLUtils.makeExecutableSchema({ typeDefs: mergedSchema }),
+    typeDefs: GraphQLUtils.mergeTypeDefs(cleanedSchema),
     notFound,
   }
 }
 
-function getLoadedSchema(): string {
+let lastMergedSchemaInput: string | undefined
+
+/**
+ * The schema input the query graph was last built from, as merged (in the
+ * order the joiner configs were registered). Lets a build step precompute
+ * exactly what the app merges at boot.
+ */
+export function getLastMergedSchemaInput() {
+  return lastMergedSchemaInput
+}
+
+/**
+ * The current joiner configs' schemas, sorted by service name, then schema
+ * text. Modules load concurrently, so joiner configs register in a varying
+ * order: this is the same text whatever that order was. A build precomputes
+ * the query graph schema from it, so that two builds of the same app merge
+ * the same input and give the same type definitions.
+ */
+export function getSortedLoadedSchema(): string {
+  return MedusaModule.getAllJoinerConfigs()
+    .map((joinerConfig) => ({
+      key: joinerConfig?.serviceName ?? "",
+      schema: joinerConfig?.schema ?? "",
+    }))
+    .sort((a, b) =>
+      a.key === b.key
+        ? a.schema.localeCompare(b.schema)
+        : a.key.localeCompare(b.key)
+    )
+    .map(({ schema }) => schema)
+    .join("\n")
+}
+
+/**
+ * Hash of the current joiner configs' schemas, for matching them against a
+ * build manifest's `graphqlSchema.inputHash`. Taken over the sorted schemas,
+ * so it doesn't depend on the order the joiner configs registered in. At boot
+ * the merge itself still uses the registration order.
+ */
+export function getLoadedSchemaHash(): string {
+  return createHash("sha1").update(getSortedLoadedSchema()).digest("hex")
+}
+
+/**
+ * @internal exported for tests
+ */
+export function cleanAndMergeSchema(loadedSchema: string) {
+  lastMergedSchemaInput = loadedSchema
+
+  const precomputed = getBuildManifest()?.graphqlSchema
+  if (precomputed && precomputed.inputHash === getLoadedSchemaHash()) {
+    return {
+      schema: GraphQLUtils.buildASTSchema(
+        GraphQLUtils.parse(precomputed.typeDefs)
+      ),
+      notFound: precomputed.notFound,
+    }
+  }
+
+  const { typeDefs, notFound } = mergeLoadedSchema(loadedSchema)
+  return {
+    schema: GraphQLUtils.makeExecutableSchema({ typeDefs }),
+    notFound,
+  }
+}
+
+/**
+ * @internal exported for tests
+ */
+export function getLoadedSchema(): string {
   return MedusaModule.getAllJoinerConfigs()
     .map((joinerConfig) => joinerConfig?.schema ?? "")
     .join("\n")
@@ -657,9 +758,8 @@ async function MedusaApp_({
         if (action === "revert") {
           await MedusaModule.migrateDown(migrationOptions, migrationNames)
         } else if (action === "run") {
-          const ranMigrationsResult = await MedusaModule.migrateUp(
-            migrationOptions
-          )
+          const ranMigrationsResult =
+            await MedusaModule.migrateUp(migrationOptions)
 
           // Store for revert if anything goes wrong later
           executedResolutions.push([

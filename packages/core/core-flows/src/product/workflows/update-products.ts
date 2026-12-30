@@ -27,6 +27,7 @@ import {
   useRemoteQueryStep,
 } from "../../common"
 import { upsertVariantPricesWorkflow } from "./upsert-variant-prices"
+import { createProductVariantsDefaultInventoryStep } from "../steps/create-product-variants-default-inventory"
 import { dismissProductVariantsInventoryStep } from "../steps/dismiss-product-variants-inventory"
 
 /**
@@ -46,7 +47,8 @@ export type UpdateProductsWorkflowInputSelector = {
      */
     sales_channels?: { id: string }[]
     /**
-     * The variants to update.
+     * The variants to set. This replaces the products' full variant list, so existing variants
+     * that aren't included are deleted. Pass a variant's `id` to update it, or omit the `id` to create a new variant.
      */
     variants?: UpdateProductVariantWorkflowInputDTO[]
     /**
@@ -69,7 +71,8 @@ export type UpdateProductsWorkflowInputProducts = {
      */
     sales_channels?: { id: string }[]
     /**
-     * The variants to update.
+     * The variants to set. This replaces the product's full variant list, so existing variants
+     * that aren't included are deleted. Pass a variant's `id` to update it, or omit the `id` to create a new variant.
      */
     variants?: UpdateProductVariantWorkflowInputDTO[]
     /**
@@ -83,8 +86,7 @@ export type UpdateProductsWorkflowInputProducts = {
  * The data to update one or more products, along with custom data that's passed to the workflow's hooks.
  */
 export type UpdateProductWorkflowInput =
-  | UpdateProductsWorkflowInputSelector
-  | UpdateProductsWorkflowInputProducts
+  UpdateProductsWorkflowInputSelector | UpdateProductsWorkflowInputProducts
 
 function prepareUpdateProductInput({
   input,
@@ -352,6 +354,14 @@ export const updateProductsWorkflowId = "update-products"
  *
  * :::
  *
+ * :::note
+ *
+ * If you pass `variants` for a product, they replace the product's full variant list. Existing variants that aren't in the list are deleted
+ * without executing {@link deleteProductVariantsWorkflow} or its `productVariantsDeleted` hook. So, if you guard variant deletion in that hook,
+ * apply the same guard before executing this workflow, as its `productsUpdated` hook only runs after the products are updated.
+ *
+ * :::
+ *
  * @example
  * To update products by their IDs:
  *
@@ -445,34 +455,51 @@ export const updateProductsWorkflow = createWorkflow(
     const toUpdateInput = transform({ input }, prepareUpdateProductInput)
     const updatedProducts = updateProductsStep(toUpdateInput)
 
-    const variantsToDismissInventory = transform(
+    const { variantsToDismissInventory, variantsToCreateInventory } = transform(
       { input, updatedProducts },
       (data) => {
-        const variantIds: string[] = []
+        const variantsToDismissInventory: string[] = []
+        const variantsToCreateInventory: string[] = []
+
+        const collect = (variant: {
+          id?: string
+          manage_inventory?: boolean
+        }) => {
+          if (!variant.id) {
+            return
+          }
+
+          if (variant.manage_inventory === false) {
+            variantsToDismissInventory.push(variant.id)
+          } else if (variant.manage_inventory === true) {
+            variantsToCreateInventory.push(variant.id)
+          }
+        }
 
         if ("products" in data.input) {
           for (const product of data.input.products) {
             for (const variant of product.variants ?? []) {
-              if (variant.id && variant.manage_inventory === false) {
-                variantIds.push(variant.id)
-              }
+              collect(variant)
             }
           }
         } else if (data.input.update?.variants?.length) {
           for (const variant of data.input.update.variants) {
-            if (variant.id && variant.manage_inventory === false) {
-              variantIds.push(variant.id)
-            }
+            collect(variant)
           }
         }
 
-        return variantIds
+        return { variantsToDismissInventory, variantsToCreateInventory }
       }
     )
 
-    dismissProductVariantsInventoryStep({
-      variantIds: variantsToDismissInventory,
-    })
+    parallelize(
+      dismissProductVariantsInventoryStep({
+        variantIds: variantsToDismissInventory,
+      }),
+      createProductVariantsDefaultInventoryStep({
+        variantIds: variantsToCreateInventory,
+      })
+    )
 
     const salesChannelLinks = transform(
       { input, updatedProducts },

@@ -1,5 +1,6 @@
 import { Checkbox } from "@medusajs/ui"
 import { createColumnHelper } from "@tanstack/react-table"
+import { DataTableFeatures } from "../../../../../components/table/data-table/data-table-features"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 
@@ -7,8 +8,12 @@ import {
   ProductCell,
   ProductHeader,
 } from "../../../../../components/table/table-cells/product/product-cell"
+import {
+  VariantInventoryCell,
+  VariantInventoryHeader,
+} from "../../../../../components/table/table-cells/product/variant-inventory-cell"
 
-const columnHelper = createColumnHelper<any>()
+const columnHelper = createColumnHelper<DataTableFeatures, any>()
 
 export const useOrderEditItemsTableColumns = (currencyCode: string) => {
   const { t } = useTranslation()
@@ -21,6 +26,7 @@ export const useOrderEditItemsTableColumns = (currencyCode: string) => {
           return (
             <Checkbox
               checked={
+                !table.getIsAllPageRowsSelected() &&
                 table.getIsSomePageRowsSelected()
                   ? "indeterminate"
                   : table.getIsAllPageRowsSelected()
@@ -61,6 +67,11 @@ export const useOrderEditItemsTableColumns = (currencyCode: string) => {
       }),
       columnHelper.accessor("title", {
         header: t("fields.title"),
+      }),
+      columnHelper.display({
+        id: "inventory",
+        header: () => <VariantInventoryHeader />,
+        cell: ({ row }) => <VariantInventoryCell variant={row.original} />,
       }),
     ],
     [t, currencyCode]

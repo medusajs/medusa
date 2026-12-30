@@ -1,12 +1,16 @@
-import { FindConfig, QueryConfig, RequestQueryFields } from "@medusajs/types"
+import {
+  FindConfig,
+  QueryConfig,
+  RbacContext,
+  RequestQueryFields,
+} from "@medusajs/types"
 import {
   buildOrder,
-  FeatureFlag,
+  ContainerRegistrationKeys,
   isDefined,
   isPresent,
   MedusaError,
   pickDeep,
-  PolicyDefinition,
   promiseAll,
   stringToSelectRelationObject,
 } from "@medusajs/utils"
@@ -18,7 +22,10 @@ import {
   IFieldFilter,
   RestrictedFieldFilter,
 } from "./field-filtering"
-import { RBACFieldFilter } from "./policies/rbac-field-filter"
+import {
+  createRequestRbacFilter,
+  validateFilterPaths,
+} from "./policies/request-rbac-filter"
 
 export function pickByConfig<TModel>(
   obj: TModel | TModel[],
@@ -36,12 +43,38 @@ export function pickByConfig<TModel>(
   return obj
 }
 
+/**
+ * Lists the dotted paths a filter object targets. Operators, such as `$and` or
+ * `$gt`, aren't part of the path.
+ */
+function getFilterPaths(filters: unknown, parentPath = ""): string[] {
+  if (Array.isArray(filters) && filters.length) {
+    return filters.flatMap((filter) => getFilterPaths(filter, parentPath))
+  }
+
+  if (filters && typeof filters === "object" && Object.keys(filters).length) {
+    return Object.entries(filters).flatMap(([key, value]) => {
+      if (!isDefined(value)) {
+        return []
+      }
+
+      if (key.startsWith("$")) {
+        return getFilterPaths(value, parentPath)
+      }
+
+      return getFilterPaths(value, parentPath ? `${parentPath}.${key}` : key)
+    })
+  }
+
+  return parentPath ? [parentPath] : []
+}
+
 export async function prepareListQuery<T extends RequestQueryFields, TEntity>(
   validated: T,
   queryConfig: QueryConfig<TEntity> & { restricted?: string[] } = {},
   req?: MedusaRequest & {
-    policies?: PolicyDefinition[]
     auth_context?: AuthContext
+    rbac_context?: RbacContext
   }
 ) {
   const {
@@ -59,24 +92,24 @@ export async function prepareListQuery<T extends RequestQueryFields, TEntity>(
     limit = defaultLimit,
     offset = 0,
     with_deleted,
+    ...requestFilters
   } = validated
 
   const parsedFields = FieldParser.parse(fields, defaults as string[])
   const { fields: allFields, starFields } = parsedFields
 
-  const rbacFilterFieldsFeatureFlag =
-    FeatureFlag.isFeatureEnabled("rbac_filter_fields")
-
   const filters: IFieldFilter[] = []
 
-  if (req?.policies && entity && rbacFilterFieldsFeatureFlag) {
-    filters.push(
-      new RBACFieldFilter({
-        policies: req.policies,
-        userRoles: (req.auth_context?.app_metadata?.roles as string[]) || [],
-        container: req.scope,
-      })
-    )
+  const rbacFilter = entity ? createRequestRbacFilter(req) : undefined
+
+  if (rbacFilter) {
+    filters.push(rbacFilter)
+
+    await validateFilterPaths({
+      rbacFilter,
+      entity: entity as string,
+      paths: getFilterPaths(requestFilters),
+    })
   }
 
   if (allowed.length) {
@@ -92,12 +125,10 @@ export async function prepareListQuery<T extends RequestQueryFields, TEntity>(
   )
   const notAllowedFields = [...new Set(notAllowedArrays.flat())]
 
-  if (notAllowedFields.length && rbacFilterFieldsFeatureFlag) {
-    notAllowedFields.forEach((field) => {
-      allFields.delete(field)
-      starFields.delete(field)
-    })
-  }
+  notAllowedFields.forEach((field) => {
+    allFields.delete(field)
+    starFields.delete(field)
+  })
 
   // Disallowed fields are a hard security boundary and are always stripped,
   // independent of any feature flag, so sensitive relations (order, customer,
@@ -111,6 +142,16 @@ export async function prepareListQuery<T extends RequestQueryFields, TEntity>(
       allFields.delete(field)
       starFields.delete(field)
     })
+    notAllowedFields.push(...disallowedFields)
+  }
+
+  if (notAllowedFields.length && req?.scope) {
+    const removedFields = [...new Set(notAllowedFields)].join(", ")
+    req.scope
+      .resolve(ContainerRegistrationKeys.LOGGER)
+      .debug(
+        `Fields removed from the query on ${req.method} ${req.path} because they aren't allowed: ${removedFields}`
+      )
   }
 
   // TODO: maintain backward compatibility, remove in the future
@@ -132,7 +173,23 @@ export async function prepareListQuery<T extends RequestQueryFields, TEntity>(
       orderBy = { [order]: "ASC" }
     }
 
-    if (allowed.length && !allowed.includes(orderField)) {
+    const parsedOrderFields = {
+      fields: new Set([orderField]),
+      starFields: new Set<string>(),
+    }
+    const orderFilters = disallowed.length
+      ? [...filters, new DisallowedFieldFilter({ disallowed })]
+      : filters
+    const notAllowedOrderFields = await promiseAll(
+      orderFilters.map((f) =>
+        f.getNotAllowedFields({
+          entity: entity as string,
+          parsedFields: parsedOrderFields,
+        })
+      )
+    )
+
+    if (notAllowedOrderFields.flat().length) {
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
         `Order field ${orderField} is not valid`
@@ -171,13 +228,13 @@ export async function prepareListQuery<T extends RequestQueryFields, TEntity>(
 
 export async function prepareRetrieveQuery<
   T extends RequestQueryFields,
-  TEntity
+  TEntity,
 >(
   validated: T,
   queryConfig?: QueryConfig<TEntity> & { restricted?: string[] },
   req?: MedusaRequest & {
-    policies?: PolicyDefinition[]
     auth_context?: AuthContext
+    rbac_context?: RbacContext
   }
 ) {
   const { listConfig, remoteQueryConfig } = await prepareListQuery(
