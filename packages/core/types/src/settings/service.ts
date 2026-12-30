@@ -14,11 +14,13 @@ import {
   PropertyLabelFilterableFields,
 } from "./common"
 import {
-  CreateViewConfigurationDTO,
-  UpdateViewConfigurationDTO,
   CreateLayoutConfigurationDTO,
   CreatePropertyLabelDTO,
+  CreateViewConfigurationDTO,
   UpdatePropertyLabelDTO,
+  UpdateViewConfigurationDTO,
+  UpdateViewConfigurationWithIdDTO,
+  UpdateViewConfigurationWithSelectorDTO,
   UpsertPropertyLabelDTO,
 } from "./mutations"
 
@@ -250,6 +252,78 @@ export interface ISettingsModuleService extends IModuleService {
   updateViewConfigurations(
     idOrSelector: FilterableViewConfigurationProps,
     data: UpdateViewConfigurationDTO,
+    sharedContext?: Context
+  ): Promise<ViewConfigurationDTO[]>
+
+  /**
+   * This method updates an existing view configuration, identified by the ID in the passed object.
+   *
+   * @param {UpdateViewConfigurationWithIdDTO} data - The ID of the view configuration and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ViewConfigurationDTO>} The updated view configuration.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const viewConfiguration = await settingsModuleService.updateViewConfigurations({
+   *   id: "vconf_123",
+   *   name: "My view",
+   * })
+   */
+  updateViewConfigurations(
+    data: UpdateViewConfigurationWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ViewConfigurationDTO>
+
+  /**
+   * This method updates existing view configurations matching the filters in the passed object.
+   *
+   * @param {UpdateViewConfigurationWithSelectorDTO} data - The filters specifying which view configurations to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ViewConfigurationDTO[]>} The updated view configurations.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const viewConfigurations = await settingsModuleService.updateViewConfigurations({
+   *   selector: {
+   *     id: "vconf_123",
+   *   },
+   *   data: {
+   *     name: "My view",
+   *   },
+   * })
+   */
+  updateViewConfigurations(
+    data: UpdateViewConfigurationWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ViewConfigurationDTO[]>
+
+  /**
+   * This method updates multiple view configurations, each with its own attributes.
+   *
+   * @param {(UpdateViewConfigurationWithIdDTO | UpdateViewConfigurationWithSelectorDTO)[]} data - The updates to perform. Each identifies view configurations either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ViewConfigurationDTO[]>} The updated view configurations.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const viewConfigurations = await settingsModuleService.updateViewConfigurations([
+   *   {
+   *     id: "vconf_123",
+   *     name: "My view",
+   *   },
+   *   {
+   *     id: "vconf_321",
+   *     name: "Another view",
+   *   },
+   * ])
+   */
+  updateViewConfigurations(
+    data: (
+      UpdateViewConfigurationWithIdDTO | UpdateViewConfigurationWithSelectorDTO
+    )[],
     sharedContext?: Context
   ): Promise<ViewConfigurationDTO[]>
 

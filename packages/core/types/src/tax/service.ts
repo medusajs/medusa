@@ -22,6 +22,8 @@ import {
   CreateTaxRegionDTO,
   FilterableTaxProviderProps,
   UpdateTaxRateDTO,
+  UpdateTaxRateWithIdDTO,
+  UpdateTaxRateWithSelectorDTO,
   UpdateTaxRegionDTO,
   UpsertTaxRateDTO,
 } from "./mutations"
@@ -305,6 +307,76 @@ export interface ITaxModuleService extends IModuleService {
   updateTaxRates(
     selector: FilterableTaxRateProps,
     data: UpdateTaxRateDTO,
+    sharedContext?: Context
+  ): Promise<TaxRateDTO[]>
+
+  /**
+   * This method updates an existing tax rate, identified by the ID in the passed object.
+   *
+   * @param {UpdateTaxRateWithIdDTO} data - The ID of the tax rate and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<TaxRateDTO>} The updated tax rate.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const taxRate = await taxModuleService.updateTaxRates({
+   *   id: "txr_123",
+   *   rate: 10,
+   * })
+   */
+  updateTaxRates(
+    data: UpdateTaxRateWithIdDTO,
+    sharedContext?: Context
+  ): Promise<TaxRateDTO>
+
+  /**
+   * This method updates existing tax rates matching the filters in the passed object.
+   *
+   * @param {UpdateTaxRateWithSelectorDTO} data - The filters specifying which tax rates to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<TaxRateDTO[]>} The updated tax rates.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const taxRates = await taxModuleService.updateTaxRates({
+   *   selector: {
+   *     id: "txr_123",
+   *   },
+   *   data: {
+   *     rate: 10,
+   *   },
+   * })
+   */
+  updateTaxRates(
+    data: UpdateTaxRateWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<TaxRateDTO[]>
+
+  /**
+   * This method updates multiple tax rates, each with its own attributes.
+   *
+   * @param {(UpdateTaxRateWithIdDTO | UpdateTaxRateWithSelectorDTO)[]} data - The updates to perform. Each identifies tax rates either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<TaxRateDTO[]>} The updated tax rates.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const taxRates = await taxModuleService.updateTaxRates([
+   *   {
+   *     id: "txr_123",
+   *     rate: 10,
+   *   },
+   *   {
+   *     id: "txr_321",
+   *     rate: 20,
+   *   },
+   * ])
+   */
+  updateTaxRates(
+    data: (UpdateTaxRateWithIdDTO | UpdateTaxRateWithSelectorDTO)[],
     sharedContext?: Context
   ): Promise<TaxRateDTO[]>
 

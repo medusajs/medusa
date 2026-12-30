@@ -9,6 +9,7 @@ type Case = {
   model: string
   field: string
   values?: [any, any, any]
+  ignoresUnknownId?: boolean
   create: (service: any) => Promise<{ id: string }[]>
 }
 
@@ -30,6 +31,63 @@ const createProductWithOption = async (service: any) =>
     options: [{ title: "size", values: ["s", "m"] }],
   })
 
+const createCarts = (service: any) =>
+  service.createCarts([
+    {
+      currency_code: "usd",
+      items: [{ title: "x", quantity: 1, unit_price: 1 }],
+    },
+    {
+      currency_code: "usd",
+      items: [{ title: "y", quantity: 1, unit_price: 1 }],
+    },
+  ])
+
+const createOrders = (service: any) =>
+  service.createOrders([
+    {
+      currency_code: "usd",
+      items: [{ title: "x", quantity: 1, unit_price: 1 }],
+    },
+    {
+      currency_code: "usd",
+      items: [{ title: "y", quantity: 1, unit_price: 1 }],
+    },
+  ])
+
+const createTaxRates = async (service: any) => {
+  const region = await service.createTaxRegions({ country_code: "us" })
+
+  return await service.createTaxRates([
+    { tax_region_id: region.id, name: "rate 1", code: "rate-1", rate: 1 },
+    { tax_region_id: region.id, name: "rate 2", code: "rate-2", rate: 2 },
+  ])
+}
+
+const createViewConfigurations = (service: any) =>
+  service.createViewConfigurations([
+    {
+      entity: "orders",
+      name: "view 1",
+      user_id: "user",
+      configuration: {
+        visible_columns: ["id"],
+        column_order: ["id"],
+        filters: { a: 1 },
+      },
+    },
+    {
+      entity: "orders",
+      name: "view 2",
+      user_id: "user",
+      configuration: {
+        visible_columns: ["id"],
+        column_order: ["id"],
+        filters: { a: 1 },
+      },
+    },
+  ])
+
 const productCase = (
   model: string,
   field: string,
@@ -37,6 +95,75 @@ const productCase = (
 ): Case => ({ module: Modules.PRODUCT, model, field, create })
 
 const cases: Case[] = [
+  {
+    module: Modules.CUSTOMER,
+    model: "Customers",
+    field: "first_name",
+    create: (service) =>
+      service.createCustomers([{ first_name: "x" }, { first_name: "y" }]),
+  },
+  {
+    module: Modules.CUSTOMER,
+    model: "CustomerGroups",
+    field: "name",
+    create: (service) =>
+      service.createCustomerGroups([{ name: "group 1" }, { name: "group 2" }]),
+  },
+  {
+    module: Modules.CUSTOMER,
+    model: "CustomerAddresses",
+    field: "first_name",
+    create: async (service) => {
+      const customer = await service.createCustomers({ first_name: "x" })
+
+      return await service.createCustomerAddresses([
+        { customer_id: customer.id, first_name: "x" },
+        { customer_id: customer.id, first_name: "y" },
+      ])
+    },
+  },
+  {
+    module: Modules.TAX,
+    model: "TaxRates",
+    field: "name",
+    ignoresUnknownId: true,
+    create: createTaxRates,
+  },
+  {
+    module: Modules.SETTINGS,
+    model: "ViewConfigurations",
+    field: "name",
+    ignoresUnknownId: true,
+    create: createViewConfigurations,
+  },
+  {
+    module: Modules.CART,
+    model: "Carts",
+    field: "email",
+    create: createCarts,
+  },
+  {
+    module: Modules.CART,
+    model: "LineItems",
+    field: "title",
+    create: async (service) => {
+      await createCarts(service)
+      return await service.listLineItems()
+    },
+  },
+  {
+    module: Modules.ORDER,
+    model: "Orders",
+    field: "email",
+    create: createOrders,
+  },
+  {
+    module: Modules.ORDER,
+    model: "OrderLineItems",
+    field: "title",
+    create: async (service) =>
+      (await createOrders(service)).flatMap(({ items }) => items),
+  },
   {
     module: Modules.REGION,
     model: "Regions",
@@ -204,6 +331,7 @@ const cases: Case[] = [
 ]
 
 medusaIntegrationTestRunner({
+  env: { MEDUSA_FF_VIEW_CONFIGURATIONS: true },
   testSuite: ({ getContainer }) => {
     let container: MedusaContainer
 
@@ -213,7 +341,14 @@ medusaIntegrationTestRunner({
 
     describe.each(cases)(
       "update$model",
-      ({ module, model, field, values = ["a", "b", "c"], create }) => {
+      ({
+        module,
+        model,
+        field,
+        values = ["a", "b", "c"],
+        ignoresUnknownId,
+        create,
+      }) => {
         let service: any
         let first: { id: string }
         let second: { id: string }
@@ -257,6 +392,24 @@ medusaIntegrationTestRunner({
           expect(await read()).toEqual([a, b])
         })
 
+        it("merges updates with the same ID", async () => {
+          const [, secondValue] = await read()
+          const result = await update([
+            { id: first.id, [field]: a },
+            { id: first.id },
+          ])
+
+          expect(result).toHaveLength(1)
+          expect(await read()).toEqual([a, secondValue])
+        })
+
+        it("returns an empty array for an empty array", async () => {
+          const before = await read()
+
+          expect(await update([])).toEqual([])
+          expect(await read()).toEqual(before)
+        })
+
         it("updates by selector and data objects", async () => {
           const [, secondValue] = await read()
           const result = await update({
@@ -290,8 +443,12 @@ medusaIntegrationTestRunner({
           await expect(
             update([{ id: "missing", [field]: a }])
           ).rejects.toThrow()
-          await expect(update({ id: "missing", [field]: a })).rejects.toThrow()
-          await expect(update([{ [field]: a }])).rejects.toThrow("selector")
+          if (!ignoresUnknownId) {
+            await expect(
+              update({ id: "missing", [field]: a })
+            ).rejects.toThrow()
+          }
+          await expect(update([{ [field]: a }])).rejects.toThrow()
           await expect(
             update({ selector: undefined, data: { [field]: a } })
           ).rejects.toThrow("selector")
@@ -380,6 +537,161 @@ medusaIntegrationTestRunner({
         await expect(
           service.updateProductOptions([{ id: option.id, is_exclusive: true }])
         ).rejects.toThrow("from global to exclusive")
+      })
+    })
+
+    describe("positional array of IDs", () => {
+      it.each([
+        [
+          "updateCustomers",
+          Modules.CUSTOMER,
+          (service) =>
+            service.createCustomers([{ last_name: "x" }, { last_name: "y" }]),
+          { first_name: "a" },
+        ],
+        [
+          "updateCustomerGroups",
+          Modules.CUSTOMER,
+          (service) =>
+            service.createCustomerGroups([{ name: "x" }, { name: "y" }]),
+          { metadata: { a: 1 } },
+        ],
+        ["updateTaxRates", Modules.TAX, createTaxRates, { name: "a" }],
+      ] as [string, string, (service: any) => Promise<any[]>, object][])(
+        "%s updates every ID with the same data",
+        async (method, module, create, data) => {
+          const service: any = container.resolve(module)
+          const ids = (await create(service)).map(({ id }) => id)
+          const result = await service[method](ids, data)
+
+          expect(result).toHaveLength(2)
+          expect(result).toEqual([
+            expect.objectContaining(data),
+            expect.objectContaining(data),
+          ])
+        }
+      )
+    })
+
+    describe("updateTaxRates", () => {
+      it("replaces the rules of each rate in an array", async () => {
+        const service: any = container.resolve(Modules.TAX)
+        const [first, second] = await createTaxRates(service)
+        const rule = (reference_id: string) => ({
+          reference: "product",
+          reference_id,
+        })
+        const read = async () => {
+          const rules = await service.listTaxRateRules({
+            tax_rate_id: [first.id, second.id],
+          })
+
+          return [first, second].map(({ id }) =>
+            rules
+              .filter((rule) => rule.tax_rate_id === id)
+              .map(({ reference_id }) => reference_id)
+              .sort()
+          )
+        }
+
+        await service.updateTaxRates([
+          { id: first.id, rules: [rule("1"), rule("2")] },
+          { selector: { id: second.id }, data: { rules: [rule("3")] } },
+        ])
+        expect(await read()).toEqual([["1", "2"], ["3"]])
+
+        const input = [
+          { id: first.id, rules: [rule("1")] },
+          { id: second.id, name: "renamed" },
+        ]
+        await service.updateTaxRates(input)
+        expect(await read()).toEqual([["1"], ["3"]])
+        expect(input[0].rules).toHaveLength(1)
+
+        await service.updateTaxRates([{ id: first.id, rules: [] }])
+        expect(await read()).toEqual([[], ["3"]])
+      })
+    })
+
+    describe("updateViewConfigurations", () => {
+      it("replaces the configuration in an array instead of merging it", async () => {
+        const service: any = container.resolve(Modules.SETTINGS)
+        const [first, second] = await createViewConfigurations(service)
+
+        const result = await service.updateViewConfigurations([
+          { id: first.id, configuration: { filters: { b: 2 } } },
+          { id: second.id, name: "renamed" },
+        ])
+        expect(result).toHaveLength(2)
+
+        const updated = await service.retrieveViewConfiguration(first.id)
+        expect(updated.name).toEqual("view 1")
+        expect(updated.configuration).toEqual({
+          visible_columns: [],
+          column_order: [],
+          column_widths: {},
+          filters: { b: 2 },
+          sorting: null,
+          search: "",
+        })
+
+        const renamed = await service.retrieveViewConfiguration(second.id)
+        expect(renamed.name).toEqual("renamed")
+        expect(renamed.configuration.filters).toEqual({ a: 1 })
+
+        await expect(
+          service.updateViewConfigurations([
+            { id: "missing", configuration: { filters: {} } },
+          ])
+        ).rejects.toThrow("not found")
+      })
+    })
+
+    describe("updateCarts", () => {
+      it("normalizes the currency code of selector updates", async () => {
+        const service: any = container.resolve(Modules.CART)
+        const [first, second] = await createCarts(service)
+
+        const result = await service.updateCarts([
+          { selector: { id: first.id }, data: { currency_code: "EUR" } },
+          { id: second.id, currency_code: "GBP" },
+        ])
+
+        expect(result.map(({ currency_code }) => currency_code).sort()).toEqual(
+          ["eur", "gbp"]
+        )
+      })
+    })
+
+    describe("updateOrderLineItems", () => {
+      it("updates the quantity of the order items with every input form", async () => {
+        const service: any = container.resolve(Modules.ORDER)
+        const [first, second] = await createOrders(service)
+        const [firstItem, secondItem] = [first.items[0], second.items[0]]
+        const read = async () => {
+          const orders = await service.listOrders(
+            { id: [first.id, second.id] },
+            { relations: ["items"] }
+          )
+
+          return [first, second].map(({ id }) =>
+            Number(orders.find((order) => order.id === id).items[0].quantity)
+          )
+        }
+
+        await service.updateOrderLineItems({ id: firstItem.id, quantity: 2 })
+        expect(await read()).toEqual([2, 1])
+
+        await service.updateOrderLineItems([
+          { id: firstItem.id, quantity: 3 },
+          { selector: { id: secondItem.id }, data: { quantity: 4 } },
+        ])
+        expect(await read()).toEqual([3, 4])
+
+        await service.updateOrderLineItems([
+          { id: firstItem.id, title: "renamed" },
+        ])
+        expect(await read()).toEqual([3, 4])
       })
     })
   },

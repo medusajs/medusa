@@ -79,7 +79,6 @@ import {
   CreateOrderShippingMethodDTO,
   CreateOrderShippingMethodTaxLineDTO,
   UpdateOrderItemDTO,
-  UpdateOrderLineItemDTO,
   UpdateOrderLineItemTaxLineDTO,
   UpdateOrderShippingMethodTaxLineDTO,
   UpdateReturnReasonDTO,
@@ -985,13 +984,31 @@ export default class OrderModuleService
     data: OrderTypes.UpdateOrderDTO,
     sharedContext?: Context
   ): Promise<OrderTypes.OrderDTO[]>
+  // @ts-expect-error
+  async updateOrders(
+    data: OrderTypes.UpdateOrderWithIdDTO,
+    sharedContext?: Context
+  ): Promise<OrderTypes.OrderDTO>
+  // @ts-expect-error
+  async updateOrders(
+    data: OrderTypes.UpdateOrderWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<OrderTypes.OrderDTO[]>
+  // @ts-expect-error
+  async updateOrders(
+    data: (
+      OrderTypes.UpdateOrderWithIdDTO | OrderTypes.UpdateOrderWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<OrderTypes.OrderDTO[]>
 
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateOrders(
     dataOrIdOrSelector:
-      | OrderTypes.UpdateOrderDTO[]
+      | (OrderTypes.UpdateOrderDTO | OrderTypes.UpdateOrderWithSelectorDTO)[]
       | string
       | Partial<OrderTypes.FilterableOrderProps>,
     data?: OrderTypes.UpdateOrderDTO,
@@ -1013,7 +1030,7 @@ export default class OrderModuleService
   @InjectTransactionManager()
   protected async updateOrders_(
     dataOrIdOrSelector:
-      | OrderTypes.UpdateOrderDTO[]
+      | (OrderTypes.UpdateOrderDTO | OrderTypes.UpdateOrderWithSelectorDTO)[]
       | string
       | Partial<OrderTypes.FilterableOrderProps>,
     data?: OrderTypes.UpdateOrderDTO,
@@ -1028,7 +1045,14 @@ export default class OrderModuleService
         },
       ]
     } else if (Array.isArray(dataOrIdOrSelector)) {
-      toUpdate = dataOrIdOrSelector
+      toUpdate = await normalizeBulkUpdateInput<OrderTypes.UpdateOrderDTO>(
+        dataOrIdOrSelector as (
+          | OrderTypes.UpdateOrderWithIdDTO
+          | OrderTypes.UpdateOrderWithSelectorDTO
+        )[],
+        this.orderService_,
+        sharedContext
+      )
     } else {
       const orders = await this.orderService_.list(
         { ...dataOrIdOrSelector },
@@ -1187,14 +1211,36 @@ export default class OrderModuleService
     data: Partial<OrderTypes.UpdateOrderLineItemDTO>,
     sharedContext?: Context
   ): Promise<OrderTypes.OrderLineItemDTO>
+  // @ts-expect-error
+  updateOrderLineItems(
+    data: OrderTypes.UpdateOrderLineItemWithIdDTO,
+    sharedContext?: Context
+  ): Promise<OrderTypes.OrderLineItemDTO>
+  // @ts-expect-error
+  updateOrderLineItems(
+    data: OrderTypes.UpdateOrderLineItemWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<OrderTypes.OrderLineItemDTO[]>
+  // @ts-expect-error
+  updateOrderLineItems(
+    data: (
+      | OrderTypes.UpdateOrderLineItemWithIdDTO
+      | OrderTypes.UpdateOrderLineItemWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<OrderTypes.OrderLineItemDTO[]>
 
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateOrderLineItems(
     lineItemIdOrDataOrSelector:
       | string
-      | OrderTypes.UpdateOrderLineItemWithSelectorDTO[]
+      | (
+          | OrderTypes.UpdateOrderLineItemWithIdDTO
+          | OrderTypes.UpdateOrderLineItemWithSelectorDTO
+        )[]
       | Partial<OrderTypes.FilterableOrderLineItemProps>,
     data?:
       | OrderTypes.UpdateOrderLineItemDTO
@@ -1218,7 +1264,7 @@ export default class OrderModuleService
       ? lineItemIdOrDataOrSelector
       : [
           {
-            selector: lineItemIdOrDataOrSelector,
+            selector: lineItemIdOrDataOrSelector ?? {},
             data: data,
           } as OrderTypes.UpdateOrderLineItemWithSelectorDTO,
         ]
@@ -1261,32 +1307,19 @@ export default class OrderModuleService
 
   @InjectTransactionManager()
   protected async updateOrderLineItemsWithSelector_(
-    updates: OrderTypes.UpdateOrderLineItemWithSelectorDTO[],
+    updates: (
+      | OrderTypes.UpdateOrderLineItemWithIdDTO
+      | OrderTypes.UpdateOrderLineItemWithSelectorDTO
+    )[],
     @MedusaContext() sharedContext: Context = {}
   ): Promise<InferEntityType<typeof OrderLineItem>[]> {
-    let toUpdate: UpdateOrderLineItemDTO[] = []
-    const detailsToUpdate: UpdateOrderItemWithSelectorDTO[] = []
-    for (const { selector, data } of updates) {
-      const items = await this.orderLineItemService_.list(
-        { ...selector },
-        {},
-        sharedContext
-      )
+    const toUpdate = await normalizeBulkUpdateInput<
+      Partial<OrderTypes.UpdateOrderLineItemDTO>
+    >(updates, this.orderLineItemService_, sharedContext)
 
-      items.forEach((item) => {
-        toUpdate.push({
-          ...data,
-          id: item.id,
-        })
-
-        if ("quantity" in data) {
-          detailsToUpdate.push({
-            selector: { item_id: item.id },
-            data,
-          })
-        }
-      })
-    }
+    const detailsToUpdate: UpdateOrderItemWithSelectorDTO[] = toUpdate
+      .filter((update) => "quantity" in update)
+      .map((update) => ({ selector: { item_id: update.id }, data: update }))
 
     if (detailsToUpdate.length) {
       await this.updateOrderItemWithSelector_(detailsToUpdate, sharedContext)
