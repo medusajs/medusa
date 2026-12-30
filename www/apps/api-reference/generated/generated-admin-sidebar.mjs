@@ -3255,6 +3255,16 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
+          "path": "/admin/products/list-images",
+          "title": "List Images",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
           "path": "/admin/products/list-products",
           "title": "List Products",
           "loaded": true,
