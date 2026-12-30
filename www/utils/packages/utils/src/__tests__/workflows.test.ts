@@ -171,6 +171,32 @@ export function invalidHook(invoke: string): void {}`)
     )
   })
 
+  it("cleans up parameters with an object type", async () => {
+    const { getSignature } = await convert(`${SDK}
+export function hook(input: ${HOOK_INPUT}): void {}`)
+    const { parameters } = getSignature("hook")
+    const [{ type }] = cleanUpHookInput(parameters!)
+
+    expect(
+      type?.type === "reflection" &&
+        Object.fromEntries(
+          type.declaration.children!.map((child) => [
+            child.name,
+            child.type?.toString(),
+          ])
+        )
+    ).toEqual(expectedTypes)
+  })
+
+  it("doesn't change the type of a referenced intersection", async () => {
+    const { get, getSignature } = await convert(`${SDK}
+export type HookInput = Order & { name: string }
+export function hook(input: HookInput): void {}`)
+    cleanUpHookInput(getSignature("hook").parameters!)
+
+    expect(get("HookInput").type?.toString()).toBe("Order & { name: string }")
+  })
+
   it("cleans up parameters that reference a type", async () => {
     const { get, getSignature } = await convert(`${SDK}
 export interface HookInput ${HOOK_INPUT}

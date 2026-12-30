@@ -10,6 +10,7 @@ import {
   ParameterType,
   ReflectionKind,
   SignatureReflection,
+  SomeType,
 } from "typedoc"
 import ts, { SyntaxKind, VariableStatement } from "typescript"
 import {
@@ -23,6 +24,7 @@ import {
   isWorkflowStep,
   addTagsToReflection,
   getResolvedResourcesOfStep,
+  getTypeChildren,
   getUniqueStrArray,
   getWorkflowInputType,
 } from "utils"
@@ -327,6 +329,7 @@ class WorkflowsPlugin {
               stepId,
               context,
               inputSymbol: hookArgumetSymbol,
+              inputNode: initializer.arguments[1],
               workflowName: workflowVarName,
               workflowComments,
               workflowReflection: workflowReflection.parent,
@@ -525,6 +528,7 @@ class WorkflowsPlugin {
     stepId,
     context,
     inputSymbol,
+    inputNode,
     workflowName,
     workflowComments,
     workflowReflection,
@@ -532,6 +536,7 @@ class WorkflowsPlugin {
     stepId: string
     context: Context
     inputSymbol: ts.Symbol
+    inputNode: ts.Expression
     workflowName: string
     workflowComments?: CommentTag[]
     workflowReflection: DeclarationReflection
@@ -594,38 +599,39 @@ class WorkflowsPlugin {
         context.createSymbolReference(inputSymbol, context)
       : context.createSymbolReference(inputSymbol, context)
 
+    let inputNames: string[] | undefined
+    if (parameter.type.type === "reference" && !parameter.type.reflection) {
+      const convertedInput = this.convertHookInput({ inputNode, context })
+      parameter.type = convertedInput.type
+      inputNames = convertedInput.propertyNames
+      this.addHookInputComment(parameter)
+    }
+
     if (parameter.type.type === "reference") {
       if (parameter.type.name === "__object") {
         parameter.type.name = "object"
         parameter.type.qualifiedName = "object"
 
-        if (!parameter.comment?.summary) {
-          parameter.comment = new Comment()
-          parameter.comment.summary = [
-            {
-              kind: "text",
-              text: "The input data for the hook.",
-            },
-          ]
-        }
+        this.addHookInputComment(parameter)
       }
+    }
 
-      if (parameter.type.reflection instanceof DeclarationReflection) {
-        const additionalDataChild = parameter.type.reflection.children?.find(
-          (child) => child.name === "additional_data"
-        )
+    const inputChildren = getTypeChildren({
+      reflectionType: parameter.type,
+      project: context.project,
+    })
+    const additionalDataChild = inputChildren.find(
+      (child) => child.name === "additional_data"
+    )
 
-        if (additionalDataChild) {
-          additionalDataChild.comment =
-            additionalDataChild.comment || new Comment()
-          additionalDataChild.comment.summary = [
-            {
-              kind: "text",
-              text: "Additional data that can be passed through the `additional_data` property in HTTP requests.\nLearn more in [this documentation](https://docs.medusajs.com/learn/fundamentals/api-routes/additional-data).",
-            },
-          ]
-        }
-      }
+    if (additionalDataChild) {
+      additionalDataChild.comment = additionalDataChild.comment || new Comment()
+      additionalDataChild.comment.summary = [
+        {
+          kind: "text",
+          text: "Additional data that can be passed through the `additional_data` property in HTTP requests.\nLearn more in [this documentation](https://docs.medusajs.com/learn/fundamentals/api-routes/additional-data).",
+        },
+      ]
     }
 
     signatureReflection.parameters = []
@@ -644,7 +650,7 @@ class WorkflowsPlugin {
             hookName: stepId,
             workflowName,
             packageName: this.helper.getWorkflowPackageName(workflowReflection),
-            parameter,
+            inputNames: inputNames || inputChildren.map((child) => child.name),
           }),
         },
       ])
@@ -658,6 +664,56 @@ class WorkflowsPlugin {
     }
 
     return declarationReflection
+  }
+
+  /**
+   * Converts a hook's input when the project doesn't have a reflection for it.
+   * For example, if the workflow doesn't return the hook or it's explicitly typed.
+   *
+   * @param param0 - The input's details.
+   * @returns The input's type and the names of its properties.
+   */
+  convertHookInput({
+    inputNode,
+    context,
+  }: {
+    inputNode: ts.Expression
+    context: Context
+  }): { type: SomeType; propertyNames: string[] } {
+    const sourceFile = inputNode.getSourceFile()
+    const program = context.programs.find(
+      (program) => program.getSourceFile(sourceFile.fileName) === sourceFile
+    )
+
+    context.setActiveProgram(program)
+    try {
+      const type = context.checker.getTypeAtLocation(inputNode)
+      const workflowDataType =
+        type.aliasSymbol?.name === "WorkflowData"
+          ? type.aliasTypeArguments?.[0]
+          : undefined
+      const inputType = workflowDataType || type
+
+      return {
+        type: context.converter.convertType(context, inputType),
+        propertyNames: inputType.getProperties().map(({ name }) => name),
+      }
+    } finally {
+      context.setActiveProgram(undefined)
+    }
+  }
+
+  addHookInputComment(parameter: ParameterReflection) {
+    if (parameter.comment?.summary) {
+      return
+    }
+
+    parameter.comment = new Comment([
+      {
+        kind: "text",
+        text: "The input data for the hook.",
+      },
+    ])
   }
 
   /**

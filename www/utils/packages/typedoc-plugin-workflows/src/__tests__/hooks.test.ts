@@ -1,5 +1,6 @@
 import { DeclarationReflection, ReflectionType } from "typedoc"
 import { describe, expect, it } from "vitest"
+import { getTypeChildren } from "utils"
 import { convert, getStepTree, getTags } from "./convert.js"
 
 function getHook(workflow: DeclarationReflection, name: string) {
@@ -125,6 +126,73 @@ orderWorkflow.hooks.orderCreated(
     expect(getTags(hook.comment, "@example")[0]).toContain(
       "(async ({ id, additional_data }, { container })"
     )
+  })
+
+  it.each([
+    [
+      "aren't returned by the workflow",
+      `createHook("orderCreated", {
+    order_id: input.id,
+    additional_data: input.additional_data,
+  })`,
+      "order_id, additional_data",
+      ["additional_data", "order_id"],
+    ],
+    [
+      "are explicitly typed",
+      `const orderCreated: Hook<"orderCreated", { order: OrderInput }> =
+    createHook("orderCreated", { order: input })
+  return new WorkflowResponse(input, { hooks: [orderCreated] })`,
+      "order",
+      ["order"],
+    ],
+    [
+      "receive a variable",
+      `const hookInput: WorkflowData<{ order_id: string }> = transform(
+    input, ({ id }) => ({ order_id: id })
+  ) as any
+  createHook("orderCreated", hookInput)`,
+      "order_id",
+      ["order_id"],
+    ],
+  ])(
+    "documents the input of hooks that %s",
+    async (_, body, exampleInput, children) => {
+      const { get, project } = await convert({
+        workflows: getWorkflow(body),
+        registered: { order: ["orderCreated"] },
+      })
+      const hook = getHook(get("orderWorkflow"), "orderCreated")
+      const input = hook.signatures![0].parameters![0]
+
+      expect(getTags(hook.comment, "@example")[0]).toContain(
+        `(async ({ ${exampleInput} }, { container })`
+      )
+      expect(input.comment?.summary[0].text).toBe(
+        "The input data for the hook."
+      )
+      expect(
+        getTypeChildren({ reflectionType: input.type!, project })
+          .map(({ name }) => name)
+          .sort()
+      ).toEqual(children)
+    }
+  )
+
+  it("supports hooks that receive a function's typed input", async () => {
+    const { get } = await convert({
+      workflows: `
+export type AdditionalData = { additional_data?: Record<string, unknown> }
+export type OrderInput = AdditionalData & { id: string }
+export const orderWorkflow = createWorkflow("order", function (input: OrderInput) {
+  createHook("validate", input)
+})`,
+      registered: { order: ["validate"] },
+    })
+
+    expect(
+      getTags(getHook(get("orderWorkflow"), "validate").comment, "@example")[0]
+    ).toContain("(async ({ additional_data, id }, { container })")
   })
 
   it("supports hooks in conditions", async () => {
