@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 71809,
+	"id": 72336,
 	"name": "search-provider",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 71810,
+			"id": 72337,
 			"name": "AbstractSearchProviderService",
 			"variant": "declaration",
 			"kind": 128,
@@ -46,7 +46,7 @@
 			},
 			"children": [
 				{
-					"id": 71811,
+					"id": 72338,
 					"name": "identifier",
 					"variant": "declaration",
 					"kind": 1024,
@@ -93,7 +93,7 @@
 							"fileName": "abstract-search-provider.ts",
 							"line": 92,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L92"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L92"
 						}
 					],
 					"type": {
@@ -102,21 +102,21 @@
 					}
 				},
 				{
-					"id": 71812,
+					"id": 72339,
 					"name": "constructor",
 					"variant": "declaration",
 					"kind": 512,
 					"flags": {},
 					"signatures": [
 						{
-							"id": 71813,
+							"id": 72340,
 							"name": "AbstractSearchProviderService",
 							"variant": "signature",
 							"kind": 16384,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 71810,
+								"target": 72337,
 								"name": "AbstractSearchProviderService",
 								"package": "@medusajs/utils"
 							}
@@ -124,7 +124,7 @@
 					]
 				},
 				{
-					"id": 71818,
+					"id": 72345,
 					"name": "search",
 					"variant": "declaration",
 					"kind": 2048,
@@ -134,12 +134,12 @@
 							"fileName": "abstract-search-provider.ts",
 							"line": 146,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L146"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L146"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71819,
+							"id": 72346,
 							"name": "search",
 							"variant": "signature",
 							"kind": 4096,
@@ -241,12 +241,12 @@
 									"fileName": "abstract-search-provider.ts",
 									"line": 146,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L146"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L146"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71820,
+									"id": 72347,
 									"name": "_input",
 									"variant": "param",
 									"kind": 32768,
@@ -329,7 +329,7 @@
 					}
 				},
 				{
-					"id": 71821,
+					"id": 72348,
 					"name": "searchMany",
 					"variant": "declaration",
 					"kind": 2048,
@@ -339,12 +339,12 @@
 							"fileName": "abstract-search-provider.ts",
 							"line": 181,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L181"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L181"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71822,
+							"id": 72349,
 							"name": "searchMany",
 							"variant": "signature",
 							"kind": 4096,
@@ -398,12 +398,12 @@
 									"fileName": "abstract-search-provider.ts",
 									"line": 181,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L181"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L181"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71823,
+									"id": 72350,
 									"name": "inputs",
 									"variant": "param",
 									"kind": 32768,
@@ -492,7 +492,7 @@
 					}
 				},
 				{
-					"id": 71824,
+					"id": 72351,
 					"name": "upsertIndex",
 					"variant": "declaration",
 					"kind": 2048,
@@ -502,12 +502,12 @@
 							"fileName": "abstract-search-provider.ts",
 							"line": 222,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L222"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L222"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71825,
+							"id": 72352,
 							"name": "upsertIndex",
 							"variant": "signature",
 							"kind": 4096,
@@ -545,12 +545,12 @@
 									"fileName": "abstract-search-provider.ts",
 									"line": 222,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L222"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L222"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71826,
+									"id": 72353,
 									"name": "_input",
 									"variant": "param",
 									"kind": 32768,
@@ -566,14 +566,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71827,
+											"id": 72354,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71828,
+													"id": 72355,
 													"name": "index",
 													"variant": "declaration",
 													"kind": 1024,
@@ -623,7 +623,7 @@
 															"fileName": "abstract-search-provider.ts",
 															"line": 223,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L223"
+															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L223"
 														}
 													],
 													"type": {
@@ -642,7 +642,7 @@
 												{
 													"title": "Properties",
 													"children": [
-														71828
+														72355
 													]
 												}
 											]
@@ -686,7 +686,7 @@
 					}
 				},
 				{
-					"id": 71829,
+					"id": 72356,
 					"name": "deleteIndex",
 					"variant": "declaration",
 					"kind": 2048,
@@ -696,12 +696,12 @@
 							"fileName": "abstract-search-provider.ts",
 							"line": 249,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L249"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L249"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71830,
+							"id": 72357,
 							"name": "deleteIndex",
 							"variant": "signature",
 							"kind": 4096,
@@ -739,12 +739,12 @@
 									"fileName": "abstract-search-provider.ts",
 									"line": 249,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L249"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L249"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71831,
+									"id": 72358,
 									"name": "_input",
 									"variant": "param",
 									"kind": 32768,
@@ -760,14 +760,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71832,
+											"id": 72359,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71833,
+													"id": 72360,
 													"name": "index",
 													"variant": "declaration",
 													"kind": 1024,
@@ -785,7 +785,7 @@
 															"fileName": "abstract-search-provider.ts",
 															"line": 250,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L250"
+															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L250"
 														}
 													],
 													"type": {
@@ -798,7 +798,7 @@
 												{
 													"title": "Properties",
 													"children": [
-														71833
+														72360
 													]
 												}
 											]
@@ -842,7 +842,7 @@
 					}
 				},
 				{
-					"id": 71834,
+					"id": 72361,
 					"name": "listIndexes",
 					"variant": "declaration",
 					"kind": 2048,
@@ -852,12 +852,12 @@
 							"fileName": "abstract-search-provider.ts",
 							"line": 275,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L275"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L275"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71835,
+							"id": 72362,
 							"name": "listIndexes",
 							"variant": "signature",
 							"kind": 4096,
@@ -895,7 +895,7 @@
 									"fileName": "abstract-search-provider.ts",
 									"line": 275,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L275"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L275"
 								}
 							],
 							"type": {
@@ -937,7 +937,7 @@
 					}
 				},
 				{
-					"id": 71836,
+					"id": 72363,
 					"name": "upsertDocuments",
 					"variant": "declaration",
 					"kind": 2048,
@@ -947,12 +947,12 @@
 							"fileName": "abstract-search-provider.ts",
 							"line": 319,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L319"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L319"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71837,
+							"id": 72364,
 							"name": "upsertDocuments",
 							"variant": "signature",
 							"kind": 4096,
@@ -1030,12 +1030,12 @@
 									"fileName": "abstract-search-provider.ts",
 									"line": 319,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L319"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L319"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71838,
+									"id": 72365,
 									"name": "_input",
 									"variant": "param",
 									"kind": 32768,
@@ -1051,14 +1051,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71839,
+											"id": 72366,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71840,
+													"id": 72367,
 													"name": "index",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1076,7 +1076,7 @@
 															"fileName": "abstract-search-provider.ts",
 															"line": 320,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L320"
+															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L320"
 														}
 													],
 													"type": {
@@ -1085,7 +1085,7 @@
 													}
 												},
 												{
-													"id": 71841,
+													"id": 72368,
 													"name": "definition",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1119,7 +1119,7 @@
 															"fileName": "abstract-search-provider.ts",
 															"line": 321,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L321"
+															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L321"
 														}
 													],
 													"type": {
@@ -1134,7 +1134,7 @@
 													}
 												},
 												{
-													"id": 71842,
+													"id": 72369,
 													"name": "documents",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1160,7 +1160,7 @@
 															"fileName": "abstract-search-provider.ts",
 															"line": 322,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L322"
+															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L322"
 														}
 													],
 													"type": {
@@ -1182,9 +1182,9 @@
 												{
 													"title": "Properties",
 													"children": [
-														71840,
-														71841,
-														71842
+														72367,
+														72368,
+														72369
 													]
 												}
 											]
@@ -1228,7 +1228,7 @@
 					}
 				},
 				{
-					"id": 71843,
+					"id": 72370,
 					"name": "deleteDocuments",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1238,12 +1238,12 @@
 							"fileName": "abstract-search-provider.ts",
 							"line": 351,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L351"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L351"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71844,
+							"id": 72371,
 							"name": "deleteDocuments",
 							"variant": "signature",
 							"kind": 4096,
@@ -1289,12 +1289,12 @@
 									"fileName": "abstract-search-provider.ts",
 									"line": 351,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L351"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L351"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71845,
+									"id": 72372,
 									"name": "_input",
 									"variant": "param",
 									"kind": 32768,
@@ -1355,7 +1355,7 @@
 					}
 				},
 				{
-					"id": 71846,
+					"id": 72373,
 					"name": "clearIndex",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1365,12 +1365,12 @@
 							"fileName": "abstract-search-provider.ts",
 							"line": 378,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L378"
+							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L378"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71847,
+							"id": 72374,
 							"name": "clearIndex",
 							"variant": "signature",
 							"kind": 4096,
@@ -1408,12 +1408,12 @@
 									"fileName": "abstract-search-provider.ts",
 									"line": 378,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L378"
+									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L378"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71848,
+									"id": 72375,
 									"name": "_input",
 									"variant": "param",
 									"kind": 32768,
@@ -1429,14 +1429,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71849,
+											"id": 72376,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71850,
+													"id": 72377,
 													"name": "index",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1454,7 +1454,7 @@
 															"fileName": "abstract-search-provider.ts",
 															"line": 378,
 															"character": 29,
-															"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L378"
+															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L378"
 														}
 													],
 													"type": {
@@ -1467,7 +1467,7 @@
 												{
 													"title": "Properties",
 													"children": [
-														71850
+														72377
 													]
 												}
 											]
@@ -1515,26 +1515,26 @@
 				{
 					"title": "Constructors",
 					"children": [
-						71812
+						72339
 					]
 				},
 				{
 					"title": "Properties",
 					"children": [
-						71811
+						72338
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						71818,
-						71821,
-						71824,
-						71829,
-						71834,
-						71836,
-						71843,
-						71846
+						72345,
+						72348,
+						72351,
+						72356,
+						72361,
+						72363,
+						72370,
+						72373
 					]
 				}
 			],
@@ -1543,7 +1543,7 @@
 					"fileName": "abstract-search-provider.ts",
 					"line": 77,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/utils/src/search/abstract-search-provider.ts#L77"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/utils/src/search/abstract-search-provider.ts#L77"
 				}
 			],
 			"implementedTypes": [
@@ -1564,188 +1564,188 @@
 		{
 			"title": "Classes",
 			"children": [
-				71810
+				72337
 			]
 		}
 	],
 	"packageName": "@medusajs/utils",
 	"symbolIdMap": {
-		"71809": {
+		"72336": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": ""
 		},
-		"71810": {
+		"72337": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService"
 		},
-		"71811": {
+		"72338": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.identifier"
 		},
-		"71818": {
+		"72345": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.search"
 		},
-		"71819": {
+		"72346": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.search"
 		},
-		"71820": {
+		"72347": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "_input"
 		},
-		"71821": {
+		"72348": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.searchMany"
 		},
-		"71822": {
+		"72349": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.searchMany"
 		},
-		"71823": {
+		"72350": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "inputs"
 		},
-		"71824": {
+		"72351": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.upsertIndex"
 		},
-		"71825": {
+		"72352": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.upsertIndex"
 		},
-		"71826": {
+		"72353": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "_input"
 		},
-		"71827": {
+		"72354": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "__type"
 		},
-		"71828": {
+		"72355": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "__type.index"
 		},
-		"71829": {
+		"72356": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.deleteIndex"
 		},
-		"71830": {
+		"72357": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.deleteIndex"
 		},
-		"71831": {
+		"72358": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "_input"
 		},
-		"71832": {
+		"72359": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "__type"
 		},
-		"71833": {
+		"72360": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "__type.index"
 		},
-		"71834": {
+		"72361": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.listIndexes"
 		},
-		"71835": {
+		"72362": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.listIndexes"
 		},
-		"71836": {
+		"72363": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.upsertDocuments"
 		},
-		"71837": {
+		"72364": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.upsertDocuments"
 		},
-		"71838": {
+		"72365": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "_input"
 		},
-		"71839": {
+		"72366": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "__type"
 		},
-		"71840": {
+		"72367": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "__type.index"
 		},
-		"71841": {
+		"72368": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "__type.definition"
 		},
-		"71842": {
+		"72369": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "__type.documents"
 		},
-		"71843": {
+		"72370": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.deleteDocuments"
 		},
-		"71844": {
+		"72371": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.deleteDocuments"
 		},
-		"71845": {
+		"72372": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "_input"
 		},
-		"71846": {
+		"72373": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.clearIndex"
 		},
-		"71847": {
+		"72374": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "AbstractSearchProviderService.clearIndex"
 		},
-		"71848": {
+		"72375": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "_input"
 		},
-		"71849": {
+		"72376": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "__type"
 		},
-		"71850": {
+		"72377": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/search/abstract-search-provider.ts",
 			"qualifiedName": "__type.index"
@@ -1756,7 +1756,7 @@
 			"1": "../../../../packages/core/utils/src/search/abstract-search-provider.ts"
 		},
 		"reflections": {
-			"1": 71809
+			"1": 72336
 		}
 	}
 }
