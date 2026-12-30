@@ -14,7 +14,7 @@ type ResolveOverrides = {
   apiKeyModule?: { authenticate: jest.Mock }
   authModule?: {
     listAuthMfa: jest.Mock
-    listProviderIdentities?: jest.Mock
+    listAuthIdentities?: jest.Mock
     getCredentialsUpdatedAt?: jest.Mock
   }
 }
@@ -182,6 +182,11 @@ describe("authenticate middleware", () => {
     it("rejects a session issued before MFA was enabled", async () => {
       const authModule = {
         listAuthMfa: jest.fn().mockResolvedValue([{ id: "authmfa_1" }]),
+        listAuthIdentities: jest
+          .fn()
+          .mockResolvedValue([
+            { id: "authid_1", app_metadata: { user_id: "user_1" } },
+          ]),
       }
       const req = createRequest(
         {
@@ -427,7 +432,7 @@ describe("authenticate middleware", () => {
     )
   })
 
-  describe("session issued before the credentials were updated", () => {
+  describe("revoked session", () => {
     const issuedAt = Math.floor(Date.now() / 1000)
 
     const createSession = () =>
@@ -443,17 +448,24 @@ describe("authenticate middleware", () => {
         },
       }) as unknown as MedusaRequest["session"]
 
-    const createAuthModule = (credentialsUpdatedAt: Date | null) => ({
+    const authIdentity = {
+      id: "authid_1",
+      app_metadata: { user_id: "user_1" } as Record<string, unknown>,
+      provider_identities: [{ id: "provid_1", provider: "emailpass" }],
+    }
+
+    const createAuthModule = (
+      credentialsUpdatedAt: Date | null,
+      authIdentities = [authIdentity]
+    ) => ({
       listAuthMfa: jest.fn().mockResolvedValue([]),
-      listProviderIdentities: jest
-        .fn()
-        .mockResolvedValue([{ id: "provid_1", provider: "emailpass" }]),
+      listAuthIdentities: jest.fn().mockResolvedValue(authIdentities),
       getCredentialsUpdatedAt: jest
         .fn()
         .mockResolvedValue(credentialsUpdatedAt),
     })
 
-    it("rejects the session and removes its auth context", async () => {
+    it("rejects a session issued before the credentials were updated and removes its auth context", async () => {
       const session = createSession()
       const authModule = createAuthModule(new Date((issuedAt + 10) * 1000))
       const req = createRequest({ session }, { authModule })
@@ -462,9 +474,9 @@ describe("authenticate middleware", () => {
 
       await authenticate("user", ["session", "bearer"])(req, res, next)
 
-      expect(authModule.listProviderIdentities).toHaveBeenCalledWith(
-        { auth_identity_id: "authid_1", provider: "emailpass" },
-        { take: 1 }
+      expect(authModule.getCredentialsUpdatedAt).toHaveBeenCalledWith(
+        "emailpass",
+        authIdentity.provider_identities[0]
       )
       expect(next).not.toHaveBeenCalled()
       expect(res.status).toHaveBeenCalledWith(401)
@@ -492,6 +504,50 @@ describe("authenticate middleware", () => {
       const next = jest.fn() as NextFunction
 
       await authenticate("user", ["session"])(req, res, next)
+
+      expect(next).toHaveBeenCalled()
+    })
+
+    it.each([
+      ["the auth identity was deleted", []],
+      [
+        "the actor was removed from the auth identity",
+        [
+          {
+            ...authIdentity,
+            app_metadata: { user_id: null, customer_id: "cus_1" },
+          },
+        ],
+      ],
+    ])("rejects the session when %s", async (_, authIdentities) => {
+      const session = createSession()
+      const authModule = createAuthModule(null, authIdentities)
+      const req = createRequest({ session }, { authModule })
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["session"])(req, res, next)
+
+      expect(next).not.toHaveBeenCalled()
+      expect(res.status).toHaveBeenCalledWith(401)
+      expect(session.auth_context).toBeUndefined()
+    })
+
+    it("allows a session without an actor when unregistered actors are allowed", async () => {
+      const session = createSession()
+      session.auth_context.actor_id = ""
+      const authModule = createAuthModule(null, [
+        { ...authIdentity, app_metadata: {} },
+      ])
+      const req = createRequest({ session }, { authModule })
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["session"], { allowUnregistered: true })(
+        req,
+        res,
+        next
+      )
 
       expect(next).toHaveBeenCalled()
     })
