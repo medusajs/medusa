@@ -34,6 +34,12 @@ export default function (theme: MarkdownTheme) {
         md.push("`")
       }
 
+      const isNamed =
+        !!accessor || (this.name !== "__call" && this.name !== "__type")
+      if (expandMembers && isNamed) {
+        md.push(`${Handlebars.helpers.titleLevel()} `)
+      }
+
       if (standalone && !theme.hideMembersSymbol) {
         md.push(`${memberSymbol(this)} `)
       }
@@ -44,31 +50,30 @@ export default function (theme: MarkdownTheme) {
       }
 
       if (accessor) {
-        md.push(
-          `${accessor}${
-            expandMembers ? `${Handlebars.helpers.titleLevel()} ` : "**"
-          }${this.name}${!expandMembers ? "**" : ""}`
-        )
-      } else if (this.name !== "__call" && this.name !== "__type") {
-        md.push(
-          `${expandMembers ? `${Handlebars.helpers.titleLevel()} ` : "**"}${
-            this.name
-          }${!expandMembers ? "**" : ""}`
-        )
+        md.push(`${accessor} `)
+      }
+      if (isNamed) {
+        md.push(this.name)
       }
 
       if (this.typeParameters) {
         md.push(
-          `${expandMembers ? getHTMLChar("<") : "<"}${this.typeParameters.join(
-            ", "
-          )}${expandMembers ? getHTMLChar(">") : ">"}`
+          `${expandMembers ? getHTMLChar("<") : "<"}${this.typeParameters
+            .map((typeParameter) => typeParameter.name)
+            .join(", ")}${expandMembers ? getHTMLChar(">") : ">"}`
         )
       }
       md.push(`(${getParameters(this.parameters, false)})`)
 
       if (this.type && !this.parent?.kindOf(ReflectionKind.Constructor)) {
+        // Without `expandMembers` the title is inline code, where links and
+        // escaped characters show as-is.
         md.push(
-          `: ${Handlebars.helpers.type.call(this.type, "none", !expandMembers)}`
+          `: ${
+            expandMembers
+              ? Handlebars.helpers.type.call(this.type, "none", false)
+              : this.type.toString()
+          }`
         )
       }
 

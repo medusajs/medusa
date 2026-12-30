@@ -9,7 +9,7 @@ export function capitalize(str: string): string {
 export function wordsToCamel(str: string): string {
   return `${str.charAt(0).toLowerCase()}${str
     .substring(1)
-    .replaceAll(/\s([a-zA-Z])/g, (captured) => captured.toUpperCase())}`
+    .replaceAll(/\s([a-zA-Z])/g, (_, letter) => letter.toUpperCase())}`
 }
 
 export function camelToWords(str: string): string {
@@ -92,7 +92,7 @@ export function pascalToCamel(str: string): string {
 }
 
 export function pascalToWords(str: string): string {
-  return str.replaceAll(/([A-Z])/g, " $1")
+  return str.replaceAll(/([A-Z])/g, " $1").trim()
 }
 
 /**

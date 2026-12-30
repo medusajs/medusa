@@ -5,7 +5,7 @@ import { camelToWords } from "./str-formatting.js"
 const RESOLVE_EXPRESSIONS = [`container.resolve`, `req.scope.resolve`]
 
 export const getResolvedResources = (
-  functionExpression: ts.ArrowFunction | ts.FunctionDeclaration
+  functionExpression: ts.ArrowFunction | ts.FunctionExpression
 ): string[] => {
   const resources: string[] = []
 
@@ -31,7 +31,7 @@ export const getResolvedResources = (
         !declaration.initializer ||
         !ts.isCallExpression(declaration.initializer) ||
         !declaration.initializer.arguments.length ||
-        !("name" in declaration.initializer.arguments[0])
+        !isResourceKey(declaration.initializer.arguments[0])
       ) {
         return
       }
@@ -67,11 +67,11 @@ export const getResolvedResourcesOfStep = (
     !expression.arguments ||
     expression.arguments.length < 2 ||
     (!ts.isArrowFunction(expression.arguments[1]) &&
-      !ts.isFunctionDeclaration(expression.arguments[1]))
+      !ts.isFunctionExpression(expression.arguments[1]))
   ) {
     return stepId ? getResolvedResourcesByStepId(stepId) : []
   }
-  const stepFunction: ts.ArrowFunction | ts.FunctionDeclaration =
+  const stepFunction: ts.ArrowFunction | ts.FunctionExpression =
     expression.arguments[1]
 
   let resources = getResolvedResources(stepFunction)
@@ -79,7 +79,7 @@ export const getResolvedResourcesOfStep = (
   if (
     expression.arguments.length === 3 &&
     (ts.isArrowFunction(expression.arguments[2]) ||
-      ts.isFunctionDeclaration(expression.arguments[2]))
+      ts.isFunctionExpression(expression.arguments[2]))
   ) {
     // get resolved resources of compensation function
     resources.push(...getResolvedResources(expression.arguments[2]))
@@ -95,6 +95,9 @@ export const getResolvedResourcesOfStep = (
   return resources
 }
 
+const isResourceKey = (expression: ts.Expression): boolean =>
+  ts.isPropertyAccessExpression(expression) || ts.isStringLiteral(expression)
+
 const normalizeResolvedResourceName = (expression: ts.Expression): string => {
   let name = ""
   switch (true) {
@@ -102,7 +105,7 @@ const normalizeResolvedResourceName = (expression: ts.Expression): string => {
       name = expression.name.getText()
       break
     case ts.isStringLiteral(expression):
-      name = camelToWords(expression.getText())
+      name = camelToWords(expression.text)
   }
   return name.toLowerCase().replaceAll("_", " ")
 }

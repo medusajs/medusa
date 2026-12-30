@@ -26,7 +26,7 @@ export default async function generateReference({
   if (!outPath) {
     throw new Error(
       `Options for ${referenceName} don't include ${
-        outPath === "json" ? "json" : "an out"
+        outputType === "json" ? "a json" : "an out"
       } file. Please add an ${
         outputType === "json" ? "`json`" : "`out`"
       } option and try again.`
