@@ -219,6 +219,78 @@ medusaIntegrationTestRunner({
           ])
         }
       })
+
+      it("should not return internal or inactive categories of the expanded products", async () => {
+        const createCategory = async (name, data = {}) =>
+          (
+            await api.post(
+              "/admin/product-categories",
+              { name, is_active: true, ...data },
+              adminHeaders
+            )
+          ).data.product_category
+
+        const publicCategory = await createCategory("public category")
+        const internalCategory = await createCategory("internal category", {
+          is_internal: true,
+        })
+        const inactiveCategory = await createCategory("inactive category", {
+          is_active: false,
+        })
+
+        await api.post(
+          `/admin/products/${product.id}`,
+          {
+            categories: [publicCategory, internalCategory, inactiveCategory].map(
+              ({ id }) => ({ id })
+            ),
+          },
+          adminHeaders
+        )
+
+        const headers = { "x-publishable-api-key": publishableKey.token }
+
+        for (const fields of [
+          "id,*products.categories",
+          encodeURIComponent("+products.categories.*"),
+        ]) {
+          const returnedProducts: any[] = []
+
+          for (const [path, listKey, retrieveKey, id] of [
+            ["collections", "collections", "collection", collection.id],
+            ["product-tags", "product_tags", "product_tag", tag.id],
+            ["product-types", "product_types", "product_type", productType.id],
+          ]) {
+            const listResponse = await api.get(
+              `/store/${path}?fields=${fields}`,
+              { headers }
+            )
+            const retrieveResponse = await api.get(
+              `/store/${path}/${id}?fields=${fields}`,
+              { headers }
+            )
+
+            const listed = listResponse.data[listKey].find((e) => e.id === id)
+
+            for (const entity of [listed, retrieveResponse.data[retrieveKey]]) {
+              returnedProducts.push(
+                entity.products.find((p) => p.id === product.id)
+              )
+            }
+          }
+
+          expect(returnedProducts).toHaveLength(6)
+
+          for (const returnedProduct of returnedProducts) {
+            expect(returnedProduct.categories).toEqual([
+              expect.objectContaining({
+                id: publicCategory.id,
+                name: "public category",
+              }),
+            ])
+          }
+        }
+      })
     })
   },
 })
