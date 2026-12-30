@@ -111,10 +111,10 @@ export default class Helper {
         const nameValue = this.normalizeName(nameProperty.initializer.getText())
         stepId = ts.isStringLiteral(nameProperty.initializer)
           ? nameValue
-          : this.getValueFromReflection(nameValue, project)
+          : this.getVariableValue(nameValue, project, initializer)
       }
     } else if (!ts.isStringLiteral(idArg)) {
-      stepId = this.getValueFromReflection(idArgValue, project)
+      stepId = this.getVariableValue(idArgValue, project, initializer)
     } else {
       stepId = idArgValue
     }
@@ -165,6 +165,39 @@ export default class Helper {
     return this.normalizeName(id)
   }
 
+  private getVariableValue(
+    name: string,
+    project: ProjectReflection,
+    initializer: ts.Node
+  ): string | undefined {
+    return (
+      this.getValueFromReflection(name, project) ||
+      this.getValueFromSourceFile(name, initializer.getSourceFile())
+    )
+  }
+
+  // variables that aren't exported don't have a reflection
+  private getValueFromSourceFile(
+    name: string,
+    sourceFile: ts.SourceFile
+  ): string | undefined {
+    for (const statement of sourceFile.statements) {
+      if (!ts.isVariableStatement(statement)) {
+        continue
+      }
+
+      const variable = statement.declarationList.declarations.find(
+        (declaration) => declaration.name.getText() === name
+      )
+
+      if (variable?.initializer && ts.isStringLiteral(variable.initializer)) {
+        return variable.initializer.text
+      }
+    }
+
+    return
+  }
+
   private getValueFromReflection(
     refName: string,
     project: ProjectReflection
@@ -183,6 +216,50 @@ export default class Helper {
     }
 
     return idVarReflection.type.value as string
+  }
+
+  /**
+   * Get the name that a step is given in a workflow with its `config` method.
+   *
+   * @param initializer - The call expression of the step.
+   * @returns The configured name, if any.
+   */
+  getConfiguredName(initializer: ts.CallExpression): string | undefined {
+    const configAccess = initializer.parent
+    if (
+      !ts.isPropertyAccessExpression(configAccess) ||
+      configAccess.name.text !== "config" ||
+      !ts.isCallExpression(configAccess.parent)
+    ) {
+      return
+    }
+
+    const config = configAccess.parent.arguments[0]
+    if (!config || !ts.isObjectLiteralExpression(config)) {
+      return
+    }
+
+    const nameProperty = config.properties.find(
+      (property) => property.name?.getText() === "name"
+    )
+
+    return nameProperty &&
+      ts.isPropertyAssignment(nameProperty) &&
+      ts.isStringLiteral(nameProperty.initializer)
+      ? nameProperty.initializer.text
+      : undefined
+  }
+
+  /**
+   * Get the name of the package that a workflow is imported from.
+   *
+   * @param reflection - The workflow's reflection.
+   * @returns The package's name.
+   */
+  getWorkflowPackageName(reflection: DeclarationReflection): string {
+    return reflection.sources?.[0]?.fullFileName.includes("plugins/loyalty/")
+      ? "@medusajs/loyalty-plugin/workflows"
+      : "@medusajs/medusa/core-flows"
   }
 
   /**
@@ -269,6 +346,10 @@ export default class Helper {
   getCallExpressionFromBody(
     body: ts.ConciseBody
   ): ts.CallExpression | undefined {
+    if (ts.isCallExpression(body)) {
+      return ts.isCallExpression(body.expression) ? body.expression : body
+    }
+
     let callExpression: ts.CallExpression | undefined
 
     const checkChildren = (child: ts.Node) => {

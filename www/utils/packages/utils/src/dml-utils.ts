@@ -48,22 +48,25 @@ export function getDmlProperties(
     return []
   }
 
-  let schemaType: DeclarationReflection | undefined
+  const schemaType = reflectionType.typeArguments[0].typeArguments[0]
 
-  if (reflectionType.typeArguments[0].typeArguments[0].type === "reflection") {
-    schemaType = reflectionType.typeArguments[0].typeArguments[0].declaration
-  } else if (
-    reflectionType.typeArguments[0].typeArguments[0].reflection instanceof
-      DeclarationReflection &&
-    reflectionType.typeArguments[0].typeArguments[0].reflection.type?.type ===
-      "reflection"
-  ) {
-    schemaType =
-      reflectionType.typeArguments[0].typeArguments[0].reflection.type
-        .declaration
+  if (schemaType.type === "reflection") {
+    return schemaType.declaration.children || []
   }
 
-  return schemaType?.children || []
+  if (!(schemaType.reflection instanceof DeclarationReflection)) {
+    return []
+  }
+
+  const schemaReflection = schemaType.reflection
+
+  // TypeDoc adds the properties of object type aliases to the alias itself
+  return (
+    schemaReflection.children ||
+    (schemaReflection.type?.type === "reflection" &&
+      schemaReflection.type.declaration.children) ||
+    []
+  )
 }
 
 export function getDmlRelationProperties(

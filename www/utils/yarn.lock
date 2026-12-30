@@ -15239,9 +15239,11 @@ __metadata:
     "@types/node": "npm:^20.12.10"
     eslint: "npm:^8.53.0"
     glob: "npm:15.0.9"
+    typedoc-plugin-custom: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
     utils: "npm:*"
+    vitest: "npm:^2.1.8"
     yaml: "npm:^2.3.3"
   peerDependencies:
     typedoc: 0.28.x
@@ -15567,6 +15569,7 @@ __metadata:
     prettier: "npm:^3.4.2"
     rimraf: "npm:^5.0.5"
     typescript: "npm:^6.0.3"
+    vitest: "npm:^2.1.8"
   peerDependencies:
     typedoc: 0.28.x
   languageName: unknown

@@ -3,6 +3,7 @@ import {
   DeclarationReflection,
   LiteralType,
   ReflectionFlags,
+  ReflectionKind,
   SomeType,
 } from "typedoc"
 import * as prettier from "prettier"
@@ -28,10 +29,9 @@ function getReflectionTypeFakeValue({
   level?: number
 }): unknown {
   if (reflectionType.type === "literal") {
-    return getFakeStrValue({
-      name,
-      type: typeof reflectionType.value,
-    })
+    return typeof reflectionType.value === "bigint"
+      ? Number(reflectionType.value)
+      : reflectionType.value
   }
 
   if (reflectionType.type === "intrinsic") {
@@ -46,13 +46,13 @@ function getReflectionTypeFakeValue({
   }
 
   if (reflectionType.type === "array") {
-    return new Array(
+    return [
       getReflectionTypeFakeValue({
         reflectionType: reflectionType.elementType,
         name,
         level: level + 1,
-      })
-    )
+      }),
+    ]
   }
 
   if (reflectionType.type === "reflection") {
@@ -100,6 +100,11 @@ function getReflectionTypeFakeValue({
         type: "object",
       })
     }
+
+    if (reflectionType.reflection.kindOf(ReflectionKind.Enum)) {
+      return getEnumFakeValue(reflectionType.reflection, name)
+    }
+
     const obj: Record<string, unknown> = {}
     const children = getTypeChildren({
       reflectionType: reflectionType,
@@ -177,10 +182,12 @@ function getReflectionTypeFakeValue({
   }
 
   if (reflectionType.type === "union" && reflectionType.types.length) {
+    const unionType =
+      reflectionType.types.find((type) => !isNullishType(type)) ||
+      reflectionType.types[0]
     // check if it's type Record<>
     const isRecord =
-      reflectionType.types[0].type === "reference" &&
-      reflectionType.types[0].name === "Record"
+      unionType.type === "reference" && unionType.name === "Record"
 
     if (isRecord) {
       return getFakeStrValue({
@@ -190,7 +197,7 @@ function getReflectionTypeFakeValue({
     }
 
     return getReflectionTypeFakeValue({
-      reflectionType: reflectionType.types[0],
+      reflectionType: unionType,
       name,
       level: level + 1,
     })
@@ -198,6 +205,32 @@ function getReflectionTypeFakeValue({
 
   // TODO: handle more types
   return "{value}"
+}
+
+function getEnumFakeValue(
+  enumReflection: DeclarationReflection,
+  name: string
+): unknown {
+  const members: Record<string, string> = {}
+
+  enumReflection.children?.forEach((member) => {
+    if (member.type?.type === "literal") {
+      members[member.name] = member.type.value as string
+    }
+  })
+
+  return getFakeStrValue({
+    name,
+    type: "enum",
+    data: Object.keys(members).length ? { enum: members } : undefined,
+  })
+}
+
+function isNullishType(type: SomeType): boolean {
+  return (
+    (type.type === "literal" && type.value === null) ||
+    (type.type === "intrinsic" && ["null", "undefined"].includes(type.name))
+  )
 }
 
 export function getReflectionTypeFakeValueStr({
@@ -307,11 +340,6 @@ export function getFakeStrValue({
         price: () => faker.commerce.price(),
         quantity: () => `${faker.number.int({ min: 1, max: 10 })}`,
       })
-      try {
-        value = faker.helpers.fake(value as string)
-      } catch (e) {
-        // Ignore error
-      }
       value = (value as string).replace(`{{${name}}}`, "{value}")
   }
 

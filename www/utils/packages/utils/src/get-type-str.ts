@@ -15,6 +15,7 @@ import {
   SignatureReflection,
   SomeType,
   TupleType,
+  TypeContext,
   TypeOperatorType,
   TypeParameterReflection,
   UnionType,
@@ -289,7 +290,9 @@ export function getFunctionType({
       : getFormattedStr(fn.toString(), wrapBackticks, escape)
     return typeParams + `(${params.join(", ")}) => ${returns}`
   })
-  return functions.join("")
+  return functions.length > 1
+    ? functions.map((fn) => `(${fn})`).join(" & ")
+    : functions.join("")
 }
 
 export function getLiteralType({
@@ -300,7 +303,9 @@ export function getLiteralType({
   escape = getShouldEscape(wrapBackticks, escape)
 
   return getFormattedStr(
-    model.value === "bigint" ? model.value : JSON.stringify(model.value),
+    typeof model.value === "bigint"
+      ? `${model.value}n`
+      : JSON.stringify(model.value),
     wrapBackticks,
     escape
   )
@@ -385,14 +390,12 @@ export function getArrayType({
   hideLink = false,
   ...options
 }: TypeOptions<ArrayType>): string {
-  const arrayType = getType({
+  return `${getNestedType({
     reflectionType: model.elementType,
+    context: TypeContext.arrayElement,
     hideLink,
     ...options,
-  })
-  return model.elementType.type === "union"
-    ? `(${arrayType})[]`
-    : `${arrayType}[]`
+  })}[]`
 }
 
 export function getUnionType({
@@ -402,8 +405,9 @@ export function getUnionType({
 }: TypeOptions<UnionType>): string {
   return model.types
     .map((unionType) =>
-      getType({
+      getNestedType({
         reflectionType: unionType,
+        context: TypeContext.unionElement,
         hideLink,
         ...options,
       })
@@ -418,8 +422,9 @@ export function getIntersectionType({
 }: TypeOptions<IntersectionType>): string {
   return model.types
     .map((intersectionType) =>
-      getType({
+      getNestedType({
         reflectionType: intersectionType,
+        context: TypeContext.intersectionElement,
         hideLink,
         ...options,
       })
@@ -575,6 +580,21 @@ export function hasTypes(parameters: TypeParameterReflection[]) {
     (param) => !!param.type || !!param.default
   )
   return !types.every((value) => !value)
+}
+
+function getNestedType({
+  context,
+  ...options
+}: TypeOptions & { context: TypeContext }): string {
+  const { reflectionType, collapse } = options
+  const type = getType(options)
+  const isCollapsed =
+    reflectionType.type === "reflection" &&
+    (collapse === "function" || collapse === "all")
+
+  return !isCollapsed && reflectionType.needsParenthesis(context)
+    ? `(${type})`
+    : type
 }
 
 function getShouldEscape(wrapBackticks: boolean, escape?: boolean) {
