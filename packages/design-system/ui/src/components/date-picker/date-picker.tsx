@@ -124,7 +124,15 @@ const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
     const { groupProps, fieldProps, buttonProps, dialogProps, calendarProps } =
       useDatePicker({ ..._props, value: value ?? null }, state, innerRef)
 
+    // Starts undefined so an uncontrolled picker keeps its defaultValue on mount
+    const syncedValue = React.useRef<Date | null | undefined>(undefined)
+
     React.useEffect(() => {
+      if (props.value === syncedValue.current) {
+        return
+      }
+
+      syncedValue.current = props.value
       setValue(
         props.value
           ? updateCalendarDateFromDate(value, props.value, props.granularity)
