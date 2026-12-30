@@ -25,6 +25,7 @@ import {
 } from "@medusajs/framework/utils"
 import { WorkflowOrchestratorService } from "@services"
 import {
+  DelayedError,
   Job,
   Queue,
   QueueOptions,
@@ -94,6 +95,9 @@ export class RedisDistributedTransactionStorage
   private jobWorkerOptions_: Omit<WorkerOptions, "connection">
   private cleanerQueueOptions_: Omit<QueueOptions, "connection">
   private cleanerWorkerOptions_: Omit<WorkerOptions, "connection">
+
+  // Running retry jobs, by job id, with the time to run them again if they ran too early
+  private static activeRetries: Map<string, number | null> = new Map()
 
   #isWorkerMode: boolean = false
 
@@ -178,11 +182,7 @@ export class RedisDistributedTransactionStorage
 
   async onApplicationStart() {
     await this.ensureRedisConnection()
-    const allowedJobs = [
-      JobType.RETRY,
-      JobType.STEP_TIMEOUT,
-      JobType.TRANSACTION_TIMEOUT,
-    ]
+    const allowedJobs = [JobType.STEP_TIMEOUT, JobType.TRANSACTION_TIMEOUT]
 
     // Per-worker options with their respective configurations
     const mainWorkerOptions: WorkerOptions = {
@@ -205,13 +205,15 @@ export class RedisDistributedTransactionStorage
     if (this.#isWorkerMode) {
       this.worker = new Worker(
         this.queueName,
-        async (job) => {
+        async (job, token) => {
           this.logger_.debug(
             `executing job ${job.name} from queue ${
               this.queueName
             } with the following data: ${JSON.stringify(job.data)}`
           )
-          if (allowedJobs.includes(job.name as JobType)) {
+          if (job.name === JobType.RETRY) {
+            await this.executeRetryJob(job, token)
+          } else if (allowedJobs.includes(job.name as JobType)) {
             try {
               await this.executeTransaction(
                 job.data.workflowId,
@@ -442,6 +444,33 @@ export class RedisDistributedTransactionStorage
         preventReleaseEvents: transactionMetadata.preventReleaseEvents,
       },
     })
+  }
+
+  private async executeRetryJob(job: Job, token?: string): Promise<void> {
+    const jobId = job.id!
+    RedisDistributedTransactionStorage.activeRetries.set(jobId, null)
+
+    try {
+      try {
+        await this.executeTransaction(
+          job.data.workflowId,
+          job.data.transactionId,
+          job.data.transactionMetadata
+        )
+      } catch (error) {
+        if (!SkipExecutionError.isSkipExecutionError(error)) {
+          throw error
+        }
+      }
+
+      const runAt = RedisDistributedTransactionStorage.activeRetries.get(jobId)
+      if (runAt) {
+        await job.moveToDelayed(runAt, token)
+        throw new DelayedError()
+      }
+    } finally {
+      RedisDistributedTransactionStorage.activeRetries.delete(jobId)
+    }
   }
 
   private async hasEarlierActiveExecution(job: Job): Promise<boolean> {
@@ -694,6 +723,21 @@ export class RedisDistributedTransactionStorage
     timestamp: number,
     interval: number
   ): Promise<void> {
+    const jobId = this.getJobId(JobType.RETRY, transaction, step, interval)
+
+    // BullMQ ignores a job added with the id of a running job, so the running
+    // job is delayed again once it finishes instead.
+    if (
+      interval > 0 &&
+      RedisDistributedTransactionStorage.activeRetries.has(jobId)
+    ) {
+      RedisDistributedTransactionStorage.activeRetries.set(
+        jobId,
+        Date.now() + interval * 1000
+      )
+      return
+    }
+
     await this.queue.add(
       JobType.RETRY,
       {
@@ -704,7 +748,7 @@ export class RedisDistributedTransactionStorage
       },
       {
         delay: interval > 0 ? interval * 1000 : undefined,
-        jobId: this.getJobId(JobType.RETRY, transaction, step, interval),
+        jobId,
         removeOnComplete: true,
       }
     )
@@ -838,7 +882,11 @@ export class RedisDistributedTransactionStorage
       return
     }
 
-    if (type === JobType.SCHEDULE || existingJob.attemptsStarted === 0) {
+    if (
+      type === JobType.SCHEDULE ||
+      existingJob.attemptsStarted === 0 ||
+      (await existingJob.isDelayed())
+    ) {
       await existingJob.remove()
     }
   }
