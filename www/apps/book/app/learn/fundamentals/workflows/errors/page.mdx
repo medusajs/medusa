@@ -29,8 +29,8 @@ When a workflow fails, its `run` method throws an [Error](https://nodejs.org/doc
 So, you can catch the error in the workflow's caller and read its properties directly:
 
 export const catchErrorHighlights = [
-  ["17", "catch", "Catch the error thrown by the failed workflow."],
-  ["18", "message", "Read the error's properties directly."],
+  ["18", "catch", "Catch the error thrown by the failed workflow."],
+  ["21", "message", "Read the error's properties directly."],
 ]
 
 ```ts title="src/api/workflows/route.ts" highlights={catchErrorHighlights} collapsibleLines="1-6" expandButtonLabel="Show Imports"
@@ -39,6 +39,7 @@ import type {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import myWorkflow from "../../../workflows/hello-world"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 
 export async function GET(
   req: MedusaRequest,
@@ -51,7 +52,9 @@ export async function GET(
 
     res.send(result)
   } catch (error) {
-    req.scope.resolve("logger").error(error.message)
+    req.scope.resolve(
+      ContainerRegistrationKeys.LOGGER
+    ).error(error.message)
 
     res.status(500).send({
       message: "Something unexpected happened.",
