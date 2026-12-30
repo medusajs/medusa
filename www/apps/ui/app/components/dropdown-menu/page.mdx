@@ -4,9 +4,7 @@ generate_toc: true
 
 import { ComponentExample } from "@/components/ComponentExample"
 import { ComponentReference } from "@/components/ComponentReference"
-import { getOsShortcut, Kbd } from "docs-ui"
-
-export const osShortcut = getOsShortcut()
+import { OsShortcut, Kbd } from "docs-ui"
 
 export const metadata = {
   title: `Dropdown Menu`,
@@ -74,6 +72,6 @@ This example shows how to display collection sorting choices using a Dropdown Me
 
 This example shows how to visually display keyboard shortcuts in the menu and handle them in your application logic.
 
-You can use the <Kbd>{osShortcut}E</Kbd> and <Kbd>{osShortcut}D</Kbd> shortcuts to trigger the actions of the dropdown items.
+You can use the <Kbd><OsShortcut />E</Kbd> and <Kbd><OsShortcut />D</Kbd> shortcuts to trigger the actions of the dropdown items.
 
 <ComponentExample name="dropdown-menu-shortcuts" hideFeedback />

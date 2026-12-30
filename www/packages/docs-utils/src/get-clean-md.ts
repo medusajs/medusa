@@ -329,6 +329,27 @@ const cleanCodeMetaPlugin = (): Transformer => {
   }
 }
 
+/**
+ * Replaces `<OsShortcut />` with the shortcut that it renders on the server.
+ */
+const resolveOsShortcutPlugin = (): Transformer => {
+  return async (tree) => {
+    const { visit } = await import("unist-util-visit")
+
+    visit(
+      tree as UnistTree,
+      ["mdxJsxTextElement", "mdxJsxFlowElement"],
+      (node: UnistNode, index, parent) => {
+        if (node.name !== "OsShortcut" || typeof index !== "number") {
+          return
+        }
+
+        parent?.children.splice(index, 1, { type: "text", value: "⌘" })
+      }
+    )
+  }
+}
+
 const removeFrontmatterPlugin = (): Transformer => {
   return async (tree) => {
     const { visit } = await import("unist-util-visit")
@@ -378,8 +399,6 @@ const getDefaultScope = (): EvaluationScope => ({
   config: {
     version: globalConfig.version,
   },
-  // Matches what `getOsShortcut` from `docs-ui` renders on the server.
-  getOsShortcut: () => "⌘",
 })
 
 export const getCleanMd = async ({
@@ -410,6 +429,7 @@ export const getCleanMd = async ({
 
   unifier
     .use(resolveExpressionsPlugin, { ...getDefaultScope(), ...scope })
+    .use(resolveOsShortcutPlugin)
     .use(cleanCodeMetaPlugin)
     .use(parseComponentsPlugin, parserOptions || {})
     .use(removeFrontmatterPlugin)

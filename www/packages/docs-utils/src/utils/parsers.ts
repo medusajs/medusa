@@ -373,35 +373,34 @@ export const parseTabs: ComponentParser = (
   index: number,
   parent: UnistTree
 ): VisitorResult => {
-  if ((node.children?.length || 0) < 2) {
+  const triggers = findTabsElements(node, [
+    "TabsTrigger",
+    "TabsTriggerVertical",
+  ])
+  if (!triggers.length) {
     return
   }
+  const contents = findTabsElements(node, ["TabsContent"])
 
-  const tabs: UnistNode[] = []
+  const tabs = triggers.flatMap((trigger, triggerIndex): UnistNode[] => {
+    const label = formatNodeText(getTextNode(trigger))
+    if (!label) {
+      return []
+    }
 
-  node.children![0].children?.forEach((tabList) => {
-    tabList.children?.forEach((tabTrigger, index) => {
-      const tabContentNode = node.children?.[1].children?.[index]
-      const tabLabel = formatNodeText(getTextNode(tabTrigger))
-      const tabContent = tabContentNode?.children || []
-      if (!tabLabel || !tabContent) {
-        return
-      }
-
-      tabs.push(
-        {
-          type: "heading",
-          depth: 3,
-          children: [
-            {
-              type: "text",
-              value: tabLabel,
-            },
-          ],
-        },
-        ...tabContent
-      )
-    })
+    return [
+      {
+        type: "heading",
+        depth: 3,
+        children: [
+          {
+            type: "text",
+            value: label,
+          },
+        ],
+      },
+      ...(contents[triggerIndex]?.children || []),
+    ]
   })
 
   parent.children?.splice(index, 1, ...tabs)
@@ -1598,6 +1597,19 @@ export const parseChildDocs: ComponentParser<ChildDocsParserOptions> = (
 /**
  * Helpers
  */
+
+/**
+ * Finds the elements of a `Tabs` component at any depth, since MDX can wrap them
+ * in paragraphs with whitespace between them. Nested `Tabs` are skipped.
+ */
+const findTabsElements = (node: UnistNode, names: string[]): UnistNode[] =>
+  (node.children || []).flatMap((child) => {
+    if (child.name && names.includes(child.name)) {
+      return [child]
+    }
+    return child.name === "Tabs" ? [] : findTabsElements(child, names)
+  })
+
 const getTextNode = (node: UnistNode): UnistNode | undefined => {
   let textNode: UnistNode | undefined
   node.children?.some((child) => {

@@ -38,11 +38,16 @@
     "vfile-matter": "^5.0.1"
   },
   "devDependencies": {
+    "@mdx-js/mdx": "^3.1.0",
     "@types/node": "^20.11.20",
+    "rehype-mdx-code-props": "^2.0.0",
+    "remark-directive": "^3.0.0",
+    "remark-frontmatter": "^5.0.0",
     "rimraf": "^5.0.5",
     "tsconfig": "*",
     "types": "*",
     "typescript": "^6.0.3",
+    "vfile": "^6.0.1",
     "vitest": "^2.1.8"
   },
   "engines": {

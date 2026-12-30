@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo } from "react"
 import clsx from "clsx"
 import {
-  getOsShortcut,
+  useOsShortcut,
   Kbd,
   Tooltip,
   useAiAssistant,
@@ -32,7 +32,7 @@ export const MainContentLayout = ({
   const { mainContentRef, showCollapsedNavbar } = useLayout()
   const { frontmatter, isInProduct } = useSiteConfig()
   const { chatOpened } = useAiAssistant()
-  const osShortcut = getOsShortcut()
+  const osShortcut = useOsShortcut()
 
   useEffect(() => {
     if (!isBrowser) {

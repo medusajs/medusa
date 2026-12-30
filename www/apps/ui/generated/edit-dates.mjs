@@ -16,7 +16,7 @@ export const generatedEditDates = {
   "app/components/data-table/page.mdx": "2025-08-18T11:37:36.243Z",
   "app/components/date-picker/page.mdx": "2025-08-18T11:37:36.882Z",
   "app/components/drawer/page.mdx": "2025-08-18T11:37:37.962Z",
-  "app/components/dropdown-menu/page.mdx": "2025-08-18T11:37:37.884Z",
+  "app/components/dropdown-menu/page.mdx": "2026-12-30T12:14:48.656Z",
   "app/components/focus-modal/page.mdx": "2025-08-18T11:37:37.504Z",
   "app/components/heading/page.mdx": "2025-08-18T11:37:38.265Z",
   "app/components/icon-badge/page.mdx": "2025-08-18T11:37:36.089Z",
