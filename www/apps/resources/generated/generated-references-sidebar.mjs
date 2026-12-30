@@ -2126,6 +2126,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "title": "updateGiftCardsWorkflow",
                   "description": "Update gift cards.",
                   "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/voidOrderGiftCardsWorkflow",
+                  "title": "voidOrderGiftCardsWorkflow",
+                  "description": "Void the gift cards purchased in an order.",
+                  "children": []
                 }
               ]
             },
@@ -6952,6 +6960,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/steps/claimAccountStep",
+                  "title": "claimAccountStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/steps/createStoreCreditAccountsStep",
                   "title": "createStoreCreditAccountsStep",
                   "description": "",
@@ -6970,6 +6986,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "type": "link",
                   "path": "/references/medusa-workflows/steps/debitAccountStep",
                   "title": "debitAccountStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/voidAccountsStep",
+                  "title": "voidAccountsStep",
                   "description": "",
                   "children": []
                 },

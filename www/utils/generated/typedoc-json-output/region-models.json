@@ -1,6 +1,6 @@
 {
 	"schemaVersion": "2.0",
-	"id": 16763,
+	"id": 17124,
 	"name": "region-models",
 	"variant": "project",
 	"kind": 1,
@@ -19,7 +19,7 @@
 	},
 	"children": [
 		{
-			"id": 16764,
+			"id": 17125,
 			"name": "Country",
 			"variant": "declaration",
 			"kind": 32,
@@ -29,7 +29,7 @@
 					"fileName": "country.ts",
 					"line": 4,
 					"character": 0,
-					"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/country.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/country.ts#L4"
 				}
 			],
 			"type": {
@@ -51,14 +51,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 16765,
+									"id": 17126,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 16766,
+											"id": 17127,
 											"name": "iso_2",
 											"variant": "declaration",
 											"kind": 1024,
@@ -76,7 +76,7 @@
 													"fileName": "country.ts",
 													"line": 8,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/country.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/country.ts#L8"
 												}
 											],
 											"type": {
@@ -104,7 +104,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16767,
+											"id": 17128,
 											"name": "iso_3",
 											"variant": "declaration",
 											"kind": 1024,
@@ -122,7 +122,7 @@
 													"fileName": "country.ts",
 													"line": 9,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/country.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/country.ts#L9"
 												}
 											],
 											"type": {
@@ -138,7 +138,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16768,
+											"id": 17129,
 											"name": "num_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -156,7 +156,7 @@
 													"fileName": "country.ts",
 													"line": 10,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/country.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/country.ts#L10"
 												}
 											],
 											"type": {
@@ -172,7 +172,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16769,
+											"id": 17130,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -190,7 +190,7 @@
 													"fileName": "country.ts",
 													"line": 11,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/country.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/country.ts#L11"
 												}
 											],
 											"type": {
@@ -206,7 +206,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16770,
+											"id": 17131,
 											"name": "display_name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -224,7 +224,7 @@
 													"fileName": "country.ts",
 													"line": 12,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/country.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/country.ts#L12"
 												}
 											],
 											"type": {
@@ -240,7 +240,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16771,
+											"id": 17132,
 											"name": "region",
 											"variant": "declaration",
 											"kind": 1024,
@@ -263,7 +263,7 @@
 													"fileName": "country.ts",
 													"line": 13,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/country.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/country.ts#L13"
 												}
 											],
 											"type": {
@@ -276,7 +276,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16798,
+														"target": 17159,
 														"name": "Region"
 													}
 												],
@@ -286,7 +286,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16794,
+											"id": 17155,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -306,7 +306,7 @@
 													"fileName": "country.ts",
 													"line": 16,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/country.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/country.ts#L16"
 												}
 											],
 											"type": {
@@ -360,13 +360,13 @@
 										{
 											"title": "Properties",
 											"children": [
-												16766,
-												16767,
-												16768,
-												16769,
-												16770,
-												16771,
-												16794
+												17127,
+												17128,
+												17129,
+												17130,
+												17131,
+												17132,
+												17155
 											]
 										}
 									]
@@ -379,14 +379,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 16795,
+							"id": 17156,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 16796,
+									"id": 17157,
 									"name": "name",
 									"variant": "declaration",
 									"kind": 1024,
@@ -398,7 +398,7 @@
 											"fileName": "country.ts",
 											"line": 6,
 											"character": 6,
-											"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/country.ts#L6"
+											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/country.ts#L6"
 										}
 									],
 									"type": {
@@ -408,7 +408,7 @@
 									"defaultValue": "\"Country\""
 								},
 								{
-									"id": 16797,
+									"id": 17158,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -420,7 +420,7 @@
 											"fileName": "country.ts",
 											"line": 6,
 											"character": 23,
-											"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/country.ts#L6"
+											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/country.ts#L6"
 										}
 									],
 									"type": {
@@ -434,8 +434,8 @@
 								{
 									"title": "Properties",
 									"children": [
-										16796,
-										16797
+										17157,
+										17158
 									]
 								}
 							]
@@ -447,7 +447,7 @@
 			}
 		},
 		{
-			"id": 16798,
+			"id": 17159,
 			"name": "Region",
 			"variant": "declaration",
 			"kind": 32,
@@ -457,7 +457,7 @@
 					"fileName": "region.ts",
 					"line": 4,
 					"character": 0,
-					"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/region.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/region.ts#L4"
 				}
 			],
 			"type": {
@@ -479,14 +479,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 16799,
+									"id": 17160,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 16800,
+											"id": 17161,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -504,7 +504,7 @@
 													"fileName": "region.ts",
 													"line": 5,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/region.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/region.ts#L5"
 												}
 											],
 											"type": {
@@ -532,7 +532,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16801,
+											"id": 17162,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -550,7 +550,7 @@
 													"fileName": "region.ts",
 													"line": 6,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/region.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/region.ts#L6"
 												}
 											],
 											"type": {
@@ -566,7 +566,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16802,
+											"id": 17163,
 											"name": "currency_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -584,7 +584,7 @@
 													"fileName": "region.ts",
 													"line": 7,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/region.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/region.ts#L7"
 												}
 											],
 											"type": {
@@ -600,7 +600,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16803,
+											"id": 17164,
 											"name": "automatic_taxes",
 											"variant": "declaration",
 											"kind": 1024,
@@ -618,7 +618,7 @@
 													"fileName": "region.ts",
 													"line": 8,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/region.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/region.ts#L8"
 												}
 											],
 											"type": {
@@ -634,7 +634,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16804,
+											"id": 17165,
 											"name": "countries",
 											"variant": "declaration",
 											"kind": 1024,
@@ -655,7 +655,7 @@
 													"fileName": "region.ts",
 													"line": 9,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/region.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/region.ts#L9"
 												}
 											],
 											"type": {
@@ -668,7 +668,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16764,
+														"target": 17125,
 														"name": "Country"
 													}
 												],
@@ -678,7 +678,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16822,
+											"id": 17183,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -698,7 +698,7 @@
 													"fileName": "region.ts",
 													"line": 10,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/modules/region/src/models/region.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/region/src/models/region.ts#L10"
 												}
 											],
 											"type": {
@@ -752,12 +752,12 @@
 										{
 											"title": "Properties",
 											"children": [
-												16800,
-												16801,
-												16802,
-												16803,
-												16804,
-												16822
+												17161,
+												17162,
+												17163,
+												17164,
+												17165,
+												17183
 											]
 										}
 									]
@@ -781,309 +781,309 @@
 		{
 			"title": "Variables",
 			"children": [
-				16764,
-				16798
+				17125,
+				17159
 			]
 		}
 	],
 	"packageName": "@medusajs/region",
 	"symbolIdMap": {
-		"16763": {
+		"17124": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"16764": {
+		"17125": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "default"
 		},
-		"16765": {
+		"17126": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object"
 		},
-		"16766": {
+		"17127": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.iso_2"
 		},
-		"16767": {
+		"17128": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.iso_3"
 		},
-		"16768": {
+		"17129": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.num_code"
 		},
-		"16769": {
+		"17130": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.name"
 		},
-		"16770": {
+		"17131": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.display_name"
 		},
-		"16771": {
+		"17132": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.region"
 		},
-		"16772": {
+		"17133": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__function"
 		},
-		"16773": {
+		"17134": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__function"
 		},
-		"16774": {
+		"17135": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object"
 		},
-		"16775": {
+		"17136": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.id"
 		},
-		"16776": {
+		"17137": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.name"
 		},
-		"16777": {
+		"17138": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.currency_code"
 		},
-		"16778": {
+		"17139": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.automatic_taxes"
 		},
-		"16779": {
+		"17140": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.countries"
 		},
-		"16780": {
+		"17141": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__function"
 		},
-		"16781": {
+		"17142": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__function"
 		},
-		"16782": {
+		"17143": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"16783": {
+		"17144": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__function"
 		},
-		"16784": {
+		"17145": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__function"
 		},
-		"16785": {
+		"17146": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object"
 		},
-		"16786": {
+		"17147": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.id"
 		},
-		"16787": {
+		"17148": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.name"
 		},
-		"16788": {
+		"17149": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.currency_code"
 		},
-		"16789": {
+		"17150": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.automatic_taxes"
 		},
-		"16790": {
+		"17151": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.countries"
 		},
-		"16791": {
+		"17152": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__function"
 		},
-		"16792": {
+		"17153": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__function"
 		},
-		"16793": {
+		"17154": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"16794": {
+		"17155": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"16795": {
+		"17156": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object"
 		},
-		"16796": {
+		"17157": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.name"
 		},
-		"16797": {
+		"17158": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.tableName"
 		},
-		"16798": {
+		"17159": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "default"
 		},
-		"16799": {
+		"17160": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object"
 		},
-		"16800": {
+		"17161": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.id"
 		},
-		"16801": {
+		"17162": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.name"
 		},
-		"16802": {
+		"17163": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.currency_code"
 		},
-		"16803": {
+		"17164": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.automatic_taxes"
 		},
-		"16804": {
+		"17165": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.countries"
 		},
-		"16805": {
+		"17166": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__function"
 		},
-		"16806": {
+		"17167": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__function"
 		},
-		"16807": {
+		"17168": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object"
 		},
-		"16808": {
+		"17169": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.iso_2"
 		},
-		"16809": {
+		"17170": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.iso_3"
 		},
-		"16810": {
+		"17171": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.num_code"
 		},
-		"16811": {
+		"17172": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.name"
 		},
-		"16812": {
+		"17173": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.display_name"
 		},
-		"16813": {
+		"17174": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.region"
 		},
-		"16814": {
+		"17175": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__function"
 		},
-		"16815": {
+		"17176": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__function"
 		},
-		"16816": {
+		"17177": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__function"
 		},
-		"16817": {
+		"17178": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__function"
 		},
-		"16818": {
+		"17179": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"16819": {
+		"17180": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object"
 		},
-		"16820": {
+		"17181": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.name"
 		},
-		"16821": {
+		"17182": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/country.ts",
 			"qualifiedName": "__object.tableName"
 		},
-		"16822": {
+		"17183": {
 			"packageName": "@medusajs/region",
 			"packagePath": "src/models/region.ts",
 			"qualifiedName": "__object.metadata"
@@ -1094,7 +1094,7 @@
 			"1": "../../../../packages/modules/region/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 16763
+			"1": 17124
 		}
 	}
 }
