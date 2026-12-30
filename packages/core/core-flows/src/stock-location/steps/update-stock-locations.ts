@@ -6,9 +6,9 @@ import {
 import {
   Modules,
   getSelectsAndRelationsFromObjectArray,
-  removeUndefined,
 } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
+import { buildRestoreData } from "../../common/utils/build-restore-data"
 
 /**
  * The data to update stock locations.
@@ -46,10 +46,7 @@ export const updateStockLocationsStep = createStep(
     )
     const { selects, relations } = getSelectsAndRelationsFromObjectArray(
       [input.update],
-      {
-        objectFields: ["metadata"],
-        requiredFields: ["id", "name", "metadata"],
-      }
+      { objectFields: ["metadata"] }
     )
 
     const dataBeforeUpdate = await stockLocationService.listStockLocations(
@@ -66,7 +63,10 @@ export const updateStockLocationsStep = createStep(
         input.update
       )
 
-    return new StepResponse(updatedStockLocations, dataBeforeUpdate)
+    return new StepResponse(
+      updatedStockLocations,
+      dataBeforeUpdate.map((prev) => buildRestoreData(prev, input.update))
+    )
   },
   async (revertInput, { container }) => {
     if (!revertInput?.length) {
@@ -77,15 +77,6 @@ export const updateStockLocationsStep = createStep(
       Modules.STOCK_LOCATION
     )
 
-    await stockLocationService.upsertStockLocations(
-      revertInput.map((item) =>
-        removeUndefined({
-          id: item.id,
-          name: item.name,
-          metadata: item.metadata,
-          address: item.address,
-        })
-      )
-    )
+    await stockLocationService.upsertStockLocations(revertInput)
   }
 )

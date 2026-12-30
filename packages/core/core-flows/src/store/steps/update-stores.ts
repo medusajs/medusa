@@ -6,7 +6,6 @@ import {
 import {
   Modules,
   getSelectsAndRelationsFromObjectArray,
-  removeUndefined,
 } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
 
@@ -45,10 +44,7 @@ export const updateStoresStep = createStep(
 
     const { selects, relations } = getSelectsAndRelationsFromObjectArray(
       [data.update],
-      {
-        objectFields: ["metadata"],
-        requiredFields: ["id", "metadata"],
-      }
+      { objectFields: ["metadata"] }
     )
 
     const prevData = await service.listStores(data.selector, {
@@ -66,6 +62,7 @@ export const updateStoresStep = createStep(
 
     const service = container.resolve<IStoreModuleService>(Modules.STORE)
 
-    await service.upsertStores(prevData.map((r) => removeUndefined({ ...r })))
+    // Unlike other modules, the Store Module replaces metadata instead of merging it.
+    await service.upsertStores(prevData)
   }
 )

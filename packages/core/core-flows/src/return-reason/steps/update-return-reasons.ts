@@ -7,9 +7,9 @@ import {
   Modules,
   getSelectsAndRelationsFromObjectArray,
   promiseAll,
-  removeUndefined,
 } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
+import { buildRestoreData } from "../../common/utils/build-restore-data"
 
 /**
  * The data to update return reasons.
@@ -46,10 +46,7 @@ export const updateReturnReasonsStep = createStep(
 
     const { selects, relations } = getSelectsAndRelationsFromObjectArray(
       [data.update],
-      {
-        objectFields: ["metadata"],
-        requiredFields: ["id", "value", "label", "description", "metadata"],
-      }
+      { objectFields: ["metadata"] }
     )
     const prevReturnReasons = await service.listReturnReasons(data.selector, {
       select: selects,
@@ -61,7 +58,10 @@ export const updateReturnReasonsStep = createStep(
       data.update
     )
 
-    return new StepResponse(reasons, prevReturnReasons)
+    return new StepResponse(
+      reasons,
+      prevReturnReasons.map((prev) => buildRestoreData(prev, data.update))
+    )
   },
   async (prevReturnReasons, { container }) => {
     if (!prevReturnReasons?.length) {
@@ -71,16 +71,8 @@ export const updateReturnReasonsStep = createStep(
     const service = container.resolve<IOrderModuleService>(Modules.ORDER)
 
     await promiseAll(
-      prevReturnReasons.map((c) =>
-        service.updateReturnReasons(
-          c.id,
-          removeUndefined({
-            value: c.value,
-            label: c.label,
-            description: c.description,
-            metadata: c.metadata,
-          })
-        )
+      prevReturnReasons.map(({ id, ...restoreData }) =>
+        service.updateReturnReasons(id, restoreData)
       )
     )
   }

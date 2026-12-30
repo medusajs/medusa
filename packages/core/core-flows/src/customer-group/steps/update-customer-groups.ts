@@ -7,9 +7,9 @@ import {
   Modules,
   getSelectsAndRelationsFromObjectArray,
   promiseAll,
-  removeUndefined,
 } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
+import { buildRestoreData } from "../../common/utils/build-restore-data"
 
 /**
  * The data to update customer groups.
@@ -46,10 +46,7 @@ export const updateCustomerGroupsStep = createStep(
 
     const { selects, relations } = getSelectsAndRelationsFromObjectArray(
       [data.update],
-      {
-        objectFields: ["metadata"],
-        requiredFields: ["id", "name", "metadata"],
-      }
+      { objectFields: ["metadata"] }
     )
     const prevCustomerGroups = await service.listCustomerGroups(data.selector, {
       select: selects,
@@ -61,7 +58,10 @@ export const updateCustomerGroupsStep = createStep(
       data.update
     )
 
-    return new StepResponse(customers, prevCustomerGroups)
+    return new StepResponse(
+      customers,
+      prevCustomerGroups.map((prev) => buildRestoreData(prev, data.update))
+    )
   },
   async (prevCustomerGroups, { container }) => {
     if (!prevCustomerGroups?.length) {
@@ -71,14 +71,8 @@ export const updateCustomerGroupsStep = createStep(
     const service = container.resolve<ICustomerModuleService>(Modules.CUSTOMER)
 
     await promiseAll(
-      prevCustomerGroups.map((c) =>
-        service.updateCustomerGroups(
-          c.id,
-          removeUndefined({
-            name: c.name,
-            metadata: c.metadata,
-          })
-        )
+      prevCustomerGroups.map(({ id, ...restoreData }) =>
+        service.updateCustomerGroups(id, restoreData)
       )
     )
   }

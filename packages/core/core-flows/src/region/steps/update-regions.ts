@@ -6,9 +6,9 @@ import {
 import {
   Modules,
   getSelectsAndRelationsFromObjectArray,
-  removeUndefined,
 } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
+import { buildRestoreData } from "../../common/utils/build-restore-data"
 
 /**
  * The data to update regions.
@@ -45,10 +45,7 @@ export const updateRegionsStep = createStep(
 
     const { selects, relations } = getSelectsAndRelationsFromObjectArray(
       [data.update],
-      {
-        objectFields: ["metadata"],
-        requiredFields: ["id", "name", "currency_code", "metadata"],
-      }
+      { objectFields: ["metadata"] }
     )
 
     const prevData = await service.listRegions(data.selector, {
@@ -62,7 +59,10 @@ export const updateRegionsStep = createStep(
 
     const regions = await service.updateRegions(data.selector, data.update)
 
-    return new StepResponse(regions, prevData)
+    return new StepResponse(
+      regions,
+      prevData.map((prev) => buildRestoreData(prev, data.update))
+    )
   },
   async (prevData, { container }) => {
     if (!prevData?.length) {
@@ -72,15 +72,10 @@ export const updateRegionsStep = createStep(
     const service = container.resolve<IRegionModuleService>(Modules.REGION)
 
     await service.upsertRegions(
-      prevData.map((r) =>
-        removeUndefined({
-          id: r.id,
-          name: r.name,
-          currency_code: r.currency_code,
-          metadata: r.metadata,
-          countries: r.countries?.map((c) => c.iso_2),
-        })
-      )
+      prevData.map((region) => ({
+        ...region,
+        countries: region.countries?.map((c) => c.iso_2),
+      }))
     )
   }
 )
