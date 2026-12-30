@@ -25,6 +25,11 @@ vi.mock("docs-ui", () => ({
   ),
   capitalize: (text: string) => mockCapitalize(text),
 }))
+vi.mock("docs-ui/components/InlineCode", () => ({
+  InlineCode: ({ children }: InlineCodeProps) => (
+    <div data-testid="inline-code">{children}</div>
+  ),
+}))
 vi.mock("@/components/MDXContent/Client", () => ({
   default: ({ content }: { content: string }) => (
     <div data-testid="mdx-content">{content}</div>

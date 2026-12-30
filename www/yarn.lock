@@ -8111,6 +8111,8 @@ __metadata:
     tsconfig: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
+    vite-tsconfig-paths: "npm:^5.1.4"
+    vitest: "npm:^2.1.8"
     wrangler: "npm:^4.151.3"
   languageName: unknown
   linkType: soft
@@ -8560,6 +8562,8 @@ __metadata:
     tsconfig: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
+    vite-tsconfig-paths: "npm:^5.1.4"
+    vitest: "npm:^2.1.8"
     wrangler: "npm:^4.151.3"
   languageName: unknown
   linkType: soft
@@ -16364,6 +16368,8 @@ __metadata:
     tsconfig: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
+    vite-tsconfig-paths: "npm:^5.1.4"
+    vitest: "npm:^2.1.8"
     wrangler: "npm:^4.151.3"
   languageName: unknown
   linkType: soft
@@ -18425,6 +18431,8 @@ __metadata:
     tsconfig: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
+    vite-tsconfig-paths: "npm:^5.1.4"
+    vitest: "npm:^2.1.8"
     wrangler: "npm:^4.151.3"
   languageName: unknown
   linkType: soft
@@ -18847,6 +18855,8 @@ __metadata:
     tsconfig: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
+    vite-tsconfig-paths: "npm:^5.1.4"
+    vitest: "npm:^2.1.8"
     wrangler: "npm:^4.151.3"
   languageName: unknown
   linkType: soft
