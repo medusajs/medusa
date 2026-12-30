@@ -142,6 +142,30 @@ const viewConfiguration =
   })
 ```
 
+You can also pass an object with the `id` and the properties to update, or an array of such objects to update multiple view configurations at once:
+
+```ts
+const viewConfiguration =
+  await settingsModuleService.updateViewConfigurations({
+    id: "viewcfg_123",
+    name: "Updated View",
+  })
+
+const viewConfigurations =
+  await settingsModuleService.updateViewConfigurations([
+    { id: "viewcfg_123", name: "Updated View" },
+    { id: "viewcfg_321", name: "Another View" },
+  ])
+```
+
+Each object in the array can instead have a `selector` property with filters and a `data` property with the properties to update in all matching view configurations. Learn more in the [update method reference](../../../service-factory-reference/methods/update/page.mdx).
+
+<Note>
+
+Passing an object or an array to `updateViewConfigurations` is available since Medusa v2.25.8.
+
+</Note>
+
 ### Delete a View Configuration
 
 Use the `deleteViewConfigurations` method to delete a view configuration by its ID:

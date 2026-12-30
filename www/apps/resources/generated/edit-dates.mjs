@@ -413,7 +413,7 @@ export const generatedEditDates = {
   "app/commerce-modules/settings/page.mdx": "2026-07-23T08:05:10.998Z",
   "app/commerce-modules/settings/user-preferences/page.mdx": "2026-07-23T14:09:42.337Z",
   "app/commerce-modules/settings/property-labels/page.mdx": "2026-07-23T11:58:03.107Z",
-  "app/commerce-modules/settings/view-configurations/page.mdx": "2026-07-23T14:09:17.222Z",
+  "app/commerce-modules/settings/view-configurations/page.mdx": "2026-12-30T13:54:57.954Z",
   "app/commerce-modules/settings/workflows/page.mdx": "2026-07-23T08:09:35.352Z",
   "app/commerce-modules/order/transfer-to-guest/page.mdx": "2026-12-16T08:31:26.139Z",
   "app/lint/rules/no-wildcard-with-specific-fields/page.mdx": "2026-07-23T07:05:02.983Z",
