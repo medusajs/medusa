@@ -1,5 +1,7 @@
 # @medusajs/bundler
 
+## 2.25.8
+
 ## 2.25.7
 
 ### Patch Changes

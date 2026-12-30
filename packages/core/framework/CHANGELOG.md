@@ -1,5 +1,21 @@
 # @medusajs/framework
 
+## 2.25.8
+
+### Patch Changes
+
+- [#18487](https://github.com/medusajs/medusa/pull/18487) [`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712) Thanks [@SalahAdDin](https://github.com/SalahAdDin)! - fix(medusa,framework,admin-bundler): resolve tsconfig path aliases in plugin:develop and in the admin source of local plugins
+
+- Updated dependencies [[`e4fa128`](https://github.com/medusajs/medusa/commit/e4fa128f1c974857b0c4c769008fb7d54a30836b), [`55c04f6`](https://github.com/medusajs/medusa/commit/55c04f6bca87bc3dd2db7241d01e14e04e5bca2e), [`8fe2781`](https://github.com/medusajs/medusa/commit/8fe2781ce5b179dc78414073f74fc656742089b7), [`b39d167`](https://github.com/medusajs/medusa/commit/b39d1671e8efde240f3830f5aaff9b4679f10322), [`08e7b25`](https://github.com/medusajs/medusa/commit/08e7b25a917bd81c260459e1bde0b45c55af8e4e), [`1a997e8`](https://github.com/medusajs/medusa/commit/1a997e8901c2ffc34b93f1b2670a65902d063a61), [`850b5a4`](https://github.com/medusajs/medusa/commit/850b5a455b4c9ab161f8ca7d40812d262b80ec6b), [`b0a5f18`](https://github.com/medusajs/medusa/commit/b0a5f188fee55eeec8a274cd635d78e1f3748044)]:
+  - @medusajs/types@2.25.8
+  - @medusajs/workflows-sdk@2.25.8
+  - @medusajs/utils@2.25.8
+  - @medusajs/modules-sdk@2.25.8
+  - @medusajs/orchestration@2.25.8
+  - @medusajs/cli@2.25.8
+  - @medusajs/deps@2.25.8
+  - @medusajs/telemetry@2.25.8
+
 ## 2.25.7
 
 ### Patch Changes

@@ -1,5 +1,79 @@
 # Change Log
 
+## 2.25.8
+
+### Patch Changes
+
+- [#18500](https://github.com/medusajs/medusa/pull/18500) [`e4fa128`](https://github.com/medusajs/medusa/commit/e4fa128f1c974857b0c4c769008fb7d54a30836b) Thanks [@sinaAvZ](https://github.com/sinaAvZ)! - fix(customer): allow filtering admin customers by phone
+
+- [#18487](https://github.com/medusajs/medusa/pull/18487) [`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712) Thanks [@SalahAdDin](https://github.com/SalahAdDin)! - fix(medusa,framework,admin-bundler): resolve tsconfig path aliases in plugin:develop and in the admin source of local plugins
+
+- [#18654](https://github.com/medusajs/medusa/pull/18654) [`850b5a4`](https://github.com/medusajs/medusa/commit/850b5a455b4c9ab161f8ca7d40812d262b80ec6b) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(medusa,types,js-sdk,dashboard): add a route to list a variant's images
+
+- Updated dependencies [[`a600837`](https://github.com/medusajs/medusa/commit/a600837f8da869fceba77bad40dcc0edb772560e), [`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712), [`8fe2781`](https://github.com/medusajs/medusa/commit/8fe2781ce5b179dc78414073f74fc656742089b7), [`2a3ebb4`](https://github.com/medusajs/medusa/commit/2a3ebb44db83ede0d680b0f83e8242e60b876c15), [`7a22a63`](https://github.com/medusajs/medusa/commit/7a22a63341a5bb02c91975c4210c6b0385aa72c7), [`08e7b25`](https://github.com/medusajs/medusa/commit/08e7b25a917bd81c260459e1bde0b45c55af8e4e), [`872ab27`](https://github.com/medusajs/medusa/commit/872ab2785cb1b8f5378cc29d02211ab88cb40203), [`b0a5f18`](https://github.com/medusajs/medusa/commit/b0a5f188fee55eeec8a274cd635d78e1f3748044)]:
+  - @medusajs/core-flows@2.25.8
+  - @medusajs/framework@2.25.8
+  - @medusajs/admin-bundler@2.25.8
+  - @medusajs/api-key@2.25.8
+  - @medusajs/fulfillment@2.25.8
+  - @medusajs/order@2.25.8
+  - @medusajs/payment@2.25.8
+  - @medusajs/pricing@2.25.8
+  - @medusajs/product@2.25.8
+  - @medusajs/region@2.25.8
+  - @medusajs/sales-channel@2.25.8
+  - @medusajs/stock-location@2.25.8
+  - @medusajs/store@2.25.8
+  - @medusajs/workflow-engine-inmemory@2.25.8
+  - @medusajs/workflow-engine-redis@2.25.8
+  - @medusajs/event-bus-postgres@2.25.8
+  - @medusajs/event-bus-redis@2.25.8
+  - @medusajs/cloud@2.25.8
+  - @medusajs/draft-order@2.25.8
+  - @medusajs/bundler@2.25.8
+  - @medusajs/analytics@2.25.8
+  - @medusajs/audit@2.25.8
+  - @medusajs/auth@2.25.8
+  - @medusajs/cache-inmemory@2.25.8
+  - @medusajs/cache-redis@2.25.8
+  - @medusajs/caching@2.25.8
+  - @medusajs/cart@2.25.8
+  - @medusajs/currency@2.25.8
+  - @medusajs/customer@2.25.8
+  - @medusajs/event-bus-local@2.25.8
+  - @medusajs/file@2.25.8
+  - @medusajs/index@2.25.8
+  - @medusajs/inventory@2.25.8
+  - @medusajs/link-modules@2.25.8
+  - @medusajs/locking@2.25.8
+  - @medusajs/notification@2.25.8
+  - @medusajs/promotion@2.25.8
+  - @medusajs/analytics-local@2.25.8
+  - @medusajs/analytics-posthog@2.25.8
+  - @medusajs/auth-emailpass@2.25.8
+  - @medusajs/auth-github@2.25.8
+  - @medusajs/auth-google@2.25.8
+  - @medusajs/auth-oidc@2.25.8
+  - @medusajs/caching-redis@2.25.8
+  - @medusajs/file-local@2.25.8
+  - @medusajs/file-s3@2.25.8
+  - @medusajs/fulfillment-manual@2.25.8
+  - @medusajs/locking-postgres@2.25.8
+  - @medusajs/locking-redis@2.25.8
+  - @medusajs/notification-local@2.25.8
+  - @medusajs/notification-sendgrid@2.25.8
+  - @medusajs/payment-adyen@2.25.8
+  - @medusajs/payment-stripe@2.25.8
+  - @medusajs/search-postgres@2.25.8
+  - @medusajs/rbac@2.25.8
+  - @medusajs/search@2.25.8
+  - @medusajs/settings@2.25.8
+  - @medusajs/tax@2.25.8
+  - @medusajs/translation@2.25.8
+  - @medusajs/user@2.25.8
+  - @medusajs/workflows@2.25.8
+  - @medusajs/telemetry@2.25.8
+
 ## 2.25.7
 
 ### Patch Changes

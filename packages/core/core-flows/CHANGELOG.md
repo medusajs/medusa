@@ -1,5 +1,18 @@
 # @medusajs/core-flows
 
+## 2.25.8
+
+### Patch Changes
+
+- [#17301](https://github.com/medusajs/medusa/pull/17301) [`a600837`](https://github.com/medusajs/medusa/commit/a600837f8da869fceba77bad40dcc0edb772560e) Thanks [@mrityunjay-pandey](https://github.com/mrityunjay-pandey)! - fix(core-flows): restore deleted customer addresses when `deleteCustomerAddressesWorkflow` rolls back
+
+- [#18543](https://github.com/medusajs/medusa/pull/18543) [`2a3ebb4`](https://github.com/medusajs/medusa/commit/2a3ebb44db83ede0d680b0f83e8242e60b876c15) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): stop return workflows from changing draft claims and exchanges
+
+- [#18636](https://github.com/medusajs/medusa/pull/18636) [`7a22a63`](https://github.com/medusajs/medusa/commit/7a22a63341a5bb02c91975c4210c6b0385aa72c7) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): apply customer price rules to a cart's shipping methods
+
+- Updated dependencies [[`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712)]:
+  - @medusajs/framework@2.25.8
+
 ## 2.25.7
 
 ### Patch Changes
