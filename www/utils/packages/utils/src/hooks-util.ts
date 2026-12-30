@@ -50,22 +50,33 @@ export function cleanUpHookInput(
     return getHookInputFromInvoke(parameters)
   }
   return parameters.map((parameter) => {
-    if (parameter.type?.type !== "reference" || !parameter.type.reflection) {
+    const reflection = getInputReflection(parameter)
+
+    if (!reflection) {
       return parameter
     }
 
-    cleanUpReflectionType(parameter.type.reflection)
+    if (reflection.name === "__type") {
+      cleanUpReflectionType(reflection)
+    }
 
-    if (
-      parameter.type.reflection &&
-      parameter.type.reflection instanceof DeclarationReflection &&
-      parameter.type.reflection.children
-    ) {
-      parameter.type.reflection.children.forEach(cleanUpReflectionType)
+    if (reflection instanceof DeclarationReflection && reflection.children) {
+      reflection.children.forEach(cleanUpReflectionType)
     }
 
     return parameter
   })
+}
+
+function getInputReflection({
+  type,
+}: ParameterReflection): Reflection | undefined {
+  switch (type?.type) {
+    case "reference":
+      return type.reflection
+    case "reflection":
+      return type.declaration
+  }
 }
 
 function cleanUpReflectionType(reflection: Reflection): Reflection {
