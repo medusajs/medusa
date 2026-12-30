@@ -34,6 +34,7 @@ import {
   UpdateAddressDTO,
   UpdateCartDataDTO,
   UpdateCartDTO,
+  UpdateCartWithSelectorDTO,
   UpdateLineItemDTO,
   UpdateLineItemTaxLineDTO,
   UpdateLineItemWithoutSelectorDTO,
@@ -299,6 +300,73 @@ export interface ICartModuleService extends IModuleService {
   updateCarts(
     selector: Partial<CartDTO>,
     data: UpdateCartDataDTO,
+    sharedContext?: Context
+  ): Promise<CartDTO[]>
+
+  /**
+   * This method updates an existing cart, identified by the ID in the passed object.
+   *
+   * @param {UpdateCartDTO} data - The ID of the cart and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CartDTO>} The updated cart.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const cart = await cartModuleService.updateCarts({
+   *   id: "cart_123",
+   *   email: "jane@example.com",
+   * })
+   */
+  updateCarts(data: UpdateCartDTO, sharedContext?: Context): Promise<CartDTO>
+
+  /**
+   * This method updates existing carts matching the filters in the passed object.
+   *
+   * @param {UpdateCartWithSelectorDTO} data - The filters specifying which carts to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CartDTO[]>} The updated carts.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const carts = await cartModuleService.updateCarts({
+   *   selector: {
+   *     id: "cart_123",
+   *   },
+   *   data: {
+   *     email: "jane@example.com",
+   *   },
+   * })
+   */
+  updateCarts(
+    data: UpdateCartWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<CartDTO[]>
+
+  /**
+   * This method updates multiple carts, each with its own attributes.
+   *
+   * @param {(UpdateCartDTO | UpdateCartWithSelectorDTO)[]} data - The updates to perform. Each identifies carts either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CartDTO[]>} The updated carts.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const carts = await cartModuleService.updateCarts([
+   *   {
+   *     id: "cart_123",
+   *     email: "jane@example.com",
+   *   },
+   *   {
+   *     id: "cart_321",
+   *     email: "john@example.com",
+   *   },
+   * ])
+   */
+  updateCarts(
+    data: (UpdateCartDTO | UpdateCartWithSelectorDTO)[],
     sharedContext?: Context
   ): Promise<CartDTO[]>
 
@@ -747,6 +815,76 @@ export interface ICartModuleService extends IModuleService {
     data: Partial<UpdateLineItemDTO>,
     sharedContext?: Context
   ): Promise<CartLineItemDTO>
+
+  /**
+   * This method updates an existing line item, identified by the ID in the passed object.
+   *
+   * @param {UpdateLineItemWithoutSelectorDTO} data - The ID of the line item and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CartLineItemDTO>} The updated line item.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const lineItem = await cartModuleService.updateLineItems({
+   *   id: "cali_123",
+   *   quantity: 1,
+   * })
+   */
+  updateLineItems(
+    data: UpdateLineItemWithoutSelectorDTO,
+    sharedContext?: Context
+  ): Promise<CartLineItemDTO>
+
+  /**
+   * This method updates existing line items matching the filters in the passed object.
+   *
+   * @param {UpdateLineItemWithSelectorDTO} data - The filters specifying which line items to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CartLineItemDTO[]>} The updated line items.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const lineItems = await cartModuleService.updateLineItems({
+   *   selector: {
+   *     id: "cali_123",
+   *   },
+   *   data: {
+   *     quantity: 1,
+   *   },
+   * })
+   */
+  updateLineItems(
+    data: UpdateLineItemWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<CartLineItemDTO[]>
+
+  /**
+   * This method updates multiple line items, each with its own attributes.
+   *
+   * @param {(UpdateLineItemWithoutSelectorDTO | UpdateLineItemWithSelectorDTO)[]} data - The updates to perform. Each identifies line items either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<CartLineItemDTO[]>} The updated line items.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const lineItems = await cartModuleService.updateLineItems([
+   *   {
+   *     id: "cali_123",
+   *     quantity: 1,
+   *   },
+   *   {
+   *     id: "cali_321",
+   *     quantity: 2,
+   *   },
+   * ])
+   */
+  updateLineItems(
+    data: (UpdateLineItemWithoutSelectorDTO | UpdateLineItemWithSelectorDTO)[],
+    sharedContext?: Context
+  ): Promise<CartLineItemDTO[]>
 
   /**
    * This method retrieves a paginated list of shipping methods based on optional filters and configuration.

@@ -18,6 +18,8 @@ import {
   MedusaContext,
   MedusaError,
   ModulesSdkUtils,
+  normalizeBulkUpdateInput,
+  NormalizeUpdateArgs,
 } from "@medusajs/framework/utils"
 import { TaxProvider, TaxRate, TaxRateRule, TaxRegion } from "@models"
 import { TaxProviderService } from "@services"
@@ -172,21 +174,60 @@ export default class TaxModuleService
     data: TaxTypes.UpdateTaxRateDTO,
     sharedContext?: Context
   ): Promise<TaxTypes.TaxRateDTO[]>
+  // @ts-expect-error
+  async updateTaxRates(
+    data: TaxTypes.UpdateTaxRateWithIdDTO,
+    sharedContext?: Context
+  ): Promise<TaxTypes.TaxRateDTO>
+  // @ts-expect-error
+  async updateTaxRates(
+    data: TaxTypes.UpdateTaxRateWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<TaxTypes.TaxRateDTO[]>
+  // @ts-expect-error
+  async updateTaxRates(
+    data: (
+      TaxTypes.UpdateTaxRateWithIdDTO | TaxTypes.UpdateTaxRateWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<TaxTypes.TaxRateDTO[]>
 
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateTaxRates(
-    selector: string | string[] | TaxTypes.FilterableTaxRateProps,
+    idOrSelectorOrData:
+      | string
+      | string[]
+      | TaxTypes.FilterableTaxRateProps
+      | (
+          | TaxTypes.UpdateTaxRateWithIdDTO
+          | TaxTypes.UpdateTaxRateWithSelectorDTO
+        )[],
     data: TaxTypes.UpdateTaxRateDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<TaxTypes.TaxRateDTO | TaxTypes.TaxRateDTO[]> {
-    const rates = await this.updateTaxRates_(selector, data, sharedContext)
+    const rates =
+      !data && Array.isArray(idOrSelectorOrData)
+        ? await this.updateTaxRatesBulk_(
+            idOrSelectorOrData as (
+              | TaxTypes.UpdateTaxRateWithIdDTO
+              | TaxTypes.UpdateTaxRateWithSelectorDTO
+            )[],
+            sharedContext
+          )
+        : await this.updateTaxRates_(
+            idOrSelectorOrData as
+              string | string[] | TaxTypes.FilterableTaxRateProps,
+            data,
+            sharedContext
+          )
 
     const serialized =
       await this.baseRepository_.serialize<TaxTypes.TaxRateDTO[]>(rates)
 
-    return isString(selector) ? serialized[0] : serialized
+    return isString(idOrSelectorOrData) ? serialized[0] : serialized
   }
 
   @InjectTransactionManager()
@@ -214,6 +255,46 @@ export default class TaxModuleService
     return await this.taxRateService_.update({ selector, data }, sharedContext)
   }
 
+  @InjectTransactionManager()
+  protected async updateTaxRatesBulk_(
+    data: (
+      TaxTypes.UpdateTaxRateWithIdDTO | TaxTypes.UpdateTaxRateWithSelectorDTO
+    )[],
+    @MedusaContext() sharedContext: Context = {}
+  ): Promise<InferEntityType<typeof TaxRate>[]> {
+    const updates = await normalizeBulkUpdateInput<TaxTypes.UpdateTaxRateDTO>(
+      data,
+      this.taxRateService_,
+      sharedContext
+    )
+
+    const rates = await this.taxRateService_.update(
+      updates.map(({ rules, ...update }) => update),
+      sharedContext
+    )
+
+    const updatesWithRules = updates.filter(({ rules }) => rules)
+    if (updatesWithRules.length) {
+      await this.deleteTaxRateRulesForTaxRates(
+        { id: updatesWithRules.map(({ id }) => id) },
+        sharedContext
+      )
+
+      await this.createTaxRateRules(
+        updatesWithRules.flatMap(({ id, rules, updated_by }) =>
+          rules!.map((rule) => ({
+            ...rule,
+            created_by: updated_by,
+            tax_rate_id: id,
+          }))
+        ),
+        sharedContext
+      )
+    }
+
+    return rates
+  }
+
   private async setTaxRateRulesForTaxRates(
     idOrSelector: string | string[] | TaxTypes.FilterableTaxRateProps,
     rules: Omit<TaxTypes.CreateTaxRateRuleDTO, "tax_rate_id">[],
@@ -225,19 +306,7 @@ export default class TaxModuleService
         ? { id: idOrSelector }
         : idOrSelector
 
-    await this.taxRateRuleService_.softDelete(
-      { tax_rate: selector },
-      sharedContext
-    )
-
-    // TODO: this is a temporary solution seems like mikro-orm doesn't persist
-    // the soft delete which results in the creation below breaking the unique
-    // constraint
-    await this.taxRateRuleService_.list(
-      { tax_rate: selector },
-      { select: ["id"] },
-      sharedContext
-    )
+    await this.deleteTaxRateRulesForTaxRates(selector, sharedContext)
 
     if (rules.length === 0) {
       return
@@ -257,6 +326,25 @@ export default class TaxModuleService
       .flat()
 
     return await this.createTaxRateRules(toCreate, sharedContext)
+  }
+
+  private async deleteTaxRateRulesForTaxRates(
+    selector: TaxTypes.FilterableTaxRateProps,
+    sharedContext: Context
+  ): Promise<void> {
+    await this.taxRateRuleService_.softDelete(
+      { tax_rate: selector },
+      sharedContext
+    )
+
+    // TODO: this is a temporary solution seems like mikro-orm doesn't persist
+    // the soft delete which results in the creation below breaking the unique
+    // constraint
+    await this.taxRateRuleService_.list(
+      { tax_rate: selector },
+      { select: ["id"] },
+      sharedContext
+    )
   }
 
   private async getTaxRateIdsFromSelector(

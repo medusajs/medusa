@@ -1,4 +1,7 @@
-import { LayoutConfigurationData } from "./common"
+import {
+  FilterableViewConfigurationProps,
+  LayoutConfigurationData,
+} from "./common"
 
 /**
  * The view configuration to be created.
@@ -242,4 +245,39 @@ export interface UpdatePropertyLabelDTO {
    * Optional description providing context about the property.
    */
   description?: string | null
+}
+
+/**
+ * The attributes to update in the view configuration with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateViewConfigurationWithIdDTO extends UpdateViewConfigurationDTO {
+  /**
+   * The ID of the view configuration to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the view configurations matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateViewConfigurationWithSelectorDTO {
+  /**
+   * The filters specifying which view configurations to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableViewConfigurationProps
+
+  /**
+   * The attributes to update in the view configurations.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateViewConfigurationDTO
 }

@@ -22,6 +22,8 @@ import {
   MedusaContext,
   MedusaError,
   ModulesSdkUtils,
+  normalizeBulkUpdateInput,
+  NormalizeUpdateArgs,
   promiseAll,
   normalizeCurrencyCode,
 } from "@medusajs/framework/utils"
@@ -360,13 +362,31 @@ export default class CartModuleService
     data: CartTypes.UpdateCartDataDTO,
     sharedContext?: Context
   ): Promise<CartTypes.CartDTO[]>
+  // @ts-expect-error
+  async updateCarts(
+    data: CartTypes.UpdateCartDTO,
+    sharedContext?: Context
+  ): Promise<CartTypes.CartDTO>
+  // @ts-expect-error
+  async updateCarts(
+    data: CartTypes.UpdateCartWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<CartTypes.CartDTO[]>
+  // @ts-expect-error
+  async updateCarts(
+    data: (CartTypes.UpdateCartDTO | CartTypes.UpdateCartWithSelectorDTO)[],
+    sharedContext?: Context
+  ): Promise<CartTypes.CartDTO[]>
 
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateCarts(
     dataOrIdOrSelector:
-      CartTypes.UpdateCartDTO[] | string | Partial<CartTypes.CartDTO>,
+      | (CartTypes.UpdateCartDTO | CartTypes.UpdateCartWithSelectorDTO)[]
+      | string
+      | Partial<CartTypes.CartDTO>,
     data?: CartTypes.UpdateCartDataDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<CartTypes.CartDTO[] | CartTypes.CartDTO> {
@@ -385,7 +405,9 @@ export default class CartModuleService
   @InjectTransactionManager()
   protected async updateCarts_(
     dataOrIdOrSelector:
-      CartTypes.UpdateCartDTO[] | string | Partial<CartTypes.CartDTO>,
+      | (CartTypes.UpdateCartDTO | CartTypes.UpdateCartWithSelectorDTO)[]
+      | string
+      | Partial<CartTypes.CartDTO>,
     data?: CartTypes.UpdateCartDataDTO,
     @MedusaContext() sharedContext: Context = {}
   ) {
@@ -401,7 +423,14 @@ export default class CartModuleService
         },
       ]
     } else if (Array.isArray(dataOrIdOrSelector)) {
-      toUpdate = dataOrIdOrSelector.map((d) => ({
+      const updates =
+        await normalizeBulkUpdateInput<CartTypes.UpdateCartDataDTO>(
+          dataOrIdOrSelector,
+          this.cartService_,
+          sharedContext
+        )
+
+      toUpdate = updates.map((d) => ({
         ...d,
         ...(d.currency_code
           ? { currency_code: normalizeCurrencyCode(d.currency_code) }
@@ -532,16 +561,37 @@ export default class CartModuleService
     data: Partial<CartTypes.UpdateLineItemDTO>,
     sharedContext?: Context
   ): Promise<CartTypes.CartLineItemDTO>
+  // @ts-expect-error
+  updateLineItems(
+    data: CartTypes.UpdateLineItemWithoutSelectorDTO,
+    sharedContext?: Context
+  ): Promise<CartTypes.CartLineItemDTO>
+  // @ts-expect-error
+  updateLineItems(
+    data: CartTypes.UpdateLineItemWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<CartTypes.CartLineItemDTO[]>
+  // @ts-expect-error
+  updateLineItems(
+    data: (
+      | CartTypes.UpdateLineItemWithoutSelectorDTO
+      | CartTypes.UpdateLineItemWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<CartTypes.CartLineItemDTO[]>
 
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateLineItems(
     lineItemIdOrDataOrSelector:
       | string
-      | CartTypes.UpdateLineItemWithSelectorDTO[]
       | Partial<CartTypes.CartLineItemDTO>
-      | (Partial<CartTypes.UpdateLineItemDTO> & { id: string })[],
+      | (
+          | CartTypes.UpdateLineItemWithoutSelectorDTO
+          | CartTypes.UpdateLineItemWithSelectorDTO
+        )[],
     data?: CartTypes.UpdateLineItemDTO | Partial<CartTypes.UpdateLineItemDTO>,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<CartTypes.CartLineItemDTO[] | CartTypes.CartLineItemDTO> {
@@ -557,11 +607,11 @@ export default class CartModuleService
         item
       )
     } else if (Array.isArray(lineItemIdOrDataOrSelector) && !data) {
-      // We received an array of data including the ids
-      const items = await this.lineItemService_.update(
-        lineItemIdOrDataOrSelector,
-        sharedContext
-      )
+      const updates = await normalizeBulkUpdateInput<
+        Partial<CartTypes.UpdateLineItemDTO>
+      >(lineItemIdOrDataOrSelector, this.lineItemService_, sharedContext)
+
+      const items = await this.lineItemService_.update(updates, sharedContext)
 
       return await this.baseRepository_.serialize<CartTypes.CartLineItemDTO[]>(
         items
