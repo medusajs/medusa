@@ -400,6 +400,33 @@ moduleIntegrationTestRunner<SearchService>({
             count: 3,
           })
         })
+
+        it("counts only documents that have a value in stats facets", async () => {
+          const { min_price, ...unpriced } = baseProducts[0]
+          await service.upsertDocuments({
+            index: "product",
+            documents: [
+              { ...unpriced, id: "prod_unpriced", brand: "unpriced" },
+            ],
+          })
+
+          const search = async (filters = {}) =>
+            (
+              await service.search({
+                entity: "product",
+                fields: ["id"],
+                filters,
+                search_options: {
+                  facets: [{ field: "min_price", type: "stats" }],
+                },
+              })
+            ).facets?.min_price
+
+          expect(await search()).toMatchObject({ min: 50, max: 200, count: 3 })
+          expect(await search({ brand: "unpriced" })).toMatchObject({
+            count: 0,
+          })
+        })
       })
 
       describe("ordering, min_score and distinct", () => {

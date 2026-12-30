@@ -111,7 +111,7 @@ export function buildFacetQuery(input: {
           MAX(${expr}) AS max,
           AVG(${expr}) AS avg,
           SUM(${expr}) AS sum,
-          COUNT(*)::int AS count
+          COUNT(${expr})::int AS count
         FROM "${table}"
         ${where}
       `,
