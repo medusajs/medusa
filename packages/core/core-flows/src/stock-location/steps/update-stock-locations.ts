@@ -3,10 +3,12 @@ import {
   IStockLocationService,
   UpdateStockLocationInput,
 } from "@medusajs/framework/types"
-import { getSelectsAndRelationsFromObjectArray } from "@medusajs/framework/utils"
+import {
+  Modules,
+  getSelectsAndRelationsFromObjectArray,
+} from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-
-import { Modules } from "@medusajs/framework/utils"
+import { buildRestoreData } from "../../common/utils/build-restore-data"
 
 /**
  * The data to update stock locations.
@@ -42,9 +44,10 @@ export const updateStockLocationsStep = createStep(
     const stockLocationService = container.resolve<IStockLocationService>(
       Modules.STOCK_LOCATION
     )
-    const { selects, relations } = getSelectsAndRelationsFromObjectArray([
-      input.update,
-    ])
+    const { selects, relations } = getSelectsAndRelationsFromObjectArray(
+      [input.update],
+      { objectFields: ["metadata"] }
+    )
 
     const dataBeforeUpdate = await stockLocationService.listStockLocations(
       input.selector,
@@ -60,7 +63,10 @@ export const updateStockLocationsStep = createStep(
         input.update
       )
 
-    return new StepResponse(updatedStockLocations, dataBeforeUpdate)
+    return new StepResponse(
+      updatedStockLocations,
+      dataBeforeUpdate.map((prev) => buildRestoreData(prev, input.update))
+    )
   },
   async (revertInput, { container }) => {
     if (!revertInput?.length) {
@@ -71,13 +77,6 @@ export const updateStockLocationsStep = createStep(
       Modules.STOCK_LOCATION
     )
 
-    await stockLocationService.upsertStockLocations(
-      revertInput.map((item) => ({
-        id: item.id,
-        name: item.name,
-        ...(item.metadata ? { metadata: item.metadata } : {}),
-        ...(item.address ? { address: item.address } : {}),
-      }))
-    )
+    await stockLocationService.upsertStockLocations(revertInput)
   }
 )

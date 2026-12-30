@@ -8,6 +8,7 @@ import {
   removeUndefined,
 } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
+import { buildRestoreData } from "../../common/utils/build-restore-data"
 
 /**
  * The tax regions to update.
@@ -17,7 +18,7 @@ export type UpdateTaxRegionsStepInput = UpdateTaxRegionDTO[]
 export const updateTaxRegionsStepId = "update-tax-regions"
 /**
  * This step updates tax regions.
- *
+ * 
  * @example
  * const data = updateTaxRegionsStep([
  *   {
@@ -35,16 +36,6 @@ export const updateTaxRegionsStep = createStep(
       return new StepResponse([], [])
     }
 
-    const { selects, relations } = getSelectsAndRelationsFromObjectArray(data)
-
-    const prevData = await service.listTaxRegions(
-      { id: data.map((d) => d.id) },
-      {
-        select: selects,
-        relations,
-      }
-    )
-
     const updateData = removeUndefined(
       data.map((d) => ({
         id: d.id,
@@ -54,9 +45,27 @@ export const updateTaxRegionsStep = createStep(
       }))
     )
 
+    const { selects, relations } = getSelectsAndRelationsFromObjectArray(
+      updateData,
+      { objectFields: ["metadata"] }
+    )
+
+    const prevData = await service.listTaxRegions(
+      { id: data.map((d) => d.id) },
+      {
+        select: selects,
+        relations,
+      }
+    )
+
     const taxRegions = await service.updateTaxRegions(updateData)
 
-    return new StepResponse(taxRegions, prevData)
+    const updateById = new Map(updateData.map((d) => [d.id, d]))
+
+    return new StepResponse(
+      taxRegions,
+      prevData.map((prev) => buildRestoreData(prev, updateById.get(prev.id)!))
+    )
   },
   async (prevData, { container }) => {
     if (!prevData?.length) {
@@ -64,14 +73,7 @@ export const updateTaxRegionsStep = createStep(
     }
 
     const service = container.resolve<ITaxModuleService>(Modules.TAX)
-    const updateData = removeUndefined(
-      prevData.map((d) => ({
-        id: d.id,
-        province_code: d.province_code,
-        metadata: d.metadata,
-      }))
-    )
 
-    await service.updateTaxRegions(updateData)
+    await service.updateTaxRegions(prevData)
   }
 )

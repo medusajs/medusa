@@ -43,6 +43,11 @@ export interface PaymentCollectionDTO {
   amount: BigNumberValue
 
   /**
+   * The raw amount to be authorized and captured.
+   */
+  raw_amount?: BigNumberValue
+
+  /**
    * The amount authorized within the associated payment sessions.
    */
   authorized_amount?: BigNumberValue
