@@ -146,17 +146,11 @@ export function load(app: Application) {
 
   app.converter.on(Converter.EVENT_END, (context) => {
     generatedNamespaces.forEach((namespace) => {
-      if (namespace.children?.length === 0) {
-        return
-      }
-
-      const emptyChildren = namespace.children?.every(
-        (child) =>
-          !child.children?.some((c) => c.kind === ReflectionKind.Function)
-      )
-
-      if (emptyChildren) {
-        context.project.removeChild(namespace)
+      if (!hasFunctions(namespace)) {
+        const parent = namespace.parent as
+          | DeclarationReflection
+          | ProjectReflection
+        parent.removeChild(namespace)
       }
     })
 
@@ -169,6 +163,14 @@ export function load(app: Application) {
     )
     emptyModules.forEach((mod) => context.project.removeChild(mod))
   })
+}
+
+function hasFunctions(namespace: DeclarationReflection): boolean {
+  return (
+    namespace.children?.some(
+      (child) => child.kind === ReflectionKind.Function || hasFunctions(child)
+    ) ?? false
+  )
 }
 
 function createNamespace(

@@ -23,7 +23,7 @@
       "syntaxKind": "modifier"
     },
     {
-      "tagName": "@docHideSignature",
+      "tagName": "@hideSignature",
       "syntaxKind": "modifier"
     },
     {

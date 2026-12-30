@@ -52,12 +52,6 @@ export function getCoreFlowNamespaces(): NamespaceGenerateDetails[] {
           parentDirs.length ? `${parentDirs.join("/")}/` : ""
         }${directory.name}`
         const pathPattern = `${pathPatternPrefix}/**`
-        const existingNamespace = namespaces.find((ns) => ns.name === namespaceName)
-        if (existingNamespace) {
-          if (existingNamespace.pathPattern !== pathPattern) {
-            existingNamespace.pathPattern = `(${existingNamespace.pathPattern}|${pathPattern})`
-          }
-        }
 
         const namespace: NamespaceGenerateDetails = {
           name: namespaceName,
@@ -86,7 +80,7 @@ export function getCoreFlowNamespaces(): NamespaceGenerateDetails[] {
           })
         })
 
-        namespaces.push(namespace)
+        addNamespace(namespaces, namespace)
       })
     }
 
@@ -94,6 +88,26 @@ export function getCoreFlowNamespaces(): NamespaceGenerateDetails[] {
   }
 
   return namespaces
+}
+
+// Namespaces with the same name write to the same page, so they're merged into one.
+function addNamespace(
+  namespaces: NamespaceGenerateDetails[],
+  namespace: NamespaceGenerateDetails
+): void {
+  const existingNamespace = namespaces.find(
+    ({ name }) => name === namespace.name
+  )
+  if (!existingNamespace) {
+    namespaces.push(namespace)
+    return
+  }
+
+  existingNamespace.pathPattern = `{${existingNamespace.pathPattern},${namespace.pathPattern}}`
+  namespace.children?.forEach((child) => {
+    existingNamespace.children ??= []
+    addNamespace(existingNamespace.children, child)
+  })
 }
 
 export function getNamespaceNames(namespaces: NamespaceGenerateDetails[]): {

@@ -37,7 +37,7 @@ export function load(app: Application) {
             .filter((exampleContent) => exampleContent.kind === "code")
             .map(async (exampleContent) => {
               const matchedCodeSnippets = exampleContent.text.matchAll(
-                /```ts(?<code>[\s\S.]*)```/g
+                /```(?<lang>tsx?)\n(?<code>[\s\S]*)```/g
               )
               for (const matchedCodeSnippet of matchedCodeSnippets) {
                 if (!matchedCodeSnippet.groups?.code) {
@@ -50,7 +50,7 @@ export function load(app: Application) {
 
                 exampleContent.text =
                   result.length > 0 && result[0].output
-                    ? "```ts\n" + result[0].output + "```"
+                    ? `\`\`\`${matchedCodeSnippet.groups.lang}\n${result[0].output}\`\`\``
                     : exampleContent.text
               }
             })
