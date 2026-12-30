@@ -1,4 +1,5 @@
 import { MedusaError } from "@medusajs/utils"
+import { EventEmitter } from "events"
 import { verifyMigrationConnection } from "../medusa-app"
 
 describe("verifyMigrationConnection", () => {
@@ -50,5 +51,50 @@ describe("verifyMigrationConnection", () => {
     expect(error.message).toContain(
       "https://docs.medusajs.com/resources/troubleshooting/database-errors"
     )
+  })
+
+  describe("when the pool hides the connection error", () => {
+    const createPendingKnex = (message: string) => {
+      const pool = new EventEmitter()
+
+      return {
+        client: { pool },
+        raw: jest.fn().mockImplementation(() => {
+          setImmediate(() => pool.emit("createFail", 1, new Error(message)))
+          return new Promise(() => {})
+        }),
+      }
+    }
+
+    it("fails without waiting for the timeout when the server doesn't support SSL", async () => {
+      process.env.MEDUSA_DB_MIGRATION_CONNECTION_TIMEOUT = "1000"
+      const knex = createPendingKnex(
+        "The server does not support SSL connections"
+      )
+
+      const error = await verifyMigrationConnection(knex as any).catch((e) => e)
+
+      expect(error).toBeInstanceOf(MedusaError)
+      expect(error.type).toEqual(MedusaError.Types.DB_ERROR)
+      expect(error.message).toContain(
+        "The server does not support SSL connections"
+      )
+      expect(error.message).toContain("sslmode=disable")
+      expect(error.message).not.toContain("timed out")
+      expect(knex.client.pool.listenerCount("createFail")).toEqual(0)
+    })
+
+    it("keeps waiting on other errors and includes the last one in the timeout error", async () => {
+      process.env.MEDUSA_DB_MIGRATION_CONNECTION_TIMEOUT = "50"
+      const knex = createPendingKnex("connect ECONNREFUSED 10.0.0.1:5432")
+
+      const error = await verifyMigrationConnection(knex as any).catch((e) => e)
+
+      expect(error).toBeInstanceOf(MedusaError)
+      expect(error.message).toContain("timed out")
+      expect(error.message).toContain("connect ECONNREFUSED 10.0.0.1:5432")
+      expect(error.message).not.toContain("sslmode=disable")
+      expect(knex.client.pool.listenerCount("createFail")).toEqual(0)
+    })
   })
 })

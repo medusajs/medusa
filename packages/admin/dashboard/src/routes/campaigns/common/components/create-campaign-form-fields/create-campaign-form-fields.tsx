@@ -13,6 +13,7 @@ import { useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
 import { Form } from "../../../../../components/common/form"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { useStore } from "../../../../../hooks/api/store"
 import { useDocumentDirection } from "../../../../../hooks/use-document-direction"
 import {
@@ -28,7 +29,7 @@ export const CreateCampaignFormFields = ({
   form: any
   fieldScope?: string
 }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { store } = useStore()
   const direction = useDocumentDirection()
   const watchValueType = useWatch({
@@ -317,6 +318,9 @@ export const CreateCampaignFormFields = ({
                 <Form.Control>
                   {isTypeSpend ? (
                     <CurrencyInput
+                      intlConfig={{
+                        locale: getCurrencyInputLocale(i18n.language),
+                      }}
                       min={0}
                       onValueChange={(value) =>
                         onChange(value ? parseInt(value) : "")

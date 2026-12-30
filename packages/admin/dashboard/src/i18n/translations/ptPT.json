@@ -1,8 +1,11 @@
 {
   "$schema": "./$schema.json",
   "general": {
+    "fullList": "Todos",
     "ascending": "Ascendente",
     "descending": "Descendente",
+    "showPassword": "Mostrar palavra-passe",
+    "hidePassword": "Ocultar palavra-passe",
     "add": "Adicionar",
     "start": "Início",
     "end": "Fim",
@@ -11,6 +14,7 @@
     "apply": "Aplicar",
     "range": "Intervalo",
     "search": "Pesquisar",
+    "original": "Original",
     "of": "de",
     "results": "resultados",
     "pages": "páginas",
@@ -23,6 +27,8 @@
     "tip": "Dica",
     "error": "Erro",
     "select": "Selecionar",
+    "selectAll": "Selecionar tudo",
+    "unselectAll": "Desselecionar tudo",
     "selected": "Selecionado",
     "enabled": "Ativado",
     "disabled": "Desativado",
@@ -33,11 +39,15 @@
     "modified": "Modificado",
     "added": "Adicionado",
     "removed": "Removido",
+    "remaining": "Restante",
     "admin": "Admin",
     "store": "Loja",
+    "rank": "Posição",
     "details": "Detalhes",
     "items_one": "{{count}} item",
     "items_other": "{{count}} itens",
+    "values_one": "{{count}} valor",
+    "values_other": "{{count}} valores",
     "countSelected": "{{count}} selecionado(s)",
     "countOfTotalSelected": "{{count}} de {{total}} selecionado(s)",
     "plusCount": "+ {{count}}",
@@ -57,10 +67,14 @@
     "unsavedChangesDescription": "Tens alterações por guardar que serão perdidas se saíres deste formulário.",
     "includesTaxTooltip": "Os preços nesta coluna incluem impostos.",
     "excludesTaxTooltip": "Os preços nesta coluna excluem impostos.",
-    "noMoreData": "Não há mais dados"
+    "noMoreData": "Não há mais dados",
+    "quantityPrice": "Preço por Quantidade",
+    "exclusive": "Específico do produto",
+    "global": "Global"
   },
   "json": {
     "header": "JSON",
+    "expand": "Expandir {{title}}",
     "numberOfKeys_one": "{{count}} chave",
     "numberOfKeys_other": "{{count}} chaves",
     "drawer": {
@@ -80,7 +94,8 @@
       "actions": {
         "insertRowAbove": "Inserir linha acima",
         "insertRowBelow": "Inserir linha abaixo",
-        "deleteRow": "Eliminar linha"
+        "deleteRow": "Eliminar linha",
+        "addRow": "Adicionar linha"
       },
       "labels": {
         "key": "Chave",
@@ -99,7 +114,9 @@
   },
   "actions": {
     "save": "Guardar",
+    "saveChanges": "Guardar alterações",
     "saveAsDraft": "Guardar como rascunho",
+    "saveAndClose": "Guardar e fechar",
     "copy": "Copiar",
     "copied": "Copiado",
     "duplicate": "Duplicar",
@@ -129,6 +146,7 @@
     "reset": "Repor",
     "confirm": "Confirmar",
     "edit": "Editar",
+    "view": "Ver",
     "addItems": "Adicionar itens",
     "download": "Transferir",
     "clear": "Limpar",
@@ -139,9 +157,12 @@
     "browse": "Procurar",
     "logout": "Terminar sessão",
     "hide": "Ocultar",
+    "show": "Mostrar",
     "export": "Exportar",
     "import": "Importar",
-    "cannotUndo": "Esta ação não pode ser anulada"
+    "cannotUndo": "Esta ação não pode ser anulada",
+    "manage": "Gerir",
+    "goToProductOption": "Ir para a opção do produto"
   },
   "operators": {
     "in": "Em"
@@ -164,19 +185,34 @@
       "groups": {
         "all": "Todas as áreas",
         "customer": "Clientes",
+        "customer_group": "Grupos de Clientes",
         "customerGroup": "Grupos de Clientes",
         "product": "Produtos",
+        "product_variant": "Variantes de Produto",
+        "inventory_item": "Stock",
         "productVariant": "Variantes de Produto",
         "inventory": "Stock",
         "reservation": "Reservas",
+        "product_category": "Categorias",
+        "product_collection": "Coleções",
         "category": "Categorias",
         "collection": "Coleções",
         "order": "Encomendas",
         "promotion": "Promoções",
         "campaign": "Campanhas",
+        "price_list": "Listas de Preços",
         "priceList": "Listas de Preços",
         "user": "Utilizadores",
         "region": "Regiões",
+        "tax_region": "Regiões Fiscais",
+        "return_reason": "Motivos de Devolução",
+        "sales_channel": "Canais de Venda",
+        "product_type": "Tipos de Produto",
+        "product_tag": "Etiquetas de Produto",
+        "stock_location": "Localizações",
+        "shipping_profile": "Perfis de Envio",
+        "publishable_api_key": "Chaves API Publicáveis",
+        "secret_api_key": "Chaves API Secretas",
         "taxRegion": "Regiões Fiscais",
         "returnReason": "Motivos de Devolução",
         "salesChannel": "Canais de Venda",
@@ -250,6 +286,7 @@
         "title": "Navegação",
         "description": "Menu de navegação do painel."
       },
+      "toggleSidebar": "Alternar barra lateral",
       "common": {
         "extensions": "Extensões"
       },
@@ -264,6 +301,24 @@
         "myAccount": "A Minha Conta"
       }
     }
+  },
+  "layout": {
+    "customizeTopbar": "Personalizar barra superior",
+    "customizeSidebar": "Personalizar barra lateral",
+    "customizeSettingsSidebar": "Personalizar barra lateral de definições",
+    "customizePage": "Personalizar página",
+    "customizeLayout": "Personalizar esquema",
+    "viewingPersonalLayout": "Estás a ver um esquema pessoal",
+    "viewingSystemLayout": "Estás a ver um esquema do sistema",
+    "personalView": "Pessoal",
+    "defaultView": "Predefinição",
+    "empty": "Vazio",
+    "dropToSectionEnd": "Soltar aqui para mover para o fim",
+    "dragToReorder": "Arrastar para reordenar",
+    "saveForEveryone": "Guardar para todos",
+    "saveForEveryoneTitle": "Guardar esquema para todos",
+    "saveForEveryoneDescription": "Isto atualiza o esquema predefinido desta página para todos os utilizadores que não o personalizaram. Tens a certeza?",
+    "saveSuccess": "Esquema guardado"
   },
   "dataGrid": {
     "columns": {
@@ -303,6 +358,10 @@
   },
   "filters": {
     "sortLabel": "Ordenar",
+    "columnsLabel": "Colunas",
+    "collapse": {
+      "all": "Recolher tudo"
+    },
     "filterLabel": "Filtrar",
     "searchLabel": "Pesquisar",
     "date": {
@@ -329,8 +388,8 @@
     "sorting": {
       "alphabeticallyAsc": "A a Z",
       "alphabeticallyDesc": "Z a A",
-      "dateAsc": "Mais recentes primeiro",
-      "dateDesc": "Mais antigos primeiro"
+      "dateAsc": "Mais antigos primeiro",
+      "dateDesc": "Mais recentes primeiro"
     },
     "radio": {
       "yes": "Sim",
@@ -448,7 +507,8 @@
         "productOptions": {
           "label": "Opções do produto",
           "hint": "Define as opções do produto, por ex., cor, tamanho, etc."
-        }
+        },
+        "selectValuesHint": "Seleciona os valores a utilizar para cada opção"
       },
       "successToast": "O produto {{title}} foi criado com sucesso."
     },
@@ -513,6 +573,7 @@
       "uploadImagesLabel": "Carregar imagens",
       "uploadImagesHint": "Arrasta e larga imagens aqui ou clica para carregar.",
       "invalidFileType": "'{{name}}' não é um tipo de ficheiro suportado. Tipos suportados: {{types}}.",
+      "fileTooLarge": "Um ou mais ficheiros excedem o tamanho máximo de {{size}}: {{name}}",
       "failedToUpload": "Falha ao carregar a multimédia adicionada. Tenta novamente.",
       "deleteWarning_one": "Estás prestes a eliminar {{count}} imagem. Esta ação não pode ser anulada.",
       "deleteWarning_other": "Estás prestes a eliminar {{count}} imagens. Esta ação não pode ser anulada.",
@@ -550,7 +611,7 @@
     "noSalesChannels": "Não disponível em nenhum canal de venda",
     "variantCount_one": "{{count}} variante",
     "variantCount_other": "{{count}} variantes",
-    "deleteVariantWarning": "Tens a certeza que queres eliminar esta variante?",
+    "deleteVariantWarning": "Estás prestes a eliminar a variante {{title}}. Esta ação não pode ser anulada.",
     "productStatus": {
       "draft": "Rascunho",
       "published": "Publicado",
@@ -704,6 +765,16 @@
         "header": "Criar Opção",
         "successToast": "A opção {{title}} foi criada com sucesso."
       },
+      "manage": {
+        "header": "Gerir Opções do Produto",
+        "description": "Associar ou desassociar opções de produto deste produto.",
+        "label": "Opções do Produto",
+        "hint": "Seleciona as opções que devem ser associadas a este produto.",
+        "placeholder": "Selecionar opções",
+        "error": {
+          "noValues": "Seleciona pelo menos um valor para a(s) opção(ões) adicionada(s)."
+        }
+      },
       "deleteWarning": "Estás prestes a eliminar a opção do produto: {{title}}. Esta ação não pode ser anulada."
     },
     "organization": {
@@ -753,6 +824,16 @@
   "collections": {
     "domain": "Coleções",
     "subtitle": "Organiza produtos em coleções.",
+    "list": {
+      "empty": {
+        "heading": "Sem coleções",
+        "description": "Não há coleções para apresentar."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhuma coleção corresponde aos critérios de filtro atuais."
+      }
+    },
     "createCollection": "Criar Coleção",
     "createCollectionHint": "Cria uma nova coleção para organizar os teus produtos.",
     "createSuccess": "Coleção criada com sucesso.",
@@ -840,9 +921,72 @@
       }
     }
   },
+  "productOptions": {
+    "domain": "Opções",
+    "subtitle": "Gerir opções de produto e os seus valores associados.",
+    "values": {
+      "header": "Valores",
+      "list": {
+        "noRecords": "Não há valores para esta opção."
+      },
+      "delete": {
+        "confirmation": "Estás prestes a eliminar o valor de opção \"{{value}}\". Esta ação não pode ser anulada.",
+        "successToast": "O valor de opção foi eliminado com sucesso."
+      }
+    },
+    "products": {
+      "list": {
+        "noRecords": "Não há produtos com esta opção."
+      }
+    },
+    "create": {
+      "header": "Criar Opção de Produto",
+      "hint": "Cria uma nova opção de produto e gere os seus valores.",
+      "successToast": "A opção de produto \"{{title}}\" foi criada com sucesso.",
+      "tabs": {
+        "details": "Detalhes",
+        "organize": "Organizar posições"
+      }
+    },
+    "manage": {
+      "exclusiveOption": "Opção exclusiva do produto",
+      "globalOption": "Opção global: os seus valores são partilhados com outros produtos, por isso são criados e ordenados na página da opção"
+    },
+    "edit": {
+      "header": "Editar Opção de Produto",
+      "description": "Edita a opção de produto para atualizar os seus detalhes e valores associados.",
+      "successToast": "A opção de produto \"{{title}}\" foi atualizada com sucesso."
+    },
+    "delete": {
+      "confirmation": "Estás prestes a eliminar a opção de produto \"{{title}}\". Esta ação não pode ser anulada.",
+      "successToast": "A opção de produto foi eliminada com sucesso."
+    },
+    "fields": {
+      "title": {
+        "label": "Título",
+        "placeholder": "Tamanho"
+      },
+      "values": {
+        "label": "Valores",
+        "placeholder": "S, M, L"
+      }
+    }
+  },
   "inventory": {
     "domain": "Stock",
     "subtitle": "Gere os teus itens de stock",
+    "export": {
+      "header": "Exportar Lista de Stock",
+      "description": "Exporta a lista de stock para um ficheiro CSV.",
+      "success": {
+        "title": "Estamos a processar a tua exportação",
+        "description": "Exportar dados pode demorar alguns minutos. Avisamos quando terminar."
+      },
+      "filters": {
+        "title": "Filtros",
+        "description": "Aplica filtros na tabela para ajustar esta vista"
+      }
+    },
     "reserved": "Reservado",
     "available": "Disponível",
     "locationLevels": "Localizações",
@@ -852,6 +996,8 @@
     "deleteWarning": "Estás prestes a eliminar um item de stock. Esta ação não pode ser anulada.",
     "editItemDetails": "Editar detalhes do item",
     "quantityAcrossLocations": "{{quantity}} em {{locations}} localizações",
+    "unitOfMeasurePlaceholder": "lb",
+    "unitOfMeasureHint": "A unidade em que o stock é armazenado e contado. Apresentada junto às quantidades no Painel.",
     "levelDeleted": "Nível de stock eliminado com sucesso.",
     "create": {
       "title": "Criar item de stock",
@@ -928,12 +1074,38 @@
   "customers": {
     "domain": "Clientes",
     "list": {
+      "empty": {
+        "heading": "Sem clientes",
+        "description": "Não há clientes para apresentar."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhum cliente corresponde aos critérios de filtro atuais."
+      },
       "noRecordsMessage": "Os teus clientes aparecerão aqui."
     },
     "create": {
       "header": "Criar Cliente",
       "hint": "Cria um novo cliente e gere os seus detalhes.",
       "successToast": "Cliente {{email}} criado com sucesso."
+    },
+    "export": {
+      "header": "Exportar lista de clientes",
+      "description": "Exporta a lista de clientes para um ficheiro.",
+      "success": {
+        "title": "Estamos a processar a tua exportação",
+        "description": "Exportar dados pode demorar alguns minutos. Avisamos quando terminar."
+      },
+      "format": {
+        "label": "Formato",
+        "description": "Escolhe o formato do ficheiro exportado. O JSON captura dados aninhados entre módulos sem perda, o que é recomendado para pedidos de acesso a dados pessoais.",
+        "json": "JSON",
+        "csv": "CSV"
+      },
+      "filters": {
+        "title": "Filtros",
+        "description": "Aplica filtros na tabela para ajustar esta vista"
+      }
     },
     "groups": {
       "label": "Grupos de clientes",
@@ -1066,7 +1238,9 @@
         "paymentMethod": "Método de pagamento",
         "paymentMethodDescription": "Reembolsar o montante para o método de pagamento",
         "creditLine": "Crédito de loja",
-        "creditLineDescription": "Reembolsar o montante como crédito de loja"
+        "creditLineDescription": "Reembolsar o montante como crédito de loja",
+        "creditLineNoOutstandingAmountDescription": "Apenas disponível quando a encomenda tem um valor em aberto. Cria primeiro uma devolução ou uma edição de encomenda.",
+        "creditLineGuestDescription": "Apenas disponível para clientes com conta. Esta encomenda foi feita por um convidado."
       }
     },
     "domain": "Encomendas",
@@ -1078,6 +1252,18 @@
     "onDateFromSalesChannel": "{{date}} de {{salesChannel}}",
     "list": {
       "noRecordsMessage": "As tuas encomendas aparecerão aqui."
+    },
+    "export": {
+      "header": "Exportar Lista de Encomendas",
+      "description": "Exporta a lista de encomendas para um ficheiro CSV.",
+      "success": {
+        "title": "Exportação iniciada",
+        "description": "Serás notificado quando a exportação estiver pronta."
+      },
+      "filters": {
+        "title": "Filtros",
+        "description": "Os seguintes filtros serão aplicados à exportação."
+      }
     },
     "status": {
       "not_paid": "Não paga",
@@ -1102,20 +1288,31 @@
       "shippingSubtotal": "Subtotal de envio",
       "discountSubtotal": "Subtotal de desconto",
       "taxTotal": "Total de impostos",
+      "originalTotal": "Total original",
       "totalAfterDiscount": "Total após desconto"
     },
     "transfer": {
       "title": "Transferir propriedade",
       "requestSuccess": "Pedido de transferência de encomenda enviado para: {{email}}.",
+      "guestSuccess": "Encomenda transferida para cliente convidado: {{email}}.",
+      "ownerType": "Tipo de conta",
+      "registered": "Registado",
+      "registeredDescription": "Transferir para um cliente registado, que terá de aceitar o pedido.",
+      "guest": "Convidado",
+      "guestDescription": "Transferir para um cliente convidado por e-mail. Aplicado imediatamente.",
       "currentOwner": "Proprietário atual",
       "newOwner": "Novo proprietário",
+      "newGuestOwner": "E-mail do novo proprietário",
       "currentOwnerDescription": "O cliente atualmente associado a esta encomenda.",
-      "newOwnerDescription": "O cliente para quem transferir esta encomenda."
+      "newOwnerDescription": "O cliente para quem transferir esta encomenda.",
+      "newGuestOwnerDescription": "O e-mail do cliente convidado para o qual transferir esta encomenda. Um cliente convidado é criado se não existir nenhum."
     },
     "payment": {
       "title": "Pagamentos",
       "isReadyToBeCaptured": "O pagamento <0/> está pronto para captura.",
       "totalPaidByCustomer": "Total pago pelo cliente",
+      "totalPending": "Total pendente",
+      "storeCreditRefund": "Reembolso em crédito da loja",
       "totalStoreCreditRefunds": "Total de reembolsos em crédito de loja",
       "capture": "Capturar pagamento",
       "capture_short": "Capturar",
@@ -1128,6 +1325,7 @@
         "authorized": "Autorizado",
         "partiallyAuthorized": "Parcialmente autorizado",
         "awaiting": "A aguardar",
+        "pending": "Pendente",
         "captured": "Capturado",
         "partiallyRefunded": "Parcialmente reembolsado",
         "partiallyCaptured": "Parcialmente capturado",
@@ -1139,6 +1337,10 @@
       "capturePaymentSuccess": "Pagamento de {{amount}} capturado com sucesso",
       "markAsPaidPayment": "O pagamento de {{amount}} será marcado como pago.",
       "markAsPaidPaymentSuccess": "Pagamento de {{amount}} marcado como pago com sucesso",
+      "pendingAuthorization": "O pagamento aguarda autorização do fornecedor de pagamento.",
+      "checkStatus": "Verificar estado",
+      "checkStatusSuccess": "O pagamento foi autorizado com sucesso.",
+      "stillPending": "O pagamento ainda aguarda autorização.",
       "createRefund": "Criar reembolso",
       "refundPaymentSuccess": "Reembolso do montante {{amount}} concluído com sucesso",
       "createRefundWrongQuantity": "A quantidade deve ser um número entre 1 e {{number}}",
@@ -1161,6 +1363,8 @@
       "create": "Editar encomenda",
       "currentTotal": "Total atual",
       "noteHint": "Adiciona uma nota interna para a edição",
+      "sendNotification": "Enviar notificação",
+      "sendNotificationHint": "Notificar o cliente sobre esta edição de encomenda.",
       "cancelSuccessToast": "Edição da encomenda cancelada",
       "createSuccessToast": "Pedido de edição da encomenda criado",
       "activeChangeError": "Já existe uma alteração ativa na encomenda (devolução, reclamação, troca, etc.). Conclui ou cancela a alteração antes de editar a encomenda.",
@@ -1271,6 +1475,9 @@
       "outboundShipping": "Envio de saída",
       "outboundShippingHint": "Escolhe o método que pretendes usar.",
       "refundAmount": "Diferença estimada",
+      "carryOverPromotion": "Transferir promoções",
+      "carryOverPromotionHint": "Aplica as promoções da encomenda aos itens da reclamação",
+      "carryOverPromotionTooltip": "Apenas promoções de valor fixo com alocação EACH e promoções de percentagem com alocação EACH ou ACROSS podem ser transferidas para itens de saída de reclamações.",
       "activeChangeError": "Existe uma alteração ativa nesta encomenda. Conclui ou descarta a alteração anterior.",
       "actions": {
         "cancelClaim": {
@@ -1304,6 +1511,9 @@
       "outboundShipping": "Envio de saída",
       "outboundShippingHint": "Escolhe o método que pretendes usar.",
       "refundAmount": "Diferença estimada",
+      "carryOverPromotion": "Transferir promoções",
+      "carryOverPromotionHint": "Aplica as promoções da encomenda aos itens da troca",
+      "carryOverPromotionTooltip": "Apenas promoções de valor fixo com alocação EACH e promoções de percentagem com alocação EACH ou ACROSS podem ser transferidas para itens de saída de trocas.",
       "activeChangeError": "Existe uma alteração ativa nesta encomenda. Conclui ou descarta a alteração anterior.",
       "actions": {
         "cancelExchange": {
@@ -1378,10 +1588,12 @@
       "markAsDelivered": "Marcar como entregue",
       "itemsToFulfillDesc": "Escolhe itens e quantidades a cumprir",
       "locationDescription": "Escolhe de que localização queres cumprir os itens.",
+      "locationUnavailable": "Localização eliminada/indisponível",
       "sendNotificationHint": "Notificar clientes sobre o cumprimento criado.",
       "methodDescription": "Escolhe um método de envio diferente do selecionado pelo cliente",
       "error": {
         "wrongQuantity": "Apenas um item está disponível para cumprimento",
+        "wrongQuantity_one": "Apenas um item está disponível para cumprimento",
         "wrongQuantity_other": "A quantidade deve ser um número entre 1 e {{number}}",
         "noItems": "Sem itens para cumprir.",
         "noShippingOption": "A opção de envio é obrigatória",
@@ -1398,7 +1610,10 @@
         "partiallyReturned": "Parcialmente devolvido",
         "returned": "Devolvido",
         "canceled": "Cancelado",
-        "requiresAction": "Requer ação"
+        "requiresAction": "Requer ação",
+        "awaitingPickup": "A aguardar levantamento",
+        "awaitingShipping": "A aguardar envio",
+        "awaitingDelivery": "A aguardar entrega"
       },
       "toast": {
         "created": "Cumprimento criado com sucesso",
@@ -1548,6 +1763,14 @@
       "shippingPriceOverrideHint": "Substitui o preço de envio para a encomenda em rascunho.",
       "sendNotificationLabel": "Enviar notificação",
       "sendNotificationHint": "Enviar uma notificação ao cliente quando a encomenda em rascunho for criada."
+    },
+    "list": {
+      "noRecordsMessage": "Nenhuma encomenda em rascunho encontrada",
+      "description": "Cria uma nova encomenda em rascunho para começar.",
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhuma encomenda em rascunho corresponde aos critérios de filtro."
+      }
     },
     "validation": {
       "requiredEmailOrCustomer": "Email ou cliente é obrigatório.",
@@ -2028,6 +2251,16 @@
   },
   "promotions": {
     "domain": "Promoções",
+    "list": {
+      "empty": {
+        "heading": "Sem promoções",
+        "description": "Não há promoções para apresentar."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhuma promoção corresponde aos critérios de filtro atuais."
+      }
+    },
     "sections": {
       "details": "Detalhes da Promoção"
     },
@@ -2044,9 +2277,13 @@
       "method": "Método",
       "allocation": "Atribuição",
       "allocationTooltip": "«Cada» impõe o limite de quantidade por item, enquanto «Uma vez» impõe o limite de quantidade em todo o carrinho",
+      "targetSelectionStrategy": "Itens com desconto",
+      "targetSelectionStrategyTooltip": "Quais os itens elegíveis no carrinho que recebem o desconto",
       "addCondition": "Adicionar condição",
       "clearAll": "Limpar tudo",
       "taxInclusive": "Com impostos incluídos",
+      "usageLimit": "Limite de Utilização",
+      "usage": "Utilização",
       "amount": {
         "tooltip": "Seleciona o código de moeda para permitir definir o montante"
       },
@@ -2167,6 +2404,10 @@
         "title": "Quantidade máxima",
         "description": "Quantidade máxima de itens a que esta promoção se aplica."
       },
+      "line_item_min_quantity": {
+        "title": "Quantidade mínima",
+        "description": "Quantidade mínima que um único item de linha deve ter para esta promoção se aplicar ao mesmo."
+      },
       "type": {
         "standard": {
           "title": "Padrão",
@@ -2191,6 +2432,16 @@
           "description": "Aplica o valor a um número limitado de itens"
         }
       },
+      "target_selection_strategy": {
+        "most_expensive_first": {
+          "title": "O mais caro primeiro",
+          "description": "Aplica o desconto nos itens elegíveis mais caros do carrinho"
+        },
+        "cheapest_first": {
+          "title": "O mais barato primeiro",
+          "description": "Aplica o desconto nos itens elegíveis mais baratos do carrinho"
+        }
+      },
       "code": {
         "title": "Código",
         "description": "O código que os teus clientes vão introduzir no checkout."
@@ -2208,6 +2459,36 @@
           "title": "Percentagem",
           "description": "A percentagem a descontar do montante, p.ex. 8%"
         }
+      },
+      "limit": {
+        "title": "Limite de Utilização",
+        "description": "Número máximo de vezes que esta promoção pode ser utilizada em todas as encomendas. Deixa em branco para utilização ilimitada."
+      }
+    },
+    "templates": {
+      "amount_off_products": {
+        "title": "Valor de desconto em produtos",
+        "description": "Desconto em produtos específicos ou coleções de produtos"
+      },
+      "amount_off_order": {
+        "title": "Valor de desconto na encomenda",
+        "description": "Desconta o valor total da encomenda"
+      },
+      "percentage_off_product": {
+        "title": "Percentagem de desconto no produto",
+        "description": "Desconta uma percentagem em produtos selecionados"
+      },
+      "percentage_off_order": {
+        "title": "Percentagem de desconto na encomenda",
+        "description": "Desconta uma percentagem do valor total da encomenda"
+      },
+      "buy_get": {
+        "title": "Compra X e Leva Y",
+        "description": "Compra X produto(s) e leva Y produto(s)"
+      },
+      "shipping_discount": {
+        "title": "Envio gratuito",
+        "description": "Aplica um desconto de 100% às taxas de envio"
       }
     },
     "deleteWarning": "Estás prestes a eliminar a promoção {{code}}. Esta ação não pode ser anulada.",
@@ -2222,6 +2503,16 @@
   },
   "campaigns": {
     "domain": "Campanhas",
+    "list": {
+      "empty": {
+        "heading": "Sem campanhas",
+        "description": "Não há campanhas para apresentar."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhuma campanha corresponde aos critérios de filtro atuais."
+      }
+    },
     "details": "Detalhes da campanha",
     "status": {
       "active": "Ativa",
@@ -2333,6 +2624,16 @@
   "priceLists": {
     "domain": "Listas de Preços",
     "subtitle": "Cria preços de promoção ou de substituição para condições específicas.",
+    "list": {
+      "empty": {
+        "heading": "Sem listas de preços",
+        "description": "Não há listas de preços para apresentar."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhuma lista de preços corresponde aos critérios de filtro atuais."
+      }
+    },
     "delete": {
       "confirmation": "Estás prestes a eliminar a lista de preços \"{{title}}\". Esta ação não pode ser anulada.",
       "successToast": "Lista de preços \"{{title}}\" eliminada com sucesso."
@@ -2381,6 +2682,34 @@
       },
       "edit": {
         "successToast": "Preços atualizados com sucesso."
+      }
+    },
+    "quantityPricing": {
+      "header": "Preços Condicionais para {{name}}",
+      "description": "Gere os preços condicionais desta variante de produto com base nas quantidades do carrinho.",
+      "actions": {
+        "addPrice": "Adicionar preço"
+      },
+      "rules": {
+        "amount": "Preço da variante de produto",
+        "minQuantity": "Quantidade mínima no carrinho",
+        "maxQuantity": "Quantidade máxima no carrinho",
+        "qty": "QTD",
+        "allQuantities": "Todas as quantidades",
+        "min": "Mín",
+        "max": "Máx"
+      },
+      "attributes": {
+        "quantity": "Quantidade no carrinho"
+      },
+      "summaries": {
+        "range": "Se <0>{{attribute}}</0> estiver entre <1>{{min}}</1> e <2>{{max}}</2>",
+        "greaterThan": "Se <0>{{attribute}}</0> ≥ <1>{{min}}</1>",
+        "lessThan": "Se <0>{{attribute}}</0> ≤ <1>{{max}}</1>"
+      },
+      "errors": {
+        "minGreaterThanMax": "A quantidade mínima não pode ser superior à quantidade máxima",
+        "mustBePositive": "A quantidade deve ser pelo menos 1"
       }
     },
     "fields": {
@@ -2435,6 +2764,31 @@
       "languageLabel": "Idioma",
       "usageInsightsLabel": "Informações de utilização"
     },
+    "mfa": {
+      "title": "Autenticação de dois fatores",
+      "description": "Requer uma aplicação autenticadora ao iniciar sessão.",
+      "status": "Estado",
+      "method": "Método",
+      "enabled": "Ativada",
+      "disabled": "Desativada",
+      "pending": "Configuração pendente",
+      "authenticatorApp": "Aplicação autenticadora",
+      "noMethod": "Nenhum método de autenticação ativado",
+      "setupTitle": "Configurar aplicação autenticadora",
+      "setupAuthenticatorApp": "Configurar aplicação autenticadora",
+      "setupDescription": "Lê o código QR com a tua aplicação autenticadora e, em seguida, introduz o código de 6 dígitos para concluir a configuração.",
+      "setupError": "Não foi possível configurar a aplicação autenticadora.",
+      "verifyError": "Não foi possível confirmar o código de verificação.",
+      "qrError": "Não foi possível gerar o código QR.",
+      "recoveryCodesTitle": "Códigos de recuperação",
+      "recoveryCodesDescription": "Copia e guarda estes códigos de recuperação caso percas acesso à tua aplicação autenticadora.",
+      "recoveryCodesError": "Não foi possível gerar os códigos de recuperação.",
+      "disableTitle": "Desativar autenticação de dois fatores",
+      "disableDescription": "Estás prestes a desativar a autenticação de dois fatores para a tua conta.",
+      "disableChallengeDescription": "Introduz o código de 6 dígitos da tua aplicação autenticadora para desativar a autenticação de dois fatores.",
+      "disableError": "Não foi possível desativar a autenticação de dois fatores.",
+      "disableSuccess": "Autenticação de dois fatores desativada"
+    },
     "edit": {
       "header": "Editar Perfil",
       "languageHint": "O idioma que queres usar no painel de administração. Isto não altera o idioma da tua loja.",
@@ -2450,11 +2804,15 @@
     "editUser": "Editar utilizador",
     "inviteUser": "Convidar utilizador",
     "inviteUserHint": "Convida um novo utilizador para a tua loja.",
+    "inviteRolesTooltip": "Se não for selecionada nenhuma função, o utilizador será convidado sem quaisquer permissões. Pode atribuir funções mais tarde.",
     "sendInvite": "Enviar convite",
     "pendingInvites": "Convites pendentes",
     "deleteInviteWarning": "Estás prestes a eliminar o convite de {{email}}. Esta ação não pode ser anulada.",
     "resendInvite": "Reenviar convite",
     "copyInviteLink": "Copiar link do convite",
+    "copyResetPasswordLink": "Copiar link de redefinição de palavra-passe",
+    "copyResetPasswordLinkSuccess": "Link de redefinição de palavra-passe copiado para a área de transferência",
+    "copyResetPasswordLinkHint": "O link expira em breve e invalida qualquer link de redefinição de palavra-passe enviado anteriormente a este utilizador.",
     "expiredOnDate": "Expirou em {{date}}",
     "validFromUntil": "Válido de <0>{{from}}</0> - <1>{{until}}</1>",
     "acceptedOnDate": "Aceite em {{date}}",
@@ -2482,31 +2840,578 @@
     "deleteUserSuccess": "Utilizador {{name}} eliminado com sucesso",
     "invite": "Convidar"
   },
+  "roles": {
+    "domain": "Funções",
+    "subtitle": "Gerir funções de acesso e permissões.",
+    "create": {
+      "header": "Criar função",
+      "hint": "Cria uma função para gerir o acesso no teu painel.",
+      "successToast": "Função {{name}} criada",
+      "tabs": {
+        "details": "Detalhes",
+        "permissions": "Permissões"
+      },
+      "permissions": {
+        "empty": {
+          "heading": "Sem permissões",
+          "description": "Não há permissões para selecionar."
+        },
+        "filtered": {
+          "heading": "Sem resultados",
+          "description": "Nenhuma permissão corresponde aos critérios de filtro atuais."
+        }
+      }
+    },
+    "edit": {
+      "header": "Editar função",
+      "successToast": "Função {{name}} atualizada"
+    },
+    "delete": {
+      "title": "Eliminar função",
+      "description": "Estás prestes a eliminar a função {{name}}. Esta ação não pode ser anulada.",
+      "descriptionWithUsers_one": "Estás prestes a eliminar a função {{name}}. {{count}} utilizador tem esta função e perderá o acesso que ela concede. Esta ação não pode ser anulada.",
+      "descriptionWithUsers_other": "Estás prestes a eliminar a função {{name}}. {{count}} utilizadores têm esta função e perderão o acesso que ela concede. Esta ação não pode ser anulada.",
+      "successToast": "Função {{name}} eliminada"
+    },
+    "fields": {
+      "permissions": "Permissões"
+    },
+    "actions": {
+      "managePermissions": "Gerir permissões"
+    },
+    "users": {
+      "alreadyAddedTooltip": "O utilizador já tem esta função.",
+      "add": {
+        "successToast_one": "O utilizador foi adicionado à função com sucesso.",
+        "successToast_other": "Os utilizadores foram adicionados à função com sucesso.",
+        "list": {
+          "noRecordsMessage": "Cria primeiro um utilizador."
+        }
+      },
+      "remove": {
+        "title_one": "Remover utilizador",
+        "title_other": "Remover utilizadores",
+        "description_one": "Estás prestes a remover {{count}} utilizador da função. Esta ação não pode ser anulada.",
+        "description_other": "Estás prestes a remover {{count}} utilizadores da função. Esta ação não pode ser anulada."
+      },
+      "list": {
+        "noRecordsMessage": "Esta função não tem utilizadores."
+      }
+    },
+    "permissions": {
+      "header": "Gerir permissões",
+      "hint": "Seleciona as permissões que esta função deve incluir.",
+      "empty": {
+        "heading": "Sem permissões",
+        "description": "Não há permissões para selecionar."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhuma permissão corresponde aos critérios de filtro atuais."
+      },
+      "manage": {
+        "successToast": "As permissões foram atualizadas com sucesso."
+      },
+      "matrix": {
+        "groups": {
+          "orders": {
+            "label": "Encomendas",
+            "description": "Encomendas, alterações de encomendas, reclamações, trocas e devoluções"
+          },
+          "payments": {
+            "label": "Pagamentos",
+            "description": "Pagamentos, coleções de pagamentos, reembolsos e capturas"
+          },
+          "products": {
+            "label": "Produtos",
+            "description": "Produtos, variantes, opções, categorias, coleções, tipos e etiquetas"
+          },
+          "inventory": {
+            "label": "Inventário",
+            "description": "Artigos de inventário, níveis de stock, reservas e localizações"
+          },
+          "customers": {
+            "label": "Clientes",
+            "description": "Clientes, moradas e grupos de clientes"
+          },
+          "pricing": {
+            "label": "Preços e promoções",
+            "description": "Listas de preços, preços, promoções e campanhas"
+          },
+          "shipping": {
+            "label": "Envio e cumprimento",
+            "description": "Opções e perfis de envio, cumprimentos e zonas de serviço"
+          },
+          "store": {
+            "label": "Definições da loja",
+            "description": "Detalhes da loja, regiões, canais de venda, moedas, impostos e traduções"
+          },
+          "team": {
+            "label": "Equipa e acesso",
+            "description": "Utilizadores, convites, funções e chaves API"
+          },
+          "system": {
+            "label": "Sistema",
+            "description": "Ficheiros, notificações e execuções de workflow"
+          },
+          "custom": {
+            "label": "Personalizado",
+            "description": "Permissões adicionadas pelos teus plugins e módulos personalizados"
+          }
+        },
+        "levels": {
+          "none": "Sem acesso",
+          "view": "Apenas visualização",
+          "full": "Acesso total",
+          "mixed": "Misto"
+        },
+        "levelControlLabel": "Nível de acesso para {{group}}",
+        "resourceColumn": "Recurso",
+        "notAvailable": "n/d",
+        "notAvailableTooltip": "Este recurso não define esta permissão",
+        "rowToggle": "Todas as permissões de {{resource}}",
+        "columnToggle": {
+          "on": "Ativar {{operation}} para todos os {{group}}",
+          "off": "Desativar {{operation}} para todos os {{group}}"
+        },
+        "search": {
+          "placeholder": "Pesquisar permissões",
+          "emptyHeading": "Nenhuma permissão corresponde à tua pesquisa",
+          "emptyDescription": "Tenta um nome de recurso como encomendas ou inventário."
+        },
+        "showKeys": "Mostrar chaves de permissão",
+        "clearAll": "Limpar tudo",
+        "lockedBadge_one": "{{count}} bloqueado",
+        "lockedBadge_other": "{{count}} bloqueados",
+        "lockedNote_one": "{{count}} permissão neste grupo não pode ser alterada pela tua conta, porque não a tens. Sem acesso, Apenas visualização e Acesso total aplicam-se ao resto.",
+        "lockedNote_other": "{{count}} permissões neste grupo não podem ser alteradas pela tua conta, porque não as tens. Sem acesso, Apenas visualização e Acesso total aplicam-se ao resto.",
+        "tooltips": {
+          "cannotGrant": "Não podes conceder esta permissão porque a tua conta não a tem.",
+          "cannotRemove": "Esta função tem esta permissão. Não podes alterá-la porque a tua conta não a tem.",
+          "viewRequired": "Outras permissões neste recurso requerem visualização. Remove-as primeiro."
+        },
+        "noViewAccess": "Sem acesso de visualização",
+        "templates": {
+          "heading": "Começar a partir de um modelo",
+          "hint": "Opcional. Aplicar um modelo substitui a seleção atual.",
+          "full": {
+            "label": "Acesso total",
+            "description": "Tudo o que podes conceder hoje, incluindo definições de equipa e permissões personalizadas."
+          },
+          "readonly": {
+            "label": "Apenas leitura",
+            "description": "Visualiza tudo o que podes conceder hoje. Não alterar nada."
+          },
+          "snapshotNote": "Os modelos utilizam as permissões que existem hoje. As permissões adicionadas mais tarde, por exemplo por um novo plugin, não são incluídas automaticamente."
+        },
+        "confirm": {
+          "template": {
+            "title": "Substituir a tua seleção?",
+            "description": "Aplicar o modelo {{template}} substitui as permissões que selecionaste.",
+            "confirm": "Aplicar modelo"
+          },
+          "clear": {
+            "title": "Limpar todas as permissões?",
+            "descriptionCreate": "Isto remove todas as permissões que selecionaste.",
+            "descriptionEdit": "Isto remove todas as permissões que consegues alterar nesta função. Nada é guardado até selecionares Guardar."
+          }
+        },
+        "summary": {
+          "heading": "Resumo da função",
+          "name": "Nome",
+          "permissions": "Permissões",
+          "selectedOfTotal": "{{selected}} de {{total}} selecionados",
+          "unsavedChanges": "Alterações não guardadas",
+          "noChanges": "Sem alterações ainda",
+          "changes": "{{added}} adicionados, {{removed}} removidos",
+          "footnote": "As áreas definidas como Sem acesso ficam ocultas para os membros com esta função. O acesso total cobre as permissões que existem hoje. As permissões adicionadas mais tarde precisam de ser concedidas aqui.",
+          "wildcards": "Esta função também tem permissões wildcard ({{keys}}). São geridas através da API e não são mostradas aqui."
+        },
+        "createHint": "Seleciona pelo menos uma permissão para criar a função.",
+        "custom": {
+          "calloutHeading": "Adiciona as tuas próprias permissões",
+          "calloutDescription": "Os plugins e módulos personalizados podem definir as suas próprias permissões. Uma vez criadas, aparecem neste grupo, prontas a atribuir a qualquer função.",
+          "calloutAction": "Ler o guia"
+        },
+        "detail": {
+          "heading": "Permissões",
+          "count": "{{selected}} de {{total}} permissões",
+          "countOnly_one": "{{count}} permissão",
+          "countOnly_other": "{{count}} permissões",
+          "granted": "Concedido",
+          "notGranted": "Não concedido",
+          "wildcards": "Esta função tem permissões wildcard ({{keys}}). Concedem todas as permissões que correspondem, incluindo as adicionadas mais tarde, e são geridas através da API."
+        }
+      }
+    },
+    "list": {
+      "empty": {
+        "heading": "Nenhuma função encontrada",
+        "description": "Cria funções para gerir o acesso no teu painel."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhuma função corresponde aos critérios de filtro atuais."
+      }
+    }
+  },
+  "policies": {
+    "domain": "Políticas",
+    "subtitle": "Define as permissões que as funções podem conceder.",
+    "create": {
+      "header": "Criar política",
+      "hint": "Define uma nova permissão que pode ser associada a funções.",
+      "successToast": "Política {{key}} criada"
+    },
+    "edit": {
+      "header": "Editar política",
+      "identityHint": "A chave, o recurso e a operação identificam a política e não podem ser alterados. Crie uma nova política em alternativa.",
+      "successToast": "Política {{key}} atualizada"
+    },
+    "delete": {
+      "title": "Eliminar política",
+      "description": "Estás prestes a eliminar a política {{key}}. Esta ação não pode ser anulada.",
+      "successToast": "Política {{key}} eliminada"
+    },
+    "fields": {
+      "roles": "Funções",
+      "users": "Utilizadores"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nenhuma política encontrada",
+        "description": "Cria políticas para gerir as permissões que as funções podem conceder."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhuma política corresponde aos critérios de filtro atuais."
+      }
+    },
+    "roles": {
+      "list": {
+        "noRecordsMessage": "Nenhuma função inclui esta política ainda."
+      },
+      "empty": {
+        "heading": "Sem funções",
+        "description": "Nenhuma função inclui esta política ainda."
+      }
+    }
+  },
+  "auditLogs": {
+    "domain": "Registos de auditoria",
+    "subtitle": "Veja quem fez o quê na sua loja, em que recurso e como terminou.",
+    "impersonatedBy": "Representado por {{id}}",
+    "outcome": {
+      "succeeded": "Com sucesso",
+      "denied": "Negado",
+      "failed": "Falhou"
+    },
+    "fields": {
+      "time": "Hora",
+      "actor": "Ator",
+      "actorType": "Tipo de ator",
+      "actorId": "ID do ator",
+      "impersonatorId": "ID do representante",
+      "action": "Ação",
+      "resource": "Recurso",
+      "resourceType": "Tipo de recurso",
+      "resourceId": "ID do recurso",
+      "outcome": "Resultado",
+      "startedAt": "Iniciado em",
+      "endedAt": "Terminado em",
+      "requestData": "Dados do pedido",
+      "responseData": "Dados da resposta"
+    },
+    "request": {
+      "header": "Pedido",
+      "method": "Método",
+      "route": "Rota",
+      "path": "Caminho",
+      "statusCode": "Código de estado",
+      "requestId": "ID do pedido",
+      "ipAddress": "Endereço IP",
+      "userAgent": "Agente de utilizador",
+      "none": "Este registo de auditoria não foi registado para um pedido de API."
+    },
+    "list": {
+      "empty": {
+        "heading": "Sem registos de auditoria",
+        "description": "As ações realizadas na tua loja aparecerão aqui."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhum registo de auditoria corresponde aos critérios de filtro atuais."
+      },
+      "searchError": {
+        "heading": "Falha na pesquisa"
+      }
+    }
+  },
+  "events": {
+    "domain": "Eventos",
+    "subtitle": "Eventos emitidos pela tua aplicação e os subscritores que os tratam.",
+    "tabs": {
+      "failed": "Falhados",
+      "queue": "Fila",
+      "delivered": "Entregues",
+      "subscribers": "Subscritores"
+    },
+    "status": {
+      "failed": "Falhou",
+      "delivered": "Entregue"
+    },
+    "unnamedSubscriber": "Subscritor sem nome",
+    "notRegistered": "Não registado",
+    "attemptsOf": "{{attempts}} de {{max}}",
+    "fields": {
+      "event": "Evento",
+      "eventId": "ID do evento",
+      "subscriber": "Subscritor",
+      "failedSubscriber": "Subscritor com falha",
+      "handledBy": "Tratado por",
+      "error": "Erro",
+      "createdAt": "Criado",
+      "failedAt": "Falhou em",
+      "deliveredAt": "Entregue em",
+      "attempts": "Tentativas",
+      "failedAttempts": "Tentativas falhadas",
+      "orderingKey": "Chave de ordenação",
+      "keptUntil": "Mantido até",
+      "state": "Estado",
+      "delivery": "Entrega",
+      "listensTo": "Escuta",
+      "source": "Origem",
+      "failedEvents": "Eventos falhados"
+    },
+    "actions": {
+      "retry": "Tentar novamente",
+      "retryAll": "Tentar novamente todos os falhados",
+      "retryMatching": "Tentar novamente todos os correspondentes",
+      "discard": "Descartar",
+      "refresh": "Atualizar"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Não há eventos falhados",
+        "description": "Os eventos que falham definitivamente ficam guardados aqui durante algum tempo, para poderes corrigir a causa e tentar novamente."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhum evento falhado corresponde aos critérios de filtro atuais."
+      }
+    },
+    "retry": {
+      "title_one": "Tentar novamente {{count}} evento?",
+      "title_other": "Tentar novamente {{count}} eventos?",
+      "titleSome_one": "Tentar novamente {{retryable}} de {{count}} evento?",
+      "titleSome_other": "Tentar novamente {{retryable}} de {{count}} eventos?",
+      "titleNone_one": "Este evento não pode ser tentado novamente",
+      "titleNone_other": "Estes eventos não podem ser tentados novamente",
+      "titleLoading": "Tentar novamente os eventos?",
+      "checking": "A verificar que eventos podem ser tentados novamente.",
+      "description": "Os subscritores que já concluíram com sucesso não voltam a ser executados.",
+      "nothing": "Não há eventos falhados para tentar novamente.",
+      "staysLabel_one": "{{count}} evento continua falhado",
+      "staysLabel_other": "{{count}} eventos continuam falhados",
+      "staysMissing_one": "O subscritor que falhou já não está registado. Volta a registá-lo para tentar novamente.",
+      "staysMissing_other": "Os subscritores que falharam já não estão registados. Volta a registá-los para tentar novamente.",
+      "staysNoSubscriber": "Não resta nenhum subscritor para executar.",
+      "confirm_one": "Tentar novamente {{count}} evento",
+      "confirm_other": "Tentar novamente {{count}} eventos",
+      "success_one": "{{count}} evento foi novamente colocado na fila",
+      "success_other": "{{count}} eventos foram novamente colocados na fila",
+      "skipped_one": "{{count}} evento continuou falhado",
+      "skipped_other": "{{count}} eventos continuaram falhados",
+      "droppedLabel": "Os subscritores removidos ficam de fora",
+      "dropped_one": "Este subscritor também falhou, mas já não está registado. Depois de os outros concluírem com sucesso, nunca tratará estes eventos.",
+      "dropped_other": "Estes subscritores também falharam, mas já não estão registados. Depois de os outros concluírem com sucesso, nunca tratarão estes eventos.",
+      "unverifiedLabel": "Confirma que o subscritor ainda existe",
+      "unverified_one": "Um subscritor sem ID falhou {{count}} destes eventos, e este servidor não o regista. Se os teus workers também não o registarem, nunca o tratará, e o evento é eliminado se não restar nenhum outro subscritor.",
+      "unverified_other": "Subscritores sem ID falharam {{count}} destes eventos, e este servidor não os regista. Se os teus workers também não os registarem, nunca os tratarão, e os eventos são eliminados se não restar nenhum outro subscritor."
+    },
+    "discard": {
+      "title_one": "Descartar {{count}} evento?",
+      "title_other": "Descartar {{count}} eventos?",
+      "description_one": "O evento é eliminado e os subscritores que falharam nunca o tratarão. Esta ação não pode ser desfeita.",
+      "description_other": "Os eventos são eliminados e os subscritores que falharam nunca os tratarão. Esta ação não pode ser desfeita.",
+      "success_one": "{{count}} evento foi descartado",
+      "success_other": "{{count}} eventos foram descartados"
+    },
+    "queue": {
+      "updatedAt": "Atualizado {{time}}",
+      "summary": {
+        "ready": "Pronto para entrega",
+        "readyDetail": "{{delivering}} a entregar, {{ready}} prontos",
+        "scheduled": "Agendados",
+        "scheduledDetail": "{{retrying}} a tentar novamente, {{scheduled}} para uma hora definida",
+        "blocked": "Bloqueados ou retidos",
+        "blockedDetail": "{{blocked}} à espera da respetiva chave, {{held}} num workflow",
+        "oldest": "Evento pronto mais antigo",
+        "oldestDetail": "Tempo desde a data prevista"
+      },
+      "state": {
+        "delivering": "A entregar",
+        "ready": "Pronto",
+        "retrying": "A tentar novamente",
+        "scheduled": "Agendado",
+        "blocked": "Bloqueado",
+        "held": "Retido"
+      },
+      "delivery": {
+        "delivering": "Agora",
+        "ready": "Próximo worker livre",
+        "retrying": "Após um atraso",
+        "scheduled": "Numa hora definida",
+        "blocked": "Após um evento anterior para esta chave",
+        "held": "Quando o workflow terminar"
+      },
+      "empty": {
+        "heading": "A fila está vazia",
+        "description": "Os eventos aparecem aqui até todos os subscritores os terem tratado."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhum evento em fila corresponde aos critérios de filtro atuais."
+      }
+    },
+    "delivered": {
+      "keptFor_one": "Guardado durante {{count}} minuto após a entrega.",
+      "keptFor_other": "Guardado durante {{count}} minutos após a entrega.",
+      "subscribers_one": "{{count}} subscritor",
+      "subscribers_other": "{{count}} subscritores",
+      "empty": {
+        "heading": "Não há eventos entregues",
+        "description": "Os eventos ficam guardados aqui durante algum tempo depois de os subscritores os tratarem."
+      },
+      "off": {
+        "heading": "Os eventos entregues não são guardados",
+        "description": "Define a opção deliveredRetentionMinutes do Postgres Event Module para os ver aqui."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhum evento entregue corresponde aos critérios de filtro atuais."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Os subscritores registados na tua aplicação, plugins e módulos.",
+      "everyEvent": "Todos os eventos",
+      "inProcess": "Em processo",
+      "inProcessHint": "Executa na instância que emite o evento. Não é colocado em fila nem tentado novamente.",
+      "notRegisteredHint": "Os eventos falhados indicam este subscritor, mas a tua aplicação já não o regista.",
+      "empty": {
+        "heading": "Não há subscritores",
+        "description": "Os subscritores que adicionares à tua aplicação aparecem aqui."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhum subscritor corresponde à tua pesquisa."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Este evento não pode ser tentado novamente",
+        "missing_one": "{{ids}} falhou e já não está registado. Volta a registá-lo para tentar novamente.",
+        "missing_other": "{{ids}} falharam e já não estão registados. Volta a registá-los para tentar novamente.",
+        "noSubscriber": "Não resta nenhum subscritor para executar."
+      },
+      "subscriberStatus": {
+        "succeeded": "Concluído",
+        "failed": "Falhou",
+        "unfinished": "Não terminou",
+        "not_run": "Não foi executado"
+      },
+      "wontRunAgain": "Não volta a ser executado",
+      "failedBefore": "Falhou numa tentativa anterior:",
+      "notRegisteredHint": "A tua aplicação já não regista este subscritor.",
+      "noSubscribers": "Não há nenhum subscritor registado para este evento.",
+      "stacksHidden": "Só são mostradas as mensagens de erro. Não tens permissão para ver os stack traces."
+    },
+    "payload": {
+      "header": "Payload",
+      "hidden": "Os valores sensíveis estão ocultos.",
+      "hiddenAudited": "Os valores sensíveis estão ocultos. Revelá-los fica registado nos registos de auditoria.",
+      "revealed": "A mostrar o payload completo.",
+      "forbidden": "Os valores sensíveis estão ocultos. Não tens permissão para os revelar.",
+      "revealAction": "Revelar",
+      "hideAction": "Ocultar"
+    },
+    "unsupported": {
+      "heading": "Este event bus não guarda eventos",
+      "description": "Usa o módulo Postgres Event para ver os eventos em fila e tentar novamente os falhados.",
+      "action": "Lê o guia de configuração"
+    }
+  },
+  "translations": {
+    "domain": "Traduções",
+    "settings": {
+      "header": "Gerir entidades traduzíveis",
+      "successToast": "Definições atualizadas com sucesso"
+    },
+    "actions": {
+      "manage": "Gerir traduções",
+      "manageEntities": "Gerir entidades",
+      "manageLocales": "Gerir idiomas"
+    },
+    "subtitle": "Gere as traduções dos teus dados no Medusa",
+    "list": {
+      "metrics": "{{translated}} de {{total}} traduções"
+    },
+    "edit": {
+      "successToast": "Traduções atualizadas com sucesso",
+      "unsavedChanges": {
+        "title": "Traduções não guardadas",
+        "description": "Não percas o teu trabalho. Tens alterações que ainda não foram guardadas"
+      }
+    },
+    "bulk": {
+      "header": "Editor em Massa de Traduções",
+      "mainColumn": "Idioma"
+    },
+    "activeLocales": {
+      "heading": "Idiomas",
+      "subtitle": "Traduções ativadas",
+      "noLocalesTip": "Configura pelo menos um idioma para começar a traduzir os teus dados",
+      "noLocalesTipConfigureAction": "Configurar"
+    },
+    "completion": {
+      "heading": "Campos traduzidos",
+      "translated": "Traduzido",
+      "toTranslate": "Em falta",
+      "footer": "Idiomas"
+    }
+  },
   "store": {
     "domain": "Loja",
     "manageYourStoresDetails": "Gere os detalhes da tua loja",
     "editStore": "Editar loja",
     "defaultCurrency": "Moeda predefinida",
+    "defaultLocale": "Idioma predefinido",
     "defaultRegion": "Região predefinida",
     "defaultSalesChannel": "Canal de venda predefinido",
     "defaultLocation": "Localização predefinida",
     "swapLinkTemplate": "Modelo de link de troca",
     "paymentLinkTemplate": "Modelo de link de pagamento",
     "inviteLinkTemplate": "Modelo de link de convite",
+    "locales": "Idiomas",
     "currencies": "Moedas",
     "addCurrencies": "Adicionar moedas",
     "enableTaxInclusivePricing": "Ativar preços com impostos incluídos",
     "disableTaxInclusivePricing": "Desativar preços com impostos incluídos",
     "removeCurrencyWarning_one": "Estás prestes a remover {{count}} moeda da tua loja. Garante que removeste todos os preços nessa moeda antes de continuar.",
     "removeCurrencyWarning_other": "Estás prestes a remover {{count}} moedas da tua loja. Garante que removeste todos os preços nessas moedas antes de continuar.",
+    "removeLocaleWarning_one": "Estás prestes a remover {{count}} idioma da tua loja. Qualquer tradução que utilize este idioma será removida.",
+    "removeLocaleWarning_other": "Estás prestes a remover {{count}} idiomas da tua loja. Qualquer tradução que utilize estes idiomas será removida.",
     "currencyAlreadyAdded": "A moeda já foi adicionada à tua loja.",
+    "localeAlreadyAdded": "O idioma já foi adicionado à tua loja.",
     "edit": {
       "header": "Editar Loja"
     },
     "toast": {
       "update": "Loja atualizada com sucesso",
       "currenciesUpdated": "Moedas atualizadas com sucesso",
+      "localesUpdated": "Idiomas atualizados com sucesso",
       "currenciesRemoved": "Moedas removidas da loja com sucesso",
+      "localesRemoved": "Idiomas removidos da loja com sucesso",
       "updatedTaxInclusivitySuccessfully": "Preços com impostos incluídos atualizados com sucesso"
     }
   },
@@ -2533,7 +3438,15 @@
     "flatRate": "Taxa fixa",
     "calculated": "Calculado",
     "list": {
-      "noRecordsMessage": "Cria uma região para as áreas onde vendes."
+      "noRecordsMessage": "Cria uma região para as áreas onde vendes.",
+      "empty": {
+        "heading": "Sem regiões",
+        "description": "Não há regiões para apresentar."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhuma região corresponde aos critérios de filtro atuais."
+      }
     },
     "toast": {
       "delete": "Região eliminada com sucesso",
@@ -2827,7 +3740,21 @@
   "login": {
     "forgotPassword": "Esqueceste-te da palavra-passe? - <0>Repor</0>",
     "title": "Bem-vindo ao Medusa",
-    "hint": "Inicia sessão para aceder à área da conta"
+    "hint": "Inicia sessão para aceder à área da conta",
+    "mfa": {
+      "title": "Autenticação de dois fatores",
+      "description": "Introduz o código de 6 dígitos da tua aplicação autenticadora.",
+      "recoveryDescription": "Introduz um dos teus códigos de recuperação.",
+      "recoveryCodePlaceholder": "Código de recuperação",
+      "verify": "Verificar",
+      "verifyError": "Não foi possível confirmar o código de verificação.",
+      "completeError": "Não foi possível concluir a autenticação.",
+      "backToLogin": "Voltar ao início de sessão",
+      "useRecoveryCodePrompt": "Perdeste o acesso à tua aplicação autenticadora?",
+      "useRecoveryCode": "Usar um código de recuperação",
+      "useAuthenticatorPrompt": "Tens acesso à tua aplicação autenticadora?",
+      "useAuthenticator": "Usar um código autenticador"
+    }
   },
   "invite": {
     "title": "Bem-vindo ao Medusa",
@@ -2843,6 +3770,9 @@
     "invalidTokenTitle": "O teu token de convite é inválido",
     "invalidTokenHint": "Tenta pedir um novo link de convite.",
     "passwordMismatch": "As palavras-passe não coincidem",
+    "signedInTitle": "Já tens sessão iniciada",
+    "signedInHint": "Tens sessão iniciada como {{email}}. Termina sessão para aceitar este convite.",
+    "signOut": "Terminar sessão",
     "toast": {
       "accepted": "Convite aceite com sucesso"
     }
@@ -2875,11 +3805,137 @@
     "subtitle": "Vê e acompanha execuções de workflows na tua aplicação Medusa.",
     "transactionIdLabel": "ID da transação",
     "workflowIdLabel": "ID do workflow",
+    "stateLabel": "Estado",
     "progressLabel": "Progresso",
     "stepsCompletedLabel_one": "{{completed}} de {{count}} passo",
     "stepsCompletedLabel_other": "{{completed}} de {{count}} passos",
+    "views": {
+      "label": "Filtrar por progresso",
+      "all": "Todas",
+      "in_progress": "Em curso",
+      "needs_attention": "Requer atenção",
+      "finished": "Terminadas"
+    },
+    "fields": {
+      "workflow": "Workflow",
+      "notableStep": "Passo atual ou com falha",
+      "duration": "Duração",
+      "started": "Iniciado",
+      "startedBy": "Iniciado por",
+      "runId": "ID da execução",
+      "keptUntil": "Mantido até"
+    },
+    "scheduledFor": "Tarefa, {{date}}",
+    "notFinished": "Não terminado",
+    "noExpiry": "Sem data de expiração",
+    "startedBy": {
+      "workflow": "Outro workflow",
+      "job": "Agendamento de tarefa",
+      "code": "API ou código"
+    },
+    "status": {
+      "pending": "Não iniciado",
+      "running": "A executar",
+      "waiting": "A aguardar",
+      "compensating": "A reverter",
+      "succeeded": "Concluído",
+      "compensated": "Revertido",
+      "cancelled": "Cancelado",
+      "failed": "Falha ao reverter"
+    },
+    "stepStatus": {
+      "pending": "Não iniciado",
+      "running": "A executar",
+      "waiting": "A aguardar",
+      "retry_scheduled": "A tentar novamente",
+      "succeeded": "Concluído",
+      "skipped": "Ignorado",
+      "failed": "Falhou",
+      "timed_out": "Tempo esgotado",
+      "compensating": "A reverter",
+      "compensated": "Revertido",
+      "compensation_failed": "Falha ao reverter",
+      "not_reached": "Não atingido"
+    },
+    "run": {
+      "again": "Executar novamente",
+      "title": "Executar {{name}}?",
+      "confirm": "Executar",
+      "againDescription": "Isto inicia uma nova execução com a mesma entrada. Tudo o que o workflow fizer, como criar registos ou enviar emails, volta a acontecer.",
+      "success": "{{name}} iniciado",
+      "failed": "{{name}} falhou"
+    },
+    "cancel": {
+      "action": "Cancelar execução",
+      "keep": "Continuar a executar",
+      "title": "Cancelar esta execução?",
+      "description": "Os passos já concluídos são revertidos, quando o suportam. Não é possível retomar a execução depois.",
+      "success": "Execução cancelada",
+      "revertFailed": "A execução foi cancelada, mas alguns passos não puderam ser revertidos"
+    },
+    "notice": {
+      "failedTitle": "{{step}} falhou",
+      "timedOutTitle": "{{step}} excedeu o tempo limite",
+      "revertFailedTitle_one": "{{count}} passo não pôde ser revertido, por isso os dados podem estar inconsistentes",
+      "revertFailedTitle_other": "{{count}} passos não puderam ser revertidos, por isso os dados podem estar inconsistentes",
+      "revertFailedBody": "A reversão de {{step}} falhou: {{message}}. Corrige a causa e tenta reverter novamente.",
+      "failedBody": "A execução parou e não pôde ser revertida.",
+      "retryRevert": "Tentar reverter novamente",
+      "retryRevertSuccess": "Os restantes passos foram revertidos",
+      "retryRevertFailed": "Alguns passos continuam sem poder ser revertidos",
+      "waitingTitle": "A aguardar uma resposta a {{step}}",
+      "waitingBody": "Este passo é concluído quando a tua aplicação ou um utilizador responder.",
+      "waitingDeadline": "Se nada responder até {{date}}, o passo expira.",
+      "retryingTitle": "A tentar novamente {{step}}",
+      "retryingBody": "A tentativa {{attempt}} falhou: {{message}}"
+    },
+    "completeStep": {
+      "action": "Concluir passo",
+      "description": "A execução continua com os passos que se executam depois deste. Não é possível desfazer esta ação.",
+      "outputLabel": "Saída",
+      "outputHint": "JSON que os passos seguintes recebem como resultado deste passo.",
+      "invalidJson": "Introduz JSON válido",
+      "success": "Passo concluído"
+    },
+    "failStep": {
+      "action": "Falhar passo",
+      "title": "Falhar {{step}}?",
+      "description": "Se o passo não tiver mais tentativas, a execução falha e os passos concluídos são revertidos.",
+      "reason": "Falhado manualmente a partir da administração",
+      "success": "Passo falhado"
+    },
+    "steps": {
+      "title": "Passos",
+      "step": "Passo",
+      "nested": "Aninhado",
+      "async": "Assíncrono",
+      "selected": "Passo selecionado",
+      "attempts": "Tentativas",
+      "timesOut": "Tempo limite",
+      "maxRetries": "Novas tentativas",
+      "revertible": "Pode ser revertido",
+      "yes": "Sim",
+      "no": "Não",
+      "none": "Nenhum",
+      "nestedExecution": "Execução aninhada",
+      "viewExecution": "Ver {{name}}",
+      "error": "Erro",
+      "revertError": "Erro na reversão",
+      "output": "Saída",
+      "revertInput": "Entrada da reversão"
+    },
+    "inputTitle": "Entrada",
+    "resultTitle": "Resultado",
     "list": {
-      "noRecordsMessage": "Ainda não foi executado nenhum workflow."
+      "noRecordsMessage": "Ainda não foi executado nenhum workflow.",
+      "empty": {
+        "heading": "Não há execuções",
+        "description": "As execuções de workflows que ficam guardadas depois de terminarem aparecem aqui."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhuma execução corresponde aos filtros atuais."
+      }
     },
     "history": {
       "sectionTitle": "Histórico",
@@ -2914,6 +3970,34 @@
         "dormant": "Dormente",
         "timeout": "Timeout"
       }
+    }
+  },
+  "searchIndexes": {
+    "domain": "Pesquisa",
+    "subtitle": "Ver os índices de pesquisa registados e reconstrui-los a partir dos dados de origem.",
+    "fieldsLabel": "Campos indexados",
+    "providerLabel": "Fornecedor",
+    "lastSyncedAtLabel": "Última sincronização",
+    "reindex": "Reindexar",
+    "reindexConfirmationTitle": "Reindexar {{name}}?",
+    "reindexConfirmation": "Isto reconstrói o índice \"{{name}}\" a partir dos seus dados de origem. Os resultados de pesquisa para este índice podem estar incompletos até a reconstrução terminar.",
+    "reindexSuccess": "Reindexação de {{name}} iniciada",
+    "reindexSinceLabel": "Desde",
+    "reindexSinceHint": "Reconstruir apenas documentos alterados nesta data ou depois. Deixa em branco para reconstruir tudo.",
+    "reindexEntityIdsLabel": "IDs de entidade",
+    "reindexEntityIdsHint": "IDs separados por vírgula ou nova linha para reconstruir apenas esses documentos. O suporte depende da definição do próprio índice.",
+    "delete": "Eliminar índice",
+    "deleteWarning": "Isto elimina o índice \"{{name}}\" e todas as versões já criadas para ele, incluindo os seus dados no motor de pesquisa. Nada é pesquisável neste índice até a próxima migração o reconstruir do zero. Esta ação não pode ser anulada.",
+    "deleteSuccess": "Índice {{name}} eliminado",
+    "noFields": "Nenhum campo está indexado.",
+    "list": {
+      "noRecordsMessage": "Nenhum índice de pesquisa está registado."
+    },
+    "status": {
+      "pending": "Pendente",
+      "building": "A construir",
+      "ready": "Pronto",
+      "error": "Erro"
     }
   },
   "shippingOptionTypes": {
@@ -2978,6 +4062,21 @@
       "value": "Valor"
     }
   },
+  "propertyLabels": {
+    "domain": "Etiquetas de Propriedade",
+    "title": "Etiquetas de Propriedade",
+    "subtitle": "Gere etiquetas de propriedade personalizadas para tabelas configuráveis das tuas entidades.",
+    "editTitle": "Editar Etiquetas de Propriedade",
+    "editDescription": "Personalizar como os nomes das propriedades são apresentados para {{entity}}",
+    "customLabel": "Etiqueta Personalizada",
+    "updateSuccess": "Etiquetas de propriedade atualizadas com sucesso",
+    "fields": {
+      "module": "Módulo",
+      "model": "Modelo",
+      "propertyCount": "Número de Propriedades",
+      "hasOverrides": "Tem Substituições"
+    }
+  },
   "notifications": {
     "domain": "Notificações",
     "emptyState": {
@@ -2990,6 +4089,8 @@
   },
   "errors": {
     "serverError": "Erro do servidor - Tenta novamente mais tarde.",
+    "passwordLoginBlocked": "O início de sessão foi bloqueado. Se esta palavra-passe tiver sido exposta numa violação de dados, repõe-na ou usa outro método de início de sessão.",
+    "passwordChangeBlocked": "Este pedido foi bloqueado. Tenta uma palavra-passe única que ainda não tenhas usado antes.",
     "invalidCredentials": "Email ou palavra-passe incorretos"
   },
   "statuses": {
@@ -3016,7 +4117,11 @@
     "selectValues": "Selecionar valores"
   },
   "fields": {
+    "actions": "Ações",
     "amount": "Montante",
+    "yes": "Sim",
+    "no": "Não",
+    "field": "Campo",
     "reference": "Referência",
     "reference_id": "ID de referência",
     "refundAmount": "Montante do reembolso",
@@ -3129,11 +4234,13 @@
     "region": "Região",
     "discount": "Desconto",
     "role": "Função",
+    "resource": "Recurso",
     "sent": "Enviado",
     "salesChannels": "Canais de venda",
     "product": "Produto",
     "createdAt": "Criado",
     "updatedAt": "Atualizado",
+    "operation": "Operação",
     "revokedAt": "Revogado em",
     "true": "Verdadeiro",
     "false": "Falso",
@@ -3156,6 +4263,7 @@
     "barcode": "Código de barras",
     "countryOfOrigin": "País de origem",
     "material": "Material",
+    "unitOfMeasure": "Unidade de medida",
     "thumbnail": "Miniatura",
     "sku": "SKU",
     "managedInventory": "Inventário gerido",
@@ -3201,6 +4309,16 @@
     "saveAsNew": "Guardar como nova vista",
     "updateDefaultForEveryone": "Atualizar predefinição para todos",
     "updateViewName": "Atualizar vista",
+    "saveDialog": {
+      "editTitle": "Editar nome da vista",
+      "createDescription": "Guarda a configuração atual como uma nova vista",
+      "editDescription": "Altera o nome da tua vista guardada",
+      "nameLabel": "Nome da vista",
+      "namePlaceholder": "Introduz o nome da vista",
+      "nameRequired": "O nome é obrigatório",
+      "nameEmpty": "O nome não pode estar vazio",
+      "update": "Atualizar"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Atualizar vista predefinida",
@@ -3214,6 +4332,123 @@
         "confirmText": "Atualizar",
         "cancelText": "Cancelar"
       }
+    }
+  },
+  "auth": {
+    "login": {
+      "noProviders": "Regista um fornecedor de autenticação na tua configuração do Medusa para poderes iniciar sessão",
+      "authenticationFailed": "Falha na autenticação",
+      "cloud": "Iniciar sessão com Medusa Cloud",
+      "continueWithProvider": "Continuar com {{provider}}",
+      "or": "ou",
+      "provisioningFailed": "Não foi possível concluir o teu início de sessão. Contacta um administrador."
+    }
+  },
+  "permissions": {
+    "accessDenied": {
+      "title": "Acesso Negado",
+      "description": "Não tens permissão para aceder a esta página.",
+      "requiredPermission": "Permissão necessária: {{permission}}",
+      "action": "Não tens permissão para realizar esta ação."
+    },
+    "noPermissions": {
+      "title": "Ainda não tem permissões",
+      "description": "Ainda não tem permissões atribuídas. Contacte o seu administrador para solicitar acesso às áreas de que necessita.",
+      "noRoleDescription": "Ainda não tens um papel atribuído. Pede a um administrador que te atribua um papel."
+    },
+    "requiredPermissions": {
+      "title": "Permissões necessárias",
+      "none": "Nenhuma permissão declarada nesta vista.",
+      "anyOf": "Qualquer uma de",
+      "allOf": "Todas de",
+      "source": "Origem: {{source}}"
+    },
+    "resources": {
+      "customer": "Cliente",
+      "customer_group": "Grupo de Clientes",
+      "order": "Encomenda",
+      "product": "Produto",
+      "product_category": "Categoria de Produto",
+      "product_collection": "Coleção de Produto",
+      "product_tag": "Etiqueta de Produto",
+      "product_type": "Tipo de Produto",
+      "inventory": "Stock",
+      "reservation": "Reserva",
+      "promotion": "Promoção",
+      "campaign": "Campanha",
+      "price_list": "Lista de Preços",
+      "region": "Região",
+      "store": "Loja",
+      "user": "Utilizador",
+      "role": "Função",
+      "permission": "Permissão",
+      "sales_channel": "Canal de Venda",
+      "stock_location": "Localização de Stock",
+      "shipping_profile": "Perfil de Envio",
+      "shipping_option": "Opção de Envio",
+      "tax_region": "Região Fiscal",
+      "api_key": "Chave API",
+      "return_reason": "Motivo de Devolução",
+      "refund_reason": "Motivo de Reembolso",
+      "workflow": "Fluxo de Trabalho",
+      "translation": "Tradução",
+      "customer_address": "Moradas de clientes",
+      "inventory_item": "Artigos de inventário",
+      "inventory_level": "Níveis de inventário",
+      "reservation_item": "Reservas",
+      "order_item": "Artigos de encomenda",
+      "order_change": "Alterações de encomendas",
+      "order_address": "Moradas de encomendas",
+      "order_claim": "Reclamações",
+      "order_claim_item": "Artigos de reclamação",
+      "order_exchange": "Trocas",
+      "order_credit_line": "Linhas de crédito de encomendas",
+      "return": "Devoluções",
+      "cart": "Carrinhos",
+      "payment": "Pagamentos",
+      "payment_collection": "Coleções de pagamentos",
+      "payment_method": "Métodos de pagamento",
+      "payment_session": "Sessões de pagamento",
+      "refund": "Reembolsos",
+      "capture": "Capturas",
+      "account_holder": "Titulares de contas de pagamento",
+      "price_preference": "Preferências de preço",
+      "price": "Preços",
+      "currency": "Moedas",
+      "product_variant": "Variantes de produto",
+      "product_option": "Opções de produto",
+      "product_option_value": "Valores de opção de produto",
+      "property_label": "Etiquetas de propriedade",
+      "shipping_option_type": "Tipos de opções de envio",
+      "fulfillment": "Cumprimentos",
+      "fulfillment_provider": "Fornecedores de cumprimento",
+      "fulfillment_set": "Conjuntos de cumprimento",
+      "service_zone": "Zonas de serviço",
+      "file": "Ficheiros",
+      "audit_log": "Registos de auditoria",
+      "event": "Eventos",
+      "event_payload": "Payloads de eventos",
+      "notification": "Notificações",
+      "workflow_execution": "Execuções de workflow",
+      "search_index": "Índices de Pesquisa",
+      "search_index_sync": "Sincronizações de Índices de Pesquisa",
+      "index_engine": "Módulo de Indexação",
+      "view_configuration": "Vistas de tabela predefinidas",
+      "layout_configuration": "Esquemas de página predefinidos",
+      "store_locale": "Idiomas da loja",
+      "tax_provider": "Fornecedores de impostos",
+      "tax_rate": "Taxas de imposto",
+      "translation_setting": "Definições de tradução",
+      "invite": "Convites",
+      "rbac_role": "Funções",
+      "rbac_policy": "Permissões",
+      "rbac_role_assignment": "Atribuições de funções"
+    },
+    "actions": {
+      "read": "Ver",
+      "create": "Criar",
+      "update": "Editar",
+      "delete": "Eliminar"
     }
   }
 }

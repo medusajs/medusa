@@ -8,6 +8,7 @@ import {
   TableAdapter,
 } from "../../../../../lib/table/table-adapters"
 import { ProductOptionListTableActions } from "./product-option-list-table-actions"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 import "./product-option-table-renderers"
 
 export function createProductOptionTableAdapter({
@@ -39,14 +40,7 @@ export function createProductOptionTableAdapter({
             ...params,
           },
           {
-            placeholderData: (previousData, previousQuery: any) => {
-              const prevFields =
-                previousQuery?.[previousQuery?.length - 1]?.query?.fields
-              if (prevFields && prevFields !== fields) {
-                return undefined
-              }
-              return previousData
-            },
+            placeholderData: keepPreviousDataForFields(fields),
           }
         )
       return { data: product_options, count, isLoading, isError, error }

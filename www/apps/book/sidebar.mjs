@@ -1,8 +1,8 @@
 /** @type {import("types").Sidebar.Sidebar[]} */
 export const sidebars = [
   {
-    sidebar_id: "docs",
-    title: "Get Started",
+    sidebar_id: "framework",
+    title: "Customize Medusa",
     items: [
       {
         type: "category",
@@ -15,109 +15,8 @@ export const sidebars = [
           },
           {
             type: "link",
-            path: "/learn/installation",
-            title: "Installation",
-            children: [
-              {
-                type: "link",
-                path: "/learn/installation/docker",
-                title: "Install with Docker",
-              },
-            ],
-          },
-          {
-            type: "link",
             title: "Architecture",
             path: "/learn/introduction/architecture",
-          },
-        ],
-      },
-      {
-        type: "category",
-        title: "Agentic Development",
-        children: [
-          {
-            type: "link",
-            title: "Overview",
-            path: "/learn/introduction/build-with-llms-ai",
-          },
-          {
-            type: "link",
-            title: "Cloud CLI",
-            path: "/learn/introduction/build-with-llms-ai/cloud-cli",
-          },
-          {
-            type: "link",
-            title: "MCP Server",
-            path: "/learn/introduction/build-with-llms-ai/mcp-server",
-            children: [
-              {
-                type: "link",
-                title: "Ask Medusa Questions",
-                path: "/learn/introduction/build-with-llms-ai/mcp-server/ask-medusa-question",
-                description:
-                  "Answer Medusa questions from the official documentation.",
-              },
-              {
-                type: "link",
-                title: "Migrate from Shopify",
-                path: "/learn/introduction/build-with-llms-ai/mcp-server/migrate-from-shopify",
-                description:
-                  "Migrate your store's data from Shopify to Medusa.",
-              },
-              {
-                type: "link",
-                title: "Migrate from WooCommerce",
-                path: "/learn/introduction/build-with-llms-ai/mcp-server/migrate-from-woocommerce",
-                description:
-                  "Migrate your store's data from WooCommerce to Medusa.",
-              },
-              {
-                type: "link",
-                title: "Migrate from Magento",
-                path: "/learn/introduction/build-with-llms-ai/mcp-server/migrate-from-magento",
-                description:
-                  "Migrate your store's data from Magento to Medusa.",
-              },
-              {
-                type: "link",
-                title: "Integrate Providers",
-                path: "/learn/introduction/build-with-llms-ai/mcp-server/integrate-providers",
-                description:
-                  "Build payment and fulfillment module providers for third-party services.",
-              },
-              {
-                type: "link",
-                title: "Extend Products",
-                path: "/learn/introduction/build-with-llms-ai/mcp-server/extend-products",
-                description:
-                  "Attach custom data and features to products, variants, and options.",
-              },
-              {
-                type: "link",
-                title: "Upgrade Medusa",
-                path: "/learn/introduction/build-with-llms-ai/mcp-server/upgrade-instructions",
-                description:
-                  "Upgrade a Medusa project to a newer version, breaking changes included.",
-              },
-              {
-                type: "link",
-                title: "Submit Feedback",
-                path: "/learn/introduction/build-with-llms-ai/mcp-server/submit-feedback",
-                description:
-                  "Send documentation, bug, and feedback to the Medusa team.",
-              },
-            ],
-          },
-          {
-            type: "link",
-            title: "Agentic Skills",
-            path: "/learn/introduction/build-with-llms-ai/agentic-skills",
-          },
-          {
-            type: "link",
-            title: "AI-Friendly Docs",
-            path: "/learn/introduction/build-with-llms-ai/ai-friendly-docs",
           },
         ],
       },
@@ -215,6 +114,11 @@ export const sidebars = [
           },
           {
             type: "link",
+            title: "Publish to Cloud",
+            path: "/learn/customization/publish",
+          },
+          {
+            type: "link",
             title: "Next Steps",
             path: "/learn/customization/next-steps",
           },
@@ -222,7 +126,7 @@ export const sidebars = [
       },
       {
         type: "category",
-        title: "Framework",
+        title: "Basics",
         children: [
           {
             type: "link",
@@ -313,16 +217,6 @@ export const sidebars = [
               },
               {
                 type: "link",
-                path: "/learn/fundamentals/module-links/query",
-                title: "Query",
-              },
-              {
-                type: "link",
-                path: "/learn/fundamentals/module-links/index-module",
-                title: "Index Module",
-              },
-              {
-                type: "link",
                 path: "/learn/fundamentals/module-links/custom-columns",
                 title: "Add Custom Columns",
               },
@@ -331,9 +225,26 @@ export const sidebars = [
                 path: "/learn/fundamentals/module-links/read-only",
                 title: "Read-Only Links",
               },
+            ],
+          },
+          {
+            type: "link",
+            path: "/learn/fundamentals/query",
+            title: "Query",
+            children: [
               {
                 type: "link",
-                path: "/learn/fundamentals/module-links/query-context",
+                path: "/learn/fundamentals/query/index-module",
+                title: "Index Module",
+              },
+              {
+                type: "link",
+                path: "/learn/fundamentals/query/search",
+                title: "Search Queries",
+              },
+              {
+                type: "link",
+                path: "/learn/fundamentals/query/query-context",
                 title: "Query Context",
               },
             ],
@@ -534,6 +445,11 @@ export const sidebars = [
               },
               {
                 type: "link",
+                path: "/learn/fundamentals/workflows/cancel-workflow",
+                title: "Cancel Workflow Execution",
+              },
+              {
+                type: "link",
                 path: "/learn/fundamentals/workflows/long-running-workflow",
                 title: "Long-Running Workflow",
               },
@@ -681,12 +597,6 @@ export const sidebars = [
         ],
       },
       {
-        type: "link",
-        path: "/learn/storefront-development",
-        title: "Storefront Development",
-        chapterTitle: "Storefront",
-      },
-      {
         type: "category",
         title: "Configurations",
         children: [
@@ -702,7 +612,7 @@ export const sidebars = [
           },
           {
             type: "link",
-            title: "Medusa Configuations",
+            title: "Medusa Configurations",
             path: "/learn/configurations/medusa-config",
             children: [
               {
@@ -716,6 +626,11 @@ export const sidebars = [
             type: "link",
             title: "Type Aliases",
             path: "/learn/configurations/ts-aliases",
+          },
+          {
+            type: "link",
+            title: "TypeScript 6 and 7",
+            path: "/learn/configurations/typescript",
           },
         ],
       },
@@ -801,6 +716,11 @@ export const sidebars = [
             type: "link",
             path: "/learn/best-practices/third-party-sync",
             title: "Third-Party Syncing",
+          },
+          {
+            type: "link",
+            path: "/learn/best-practices/hard-deletes",
+            title: "Hard Deletes on Large Databases",
           },
           {
             type: "ref",

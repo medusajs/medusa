@@ -23,6 +23,7 @@ import {
 } from "@medusajs/framework/types"
 import {
   AbstractPaymentProvider,
+  MedusaError,
   PaymentActions,
   PaymentSessionStatus,
 } from "@medusajs/framework/utils"
@@ -33,6 +34,8 @@ import {
  * - First `authorizePayment` call returns `pending_authorization`
  * - Subsequent calls return `authorized` if `data.payment_received` is truthy
  *   (simulating the payment arriving), otherwise stays `pending_authorization`
+ * - `deletePayment` refuses to delete a session whose `data.payment_received` is
+ *   truthy, like a provider whose payment succeeded before its webhook arrived
  */
 export class PendingAuthorizationPaymentProvider extends AbstractPaymentProvider {
   static identifier = "pending-auth"
@@ -85,6 +88,14 @@ export class PendingAuthorizationPaymentProvider extends AbstractPaymentProvider
   async deletePayment(
     input: DeletePaymentInput
   ): Promise<DeletePaymentOutput> {
+    if (input.data?.payment_received) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        "The payment already succeeded",
+        MedusaError.Codes.PAYMENT_SESSION_ALREADY_PAID
+      )
+    }
+
     return { data: {} }
   }
 

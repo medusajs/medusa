@@ -4,6 +4,8 @@
     "fullList": "すべて",
     "ascending": "昇順",
     "descending": "降順",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを非表示",
     "add": "追加",
     "start": "開始",
     "end": "終了",
@@ -66,11 +68,13 @@
     "includesTaxTooltip": "この列の価格は税込みです。",
     "excludesTaxTooltip": "この列の価格は税抜きです。",
     "noMoreData": "これ以上データはありません",
+    "quantityPrice": "数量価格",
     "exclusive": "商品固有",
     "global": "グローバル"
   },
   "json": {
     "header": "JSON",
+    "expand": "{{title}}を展開",
     "numberOfKeys_one": "{{count}}個のキー",
     "numberOfKeys_other": "{{count}}個のキー",
     "drawer": {
@@ -90,7 +94,8 @@
       "actions": {
         "insertRowAbove": "上に行を挿入",
         "insertRowBelow": "下に行を挿入",
-        "deleteRow": "行を削除"
+        "deleteRow": "行を削除",
+        "addRow": "行を追加"
       },
       "labels": {
         "key": "キー",
@@ -141,6 +146,7 @@
     "reset": "リセット",
     "confirm": "確認",
     "edit": "編集",
+    "view": "表示",
     "addItems": "項目を追加",
     "download": "ダウンロード",
     "clear": "クリア",
@@ -151,6 +157,7 @@
     "browse": "参照",
     "logout": "ログアウト",
     "hide": "非表示",
+    "show": "表示",
     "export": "エクスポート",
     "import": "インポート",
     "cannotUndo": "この操作は元に戻せません",
@@ -178,19 +185,34 @@
       "groups": {
         "all": "すべての領域",
         "customer": "顧客",
+        "customer_group": "顧客グループ",
         "customerGroup": "顧客グループ",
         "product": "商品",
+        "product_variant": "商品バリアント",
+        "inventory_item": "在庫",
         "productVariant": "商品バリエーション",
         "inventory": "在庫",
         "reservation": "予約",
+        "product_category": "カテゴリー",
+        "product_collection": "コレクション",
         "category": "カテゴリ",
         "collection": "コレクション",
         "order": "注文",
         "promotion": "プロモーション",
         "campaign": "キャンペーン",
+        "price_list": "価格リスト",
         "priceList": "価格リスト",
         "user": "ユーザー",
         "region": "地域",
+        "tax_region": "税地域",
+        "return_reason": "返品理由",
+        "sales_channel": "販売チャネル",
+        "product_type": "商品タイプ",
+        "product_tag": "商品タグ",
+        "stock_location": "ロケーション",
+        "shipping_profile": "配送プロファイル",
+        "publishable_api_key": "公開APIキー",
+        "secret_api_key": "シークレットAPIキー",
         "taxRegion": "税地域",
         "returnReason": "返品理由",
         "salesChannel": "販売チャネル",
@@ -264,6 +286,7 @@
         "title": "ナビゲーション",
         "description": "ダッシュボードのナビゲーションメニュー。"
       },
+      "toggleSidebar": "サイドバーを切り替え",
       "common": {
         "extensions": "拡張機能"
       },
@@ -278,6 +301,24 @@
         "myAccount": "マイアカウント"
       }
     }
+  },
+  "layout": {
+    "customizeTopbar": "トップバーをカスタマイズ",
+    "customizeSidebar": "サイドバーをカスタマイズ",
+    "customizeSettingsSidebar": "設定サイドバーをカスタマイズ",
+    "customizePage": "ページをカスタマイズ",
+    "customizeLayout": "レイアウトをカスタマイズ",
+    "viewingPersonalLayout": "個人レイアウトを表示しています",
+    "viewingSystemLayout": "システムレイアウトを表示しています",
+    "personalView": "個人",
+    "defaultView": "デフォルト",
+    "empty": "空",
+    "dropToSectionEnd": "ここにドロップして末尾に移動",
+    "dragToReorder": "ドラッグして並べ替え",
+    "saveForEveryone": "全員に保存",
+    "saveForEveryoneTitle": "全員向けにレイアウトを保存",
+    "saveForEveryoneDescription": "このページのデフォルトレイアウトを、自分でカスタマイズしていないすべてのユーザー向けに更新します。よろしいですか？",
+    "saveSuccess": "レイアウトを保存しました"
   },
   "dataGrid": {
     "columns": {
@@ -317,6 +358,7 @@
   },
   "filters": {
     "sortLabel": "並び替え",
+    "columnsLabel": "列",
     "collapse": {
       "all": "すべて折りたたむ"
     },
@@ -346,8 +388,8 @@
     "sorting": {
       "alphabeticallyAsc": "A→Z",
       "alphabeticallyDesc": "Z→A",
-      "dateAsc": "新しい順",
-      "dateDesc": "古い順"
+      "dateAsc": "古い順",
+      "dateDesc": "新しい順"
     },
     "radio": {
       "yes": "はい",
@@ -782,6 +824,16 @@
   "collections": {
     "domain": "コレクション",
     "subtitle": "商品をコレクションに整理します。",
+    "list": {
+      "empty": {
+        "heading": "コレクションがありません",
+        "description": "表示するコレクションがありません。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルター条件に一致するコレクションはありません。"
+      }
+    },
     "createCollection": "コレクションを作成",
     "createCollectionHint": "商品を整理するための新しいコレクションを作成します。",
     "createSuccess": "コレクションが正常に作成されました。",
@@ -897,7 +949,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "商品固有オプション"
+      "exclusiveOption": "商品固有オプション",
+      "globalOption": "グローバルオプション：その値は他の商品と共有されるため、値の作成と並び替えはオプションのページから行います"
     },
     "edit": {
       "header": "商品オプションを編集",
@@ -922,6 +975,18 @@
   "inventory": {
     "domain": "在庫",
     "subtitle": "在庫アイテムを管理する",
+    "export": {
+      "header": "在庫リストをエクスポート",
+      "description": "在庫リストをCSVファイルにエクスポートします。",
+      "success": {
+        "title": "エクスポートを処理しています",
+        "description": "データのエクスポートには数分かかる場合があります。完了時にお知らせします。"
+      },
+      "filters": {
+        "title": "フィルター",
+        "description": "テーブル概要でフィルターを適用してこのビューを調整します"
+      }
+    },
     "reserved": "予約済み",
     "available": "利用可能",
     "locationLevels": "拠点",
@@ -931,6 +996,8 @@
     "deleteWarning": "在庫アイテムを削除しようとしています。この操作は元に戻せません。",
     "editItemDetails": "アイテム詳細を編集",
     "quantityAcrossLocations": "{{locations}}か所で{{quantity}}",
+    "unitOfMeasurePlaceholder": "lb",
+    "unitOfMeasureHint": "在庫を保持・計算する単位。管理画面全体の数量の横に表示されます。",
     "levelDeleted": "在庫レベルが正常に削除されました。",
     "create": {
       "title": "在庫アイテムを作成",
@@ -1007,12 +1074,38 @@
   "customers": {
     "domain": "顧客",
     "list": {
+      "empty": {
+        "heading": "顧客がいません",
+        "description": "表示する顧客がいません。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルター条件に一致する顧客はいません。"
+      },
       "noRecordsMessage": "顧客情報がここに表示されます。"
     },
     "create": {
       "header": "顧客を作成",
       "hint": "新しい顧客を作成し、その詳細を管理します。",
       "successToast": "顧客「{{email}}」が正常に作成されました。"
+    },
+    "export": {
+      "header": "顧客リストをエクスポート",
+      "description": "顧客リストをファイルにエクスポートします。",
+      "success": {
+        "title": "エクスポートを処理中です",
+        "description": "データのエクスポートには数分かかる場合があります。完了時にお知らせします。"
+      },
+      "format": {
+        "label": "フォーマット",
+        "description": "エクスポートするファイルのフォーマットを選択します。JSONはモジュール間のネストされたデータをロスなくキャプチャするため、データアクセス要求に推奨されます。",
+        "json": "JSON",
+        "csv": "CSV"
+      },
+      "filters": {
+        "title": "フィルター",
+        "description": "テーブル概要でフィルターを適用してこのビューを調整します"
+      }
     },
     "groups": {
       "label": "顧客グループ",
@@ -1145,7 +1238,9 @@
         "paymentMethod": "支払い方法",
         "paymentMethodDescription": "支払い方法へ金額を返金します",
         "creditLine": "ストアクレジット",
-        "creditLineDescription": "金額をストアクレジットとして返金します"
+        "creditLineDescription": "金額をストアクレジットとして返金します",
+        "creditLineNoOutstandingAmountDescription": "注文に未払い金額がある場合にのみ使用できます。最初に返品または注文編集を作成してください。",
+        "creditLineGuestDescription": "アカウントを持つ顧客にのみ使用できます。この注文はゲストによって行われました。"
       }
     },
     "domain": "注文",
@@ -1193,20 +1288,31 @@
       "shippingSubtotal": "配送小計",
       "discountSubtotal": "割引小計",
       "taxTotal": "税金合計",
+      "originalTotal": "元の合計",
       "totalAfterDiscount": "割引後合計"
     },
     "transfer": {
       "title": "所有権の移転",
       "requestSuccess": "注文移転リクエストが{{email}}に送信されました。",
+      "guestSuccess": "注文をゲスト顧客（{{email}}）に移管しました。",
+      "ownerType": "アカウントタイプ",
+      "registered": "登録済み",
+      "registeredDescription": "リクエストを承認する必要がある登録済み顧客に移管します。",
+      "guest": "ゲスト",
+      "guestDescription": "メールアドレスでゲスト顧客に移管します。即座に適用されます。",
       "currentOwner": "現在の所有者",
       "newOwner": "新しい所有者",
+      "newGuestOwner": "新しいオーナーのメールアドレス",
       "currentOwnerDescription": "この注文に現在関連付けられている顧客。",
-      "newOwnerDescription": "この注文を移転する顧客。"
+      "newOwnerDescription": "この注文を移転する顧客。",
+      "newGuestOwnerDescription": "この注文を移管するゲスト顧客のメールアドレス。存在しない場合はゲスト顧客が作成されます。"
     },
     "payment": {
       "title": "支払い",
       "isReadyToBeCaptured": "支払い<0/>が確定しました。",
       "totalPaidByCustomer": "顧客による支払い合計",
+      "totalPending": "保留中の合計",
+      "storeCreditRefund": "ストアクレジット返金",
       "totalStoreCreditRefunds": "ストアクレジット返金合計",
       "capture": "支払いが確定",
       "capture_short": "確定済み",
@@ -1219,6 +1325,7 @@
         "authorized": "承認済み",
         "partiallyAuthorized": "一部承認",
         "awaiting": "待機中",
+        "pending": "保留中",
         "captured": "確定済み",
         "partiallyRefunded": "一部返金",
         "partiallyCaptured": "一部支払い済み",
@@ -1230,6 +1337,10 @@
       "capturePaymentSuccess": "{{amount}}の支払いが正常に確定されました",
       "markAsPaidPayment": "{{amount}}の支払いが支払い済みとしてマークされます。",
       "markAsPaidPaymentSuccess": "{{amount}}の支払いが正常に支払い済みとしてマークされました",
+      "pendingAuthorization": "支払いはペイメントプロバイダーからの承認を待っています。",
+      "checkStatus": "ステータスを確認",
+      "checkStatusSuccess": "支払いが正常に承認されました。",
+      "stillPending": "支払いはまだ承認待ちです。",
       "createRefund": "返金を作成",
       "refundPaymentSuccess": "{{amount}}の返金が成功しました",
       "createRefundWrongQuantity": "数量は1から{{number}}の間の数字である必要があります",
@@ -1252,6 +1363,8 @@
       "create": "注文を編集",
       "currentTotal": "現在の合計",
       "noteHint": "編集の内部メモを追加",
+      "sendNotification": "通知を送信",
+      "sendNotificationHint": "この注文編集について顧客に通知します。",
       "cancelSuccessToast": "注文編集がキャンセルされました",
       "createSuccessToast": "注文編集リクエストが作成されました",
       "activeChangeError": "注文にはすでにアクティブな注文変更（返品、クレーム、交換など）があります。注文を編集する前に変更を完了またはキャンセルしてください。",
@@ -1476,6 +1589,7 @@
       "markAsDelivered": "配達済みとしてマーク",
       "itemsToFulfillDesc": "出荷するアイテムと数量を選択してください",
       "locationDescription": "アイテムを出荷する拠点を選択してください。",
+      "locationUnavailable": "ロケーションが削除済み／利用不可",
       "sendNotificationHint": "作成された出荷について顧客に通知します。",
       "methodDescription": "顧客が選択した配送方法とは異なる方法を選択してください",
       "error": {
@@ -2140,6 +2254,16 @@
   },
   "promotions": {
     "domain": "プロモーション",
+    "list": {
+      "empty": {
+        "heading": "プロモーションがありません",
+        "description": "表示するプロモーションがありません。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルター条件に一致するプロモーションはありません。"
+      }
+    },
     "sections": {
       "details": "プロモーションの詳細"
     },
@@ -2156,6 +2280,8 @@
       "method": "方法",
       "allocation": "配分",
       "allocationTooltip": "「各」はアイテムごとに数量制限を適用し、「一度」はカート全体にわたって数量制限を適用します",
+      "targetSelectionStrategy": "割引対象アイテム",
+      "targetSelectionStrategyTooltip": "カート内のどの対象アイテムに割引が適用されるか",
       "addCondition": "条件を追加",
       "clearAll": "すべてクリア",
       "taxInclusive": "税込み",
@@ -2284,6 +2410,10 @@
         "title": "最大数量",
         "description": "このプロモーションが適用される商品の最大数量。"
       },
+      "line_item_min_quantity": {
+        "title": "最小数量",
+        "description": "このプロモーションを適用するために、単一の明細項目が必要とする最小数量。"
+      },
       "type": {
         "standard": {
           "title": "標準",
@@ -2306,6 +2436,16 @@
         "once": {
           "title": "一度",
           "description": "限られた数のアイテムに値を適用します"
+        }
+      },
+      "target_selection_strategy": {
+        "most_expensive_first": {
+          "title": "最も高価なアイテムから",
+          "description": "カート内の最も高価な対象アイテムに割引を適用します"
+        },
+        "cheapest_first": {
+          "title": "最も安いアイテムから",
+          "description": "カート内の最も安い対象アイテムに割引を適用します"
         }
       },
       "code": {
@@ -2369,6 +2509,16 @@
   },
   "campaigns": {
     "domain": "キャンペーン",
+    "list": {
+      "empty": {
+        "heading": "キャンペーンがありません",
+        "description": "表示するキャンペーンがありません。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルター条件に一致するキャンペーンはありません。"
+      }
+    },
     "details": "キャンペーン詳細",
     "status": {
       "active": "アクティブ",
@@ -2480,6 +2630,16 @@
   "priceLists": {
     "domain": "価格リスト",
     "subtitle": "特定の条件に対して販売価格を作成または上書きします。",
+    "list": {
+      "empty": {
+        "heading": "価格リストがありません",
+        "description": "表示する価格リストがありません。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルター条件に一致する価格リストはありません。"
+      }
+    },
     "delete": {
       "confirmation": "価格リスト「{{title}}」を削除しようとしています。この操作は取り消せません。",
       "successToast": "価格リスト「{{title}}」が正常に削除されました。"
@@ -2528,6 +2688,34 @@
       },
       "edit": {
         "successToast": "価格が正常に更新されました。"
+      }
+    },
+    "quantityPricing": {
+      "header": "{{name}}の条件付き価格",
+      "description": "カート数量に基づいてこの商品バリアントの条件付き価格を管理します。",
+      "actions": {
+        "addPrice": "価格を追加"
+      },
+      "rules": {
+        "amount": "商品バリアント価格",
+        "minQuantity": "カート最小数量",
+        "maxQuantity": "カート最大数量",
+        "qty": "数量",
+        "allQuantities": "すべての数量",
+        "min": "最小",
+        "max": "最大"
+      },
+      "attributes": {
+        "quantity": "カート数量"
+      },
+      "summaries": {
+        "range": "<0>{{attribute}}</0>が<1>{{min}}</1>以上<2>{{max}}</2>以下の場合",
+        "greaterThan": "<0>{{attribute}}</0> ≥ <1>{{min}}</1>の場合",
+        "lessThan": "<0>{{attribute}}</0> ≤ <1>{{max}}</1>の場合"
+      },
+      "errors": {
+        "minGreaterThanMax": "最小数量は最大数量を超えることはできません",
+        "mustBePositive": "数量は1以上でなければなりません"
       }
     },
     "fields": {
@@ -2622,12 +2810,15 @@
     "editUser": "ユーザーを編集",
     "inviteUser": "ユーザーを招待",
     "inviteUserHint": "新しいユーザーをストアに招待します。",
-    "inviteRolesTooltip": "ロールが選択されていない場合、ユーザーはスーパーユーザーロールで招待されます。",
+    "inviteRolesTooltip": "ロールが選択されていない場合、ユーザーは権限なしで招待されます。後でロールを割り当てることができます。",
     "sendInvite": "招待を送信",
     "pendingInvites": "保留中の招待",
     "deleteInviteWarning": "{{email}}への招待を削除しようとしています 。この操作は取り消せません。",
     "resendInvite": "招待を再送信",
     "copyInviteLink": "招待リンクをコピー",
+    "copyResetPasswordLink": "パスワードリセットリンクをコピー",
+    "copyResetPasswordLinkSuccess": "パスワードリセットリンクをクリップボードにコピーしました",
+    "copyResetPasswordLinkHint": "リンクはまもなく有効期限が切れ、このユーザーに以前送信されたパスワードリセットリンクも無効になります。",
     "expiredOnDate": "{{date}}に期限切れ",
     "validFromUntil": "<0>{{from}}</0> - <1>{{until}}</1> の間有効",
     "acceptedOnDate": "{{date}}に承認されました",
@@ -2684,6 +2875,7 @@
     "delete": {
       "title": "ロールを削除",
       "description": "ロール{{name}}を削除しようとしています。この操作は元に戻せません。",
+      "descriptionWithUsers_other": "ロール{{name}}を削除しようとしています。{{count}}人のユーザーがこのロールを持っており、このロールが付与するアクセス権を失います。この操作は元に戻せません。",
       "successToast": "ロール{{name}}が削除されました"
     },
     "fields": {
@@ -2694,7 +2886,6 @@
     },
     "users": {
       "alreadyAddedTooltip": "ユーザーはすでにこのロールを持っています。",
-      "unassignableRoleTooltip": "このロールを割り当てるアクセス権がありません。あなたの権限では、このロールのすべてのポリシーをカバーできません。",
       "add": {
         "successToast_one": "ユーザーが正常にロールに追加されました。",
         "successToast_other": "ユーザーが正常にロールに追加されました。",
@@ -2722,6 +2913,137 @@
       "filtered": {
         "heading": "結果がありません",
         "description": "現在のフィルター条件に一致する権限はありません。"
+      },
+      "manage": {
+        "successToast": "権限が正常に更新されました。"
+      },
+      "matrix": {
+        "groups": {
+          "orders": {
+            "label": "注文",
+            "description": "注文、注文変更、クレーム、交換および返品"
+          },
+          "payments": {
+            "label": "支払い",
+            "description": "支払い、支払いコレクション、返金およびキャプチャ"
+          },
+          "products": {
+            "label": "商品",
+            "description": "商品、バリアント、オプション、カテゴリ、コレクション、タイプおよびタグ"
+          },
+          "inventory": {
+            "label": "在庫",
+            "description": "在庫アイテム、在庫レベル、予約およびロケーション"
+          },
+          "customers": {
+            "label": "顧客",
+            "description": "顧客、住所および顧客グループ"
+          },
+          "pricing": {
+            "label": "価格とプロモーション",
+            "description": "価格リスト、価格、プロモーションおよびキャンペーン"
+          },
+          "shipping": {
+            "label": "配送とフルフィルメント",
+            "description": "配送オプションとプロファイル、フルフィルメントおよびサービスゾーン"
+          },
+          "store": {
+            "label": "ストア設定",
+            "description": "ストアの詳細、地域、販売チャネル、通貨、税金および翻訳"
+          },
+          "team": {
+            "label": "チームとアクセス",
+            "description": "ユーザー、招待、ロールおよびAPIキー"
+          },
+          "system": {
+            "label": "システム",
+            "description": "ファイル、通知およびワークフロー実行"
+          },
+          "custom": {
+            "label": "カスタム",
+            "description": "プラグインとカスタムモジュールによって追加された権限"
+          }
+        },
+        "levels": {
+          "none": "アクセスなし",
+          "view": "閲覧のみ",
+          "full": "フルアクセス",
+          "mixed": "混合"
+        },
+        "levelControlLabel": "{{group}}のアクセスレベル",
+        "resourceColumn": "リソース",
+        "notAvailable": "該当なし",
+        "notAvailableTooltip": "このリソースはこの権限を定義していません",
+        "rowToggle": "すべての{{resource}}権限",
+        "columnToggle": {
+          "on": "すべての{{group}}に対して{{operation}}をオンにする",
+          "off": "すべての{{group}}に対して{{operation}}をオフにする"
+        },
+        "search": {
+          "placeholder": "権限を検索",
+          "emptyHeading": "検索に一致する権限がありません",
+          "emptyDescription": "注文や在庫などのリソース名を試してください。"
+        },
+        "showKeys": "権限キーを表示",
+        "clearAll": "すべてクリア",
+        "lockedBadge_other": "{{count}}個ロック済み",
+        "lockedNote_other": "このグループの{{count}}個の権限は、ご自身がお持ちでないため、アカウントから変更できません。残りの権限には「アクセスなし」「閲覧のみ」「フルアクセス」が適用されます。",
+        "tooltips": {
+          "cannotGrant": "ご自身のアカウントがこの権限を持っていないため、付与できません。",
+          "cannotRemove": "このロールはこの権限を持っています。ご自身のアカウントがこの権限を持っていないため、変更できません。",
+          "viewRequired": "このリソースの他の権限には閲覧権限が必要です。先にそれらを削除してください。"
+        },
+        "noViewAccess": "閲覧アクセスなし",
+        "templates": {
+          "heading": "テンプレートから開始",
+          "hint": "オプション。テンプレートを適用すると現在の選択が置き換えられます。",
+          "full": {
+            "label": "フルアクセス",
+            "description": "チーム設定とカスタム権限を含む、現在付与可能なすべての権限。"
+          },
+          "readonly": {
+            "label": "読み取り専用",
+            "description": "現在付与可能なすべてを閲覧できます。変更はできません。"
+          },
+          "snapshotNote": "テンプレートは現時点で存在する権限を使用します。新しいプラグインなどによって後で追加された権限は自動的に含まれません。"
+        },
+        "confirm": {
+          "template": {
+            "title": "選択内容を置き換えますか？",
+            "description": "{{template}}テンプレートを適用すると、選択した権限が置き換えられます。",
+            "confirm": "テンプレートを適用"
+          },
+          "clear": {
+            "title": "すべての権限をクリアしますか？",
+            "descriptionCreate": "選択したすべての権限が削除されます。",
+            "descriptionEdit": "このロールから変更可能なすべての権限が削除されます。「保存」を選択するまで保存されません。"
+          }
+        },
+        "summary": {
+          "heading": "ロールの概要",
+          "name": "名前",
+          "permissions": "権限",
+          "selectedOfTotal": "{{total}}件中{{selected}}件選択済み",
+          "unsavedChanges": "未保存の変更",
+          "noChanges": "まだ変更はありません",
+          "changes": "{{added}}件追加、{{removed}}件削除",
+          "footnote": "「アクセスなし」に設定されたエリアは、このロールを持つメンバーには非表示になります。フルアクセスは現時点で存在する権限をカバーします。後で追加された権限はここで付与する必要があります。",
+          "wildcards": "このロールにはワイルドカード権限（{{keys}}）もあります。これらはAPIを通じて管理されており、ここには表示されません。"
+        },
+        "createHint": "ロールを作成するには、少なくとも1つの権限を選択してください。",
+        "custom": {
+          "calloutHeading": "独自の権限を追加",
+          "calloutDescription": "プラグインとカスタムモジュールは独自の権限を定義できます。作成されると、このグループに表示され、任意のロールに割り当てる準備ができます。",
+          "calloutAction": "ガイドを読む"
+        },
+        "detail": {
+          "heading": "権限",
+          "count": "{{total}}件中{{selected}}件の権限",
+          "countOnly_other": "{{count}}件の権限",
+          "granted": "付与済み",
+          "notGranted": "未付与",
+          "wildcards": "このロールにはワイルドカード権限（{{keys}}）があります。これらは後で追加されたものを含む一致するすべての権限を付与し、APIを通じて管理されます。"
+        }
       }
     },
     "list": {
@@ -2745,6 +3067,7 @@
     },
     "edit": {
       "header": "ポリシーを編集",
+      "identityHint": "キー、リソース、および操作はポリシーを識別するものであり、変更できません。代わりに新しいポリシーを作成してください。",
       "successToast": "ポリシー{{key}}が更新されました"
     },
     "delete": {
@@ -2774,6 +3097,234 @@
         "heading": "ロールがありません",
         "description": "このポリシーを含むロールはまだありません。"
       }
+    }
+  },
+  "auditLogs": {
+    "domain": "監査ログ",
+    "subtitle": "ストアで誰が何をどのリソースに対して行い、どのような結果になったかを確認します。",
+    "impersonatedBy": "{{id}} によるなりすまし",
+    "outcome": {
+      "succeeded": "成功",
+      "denied": "拒否",
+      "failed": "失敗"
+    },
+    "fields": {
+      "time": "時刻",
+      "actor": "アクター",
+      "actorType": "アクタータイプ",
+      "actorId": "アクターID",
+      "impersonatorId": "なりすましID",
+      "action": "アクション",
+      "resource": "リソース",
+      "resourceType": "リソースタイプ",
+      "resourceId": "リソースID",
+      "outcome": "結果",
+      "startedAt": "開始日時",
+      "endedAt": "終了日時",
+      "requestData": "リクエストデータ",
+      "responseData": "レスポンスデータ"
+    },
+    "request": {
+      "header": "リクエスト",
+      "method": "メソッド",
+      "route": "ルート",
+      "path": "パス",
+      "statusCode": "ステータスコード",
+      "requestId": "リクエストID",
+      "ipAddress": "IPアドレス",
+      "userAgent": "ユーザーエージェント",
+      "none": "この監査ログはAPIリクエストに対して記録されていません。"
+    },
+    "list": {
+      "empty": {
+        "heading": "監査ログはまだありません",
+        "description": "ストアで実行されたアクションがここに表示されます。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルター条件に一致する監査ログはありません。"
+      },
+      "searchError": {
+        "heading": "検索に失敗しました"
+      }
+    }
+  },
+  "events": {
+    "domain": "イベント",
+    "subtitle": "アプリケーションが発行したイベントと、それを処理するサブスクライバーを表示します。",
+    "tabs": {
+      "failed": "失敗",
+      "queue": "キュー",
+      "delivered": "配信済み",
+      "subscribers": "サブスクライバー"
+    },
+    "status": {
+      "failed": "失敗",
+      "delivered": "配信済み"
+    },
+    "unnamedSubscriber": "名前のないサブスクライバー",
+    "notRegistered": "未登録",
+    "attemptsOf": "{{attempts}} / {{max}}回",
+    "fields": {
+      "event": "イベント",
+      "eventId": "イベントID",
+      "subscriber": "サブスクライバー",
+      "failedSubscriber": "失敗したサブスクライバー",
+      "handledBy": "処理したサブスクライバー",
+      "error": "エラー",
+      "createdAt": "作成日時",
+      "failedAt": "失敗日時",
+      "deliveredAt": "配信日時",
+      "attempts": "試行回数",
+      "failedAttempts": "失敗した試行回数",
+      "orderingKey": "順序キー",
+      "keptUntil": "保持期限",
+      "state": "状態",
+      "delivery": "配信",
+      "listensTo": "購読先",
+      "source": "ソース",
+      "failedEvents": "失敗したイベント"
+    },
+    "actions": {
+      "retry": "再試行",
+      "retryAll": "失敗したものをすべて再試行",
+      "retryMatching": "一致するものをすべて再試行",
+      "discard": "破棄",
+      "refresh": "更新"
+    },
+    "failed": {
+      "empty": {
+        "heading": "失敗したイベントはありません",
+        "description": "完全に失敗したイベントは一定期間ここに保持されるので、原因を修正してから再試行できます。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルター条件に一致する失敗したイベントはありません。"
+      }
+    },
+    "retry": {
+      "title_other": "{{count}}件のイベントを再試行しますか？",
+      "titleSome_other": "{{count}}件中{{retryable}}件のイベントを再試行しますか？",
+      "titleNone_other": "これらのイベントは再試行できません",
+      "titleLoading": "イベントを再試行しますか？",
+      "checking": "再試行できるイベントを確認しています。",
+      "description": "すでに成功したサブスクライバーは、再度実行されません。",
+      "nothing": "再試行できる失敗したイベントはありません。",
+      "staysLabel_other": "{{count}}件のイベントは失敗のままです",
+      "staysMissing_other": "失敗したサブスクライバーは登録されなくなりました。再試行するには、再度登録してください。",
+      "staysNoSubscriber": "実行できるサブスクライバーが残っていません。",
+      "confirm_other": "{{count}}件のイベントを再試行",
+      "success_other": "{{count}}件のイベントを再度キューに追加しました",
+      "skipped_other": "{{count}}件のイベントは失敗のままです",
+      "droppedLabel": "削除されたサブスクライバーは実行されません",
+      "dropped_other": "これらのサブスクライバーも失敗しましたが、現在は登録されていません。他のサブスクライバーが成功しても、これらのイベントを処理することはありません。",
+      "unverifiedLabel": "サブスクライバーがまだ存在するか確認してください",
+      "unverified_other": "IDのないサブスクライバーは、これらのイベントのうち{{count}}件で失敗しており、このサーバーでは登録されていません。ワーカーにも登録されていない場合、サブスクライバーがイベントを処理することはなく、他に残っているサブスクライバーがなければイベントは削除されます。"
+    },
+    "discard": {
+      "title_other": "{{count}}件のイベントを破棄しますか？",
+      "description_other": "イベントは削除され、失敗したサブスクライバーがそれらを処理することはなくなります。この操作は元に戻せません。",
+      "success_other": "{{count}}件のイベントを破棄しました"
+    },
+    "queue": {
+      "updatedAt": "{{time}}に更新",
+      "summary": {
+        "ready": "配信準備完了",
+        "readyDetail": "{{delivering}}件を配信中、{{ready}}件が準備完了",
+        "scheduled": "スケジュール済み",
+        "scheduledDetail": "{{retrying}}件を再試行中、{{scheduled}}件が指定時刻待ち",
+        "blocked": "ブロック中または保留中",
+        "blockedDetail": "{{blocked}}件は同じキーの先行イベントの後ろで待機中、{{held}}件はワークフロー内で保留中",
+        "oldest": "最も古い配信準備完了イベント",
+        "oldestDetail": "実行予定時刻からの経過時間"
+      },
+      "state": {
+        "delivering": "配信中",
+        "ready": "準備完了",
+        "retrying": "再試行中",
+        "scheduled": "スケジュール済み",
+        "blocked": "ブロック中",
+        "held": "保留中"
+      },
+      "delivery": {
+        "delivering": "今すぐ",
+        "ready": "次の空きワーカー",
+        "retrying": "一定時間後",
+        "scheduled": "指定時刻",
+        "blocked": "同じキーの先行イベントの後",
+        "held": "ワークフローの完了時"
+      },
+      "empty": {
+        "heading": "キューは空です",
+        "description": "イベントは、すべてのサブスクライバーが処理するまでここに表示されます。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルター条件に一致するキュー内のイベントはありません。"
+      }
+    },
+    "delivered": {
+      "keptFor_other": "配信後{{count}}分間保持されます。",
+      "subscribers_other": "{{count}}件のサブスクライバー",
+      "empty": {
+        "heading": "配信済みのイベントはありません",
+        "description": "イベントは、サブスクライバーが処理した後、一定期間ここに保持されます。"
+      },
+      "off": {
+        "heading": "配信済みのイベントは保持されません",
+        "description": "Postgres Event Module の deliveredRetentionMinutes オプションを設定すると、ここに表示されます。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルター条件に一致する配信済みのイベントはありません。"
+      }
+    },
+    "subscribers": {
+      "subtitle": "アプリケーション、プラグイン、モジュールに登録されているサブスクライバーです。",
+      "everyEvent": "すべてのイベント",
+      "inProcess": "プロセス内",
+      "inProcessHint": "イベントを発行したインスタンス上で実行されます。キューに入れられることも、再試行されることもありません。",
+      "notRegisteredHint": "失敗したイベントにはこのサブスクライバーの名前がありますが、アプリケーションではもう登録されていません。",
+      "empty": {
+        "heading": "サブスクライバーはありません",
+        "description": "アプリケーションに追加したサブスクライバーがここに表示されます。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "検索に一致するサブスクライバーはありません。"
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "このイベントは再試行できません",
+        "missing_other": "{{ids}}は失敗しており、登録されなくなりました。再試行するには、再度登録してください。",
+        "noSubscriber": "実行できるサブスクライバーが残っていません。"
+      },
+      "subscriberStatus": {
+        "succeeded": "成功",
+        "failed": "失敗",
+        "unfinished": "完了しませんでした",
+        "not_run": "未実行"
+      },
+      "wontRunAgain": "再度実行されません",
+      "failedBefore": "以前の試行で失敗しました:",
+      "notRegisteredHint": "アプリケーションではこのサブスクライバーがもう登録されていません。",
+      "noSubscribers": "このイベントに登録されているサブスクライバーはありません。",
+      "stacksHidden": "エラーメッセージのみ表示されています。スタックトレースを表示する権限がありません。"
+    },
+    "payload": {
+      "header": "ペイロード",
+      "hidden": "機密性の高い値は非表示になっています。",
+      "hiddenAudited": "機密性の高い値は非表示になっています。表示すると、その操作は監査ログに記録されます。",
+      "revealed": "ペイロード全体を表示しています。",
+      "forbidden": "機密性の高い値は非表示になっています。表示する権限がありません。",
+      "revealAction": "表示",
+      "hideAction": "非表示"
+    },
+    "unsupported": {
+      "heading": "このイベントバスではイベントを保持しません",
+      "description": "キュー内のイベントを表示し、失敗したイベントを再試行するには、Postgres Event Moduleを使用してください。",
+      "action": "セットアップガイドを読む"
     }
   },
   "translations": {
@@ -2873,7 +3424,15 @@
     "flatRate": "定額",
     "calculated": "計算式",
     "list": {
-      "noRecordsMessage": "販売地域の地域を作成してください。"
+      "noRecordsMessage": "販売地域の地域を作成してください。",
+      "empty": {
+        "heading": "地域がありません",
+        "description": "表示する地域がありません。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルター条件に一致する地域はありません。"
+      }
     },
     "toast": {
       "delete": "地域が正常に削除されました",
@@ -3198,6 +3757,9 @@
     "invalidTokenTitle": "招待トークンが無効です",
     "invalidTokenHint": "新しい招待リンクをリクエストしてみてください。",
     "passwordMismatch": "パスワードが一致しません",
+    "signedInTitle": "すでにサインインしています",
+    "signedInHint": "{{email}}としてサインインしています。この招待を受け入れるにはサインアウトしてください。",
+    "signOut": "サインアウト",
     "toast": {
       "accepted": "招待が正常に受け入れられました"
     }
@@ -3230,11 +3792,136 @@
     "subtitle": "Medusaアプリケーションでのワークフロー実行を表示し、追跡します。",
     "transactionIdLabel": "トランザクションID",
     "workflowIdLabel": "ワークフローID",
+    "stateLabel": "状態",
     "progressLabel": "進捗",
     "stepsCompletedLabel_one": "{{count}}ステップ中{{completed}}ステップ完了",
     "stepsCompletedLabel_other": "{{count}}ステップ中{{completed}}ステップ完了",
+    "views": {
+      "label": "進捗で絞り込み",
+      "all": "すべて",
+      "in_progress": "進行中",
+      "needs_attention": "対応が必要",
+      "finished": "完了"
+    },
+    "fields": {
+      "workflow": "ワークフロー",
+      "notableStep": "現在または失敗したステップ",
+      "duration": "所要時間",
+      "started": "開始日時",
+      "startedBy": "開始者",
+      "runId": "実行ID",
+      "keptUntil": "保持期限"
+    },
+    "scheduledFor": "ジョブ、{{date}}",
+    "notFinished": "未完了",
+    "noExpiry": "有効期限なし",
+    "startedBy": {
+      "workflow": "別のワークフロー",
+      "job": "ジョブスケジュール",
+      "code": "APIまたはコード"
+    },
+    "status": {
+      "pending": "未開始",
+      "running": "実行中",
+      "waiting": "待機中",
+      "compensating": "元に戻し中",
+      "succeeded": "成功",
+      "compensated": "元に戻し済み",
+      "cancelled": "キャンセル済み",
+      "failed": "元に戻し失敗"
+    },
+    "stepStatus": {
+      "pending": "未開始",
+      "running": "実行中",
+      "waiting": "待機中",
+      "retry_scheduled": "再試行中",
+      "succeeded": "成功",
+      "skipped": "スキップ",
+      "failed": "失敗",
+      "timed_out": "タイムアウト",
+      "compensating": "元に戻し中",
+      "compensated": "元に戻し済み",
+      "compensation_failed": "元に戻し失敗",
+      "not_reached": "到達せず"
+    },
+    "run": {
+      "again": "もう一度実行",
+      "title": "{{name}}を実行しますか？",
+      "confirm": "実行",
+      "againDescription": "同じ入力で新しい実行を開始します。レコードの作成やメール送信など、ワークフローが行う処理は再度実行されます。",
+      "success": "{{name}}を開始しました",
+      "failed": "{{name}}が失敗しました"
+    },
+    "cancel": {
+      "action": "実行をキャンセル",
+      "keep": "実行を継続",
+      "title": "この実行をキャンセルしますか？",
+      "description": "完了済みのステップは、対応している場合は元に戻されます。その後、実行を再開することはできません。",
+      "success": "実行をキャンセルしました",
+      "revertFailed": "実行はキャンセルされましたが、一部のステップは元に戻せませんでした"
+    },
+    "notice": {
+      "failedTitle": "{{step}}が失敗しました",
+      "timedOutTitle": "{{step}}がタイムアウトしました",
+      "revertFailedTitle_other": "{{count}}件のステップを元に戻せなかったため、データに不整合が生じている可能性があります",
+      "revertFailedBody": "{{step}}の元に戻しに失敗しました: {{message}}。原因を解決してから、元に戻しを再試行してください。",
+      "failedBody": "実行は停止し、元に戻すことはできませんでした。",
+      "retryRevert": "元に戻しを再試行",
+      "retryRevertSuccess": "残りのステップを元に戻しました",
+      "retryRevertFailed": "一部のステップはまだ元に戻せません",
+      "waitingTitle": "{{step}}への応答を待っています",
+      "waitingBody": "このステップは、アプリケーションまたはユーザーが応答すると完了します。",
+      "waitingDeadline": "{{date}}までに応答がない場合、このステップはタイムアウトします。",
+      "retryingTitle": "{{step}}を再試行しています",
+      "retryingBody": "{{attempt}}回目の試行が失敗しました: {{message}}"
+    },
+    "completeStep": {
+      "action": "ステップを完了",
+      "description": "実行は、このステップの後に続くステップで継続します。この操作は元に戻せません。",
+      "outputLabel": "出力",
+      "outputHint": "後続のステップが、このステップの結果として受け取るJSONです。",
+      "invalidJson": "有効なJSONを入力してください",
+      "success": "ステップを完了しました"
+    },
+    "failStep": {
+      "action": "ステップを失敗にする",
+      "title": "{{step}}を失敗にしますか？",
+      "description": "ステップに再試行回数が残っていない場合、実行は失敗し、完了済みのステップは元に戻されます。",
+      "reason": "管理画面から手動で失敗にしました",
+      "success": "ステップを失敗にしました"
+    },
+    "steps": {
+      "title": "ステップ",
+      "step": "ステップ",
+      "nested": "ネスト",
+      "async": "非同期",
+      "selected": "選択中のステップ",
+      "attempts": "試行回数",
+      "timesOut": "タイムアウト",
+      "maxRetries": "再試行回数",
+      "revertible": "元に戻せる",
+      "yes": "はい",
+      "no": "いいえ",
+      "none": "なし",
+      "nestedExecution": "ネストされた実行",
+      "viewExecution": "{{name}}を表示",
+      "error": "エラー",
+      "revertError": "元に戻しエラー",
+      "output": "出力",
+      "revertInput": "元に戻しの入力"
+    },
+    "inputTitle": "入力",
+    "resultTitle": "結果",
     "list": {
-      "noRecordsMessage": "まだワークフローが実行されていません。"
+      "noRecordsMessage": "まだワークフローが実行されていません。",
+      "empty": {
+        "heading": "実行はありません",
+        "description": "完了後も保持されるワークフローの実行が、ここに表示されます。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルターに一致する実行はありません。"
+      }
     },
     "history": {
       "sectionTitle": "履歴",
@@ -3269,6 +3956,34 @@
         "dormant": "休止中",
         "timeout": "タイムアウト"
       }
+    }
+  },
+  "searchIndexes": {
+    "domain": "検索",
+    "subtitle": "登録済みの検索インデックスを表示し、ソースデータから再構築します。",
+    "fieldsLabel": "インデックス付きフィールド",
+    "providerLabel": "プロバイダー",
+    "lastSyncedAtLabel": "最終同期",
+    "reindex": "再インデックス",
+    "reindexConfirmationTitle": "{{name}}を再インデックスしますか？",
+    "reindexConfirmation": "「{{name}}」インデックスをソースデータから再構築します。再構築が完了するまで、このインデックスの検索結果が不完全になる場合があります。",
+    "reindexSuccess": "{{name}}の再インデックスを開始しました",
+    "reindexSinceLabel": "以降",
+    "reindexSinceHint": "この日付以降に変更されたドキュメントのみを再構築します。すべてを再構築するには空のままにしてください。",
+    "reindexEntityIdsLabel": "エンティティID",
+    "reindexEntityIdsHint": "カンマまたは改行で区切られたIDを指定して、それらのドキュメントのみを再構築します。サポート状況はこのインデックスの定義によって異なります。",
+    "delete": "インデックスを削除",
+    "deleteWarning": "「{{name}}」インデックスとそれまでに作成されたすべてのバージョン（検索エンジン内のデータを含む）を削除します。次回のマイグレーションでゼロから再構築されるまで、このインデックスでは何も検索できません。この操作は元に戻せません。",
+    "deleteSuccess": "インデックス{{name}}を削除しました",
+    "noFields": "インデックス付きフィールドはありません。",
+    "list": {
+      "noRecordsMessage": "登録された検索インデックスはありません。"
+    },
+    "status": {
+      "pending": "保留中",
+      "building": "構築中",
+      "ready": "準備完了",
+      "error": "エラー"
     }
   },
   "shippingOptionTypes": {
@@ -3333,6 +4048,21 @@
       "value": "値"
     }
   },
+  "propertyLabels": {
+    "domain": "プロパティラベル",
+    "title": "プロパティラベル",
+    "subtitle": "エンティティの設定可能なテーブル向けにカスタムプロパティラベルを管理します。",
+    "editTitle": "プロパティラベルを編集",
+    "editDescription": "{{entity}}のプロパティ名の表示方法をカスタマイズします",
+    "customLabel": "カスタムラベル",
+    "updateSuccess": "プロパティラベルが正常に更新されました。",
+    "fields": {
+      "module": "モジュール",
+      "model": "モデル",
+      "propertyCount": "プロパティ数",
+      "hasOverrides": "オーバーライドあり"
+    }
+  },
   "notifications": {
     "domain": "通知",
     "emptyState": {
@@ -3345,6 +4075,8 @@
   },
   "errors": {
     "serverError": "サーバーエラー - 後でもう一度お試しください。",
+    "passwordLoginBlocked": "サインインがブロックされました。このパスワードがデータ漏えいで流出していた場合は、パスワードをリセットするか、別のサインイン方法をお使いください。",
+    "passwordChangeBlocked": "このリクエストはブロックされました。まだ使用したことのない一意のパスワードをお試しください。",
     "invalidCredentials": "Eメールまたはパスワードが間違っています"
   },
   "statuses": {
@@ -3371,7 +4103,11 @@
     "selectValues": "値を選択"
   },
   "fields": {
+    "actions": "アクション",
     "amount": "金額",
+    "yes": "はい",
+    "no": "いいえ",
+    "field": "フィールド",
     "reference": "参照",
     "reference_id": "参照ID",
     "refundAmount": "返金額",
@@ -3513,6 +4249,7 @@
     "barcode": "バーコード",
     "countryOfOrigin": "原産国",
     "material": "素材",
+    "unitOfMeasure": "計量単位",
     "thumbnail": "サムネイル",
     "sku": "SKU",
     "managedInventory": "管理在庫",
@@ -3558,6 +4295,16 @@
     "saveAsNew": "新しいビューとして保存",
     "updateDefaultForEveryone": "全員のデフォルトを更新",
     "updateViewName": "ビューを更新",
+    "saveDialog": {
+      "editTitle": "ビュー名を編集",
+      "createDescription": "現在の設定を新しいビューとして保存します",
+      "editDescription": "保存したビューの名前を変更します",
+      "nameLabel": "ビュー名",
+      "namePlaceholder": "ビュー名を入力",
+      "nameRequired": "名前は必須です",
+      "nameEmpty": "名前を空にすることはできません",
+      "update": "更新"
+    },
     "prompts": {
       "updateDefault": {
         "title": "デフォルトビューを更新",
@@ -3575,8 +4322,12 @@
   },
   "auth": {
     "login": {
+      "noProviders": "ログインできるようにMedusa設定で認証プロバイダーを登録してください",
       "authenticationFailed": "認証に失敗しました",
-      "cloud": "Medusa Cloudでログイン"
+      "cloud": "Medusa Cloudでログイン",
+      "continueWithProvider": "{{provider}}で続ける",
+      "or": "または",
+      "provisioningFailed": "サインインを完了できませんでした。管理者にお問い合わせください。"
     }
   },
   "permissions": {
@@ -3585,6 +4336,11 @@
       "description": "このページにアクセスする権限がありません。",
       "requiredPermission": "必要な権限: {{permission}}",
       "action": "この操作を実行する権限がありません。"
+    },
+    "noPermissions": {
+      "title": "権限がまだありません",
+      "description": "まだ権限が割り当てられていません。必要なエリアへのアクセスをリクエストするには、管理者にお問い合わせください。",
+      "noRoleDescription": "まだロールが割り当てられていません。管理者にロールを割り当てるよう依頼してください。"
     },
     "requiredPermissions": {
       "title": "必要な権限",
@@ -3621,7 +4377,58 @@
       "return_reason": "返品理由",
       "refund_reason": "返金理由",
       "workflow": "ワークフロー",
-      "translation": "翻訳"
+      "translation": "翻訳",
+      "customer_address": "顧客住所",
+      "inventory_item": "在庫アイテム",
+      "inventory_level": "在庫レベル",
+      "reservation_item": "予約",
+      "order_item": "注文アイテム",
+      "order_change": "注文変更",
+      "order_address": "注文住所",
+      "order_claim": "クレーム",
+      "order_claim_item": "クレームアイテム",
+      "order_exchange": "交換",
+      "order_credit_line": "注文クレジットライン",
+      "return": "返品",
+      "cart": "カート",
+      "payment": "支払い",
+      "payment_collection": "支払いコレクション",
+      "payment_method": "支払い方法",
+      "payment_session": "支払いセッション",
+      "refund": "返金",
+      "capture": "キャプチャ",
+      "account_holder": "支払いアカウント保有者",
+      "price_preference": "価格設定",
+      "price": "価格",
+      "currency": "通貨",
+      "product_variant": "商品バリアント",
+      "product_option": "商品オプション",
+      "product_option_value": "商品オプション値",
+      "property_label": "プロパティラベル",
+      "shipping_option_type": "配送オプションタイプ",
+      "fulfillment": "フルフィルメント",
+      "fulfillment_provider": "フルフィルメントプロバイダー",
+      "fulfillment_set": "フルフィルメントセット",
+      "service_zone": "サービスゾーン",
+      "file": "ファイル",
+      "audit_log": "監査ログ",
+      "event": "イベント",
+      "event_payload": "イベントペイロード",
+      "notification": "通知",
+      "workflow_execution": "ワークフロー実行",
+      "search_index": "検索インデックス",
+      "search_index_sync": "検索インデックス同期",
+      "index_engine": "インデックスモジュール",
+      "view_configuration": "デフォルトテーブルビュー",
+      "layout_configuration": "デフォルトページレイアウト",
+      "store_locale": "ストアロケール",
+      "tax_provider": "税プロバイダー",
+      "tax_rate": "税率",
+      "translation_setting": "翻訳設定",
+      "invite": "招待",
+      "rbac_role": "ロール",
+      "rbac_policy": "権限",
+      "rbac_role_assignment": "ロール割り当て"
     },
     "actions": {
       "read": "表示",

@@ -1,3 +1,4 @@
+import { RowData } from "@tanstack/react-table"
 import { useCallback } from "react"
 import { FieldValues, Path, PathValue, UseFormReturn } from "react-hook-form"
 
@@ -8,15 +9,18 @@ import {
   DataGridToggleableNumber,
 } from "../types"
 
-type UseDataGridFormHandlersOptions<TData, TFieldValues extends FieldValues> = {
+type UseDataGridFormHandlersOptions<
+  TData extends RowData,
+  TFieldValues extends FieldValues,
+> = {
   matrix: DataGridMatrix<TData, TFieldValues>
   form: UseFormReturn<TFieldValues>
   anchor: DataGridCoordinates | null
 }
 
 export const useDataGridFormHandlers = <
-  TData,
-  TFieldValues extends FieldValues
+  TData extends RowData,
+  TFieldValues extends FieldValues,
 >({
   matrix,
   form,
@@ -138,7 +142,7 @@ function convertToggleableNumber(value: any): {
 }
 
 function setValue<
-  T extends DataGridToggleableNumber = DataGridToggleableNumber
+  T extends DataGridToggleableNumber = DataGridToggleableNumber,
 >(
   currentValues: any,
   field: string,

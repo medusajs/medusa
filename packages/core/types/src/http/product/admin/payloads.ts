@@ -494,13 +494,15 @@ export interface AdminUpdateProduct {
     id: string
   }[]
   /**
-   * The IDs of the associated product options.
+   * The IDs of the associated product options. Their order is the order of the
+   * options on the product.
    *
    * @since 2.16.0
    */
   option_ids?: string[]
   /**
-   * The product's variants.
+   * The product's variants. This replaces the product's full variant list, so existing variants
+   * that aren't included are deleted. Pass a variant's `id` to update it, or omit the `id` to create a new variant.
    */
   variants?: (AdminCreateProductVariant | AdminUpdateProductVariant)[]
   /**
@@ -777,6 +779,20 @@ export interface AdminUpdateProductOptionValues {
    * The IDs of specific option values to remove.
    */
   remove?: string[]
+  /**
+   * The rank for each option value. The keys are the option values,
+   * and the values are their respective ranks. Only allowed for exclusive
+   * options: the values of global options are ranked by updating the option itself.
+   *
+   * @since 2.24.2
+   *
+   * @example
+   * {
+   *   "S": 0,
+   *   "M": 1
+   * }
+   */
+  ranks?: Record<string, number>
 }
 
 export interface AdminLinkProductOptions {
@@ -787,6 +803,8 @@ export interface AdminLinkProductOptions {
    * 2. An object with `id` and `value_ids` to add an existing product option with specific values. This
    * is useful when you want to associate only specific option values of an option to the product.
    * 3. An object to create a new product option.
+   *
+   * Added options are placed after the product's existing options, unless `ranks` places them.
    */
   add?: (string | AdminCreateProductOption | AdminLinkProductOptionWithValues)[]
   /**
@@ -797,6 +815,20 @@ export interface AdminLinkProductOptions {
    * The list of product option value updates for existing product options.
    */
   update?: AdminUpdateProductOptionValues[]
+  /**
+   * The rank of each of the product's options, applied after the options are added
+   * and removed. The keys are the options' titles, and the values are their
+   * respective ranks. Options left out keep their current position as their rank.
+   *
+   * @since 2.24.2
+   *
+   * @example
+   * {
+   *   "Size": 0,
+   *   "Color": 1
+   * }
+   */
+  ranks?: Record<string, number>
 }
 
 export interface AdminUpdateVariantPrice {

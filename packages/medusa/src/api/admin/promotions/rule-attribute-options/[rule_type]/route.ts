@@ -3,7 +3,12 @@ import {
   AuthenticatedMedusaRequest,
   MedusaResponse,
 } from "@medusajs/framework/http"
-import { getRuleAttributesMap, validateRuleType } from "../../utils"
+import {
+  getRuleAttributesMap,
+  ruleQueryConfigurations,
+  validateRuleType,
+} from "../../utils"
+import { filterReadableEntities } from "../../../utils/filter-readable-entities"
 import {
   ApplicationMethodTargetTypeValues,
   ApplicationMethodTypeValues,
@@ -27,7 +32,19 @@ export const GET = async (
         .application_method_target_type as ApplicationMethodTargetTypeValues,
     })[ruleType] || []
 
+  const resourceOf = (attributeId: string) =>
+    ruleQueryConfigurations[attributeId]?.readPolicyResource
+  const readableResources = new Set(
+    await filterReadableEntities(
+      req,
+      attributes.flatMap((attribute) => resourceOf(attribute.id) ?? [])
+    )
+  )
+
   res.json({
-    attributes,
+    attributes: attributes.filter((attribute) => {
+      const resource = resourceOf(attribute.id)
+      return !resource || readableResources.has(resource)
+    }),
   })
 }

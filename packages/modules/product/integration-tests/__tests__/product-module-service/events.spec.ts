@@ -245,8 +245,8 @@ moduleIntegrationTestRunner<IProductModuleService>({
           expect(eventBusSpy).toHaveBeenCalledTimes(1)
           const emittedEvents = eventBusSpy.mock.calls[0][0]
 
-          // Total count should include: 1 product update + 1 option linked + 2 option values linked + 1 option unlinked + 1 option value unlinked + 1 variant created + 1 variant updated + 2 images created + 1 image deleted + 1 orphaned exclusive option soft-deleted + 1 of its values soft-deleted = 13 events
-          expect(emittedEvents).toHaveLength(13)
+          // Total count should include: 1 product update + 1 option linked + 2 option values linked + 2 options ranked by `option_ids` + 1 option unlinked + 1 option value unlinked + 1 variant created + 1 variant updated + 2 images created + 1 image deleted + 1 orphaned exclusive option soft-deleted + 1 of its values soft-deleted = 15 events
+          expect(emittedEvents).toHaveLength(15)
 
           // Should emit product update event
           expect(emittedEvents).toEqual(
@@ -465,6 +465,59 @@ moduleIntegrationTestRunner<IProductModuleService>({
               ])
             )
           })
+        })
+
+        it("should emit restored events for the product and its cascaded relations when restoring a soft deleted product", async () => {
+          const productData = buildProductAndRelationsData({
+            title: "Product to Restore",
+            images: [{ url: "restore-image-1.jpg" }],
+            options: [
+              {
+                title: "restore-option",
+                values: ["restore-value-1"],
+              },
+            ],
+            variants: [
+              {
+                title: "Restore Variant",
+                options: { "restore-option": "restore-value-1" },
+              },
+            ],
+          })
+
+          const products = await service.createProducts([productData])
+          const createdProduct = products[0]
+          await service.softDeleteProducts([createdProduct.id])
+          eventBusSpy.mockClear()
+
+          await service.restoreProducts([createdProduct.id])
+
+          expect(eventBusSpy).toHaveBeenCalledTimes(1)
+          const emittedEvents = eventBusSpy.mock.calls[0][0]
+
+          expect(emittedEvents).toHaveLength(3)
+          expect(emittedEvents).toEqual(
+            expect.arrayContaining([
+              composeMessage(ProductEvents.PRODUCT_RESTORED, {
+                data: { id: createdProduct.id },
+                object: "product",
+                source: Modules.PRODUCT,
+                action: CommonEvents.RESTORED,
+              }),
+              composeMessage(ProductEvents.PRODUCT_VARIANT_RESTORED, {
+                data: { id: createdProduct.variants[0].id },
+                object: "product_variant",
+                source: Modules.PRODUCT,
+                action: CommonEvents.RESTORED,
+              }),
+              composeMessage(ProductEvents.PRODUCT_IMAGE_RESTORED, {
+                data: { id: createdProduct.images[0].id },
+                object: "product_image",
+                source: Modules.PRODUCT,
+                action: CommonEvents.RESTORED,
+              }),
+            ])
+          )
         })
       })
 

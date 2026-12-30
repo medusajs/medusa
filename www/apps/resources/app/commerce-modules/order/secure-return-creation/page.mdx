@@ -38,6 +38,17 @@ The route accepts a `receive_now` parameter in the request body. When it's enabl
 
 This is useful in stores that trust the customer's return request, such as digital goods or low-value items. If your store reviews returns before receiving them, reject the parameter as explained in the [Reject the receive_now Parameter](#reject-the-receive_now-parameter) section.
 
+### The return_shipping Request Body Parameter
+
+The route accepts a `return_shipping` object in the request body with the following properties:
+
+- `option_id`: The ID of the shipping option to return the items with.
+- `price`: An optional custom price for the return shipping. When a request passes a price of `0` or more, Medusa uses it instead of the shipping option's price.
+
+Medusa deducts the return shipping's amount from the customer's refund. So, a request that passes a `price` of `0` removes the return fee that you charge.
+
+The custom price is useful in stores that compute the return fee in the storefront's server, such as stores that offer free returns to some customers. If your store charges the return shipping option's price, reject the custom price as explained in the [Reject a Custom Return Shipping Price](#reject-a-custom-return-shipping-price) section.
+
 ---
 
 ## Restrict Access to the Route
@@ -129,7 +140,7 @@ export async function ensureReturnOrderOwner(
 }
 ```
 
-The middleware retrieves the order's ID from the request body, since the Create Return API route accepts it as a body parameter. It then retrieves the order's `customer_id` with [Query](!docs!/learn/fundamentals/module-links/query). The `auth_context.actor_id` property holds the ID of the customer that the `authenticate` middleware authenticated. If the two IDs don't match, the middleware rejects the request with a `401` error.
+The middleware retrieves the order's ID from the request body, since the Create Return API route accepts it as a body parameter. It then retrieves the order's `customer_id` with [Query](!docs!/learn/fundamentals/query). The `auth_context.actor_id` property holds the ID of the customer that the `authenticate` middleware authenticated. If the two IDs don't match, the middleware rejects the request with a `401` error.
 
 Then, apply the middleware after the `authenticate` middleware:
 
@@ -159,6 +170,47 @@ export default defineMiddlewares({
 The order of the middlewares matters. The `authenticate` middleware must run first, since `ensureReturnOrderOwner` reads the customer that it authenticated.
 
 Now, only the customer that placed the order can create a return for it. Other logged-in customers receive a `401` error.
+
+---
+
+## Keep Guest Access While Restricting Registered Customers
+
+If your store allows guest checkout, requiring authentication on the route removes the self-service return flow for guest customers. Instead, pass the `allowUnauthenticated` option to the `authenticate` middleware, then decide in your own middleware what an unauthenticated request may create:
+
+```ts title="src/api/middlewares.ts" highlights={[["16", "allowUnauthenticated", "Allow requests without credentials to reach your middleware."]]}
+import {
+  defineMiddlewares,
+  authenticate,
+} from "@medusajs/framework/http"
+import {
+  ensureReturnOrderOwner,
+} from "./middlewares/ensure-return-order-owner"
+
+export default defineMiddlewares({
+  routes: [
+    {
+      matcher: "/store/returns",
+      method: ["POST"],
+      middlewares: [
+        authenticate("customer", ["session", "bearer"], {
+          allowUnauthenticated: true,
+        }),
+        ensureReturnOrderOwner,
+      ],
+    },
+  ],
+})
+```
+
+With this option, the `authenticate` middleware only sets the request's `auth_context` property when it verifies the customer's credentials. Your `ensureReturnOrderOwner` middleware then runs for every request, including guest requests.
+
+Update the middleware to handle a request that has no `auth_context`, since the version shown earlier reads `req.auth_context.actor_id` and throws for guest requests. For example, reject the request unless it also carries a separate proof of ownership, such as the order's email.
+
+<Note>
+
+`allowAuthenticated` only attaches the customer of the provided credentials to the request. It doesn't fail if the request doesn't include any credentials, or if the credentials are invalid. Learn more in the [Protected Routes](!docs!/learn/fundamentals/api-routes/protected-routes#protect-custom-api-routes) guide.
+
+</Note>
 
 ---
 
@@ -221,3 +273,65 @@ export default defineMiddlewares({
 ```
 
 A request that enables `receive_now` now receives a `400` error. The merchant marks the return as received later, as explained in the [Order Return documentation](../return/page.mdx).
+
+---
+
+## Reject a Custom Return Shipping Price
+
+If your store charges the return shipping option's price, reject the `return_shipping.price` parameter on the storefront.
+
+Create the file `src/api/middlewares/reject-return-shipping-price.ts` with the following content:
+
+```ts title="src/api/middlewares/reject-return-shipping-price.ts"
+import {
+  MedusaNextFunction,
+  MedusaRequest,
+  MedusaResponse,
+} from "@medusajs/framework/http"
+import { MedusaError } from "@medusajs/framework/utils"
+
+export async function rejectReturnShippingPrice(
+  req: MedusaRequest,
+  res: MedusaResponse,
+  next: MedusaNextFunction
+) {
+  const { return_shipping } = req.body as {
+    return_shipping?: { price?: number }
+  }
+
+  if (return_shipping?.price !== undefined) {
+    return next(
+      new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        "You can't set the return shipping's price."
+      )
+    )
+  }
+
+  next()
+}
+```
+
+Then, apply the middleware to the route:
+
+```ts title="src/api/middlewares.ts" highlights={[["13", "rejectReturnShippingPrice", "Reject requests that set a custom price."]]}
+import { defineMiddlewares } from "@medusajs/framework/http"
+import {
+  rejectReturnShippingPrice,
+} from "./middlewares/reject-return-shipping-price"
+
+export default defineMiddlewares({
+  routes: [
+    {
+      matcher: "/store/returns",
+      method: ["POST"],
+      middlewares: [
+        // other middlewares...
+        rejectReturnShippingPrice,
+      ],
+    },
+  ],
+})
+```
+
+A request that sets a custom price now receives a `400` error. Medusa then uses the return shipping option's price for the return.

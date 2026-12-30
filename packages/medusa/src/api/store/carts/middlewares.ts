@@ -4,6 +4,7 @@ import {
 } from "@medusajs/framework"
 import { authenticate, MiddlewareRoute } from "@medusajs/framework/http"
 import { ensurePublishableKeyAndSalesChannelMatch } from "../../utils/middlewares/common/ensure-pub-key-sales-channel-match"
+import { ensureSalesChannelInPublishableKeyScope } from "../../utils/middlewares/common/ensure-sales-channel-in-pub-key-scope"
 import { maybeAttachPublishableKeyScopes } from "../../utils/middlewares/common/maybe-attach-pub-key-scopes"
 import * as OrderQueryConfig from "../orders/query-config"
 import { StoreGetOrderParams } from "../orders/validators"
@@ -54,6 +55,7 @@ export const storeCartRoutesMiddlewares: MiddlewareRoute[] = [
         StoreGetCartsCart,
         QueryConfig.retrieveTransformQueryConfig
       ),
+      ensureSalesChannelInPublishableKeyScope("sales_channel_id"),
     ],
   },
   {

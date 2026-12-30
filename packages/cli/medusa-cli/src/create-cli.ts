@@ -4,6 +4,7 @@ import path from "path"
 import resolveCwd from "resolve-cwd"
 import { getCodemod, listCodemods } from "./codemods/index"
 import { newStarter } from "./commands/new"
+import { canStartFromBundle } from "./start-bundle"
 import { didYouMean } from "./did-you-mean"
 import reporter from "./reporter"
 
@@ -63,10 +64,9 @@ function buildLocalCommands(cli, isLocalProject) {
   const useYarn = existsSync(path.join(directory, `yarn.lock`))
 
   if (isLocalProject) {
-    projectInfo["sitePackageJson"] = require(path.join(
-      directory,
-      `package.json`
-    ))
+    projectInfo["sitePackageJson"] = require(
+      path.join(directory, `package.json`)
+    )
   }
 
   function resolveLocalCommand(command) {
@@ -189,6 +189,16 @@ function buildLocalCommands(cli, isLocalProject) {
           describe:
             "Skip prompts and execute only safe actions from sync links",
         })
+        builder.option("execute-all-search", {
+          type: "boolean",
+          describe:
+            "Skip prompts and execute all (including unsafe) actions on search indexes",
+        })
+        builder.option("execute-safe-search", {
+          type: "boolean",
+          describe:
+            "Skip prompts and execute only safe actions on search indexes",
+        })
       },
       handler: handlerP(
         getCommandHandler("db/setup", (args, cmd) => {
@@ -245,6 +255,16 @@ function buildLocalCommands(cli, isLocalProject) {
           describe:
             "Skip prompts and execute only safe actions from sync links",
         })
+        builder.option("execute-all-search", {
+          type: "boolean",
+          describe:
+            "Skip prompts and execute all (including unsafe) actions on search indexes",
+        })
+        builder.option("execute-safe-search", {
+          type: "boolean",
+          describe:
+            "Skip prompts and execute only safe actions on search indexes",
+        })
         builder.option("concurrency", {
           type: "number",
           describe: "Number of concurrent migrations to run",
@@ -276,6 +296,18 @@ function buildLocalCommands(cli, isLocalProject) {
     .command({
       command: "db:migrate:search",
       desc: "Create and alter the search indexes declared under search/",
+      builder: (builder) => {
+        builder.option("execute-all-search", {
+          type: "boolean",
+          describe:
+            "Skip prompts and execute all (including unsafe) actions on search indexes",
+        })
+        builder.option("execute-safe-search", {
+          type: "boolean",
+          describe:
+            "Skip prompts and execute only safe actions on search indexes",
+        })
+      },
       handler: handlerP(
         getCommandHandler("db/migrate-search", (args, cmd) => {
           process.env.NODE_ENV = process.env.NODE_ENV || `development`
@@ -568,7 +600,15 @@ function buildLocalCommands(cli, isLocalProject) {
       handler: handlerP(
         getCommandHandler(`start`, async (args, cmd) => {
           process.env.NODE_ENV = process.env.NODE_ENV || `production`
-          cmd(args)
+          // A bundled build (`medusa build --bundle`) starts from its bundle,
+          // unless the command line has flags its launcher doesn't support
+          const bundle = path.join(directory, "medusa-bundle.js")
+          if (canStartFromBundle(bundle, process.argv.slice(3))) {
+            // The bundle's launcher parses the same command line
+            require(bundle)
+          } else {
+            cmd(args)
+          }
           // Return an empty promise to prevent handlerP from exiting early.
           // The development server shouldn't ever exit until the user directly
           // kills it so this is fine.
@@ -589,11 +629,30 @@ function buildLocalCommands(cli, isLocalProject) {
           }),
           "building",
           directory
-        ).option("quiet", {
-          type: "boolean",
-          default: false,
-          describe: "Report lint errors only, suppressing warnings.",
-        }),
+        )
+          .option("quiet", {
+            type: "boolean",
+            default: false,
+            describe: "Report lint errors only, suppressing warnings.",
+          })
+          .option("bundle", {
+            type: "boolean",
+            default: false,
+            describe:
+              "Build the admin and backend as one app, bundling the backend into a single self-contained file (medusa-bundle.js) that boots faster. Also enabled by MEDUSA_BUILD_BUNDLE=true.",
+          })
+          .option("check-bundle", {
+            type: "boolean",
+            default: false,
+            describe:
+              "With --bundle: after bundling, load everything the bundle defers to first use and fail the build if something can't be loaded.",
+          })
+          .option("analyze", {
+            type: "boolean",
+            default: false,
+            describe:
+              "With --bundle: also write what the bundle is made of (medusa-bundle.analysis.json), for medusa bundle:analyze to read.",
+          }),
       handler: handlerP(
         getCommandHandler(`build`, async (args, cmd) => {
           process.env.NODE_ENV = process.env.NODE_ENV || `development`
@@ -601,6 +660,30 @@ function buildLocalCommands(cli, isLocalProject) {
 
           return new Promise((resolve) => {})
         })
+      ),
+    })
+    .command({
+      command: "bundle:analyze [name]",
+      desc: "Show what a bundled build (medusa build --bundle --analyze) contains and what it still loads from disk. With a name, show how that package or file gets into the bundle, or why it is missing.",
+      builder: (_) =>
+        _.positional("name", {
+          type: "string",
+          describe:
+            "A package name, or part of a file's path, to explain instead of the summary.",
+        })
+          .option("json", {
+            type: "boolean",
+            default: false,
+            describe: "Print the result as JSON.",
+          })
+          .option("limit", {
+            type: "number",
+            default: 20,
+            describe:
+              "How many packages and requests the summary lists. 0 lists all of them.",
+          }),
+      handler: handlerP(
+        getCommandHandler(`bundle-analyze`, async (args, cmd) => cmd(args))
       ),
     })
     .command({
@@ -698,9 +781,9 @@ function isLocalMedusaProject() {
   let inMedusaProject = false
 
   try {
-    const { dependencies, devDependencies } = require(path.resolve(
-      `./package.json`
-    ))
+    const { dependencies, devDependencies } = require(
+      path.resolve(`./package.json`)
+    )
     // Draft order plugin can't have @medusajs/medusa as dependency,
     // so we also check for @medusajs/cli
     inMedusaProject = !!(
@@ -723,12 +806,14 @@ function getVersionInfo() {
   if (isMedusaProject) {
     let medusaVersion = ""
     try {
-      medusaVersion = require(path.join(
-        process.cwd(),
-        `node_modules`,
-        `@medusajs/medusa`,
-        `package.json`
-      )).version
+      medusaVersion = require(
+        path.join(
+          process.cwd(),
+          `node_modules`,
+          `@medusajs/medusa`,
+          `package.json`
+        )
+      ).version
     } catch (e) {
       /* noop */
     }

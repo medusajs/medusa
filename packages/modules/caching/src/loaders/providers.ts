@@ -50,7 +50,9 @@ export default async ({
   container.register("strategy", asValue(strategy))
 
   const inMemoryOptions = options?.in_memory ?? {}
-  const { enable: isInMemoryEnabled, ...restInmemoryOptions } = inMemoryOptions
+  const { enable: inMemoryEnable, ...restInmemoryOptions } = inMemoryOptions
+  const hasConfiguredProviders = (options?.providers?.length ?? 0) > 0
+  const isInMemoryEnabled = inMemoryEnable ?? !hasConfiguredProviders
 
   if (isInMemoryEnabled) {
     // MemoryCachingProvider - default provider
@@ -92,11 +94,13 @@ export default async ({
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
   if (!hasDefaultProvider) {
     if (isInMemoryEnabled) {
-      logger.warn(
-        `[caching-module]: No default caching provider defined. Using "${container.resolve(
-          CachingDefaultProvider
-        )}" as default.`
-      )
+      if (hasConfiguredProviders) {
+        logger.warn(
+          `[caching-module]: No default caching provider defined. Using "${container.resolve(
+            CachingDefaultProvider
+          )}" as default.`
+        )
+      }
     } else {
       throw new Error(
         "[caching-module]: No providers have been configured and the built in memory cache has not been enabled."

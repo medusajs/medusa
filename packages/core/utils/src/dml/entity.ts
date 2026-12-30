@@ -94,9 +94,8 @@ function extractNameAndTableName<const Config extends IDmlEntityConfig>(
  */
 export class DmlEntity<
   const Schema extends DMLSchema,
-  const TConfig extends IDmlEntityConfig
-> implements IDmlEntity<Schema, TConfig>
-{
+  const TConfig extends IDmlEntityConfig,
+> implements IDmlEntity<Schema, TConfig> {
   [IsDmlEntity] = true
 
   name: InferDmlEntityNameFromConfig<TConfig>
@@ -107,6 +106,7 @@ export class DmlEntity<
 
   #indexes: EntityIndex<Schema>[] = []
   #checks: CheckConstraint<Schema>[] = []
+  #skipDeletedAtIndex = false
 
   constructor(nameOrConfig: TConfig, schema: Schema) {
     const { name, tableName } = extractNameAndTableName(nameOrConfig)
@@ -192,6 +192,7 @@ export class DmlEntity<
     cascades: EntityCascades<string[], string[]>
     indexes: EntityIndex<Schema>[]
     checks: CheckConstraint<Schema>[]
+    skipDeletedAtIndex: boolean
   } {
     return {
       name: this.name,
@@ -200,12 +201,24 @@ export class DmlEntity<
       cascades: this.#cascades,
       indexes: this.#indexes,
       checks: this.#checks,
+      skipDeletedAtIndex: this.#skipDeletedAtIndex,
     }
+  }
+
+  /**
+   * Skips the partial index Medusa adds on `deleted_at`. Tables that are
+   * hard-deleted never look rows up by that column, and the index is then
+   * only write cost.
+   */
+  skipDeletedAtIndex() {
+    this.#skipDeletedAtIndex = true
+    return this
   }
 
   /**
    * This method configures which related data models an operation, such as deletion,
    * should be cascaded to.
+   * See [Cascades](https://docs.medusajs.com/learn/fundamentals/data-models/relationships#cascades) for more information.
    *
    * For example, if a store is deleted, its product should also be deleted.
    *
@@ -253,6 +266,7 @@ export class DmlEntity<
   /**
    * This method defines indices on the data model. An index can be on multiple columns
    * and have conditions.
+   * See [Define Database Index on Data Model](https://docs.medusajs.com/learn/fundamentals/data-models/indexes) for more information.
    *
    * @param indexes - The index's configuration.
    *

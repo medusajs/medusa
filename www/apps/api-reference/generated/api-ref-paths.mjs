@@ -137,6 +137,27 @@ export const apiRefPaths = {
           }
         }
       },
+      "audit-logs": {
+        "name": "Audit Logs",
+        "path": "/admin/audit-logs",
+        "schemaPath": "/admin/audit-logs/schema",
+        "operations": {
+          "GetAuditLogsId": {
+            "slug": "get-an-audit-log",
+            "path": "/admin/audit-logs/get-an-audit-log",
+            "oldHash": "audit-logs_getauditlogsid",
+            "title": "Get an Audit Log",
+            "method": "get"
+          },
+          "GetAuditLogs": {
+            "slug": "list-audit-logs",
+            "path": "/admin/audit-logs/list-audit-logs",
+            "oldHash": "audit-logs_getauditlogs",
+            "title": "List Audit Logs",
+            "method": "get"
+          }
+        }
+      },
       "auth": {
         "name": "Auth",
         "path": "/admin/auth",
@@ -583,6 +604,13 @@ export const apiRefPaths = {
             "title": "Create Customer",
             "method": "post"
           },
+          "PostCustomersExport": {
+            "slug": "export-customers",
+            "path": "/admin/customers/export-customers",
+            "oldHash": "customers_postcustomersexport",
+            "title": "Export Customers",
+            "method": "post"
+          },
           "PostCustomersIdCustomerGroups": {
             "slug": "manage-customer-groups",
             "path": "/admin/customers/manage-customer-groups",
@@ -771,6 +799,97 @@ export const apiRefPaths = {
             "oldHash": "draft-orders_deletedraftordersideditshippingmethodsmethodmethod_id",
             "title": "Remove Shipping Method",
             "method": "delete"
+          }
+        }
+      },
+      "events": {
+        "name": "Events",
+        "path": "/admin/events",
+        "schemaPath": null,
+        "operations": {
+          "GetEventsDeliveredId": {
+            "slug": "get-a-delivered-event",
+            "path": "/admin/events/get-a-delivered-event",
+            "oldHash": "events_geteventsdeliveredid",
+            "title": "Get a Delivered Event",
+            "method": "get"
+          },
+          "GetEventsDeliveredIdPayload": {
+            "slug": "get-a-delivered-events-payload",
+            "path": "/admin/events/get-a-delivered-events-payload",
+            "oldHash": "events_geteventsdeliveredidpayload",
+            "title": "Get a Delivered Event's Payload",
+            "method": "get"
+          },
+          "GetEventsFailedId": {
+            "slug": "get-a-failed-event",
+            "path": "/admin/events/get-a-failed-event",
+            "oldHash": "events_geteventsfailedid",
+            "title": "Get a Failed Event",
+            "method": "get"
+          },
+          "GetEventsFailedIdPayload": {
+            "slug": "get-a-failed-events-payload",
+            "path": "/admin/events/get-a-failed-events-payload",
+            "oldHash": "events_geteventsfailedidpayload",
+            "title": "Get a Failed Event's Payload",
+            "method": "get"
+          },
+          "GetEventsSummary": {
+            "slug": "get-events-summary",
+            "path": "/admin/events/get-events-summary",
+            "oldHash": "events_geteventssummary",
+            "title": "Get Events Summary",
+            "method": "get"
+          },
+          "GetEventsDelivered": {
+            "slug": "list-delivered-events",
+            "path": "/admin/events/list-delivered-events",
+            "oldHash": "events_geteventsdelivered",
+            "title": "List Delivered Events",
+            "method": "get"
+          },
+          "GetEventsSubscribers": {
+            "slug": "list-event-subscribers",
+            "path": "/admin/events/list-event-subscribers",
+            "oldHash": "events_geteventssubscribers",
+            "title": "List Event Subscribers",
+            "method": "get"
+          },
+          "GetEventsFailed": {
+            "slug": "list-failed-events",
+            "path": "/admin/events/list-failed-events",
+            "oldHash": "events_geteventsfailed",
+            "title": "List Failed Events",
+            "method": "get"
+          },
+          "GetEventsQueue": {
+            "slug": "list-queued-events",
+            "path": "/admin/events/list-queued-events",
+            "oldHash": "events_geteventsqueue",
+            "title": "List Queued Events",
+            "method": "get"
+          },
+          "PostEventsFailedDiscard": {
+            "slug": "discard-failed-events",
+            "path": "/admin/events/discard-failed-events",
+            "oldHash": "events_posteventsfaileddiscard",
+            "title": "Discard Failed Events",
+            "method": "post"
+          },
+          "PostEventsFailedRetryPreview": {
+            "slug": "preview-failed-events-retry",
+            "path": "/admin/events/preview-failed-events-retry",
+            "oldHash": "events_posteventsfailedretrypreview",
+            "title": "Preview Failed Events Retry",
+            "method": "post"
+          },
+          "PostEventsFailedRetry": {
+            "slug": "retry-failed-events",
+            "path": "/admin/events/retry-failed-events",
+            "oldHash": "events_posteventsfailedretry",
+            "title": "Retry Failed Events",
+            "method": "post"
           }
         }
       },
@@ -1267,6 +1386,20 @@ export const apiRefPaths = {
             "path": "/admin/locales/list-locales",
             "oldHash": "locales_getlocales",
             "title": "List Locales",
+            "method": "get"
+          }
+        }
+      },
+      "modules": {
+        "name": "Modules",
+        "path": "/admin/modules",
+        "schemaPath": "/admin/modules/schema",
+        "operations": {
+          "GetModules": {
+            "slug": "list-modules",
+            "path": "/admin/modules/list-modules",
+            "oldHash": "modules_getmodules",
+            "title": "List Modules",
             "method": "get"
           }
         }
@@ -2018,6 +2151,13 @@ export const apiRefPaths = {
             "title": "List Options",
             "method": "get"
           },
+          "GetProductsIdVariantsVariant_idImages": {
+            "slug": "list-variant-images",
+            "path": "/admin/products/list-variant-images",
+            "oldHash": "products_getproductsidvariantsvariant_idimages",
+            "title": "List Variant Images",
+            "method": "get"
+          },
           "GetProducts": {
             "slug": "list-products",
             "path": "/admin/products/list-products",
@@ -2691,11 +2831,39 @@ export const apiRefPaths = {
         "schemaPath": null,
         "operations": {
           "GetSearch": {
-            "slug": "list-search",
-            "path": "/admin/search/list-search",
+            "slug": "search-admin",
+            "path": "/admin/search/search-admin",
             "oldHash": "search_getsearch",
-            "title": "List Search",
+            "title": "Search Admin",
             "method": "get"
+          }
+        }
+      },
+      "search-indexes": {
+        "name": "Search Indexes",
+        "path": "/admin/search-indexes",
+        "schemaPath": "/admin/search-indexes/schema",
+        "operations": {
+          "GetSearchIndexes": {
+            "slug": "list-search-indexes",
+            "path": "/admin/search-indexes/list-search-indexes",
+            "oldHash": "search-indexes_getsearchindexes",
+            "title": "List Search Indexes",
+            "method": "get"
+          },
+          "PostSearchIndexesIdReindex": {
+            "slug": "reindex-a-search-index",
+            "path": "/admin/search-indexes/reindex-a-search-index",
+            "oldHash": "search-indexes_postsearchindexesidreindex",
+            "title": "Reindex a Search Index",
+            "method": "post"
+          },
+          "DeleteSearchIndexesId": {
+            "slug": "delete-a-search-index",
+            "path": "/admin/search-indexes/delete-a-search-index",
+            "oldHash": "search-indexes_deletesearchindexesid",
+            "title": "Delete a Search Index",
+            "method": "delete"
           }
         }
       },
@@ -2933,6 +3101,13 @@ export const apiRefPaths = {
             "path": "/admin/store-credit-accounts/create-store-credit-account",
             "oldHash": "store-credit-accounts_poststorecreditaccounts",
             "title": "Create Store Credit Account",
+            "method": "post"
+          },
+          "PostStoreCreditAccountsIdDebit": {
+            "slug": "debit-a-store-credit-account",
+            "path": "/admin/store-credit-accounts/debit-a-store-credit-account",
+            "oldHash": "store-credit-accounts_poststorecreditaccountsiddebit",
+            "title": "Debit a Store Credit Account",
             "method": "post"
           }
         }
@@ -3187,12 +3362,26 @@ export const apiRefPaths = {
             "title": "List Auth Providers",
             "method": "get"
           },
+          "GetUsersIdRoles": {
+            "slug": "list-users-roles",
+            "path": "/admin/users/list-users-roles",
+            "oldHash": "users_getusersidroles",
+            "title": "List User's Roles",
+            "method": "get"
+          },
           "GetUsers": {
             "slug": "list-users",
             "path": "/admin/users/list-users",
             "oldHash": "users_getusers",
             "title": "List Users",
             "method": "get"
+          },
+          "PostUsersIdRoles": {
+            "slug": "add-roles-to-user",
+            "path": "/admin/users/add-roles-to-user",
+            "oldHash": "users_postusersidroles",
+            "title": "Add Roles to User",
+            "method": "post"
           },
           "PostUsersIdResetPassword": {
             "slug": "generate-reset-password-token",
@@ -3208,11 +3397,32 @@ export const apiRefPaths = {
             "title": "Update a User",
             "method": "post"
           },
+          "PostUsersMe": {
+            "slug": "update-logged-in-user",
+            "path": "/admin/users/update-logged-in-user",
+            "oldHash": "users_postusersme",
+            "title": "Update Logged-In User",
+            "method": "post"
+          },
           "DeleteUsersId": {
             "slug": "delete-a-user",
             "path": "/admin/users/delete-a-user",
             "oldHash": "users_deleteusersid",
             "title": "Delete a User",
+            "method": "delete"
+          },
+          "DeleteUsersIdRolesRole_id": {
+            "slug": "remove-role-from-user",
+            "path": "/admin/users/remove-role-from-user",
+            "oldHash": "users_deleteusersidrolesrole_id",
+            "title": "Remove Role from User",
+            "method": "delete"
+          },
+          "DeleteUsersIdRoles": {
+            "slug": "remove-roles-from-user",
+            "path": "/admin/users/remove-roles-from-user",
+            "oldHash": "users_deleteusersidroles",
+            "title": "Remove Roles from User",
             "method": "delete"
           }
         }
@@ -3327,6 +3537,13 @@ export const apiRefPaths = {
             "title": "Subscribe to Workflow Execution Events",
             "method": "get"
           },
+          "PostWorkflowsExecutionsWorkflow_idCancel": {
+            "slug": "cancel-a-workflow-execution",
+            "path": "/admin/workflows-executions/cancel-a-workflow-execution",
+            "oldHash": "workflows-executions_postworkflowsexecutionsworkflow_idcancel",
+            "title": "Cancel a Workflow Execution",
+            "method": "post"
+          },
           "PostWorkflowsExecutionsWorkflow_idRun": {
             "slug": "execute-a-workflow",
             "path": "/admin/workflows-executions/execute-a-workflow",
@@ -3339,6 +3556,13 @@ export const apiRefPaths = {
             "path": "/admin/workflows-executions/fail-a-step",
             "oldHash": "workflows-executions_postworkflowsexecutionsworkflow_idstepsfailure",
             "title": "Fail a Step",
+            "method": "post"
+          },
+          "PostWorkflowsExecutionsWorkflow_idCompensationRetry": {
+            "slug": "retry-a-workflow-executions-compensation",
+            "path": "/admin/workflows-executions/retry-a-workflow-executions-compensation",
+            "oldHash": "workflows-executions_postworkflowsexecutionsworkflow_idcompensationretry",
+            "title": "Retry a Workflow Execution's Compensation",
             "method": "post"
           },
           "PostWorkflowsExecutionsWorkflow_idStepsSuccess": {
@@ -3817,6 +4041,13 @@ export const apiRefPaths = {
             "oldHash": "payment-collections_postpaymentcollectionsidpaymentsessions",
             "title": "Initialize Payment Session",
             "method": "post"
+          },
+          "PostPaymentCollectionsIdPaymentSessionsSession_id": {
+            "slug": "update-payment-session",
+            "path": "/store/payment-collections/update-payment-session",
+            "oldHash": "payment-collections_postpaymentcollectionsidpaymentsessionssession_id",
+            "title": "Update Payment Session",
+            "method": "post"
           }
         }
       },
@@ -4009,6 +4240,20 @@ export const apiRefPaths = {
           }
         }
       },
+      "search": {
+        "name": "Search",
+        "path": "/store/search",
+        "schemaPath": null,
+        "operations": {
+          "PostSearch": {
+            "slug": "search-indexes",
+            "path": "/store/search/search-indexes",
+            "oldHash": "search_postsearch",
+            "title": "Search Indexes",
+            "method": "post"
+          }
+        }
+      },
       "shipping-options": {
         "name": "Shipping Options",
         "path": "/store/shipping-options",
@@ -4080,6 +4325,10 @@ export const apiRefRedirects = {
     "api-keys_deleteapikeysid": "/admin/api-keys/delete-an-api-key",
     "api-keys_apikey_schema": "/admin/api-keys/schema",
     "api-keys": "/admin/api-keys",
+    "audit-logs_getauditlogsid": "/admin/audit-logs/get-an-audit-log",
+    "audit-logs_getauditlogs": "/admin/audit-logs/list-audit-logs",
+    "audit-logs_auditlog_schema": "/admin/audit-logs/schema",
+    "audit-logs": "/admin/audit-logs",
     "auth_getuserproviders": "/admin/auth/list-providers",
     "auth_postactor_typeauth_provider": "/admin/auth/authenticate-user",
     "auth_postactor_typeauth_providerresetpassword": "/admin/auth/generate-reset-password-token",
@@ -4148,6 +4397,7 @@ export const apiRefRedirects = {
     "customers_getcustomers": "/admin/customers/list-customers",
     "customers_postcustomersidaddresses": "/admin/customers/add-address",
     "customers_postcustomers": "/admin/customers/create-customer",
+    "customers_postcustomersexport": "/admin/customers/export-customers",
     "customers_postcustomersidcustomergroups": "/admin/customers/manage-customer-groups",
     "customers_postcustomersid": "/admin/customers/update-a-customer",
     "customers_postcustomersidaddressesaddress_id": "/admin/customers/update-address",
@@ -4178,6 +4428,19 @@ export const apiRefRedirects = {
     "draft-orders_deletedraftordersideditshippingmethodsmethodmethod_id": "/admin/draft-orders/remove-shipping-method",
     "draft-orders_draftorder_schema": "/admin/draft-orders/schema",
     "draft-orders": "/admin/draft-orders",
+    "events_geteventsdeliveredid": "/admin/events/get-a-delivered-event",
+    "events_geteventsdeliveredidpayload": "/admin/events/get-a-delivered-events-payload",
+    "events_geteventsfailedid": "/admin/events/get-a-failed-event",
+    "events_geteventsfailedidpayload": "/admin/events/get-a-failed-events-payload",
+    "events_geteventssummary": "/admin/events/get-events-summary",
+    "events_geteventsdelivered": "/admin/events/list-delivered-events",
+    "events_geteventssubscribers": "/admin/events/list-event-subscribers",
+    "events_geteventsfailed": "/admin/events/list-failed-events",
+    "events_geteventsqueue": "/admin/events/list-queued-events",
+    "events_posteventsfaileddiscard": "/admin/events/discard-failed-events",
+    "events_posteventsfailedretrypreview": "/admin/events/preview-failed-events-retry",
+    "events_posteventsfailedretry": "/admin/events/retry-failed-events",
+    "events": "/admin/events",
     "exchanges_getexchangesid": "/admin/exchanges/get-an-exchange",
     "exchanges_getexchanges": "/admin/exchanges/list-exchanges",
     "exchanges_postexchangesidinboundshippingmethod": "/admin/exchanges/add-inbound-shipping",
@@ -4257,6 +4520,9 @@ export const apiRefRedirects = {
     "locales_getlocales": "/admin/locales/list-locales",
     "locales_locale_schema": "/admin/locales/schema",
     "locales": "/admin/locales",
+    "modules_getmodules": "/admin/modules/list-modules",
+    "modules_module_schema": "/admin/modules/schema",
+    "modules": "/admin/modules",
     "multi-factor-authentication_getmfafactors": "/admin/multi-factor-authentication/list-mfa-factors",
     "multi-factor-authentication_postmfarecoverycodes": "/admin/multi-factor-authentication/generate-mfa-recovery-codes",
     "multi-factor-authentication_postmfafactors": "/admin/multi-factor-authentication/start-mfa-factor-enrollment",
@@ -4376,6 +4642,7 @@ export const apiRefRedirects = {
     "products_getproductsid": "/admin/products/get-a-product",
     "products_getproductsidvariantsvariant_id": "/admin/products/get-variant",
     "products_getproductsidoptions": "/admin/products/list-options",
+    "products_getproductsidvariantsvariant_idimages": "/admin/products/list-variant-images",
     "products_getproducts": "/admin/products/list-products",
     "products_getproductsidvariants": "/admin/products/list-variants",
     "products_postproductsidoptionsbatch": "/admin/products/add-options-to-product",
@@ -4481,8 +4748,13 @@ export const apiRefRedirects = {
     "sales-channels_deletesaleschannelsid": "/admin/sales-channels/delete-a-sales-channel",
     "sales-channels_saleschannel_schema": "/admin/sales-channels/schema",
     "sales-channels": "/admin/sales-channels",
-    "search_getsearch": "/admin/search/list-search",
+    "search_getsearch": "/admin/search/search-admin",
     "search": "/admin/search",
+    "search-indexes_getsearchindexes": "/admin/search-indexes/list-search-indexes",
+    "search-indexes_postsearchindexesidreindex": "/admin/search-indexes/reindex-a-search-index",
+    "search-indexes_deletesearchindexesid": "/admin/search-indexes/delete-a-search-index",
+    "search-indexes_searchindex_schema": "/admin/search-indexes/schema",
+    "search-indexes": "/admin/search-indexes",
     "shipping-option-types_getshippingoptiontypesid": "/admin/shipping-option-types/get-a-shipping-option-type",
     "shipping-option-types_getshippingoptiontypes": "/admin/shipping-option-types/list-shipping-option-types",
     "shipping-option-types_postshippingoptiontypes": "/admin/shipping-option-types/create-shipping-option-type",
@@ -4520,6 +4792,7 @@ export const apiRefRedirects = {
     "store-credit-accounts_getstorecreditaccountsidtransactions": "/admin/store-credit-accounts/list-transactions",
     "store-credit-accounts_poststorecreditaccountsidcredit": "/admin/store-credit-accounts/add-credit-to-store-credit-account",
     "store-credit-accounts_poststorecreditaccounts": "/admin/store-credit-accounts/create-store-credit-account",
+    "store-credit-accounts_poststorecreditaccountsiddebit": "/admin/store-credit-accounts/debit-a-store-credit-account",
     "store-credit-accounts_storecreditaccount_schema": "/admin/store-credit-accounts/schema",
     "store-credit-accounts": "/admin/store-credit-accounts",
     "stores_getstoresid": "/admin/stores/get-a-store",
@@ -4562,10 +4835,15 @@ export const apiRefRedirects = {
     "users_getusersid": "/admin/users/get-a-user",
     "users_getusersme": "/admin/users/get-logged-in-user",
     "users_getusersidauthproviders": "/admin/users/list-auth-providers",
+    "users_getusersidroles": "/admin/users/list-users-roles",
     "users_getusers": "/admin/users/list-users",
+    "users_postusersidroles": "/admin/users/add-roles-to-user",
     "users_postusersidresetpassword": "/admin/users/generate-reset-password-token",
     "users_postusersid": "/admin/users/update-a-user",
+    "users_postusersme": "/admin/users/update-logged-in-user",
     "users_deleteusersid": "/admin/users/delete-a-user",
+    "users_deleteusersidrolesrole_id": "/admin/users/remove-role-from-user",
+    "users_deleteusersidroles": "/admin/users/remove-roles-from-user",
     "users_user_schema": "/admin/users/schema",
     "users": "/admin/users",
     "views_getviewsentityconfigurationsactive": "/admin/views/get-active-view-configuration",
@@ -4584,8 +4862,10 @@ export const apiRefRedirects = {
     "workflows-executions_getworkflowsexecutions": "/admin/workflows-executions/list-workflows-executions",
     "workflows-executions_getworkflowsexecutionsworkflow_idsubscribe": "/admin/workflows-executions/subscribe-to-workflow",
     "workflows-executions_getworkflowsexecutionsworkflow_idtransaction_idsubscribe": "/admin/workflows-executions/subscribe-to-workflow-execution-events",
+    "workflows-executions_postworkflowsexecutionsworkflow_idcancel": "/admin/workflows-executions/cancel-a-workflow-execution",
     "workflows-executions_postworkflowsexecutionsworkflow_idrun": "/admin/workflows-executions/execute-a-workflow",
     "workflows-executions_postworkflowsexecutionsworkflow_idstepsfailure": "/admin/workflows-executions/fail-a-step",
+    "workflows-executions_postworkflowsexecutionsworkflow_idcompensationretry": "/admin/workflows-executions/retry-a-workflow-executions-compensation",
     "workflows-executions_postworkflowsexecutionsworkflow_idstepssuccess": "/admin/workflows-executions/succed-a-step",
     "workflows-executions": "/admin/workflows-executions"
   },
@@ -4670,6 +4950,7 @@ export const apiRefRedirects = {
     "orders": "/store/orders",
     "payment-collections_postpaymentcollections": "/store/payment-collections/create-payment-collection",
     "payment-collections_postpaymentcollectionsidpaymentsessions": "/store/payment-collections/initialize-payment-session",
+    "payment-collections_postpaymentcollectionsidpaymentsessionssession_id": "/store/payment-collections/update-payment-session",
     "payment-collections_paymentcollection_schema": "/store/payment-collections/schema",
     "payment-collections": "/store/payment-collections",
     "payment-providers_getpaymentproviders": "/store/payment-providers/list-payment-providers",
@@ -4709,6 +4990,8 @@ export const apiRefRedirects = {
     "returns_postreturns": "/store/returns/create-return",
     "returns_return_schema": "/store/returns/schema",
     "returns": "/store/returns",
+    "search_postsearch": "/store/search/search-indexes",
+    "search": "/store/search",
     "shipping-options_getshippingoptions": "/store/shipping-options/list-shipping-options-for-cart",
     "shipping-options_postshippingoptionsidcalculate": "/store/shipping-options/calculate-shipping-option-price",
     "shipping-options_shippingoption_schema": "/store/shipping-options/schema",

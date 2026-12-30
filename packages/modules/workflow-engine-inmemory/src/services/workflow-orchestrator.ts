@@ -13,20 +13,27 @@ import {
   MedusaContainer,
 } from "@medusajs/framework/types"
 import {
+  deserializeError,
   isString,
   MedusaError,
   promiseAll,
   TransactionState,
 } from "@medusajs/framework/utils"
 import {
-  type FlowRunOptions,
+  LegacyWorkflowsSdk,
   MedusaWorkflow,
-  resolveValue,
-  ReturnWorkflow,
 } from "@medusajs/framework/workflows-sdk"
 import { WorkflowOrchestratorCancelOptions } from "@types"
 import { ulid } from "ulid"
 import { InMemoryDistributedTransactionStorage } from "../utils"
+
+type FlowRunOptions<T = unknown> = LegacyWorkflowsSdk.FlowRunOptions<T>
+type ReturnWorkflow<
+  TData,
+  TResult,
+  THooks extends any[],
+> = LegacyWorkflowsSdk.ReturnWorkflow<TData, TResult, THooks>
+const { resolveValue } = LegacyWorkflowsSdk
 
 export type WorkflowOrchestratorRunOptions<T> = Omit<
   FlowRunOptions<T>,
@@ -259,7 +266,7 @@ export class WorkflowOrchestratorService {
         throw ret.thrownError
       }
 
-      throw ret.errors[0].error
+      throw deserializeError(ret.errors[0].error)
     }
 
     return { acknowledgement, ...ret }
@@ -371,7 +378,7 @@ export class WorkflowOrchestratorService {
         throw ret.thrownError
       }
 
-      throw ret.errors[0].error
+      throw deserializeError(ret.errors[0].error)
     }
 
     return { acknowledgement, ...ret }
@@ -465,7 +472,7 @@ export class WorkflowOrchestratorService {
         throw ret.thrownError
       }
 
-      throw ret.errors[0].error
+      throw deserializeError(ret.errors[0].error)
     }
 
     return ret
@@ -536,7 +543,7 @@ export class WorkflowOrchestratorService {
         throw ret.thrownError
       }
 
-      throw ret.errors[0].error
+      throw deserializeError(ret.errors[0].error)
     }
 
     return ret
@@ -609,7 +616,7 @@ export class WorkflowOrchestratorService {
         throw ret.thrownError
       }
 
-      throw ret.errors[0].error
+      throw deserializeError(ret.errors[0].error)
     }
 
     return ret

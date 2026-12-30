@@ -1,0 +1,146 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Välj region",
+      "chooseSalesChannelHint": "Välj försäljningskanal",
+      "selectSalesChannel": "Välj försäljningskanal",
+      "emailHint": "Ange en e-postadress som ska kopplas till beställningen",
+      "emailDisabledTooltip": "Du kan inte ändra e-postadressen när en kund är vald",
+      "customerHint": "Välj en befintlig kund",
+      "selectCustomer": "Välj kund"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Antingen en kund eller en e-postadress måste anges",
+      "shippingAddressRequired": "Leveransadress krävs",
+      "billingAddressRequired": "Faktureringsadress krävs"
+    },
+    "header": "Orderutkast #{{displayId}}",
+    "total": "Totalt",
+    "deleteDraftOrder": "Ta bort orderutkast",
+    "convertToOrder": "Konvertera till beställning",
+    "convertWarning": "Du håller på att konvertera det här orderutkastet till en beställning. Den här åtgärden kan inte ångras.",
+    "convertSuccessToast": "Orderutkastet har konverterats till en beställning",
+    "jsonDescription": "Visa JSON-representationen av orderutkastet.",
+    "loading": "Laddar data för orderutkastet, vänta...",
+    "numberInput": {
+      "decrease": "Minska med {{step}}",
+      "increase": "Öka med {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "Det finns en väntande redigering av det här orderutkastet utan ändringar. Klicka nedan för att avbryta den, eller öppna en av menyerna för att börja göra ändringar.",
+      "withChanges": "Det finns en väntande redigering av det här orderutkastet med ändringar. Klicka nedan för att avbryta den, eller fortsätt för att slutföra redigeringen."
+    },
+    "edit": {
+      "requestError": "Det gick inte att begära redigering av beställningen: {{message}}",
+      "confirmError": "Det gick inte att bekräfta redigeringen av beställningen: {{message}}"
+    },
+    "activity": {
+      "created": "Orderutkast skapat",
+      "transferred": "Överfört",
+      "transferredDescription": "Orderutkast överfört",
+      "customerUpdated": "Kund uppdaterad",
+      "salesChannelUpdated": "Försäljningskanal uppdaterad",
+      "items": {
+        "updated": "Artiklar uppdaterade",
+        "added": "Artiklar tillagda",
+        "removed": "Artiklar borttagna",
+        "addedCount_one": "Lade till {{count}} artikel",
+        "addedCount_other": "Lade till {{count}} artiklar",
+        "removedCount_one": "Tog bort {{count}} artikel",
+        "removedCount_other": "Tog bort {{count}} artiklar"
+      },
+      "shipping": {
+        "updated": "Fraktmetoder uppdaterade",
+        "added": "Fraktmetoder tillagda",
+        "removed": "Fraktmetoder borttagna",
+        "addedCount_one": "Lade till {{count}} fraktmetod",
+        "addedCount_other": "Lade till {{count}} fraktmetoder",
+        "removedCount_one": "Tog bort {{count}} fraktmetod",
+        "removedCount_other": "Tog bort {{count}} fraktmetoder"
+      },
+      "promotions": {
+        "updated": "Kampanjer uppdaterade",
+        "added": "Kampanjer tillagda",
+        "removed": "Kampanjer borttagna",
+        "addedCount_one": "Lade till {{count}} kampanj",
+        "addedCount_other": "Lade till {{count}} kampanjer",
+        "removedCount_one": "Tog bort {{count}} kampanj",
+        "removedCount_other": "Tog bort {{count}} kampanjer"
+      }
+    },
+    "addresses": {
+      "billing": "Fakturering",
+      "shippingHint": "Adress som används för frakt",
+      "billingHint": "Adress som används för fakturering",
+      "sameAsShippingHint": "Använd samma adress för fakturering och frakt",
+      "savedAddressesLabel": "Sparade adresser",
+      "savedAddressesHint": "Välj en av kundens sparade adresser.",
+      "selectShippingAddress": "Välj leveransadress",
+      "selectBillingAddress": "Välj faktureringsadress",
+      "editShippingDescription": "Redigera leveransadressen för orderutkastet",
+      "editBillingDescription": "Redigera faktureringsadressen för orderutkastet"
+    },
+    "email": {
+      "description": "Redigera e-postadressen för orderutkastet"
+    },
+    "metadata": {
+      "description": "Lägg till metadata i orderutkastet."
+    },
+    "salesChannel": {
+      "description": "Uppdatera vilken försäljningskanal orderutkastet är kopplat till"
+    },
+    "transferOwnership": {
+      "description": "Överför ägarskapet för det här orderutkastet till en ny kund",
+      "currentOwnerHint": "Kunden som för närvarande är kopplad till det här orderutkastet.",
+      "newCustomerLabel": "Ny kund",
+      "newCustomerHint": "Kunden som orderutkastet ska överföras till."
+    },
+    "promotions": {
+      "edit": "Redigera kampanjer",
+      "applyLabel": "Tillämpa kampanjer",
+      "applyHint": "Hantera kampanjer som ska tillämpas på beställningen."
+    },
+    "items": {
+      "edit": "Redigera artiklar",
+      "editCustomItems": "Redigera anpassade artiklar",
+      "description": "Redigera artiklarna i orderutkastet",
+      "hint": "Välj artiklar från produktkatalogen.",
+      "search": "Sök artiklar",
+      "emptyHeading": "Det finns inga artiklar i den här beställningen",
+      "emptyDescription": "Lägg till artiklar i beställningen för att komma igång.",
+      "notFoundHeading": "Inga artiklar hittades",
+      "notFoundDescription": "Inga artiklar hittades för \"{{query}}\".",
+      "addVariantsHint": "Välj produktvarianter att lägga till i beställningen.",
+      "update": "Uppdatera artiklar",
+      "stock": "Lager",
+      "available": "{{quantity}} tillgängliga",
+      "customItemDescription": "Lägg till en anpassad artikel i beställningen. Detta lägger till en ny orderrad som inte är kopplad till en befintlig produkt.",
+      "titleHint": "Ange artikelns titel",
+      "unitPriceHint": "Ange artikelns styckpris",
+      "quantityHint": "Ange artikelns antal",
+      "add": "Lägg till artikel"
+    },
+    "shipping": {
+      "edit": "Redigera frakt",
+      "add": "Lägg till frakt",
+      "noItems": "Det här orderutkastet har inga artiklar just nu. Lägg till artiklar i beställningen innan du lägger till frakt.",
+      "hint": "Välj vilka fraktmetoder som ska användas för artiklarna i beställningen.",
+      "action": "Åtgärd",
+      "addOption": "Lägg till fraktalternativ",
+      "removeOption": "Ta bort fraktalternativ",
+      "update": "Uppdatera",
+      "methodHint": "Lägg till en fraktmetod för den valda fraktprofilen. Du kan se vilka artiklar som ska skickas med den här metoden i förhandsvisningen nedan.",
+      "itemsToShipLabel": "Artiklar att skicka",
+      "itemsToShipHint": "Artiklar med den valda fraktprofilen.",
+      "locationHint": "Välj varifrån du vill skicka artiklarna.",
+      "selectLocation": "Välj plats",
+      "chooseLocationAndProfileFirst": "Välj först en plats och en fraktprofil.",
+      "chooseLocationFirst": "Välj först en plats.",
+      "chooseProfileFirst": "Välj först en fraktprofil.",
+      "optionHint": "Välj fraktalternativet som ska användas.",
+      "selectOption": "Välj fraktalternativ",
+      "customAmountLabel": "Eget belopp",
+      "customAmountHint": "Ange ett eget belopp för fraktalternativet."
+    }
+  }
+}

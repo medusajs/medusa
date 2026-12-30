@@ -24,7 +24,9 @@ const GiftCardProductsPage = () => {
 }
 
 export const config = defineRouteConfig({
-  label: "Gift Card Products",
+  label: "giftCardProducts.domain",
+  translationNs: "translation",
+  permissions: ["product:read"],
 })
 
 export default GiftCardProductsPage

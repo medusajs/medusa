@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useDate, usePermissions } from "@medusajs/dashboard/hooks";
 import { Calendar } from "@medusajs/icons";
 import {
   Badge,
@@ -8,16 +9,20 @@ import {
   StatusBadge,
   Text,
 } from "@medusajs/ui";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { AdminGiftCard } from "../../../../../types";
 import { ActionMenu } from "../../../../components/action-menu";
 import { SectionRow } from "../../../../components/section-row";
 import { Thumbnail } from "../../../../components/thumbnail";
-import { getFullDate } from "../../../../utils/date-utils";
 import { formatAmount } from "../../../../utils/format-amount";
-import { formatDate, getRelativeDate } from "../../../../utils/format-date";
 
 const GiftCardGeneralSection = ({ giftCard }: { giftCard: AdminGiftCard }) => {
+  const { t } = useTranslation();
+  const { getFullDate, getRelativeDate } = useDate();
+  const { hasPermission } = usePermissions();
+  const canUpdate = hasPermission("gift_card:update");
+
   const hasGiftCardExpired = useMemo(() => {
     return giftCard.expires_at && new Date(giftCard.expires_at) < new Date();
   }, [giftCard.expires_at]);
@@ -41,34 +46,36 @@ const GiftCardGeneralSection = ({ giftCard }: { giftCard: AdminGiftCard }) => {
 
         <div className="flex items-center gap-x-4">
           {hasGiftCardExpired && (
-            <StatusBadge color="orange">Expired</StatusBadge>
+            <StatusBadge color="orange">{t("statuses.expired")}</StatusBadge>
           )}
-          <ActionMenu
-            groups={[
-              {
-                actions: [
-                  {
-                    icon: <Calendar />,
-                    label: "Edit expiration date",
-                    to: "expiration",
-                  },
-                ],
-              },
-            ]}
-          />
+          {canUpdate && (
+            <ActionMenu
+              groups={[
+                {
+                  actions: [
+                    {
+                      icon: <Calendar />,
+                      label: t("giftCards.expiration.edit"),
+                      to: "expiration",
+                    },
+                  ],
+                },
+              ]}
+            />
+          )}
         </div>
       </div>
 
       {giftCard.line_item?.product && (
         <SectionRow
-          title="Gift card product"
+          title={t("giftCards.giftCardProduct")}
           value={
             <Link
               to={`/products/${giftCard.line_item?.product?.id}`}
               className="text-ui-fg-base text-sm"
             >
               <div className="flex h-full w-full max-w-[250px] items-center gap-x-3 overflow-hidden">
-                <div className="w-fit flex-shrink-0">
+                <div className="w-fit shrink-0">
                   <Thumbnail
                     size="small"
                     src={giftCard.line_item?.product?.thumbnail}
@@ -87,7 +94,7 @@ const GiftCardGeneralSection = ({ giftCard }: { giftCard: AdminGiftCard }) => {
       )}
 
       <SectionRow
-        title="Currency"
+        title={t("fields.currency")}
         value={
           <Badge size="xsmall" className="text-ui-fg-base rounded-xl px-2">
             {giftCard.currency_code.toUpperCase()}
@@ -96,17 +103,21 @@ const GiftCardGeneralSection = ({ giftCard }: { giftCard: AdminGiftCard }) => {
       />
 
       <SectionRow
-        title="Value"
+        title={t("fields.value")}
         value={formatAmount(giftCard.value, giftCard.currency_code)}
       />
 
       <SectionRow
-        title="Expiration Date"
-        value={formatDate(giftCard.expires_at)}
+        title={t("giftCards.expiration.label")}
+        value={
+          giftCard.expires_at
+            ? getFullDate({ date: giftCard.expires_at, includeTime: true })
+            : "-"
+        }
       />
 
       <SectionRow
-        title="Creation Date"
+        title={t("giftCards.creationDate")}
         value={getRelativeDate(giftCard.created_at)}
       />
     </Container>

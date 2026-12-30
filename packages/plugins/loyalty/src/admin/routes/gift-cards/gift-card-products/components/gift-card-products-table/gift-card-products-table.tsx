@@ -1,8 +1,10 @@
+import { usePermissions } from "@medusajs/dashboard/hooks";
 import { Container } from "@medusajs/ui";
 import { Fragment } from "react";
 import { Outlet } from "react-router-dom";
 
 import { AdminProduct } from "@medusajs/framework/types";
+import { useTranslation } from "react-i18next";
 import { DataTable } from "../../../../../components/data-table";
 import { useProducts } from "../../../../../hooks/api/products";
 import { useGiftCardProductsTableColumns } from "./columns";
@@ -12,6 +14,7 @@ import { useGiftCardProductsTableQuery } from "./query";
 const PAGE_SIZE = 10;
 
 export function GiftCardProductsTable() {
+  const { t } = useTranslation();
   const queryParams = useGiftCardProductsTableQuery({
     pageSize: PAGE_SIZE,
   });
@@ -28,6 +31,8 @@ export function GiftCardProductsTable() {
 
   const columns = useGiftCardProductsTableColumns();
   const filters = useGiftCardProductsFilters();
+  const { hasPermission } = usePermissions();
+  const canCreate = hasPermission("product:create");
 
   return (
     <Fragment>
@@ -41,22 +46,26 @@ export function GiftCardProductsTable() {
           pageSize={PAGE_SIZE}
           rowCount={count}
           enableSearch={false}
-          heading="Gift Card Products"
-          actions={[
-            {
-              label: "Create",
-              to: "create",
-            },
-          ]}
+          heading={t("giftCardProducts.domain")}
+          actions={
+            canCreate
+              ? [
+                  {
+                    label: t("actions.create"),
+                    to: "create",
+                  },
+                ]
+              : []
+          }
           rowHref={(row: AdminProduct) => `${row.id}`}
           emptyState={{
             empty: {
-              heading: "No gift card products found",
-              description: "Create a new gift card product to get started.",
+              heading: t("giftCardProducts.list.empty.heading"),
+              description: t("giftCardProducts.list.empty.description"),
             },
             filtered: {
-              heading: "No results found",
-              description: "No gift card products match your filter criteria.",
+              heading: t("general.noResultsTitle"),
+              description: t("giftCardProducts.list.filtered.description"),
             },
           }}
         />

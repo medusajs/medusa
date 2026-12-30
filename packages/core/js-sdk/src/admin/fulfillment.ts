@@ -85,7 +85,7 @@ export class Fulfillment {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminFulfillmentResponse>(
-      `/admin/fulfillments/${id}/cancel`,
+      `/admin/fulfillments/${encodeURIComponent(id)}/cancel`,
       {
         method: "POST",
         body: {},
@@ -127,7 +127,7 @@ export class Fulfillment {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminFulfillmentResponse>(
-      `/admin/fulfillments/${id}/shipment`,
+      `/admin/fulfillments/${encodeURIComponent(id)}/shipment`,
       {
         method: "POST",
         headers,

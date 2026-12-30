@@ -11,10 +11,15 @@ import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
 export type UpdateProductOptionValuesOnProductStepInput =
   ProductTypes.ProductOptionProductValueUpdate[]
 
+const hasChanges = (
+  pair: ProductTypes.ProductOptionProductValueUpdate
+): boolean => !!pair.add?.length || !!pair.remove?.length || !!pair.ranks
+
 export const updateProductOptionValuesOnProductStepId =
   "update-product-option-values-on-product"
 /**
- * This step updates product option values linked to products.
+ * This step updates product option values linked to products, and the rank of
+ * the values of exclusive options.
  */
 export const updateProductOptionValuesOnProductStep = createStep(
   updateProductOptionValuesOnProductStepId,
@@ -22,9 +27,7 @@ export const updateProductOptionValuesOnProductStep = createStep(
     updates: UpdateProductOptionValuesOnProductStepInput,
     { container }
   ) => {
-    const effectiveUpdates = updates.filter(
-      (pair) => pair.add?.length || pair.remove?.length
-    )
+    const effectiveUpdates = updates.filter(hasChanges)
 
     if (!effectiveUpdates.length) {
       return new StepResponse(void 0, [])
@@ -40,12 +43,26 @@ export const updateProductOptionValuesOnProductStep = createStep(
     )
 
     const existingValueIdsByPairKey = new Map<string, Set<string>>()
+    const existingValueRanksByPairKey = new Map<
+      string,
+      Record<string, number>
+    >()
     for (const product of products) {
       for (const option of product.options ?? []) {
-        const valueIds = (option.values ?? []).map((value) => value.id)
+        const key = `${product.id}_${option.id}`
+        const values = option.values ?? []
+
         existingValueIdsByPairKey.set(
-          `${product.id}_${option.id}`,
-          new Set(valueIds)
+          key,
+          new Set(values.map((value) => value.id))
+        )
+        existingValueRanksByPairKey.set(
+          key,
+          Object.fromEntries(
+            values
+              .filter((value) => value.rank != null)
+              .map((value) => [value.value, value.rank!])
+          )
         )
       }
     }
@@ -86,9 +103,10 @@ export const updateProductOptionValuesOnProductStep = createStep(
           product_option_id: pair.product_option_id,
           add: actualRemoves,
           remove: actualAdds,
+          ranks: pair.ranks ? existingValueRanksByPairKey.get(key) : undefined,
         }
       })
-      .filter((pair) => pair.add?.length || pair.remove?.length)
+      .filter(hasChanges)
 
     return new StepResponse(void 0, compensation)
   },

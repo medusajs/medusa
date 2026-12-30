@@ -24,6 +24,13 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'release' || github.event_name == 'workflow_dispatch'}}
     steps:
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.MEDUSA_APP_ID }}
+          private-key: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
+
       - name: Cancel Previous Runs
         uses: styfle/cancel-workflow-action@0.11.0
         with:
@@ -38,6 +45,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          check-latest: true
           cache: "yarn"
 
       - name: Install dependencies
@@ -57,20 +65,12 @@ jobs:
         run: yarn build:packages
 
       - name: Install Utils dependencies
-        run: yarn install
+        run: ./ci-install.sh
         working-directory: www/utils
 
       - name: Build Utils packages
         run: yarn build
         working-directory: www/utils
-
-      - name: Run docblock generator
-        run: "yarn generate:dml"
-        working-directory: www/utils
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GIT_OWNER: ${{ github.repository_owner }}
-          GIT_REPO: medusa
 
       - name: Run docblock generator
         run: "yarn generate:events"
@@ -102,6 +102,7 @@ jobs:
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54  # v4
         with:
+          token: ${{ steps.app-token.outputs.token }}
           commit-message: "chore(docs): Generated References (automated)"
           base: "develop"
           title: "chore(docs): Generated References (automated)"
@@ -119,6 +120,13 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'release' || github.event_name == 'workflow_dispatch' || github.event.inputs.referenceName == 'all' || github.event.inputs.referenceName == 'api' }}
     steps:
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.MEDUSA_APP_ID }}
+          private-key: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
+
       - name: Cancel Previous Runs
         uses: styfle/cancel-workflow-action@0.11.0
         with:
@@ -133,6 +141,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          check-latest: true
           cache: "yarn"
 
       - name: Install dependencies
@@ -152,7 +161,7 @@ jobs:
         run: yarn build:packages
 
       - name: Install www/utils Dependencies
-        run: yarn
+        run: ./ci-install.sh
         working-directory: www/utils
 
       - name: Build www/utils packages
@@ -193,6 +202,7 @@ jobs:
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54  # v4
         with:
+          token: ${{ steps.app-token.outputs.token }}
           commit-message: "chore(docs): Generated API Reference (automated)"
           base: "develop"
           title: "chore(docs): Updated API Reference (automated)"
@@ -205,65 +215,17 @@ jobs:
             www/utils/generated/events-output.json
           branch: "docs/generate-api-ref"
           branch-suffix: "timestamp"
-  dml:
-    name: Generate DML JSON files
-    runs-on: ubuntu-latest
-    steps:
-      - name: Cancel Previous Runs
-        uses: styfle/cancel-workflow-action@0.11.0
-        with:
-          access_token: ${{ github.token }}
-
-      - name: Checkout
-        uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
-
-      - name: Setup Node.js environment
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: "yarn"
-
-      - name: Install dependencies
-        uses: ./.github/actions/cache-deps
-        with:
-          extension: reference
-
-      - name: Build Packages
-        run: yarn build
-
-      - name: Install www/utils Dependencies
-        run: yarn
-        working-directory: www/utils
-
-      - name: Build www/utils packages
-        run: yarn build
-        working-directory: www/utils
-
-      - name: Run docblock generator
-        run: "yarn generate:dml"
-        working-directory: www/utils
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GIT_OWNER: ${{ github.repository_owner }}
-          GIT_REPO: medusa
-
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54  # v4
-        with:
-          commit-message: "chore(docs): Generated DML JSON files (automated)"
-          title: "chore(docs): Generated DML JSON files (automated)"
-          body: "This PR holds all generated DML JSON files for the upcoming release."
-          branch: "chore/generate-dml-json"
-          branch-suffix: "timestamp"
-          add-paths: www/utils/generated/dml-output/**
-          base: "develop"
-          labels: "type: chore"
   ui:
     runs-on: ubuntu-latest
     if: ${{ github.event_name == 'release' || github.event_name == 'workflow_dispatch' || github.event.inputs.referenceName == 'all' || github.event.inputs.referenceName == 'ui' }}
     steps:
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.MEDUSA_APP_ID }}
+          private-key: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
+
       - name: Cancel Previous Runs
         uses: styfle/cancel-workflow-action@0.11.0
         with:
@@ -278,6 +240,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          check-latest: true
           cache: "yarn"
 
       - name: Install dependencies
@@ -297,7 +260,7 @@ jobs:
         run: yarn build:packages
 
       - name: Install Utils dependencies
-        run: yarn install
+        run: ./ci-install.sh
         working-directory: www/utils
 
       - name: Build Utils dependencies
@@ -319,6 +282,7 @@ jobs:
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54  # v4
         with:
+          token: ${{ steps.app-token.outputs.token }}
           commit-message: "chore(docs): Generated + Updated UI Reference (automated)"
           base: "develop"
           title: "chore(docs): Updated UI Reference (automated)"

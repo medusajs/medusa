@@ -1,3 +1,4 @@
+import { usePermissions } from "@medusajs/dashboard/hooks"
 import { Plus, ReceiptPercent } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import {
@@ -10,9 +11,14 @@ import {
   toast,
   usePrompt,
 } from "@medusajs/ui"
+import { useTranslation } from "react-i18next"
 import { Link, useNavigate } from "react-router-dom"
 import { useConvertDraftOrder } from "../../hooks/api/draft-orders"
 import { getLocaleAmount, getStylizedAmount } from "../../lib/data/currencies"
+import {
+  EDIT_DRAFT_ORDER_PERMISSIONS,
+  EDIT_DRAFT_ORDER_PROMOTIONS_PERMISSIONS,
+} from "../../lib/permissions"
 import { ActionMenu } from "../common/action-menu"
 import { Thumbnail } from "../common/thumbnail"
 
@@ -23,34 +29,51 @@ interface SummarySectionProps {
 }
 
 export const SummarySection = ({ order }: SummarySectionProps) => {
+  const { t } = useTranslation()
   const promotions: HttpTypes.AdminPromotion[] | null = order.promotions || []
+  const { hasAllPermissions, hasPermission } = usePermissions()
+  const canEditItems = hasAllPermissions(EDIT_DRAFT_ORDER_PERMISSIONS)
+  const canEditPromotions = hasAllPermissions(
+    EDIT_DRAFT_ORDER_PROMOTIONS_PERMISSIONS
+  )
+  const canConvert = hasPermission("order:update")
 
   return (
     <Container className="p-0 overflow-hidden">
       <div className="px-6 py-4 flex items-center justify-between gap-x-4">
-        <Heading>Summary</Heading>
-        <ActionMenu
-          groups={[
-            {
-              actions: [
-                {
-                  label: "Edit items",
-                  icon: <Plus />,
-                  to: "items",
-                },
-              ],
-            },
-            {
-              actions: [
-                {
-                  label: "Edit promotions",
-                  icon: <ReceiptPercent />,
-                  to: "promotions",
-                },
-              ],
-            },
-          ]}
-        />
+        <Heading>{t("fields.summary")}</Heading>
+        {(canEditItems || canEditPromotions) && (
+          <ActionMenu
+            groups={[
+              ...(canEditItems
+                ? [
+                    {
+                      actions: [
+                        {
+                          label: t("draftOrders.items.edit"),
+                          icon: <Plus />,
+                          to: "items",
+                        },
+                      ],
+                    },
+                  ]
+                : []),
+              ...(canEditPromotions
+                ? [
+                    {
+                      actions: [
+                        {
+                          label: t("draftOrders.promotions.edit"),
+                          icon: <ReceiptPercent />,
+                          to: "promotions",
+                        },
+                      ],
+                    },
+                  ]
+                : []),
+            ]}
+          />
+        )}
       </div>
       <Divider variant="dashed" />
       <div>
@@ -83,8 +106,12 @@ export const SummarySection = ({ order }: SummarySectionProps) => {
           order.items?.reduce((acc, item) => acc + item.quantity, 0) || 0
         }
       />
-      <Divider variant="dashed" />
-      <Footer order={order} />
+      {canConvert && (
+        <>
+          <Divider variant="dashed" />
+          <Footer order={order} />
+        </>
+      )}
     </Container>
   )
 }
@@ -158,16 +185,17 @@ const Total = ({
   itemSubTotal,
   itemCount,
 }: TotalProps) => {
+  const { t } = useTranslation()
   return (
     <div className="flex flex-col px-6 py-4 gap-y-2">
       {itemCount > 0 && (
         <div className="grid grid-cols-3 items-center justify-between gap-x-4 text-ui-fg-subtle">
           <Text size="small" leading="compact">
-            Subtotal
+            {t("fields.subtotal")}
           </Text>
           <div className="flex items-center justify-end">
             <Text size="small" leading="compact">
-              {`${itemCount} ${itemCount === 1 ? "item" : "items"}`}
+              {t("general.items", { count: itemCount })}
             </Text>
           </div>
           <div className="flex items-center justify-end">
@@ -180,7 +208,7 @@ const Total = ({
       {shippingSubtotal !== null && (
         <div className="flex items-center justify-between gap-x-4 text-ui-fg-subtle">
           <Text size="small" leading="compact">
-            Shipping
+            {t("fields.shipping")}
           </Text>
           <Text size="small" leading="compact">
             {getLocaleAmount(shippingSubtotal, currencyCode)}
@@ -197,7 +225,7 @@ const Total = ({
           )}
         >
           <Text size="small" leading="compact">
-            Discount
+            {t("fields.discount")}
           </Text>
           <div className="flex items-center justify-end gap-x-2">
             {promotions.map((promotion) => (
@@ -218,7 +246,7 @@ const Total = ({
       {taxTotal !== null && (
         <div className="flex items-center justify-between gap-x-4 text-ui-fg-subtle">
           <Text size="small" leading="compact">
-            Tax
+            {t("fields.tax")}
           </Text>
           <Text size="small" leading="compact">
             {taxTotal > 0 ? getLocaleAmount(taxTotal, currencyCode) : "-"}
@@ -227,7 +255,7 @@ const Total = ({
       )}
       <div className="flex items-center justify-between gap-x-4">
         <Text size="small" leading="compact" weight="plus">
-          Total
+          {t("draftOrders.total")}
         </Text>
         <Text
           size="small"
@@ -243,6 +271,7 @@ const Total = ({
 }
 
 const Footer = ({ order }: { order: HttpTypes.AdminOrder }) => {
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const prompt = usePrompt()
 
@@ -252,9 +281,10 @@ const Footer = ({ order }: { order: HttpTypes.AdminOrder }) => {
 
   const handleConvert = async () => {
     const res = await prompt({
-      title: "Are you sure?",
-      description:
-        "You are about to convert this draft order to an order. This action cannot be undone.",
+      title: t("general.areYouSure"),
+      description: t("draftOrders.convertWarning"),
+      confirmText: t("actions.confirm"),
+      cancelText: t("actions.cancel"),
       variant: "confirmation",
     })
 
@@ -264,7 +294,7 @@ const Footer = ({ order }: { order: HttpTypes.AdminOrder }) => {
 
     await convertDraftOrder(undefined, {
       onSuccess: () => {
-        toast.success("Draft order converted to order")
+        toast.success(t("draftOrders.convertSuccessToast"))
         navigate(`/orders/${order.id}`)
       },
       onError: (error) => {
@@ -281,7 +311,7 @@ const Footer = ({ order }: { order: HttpTypes.AdminOrder }) => {
         isLoading={isPending}
         onClick={handleConvert}
       >
-        Convert to order
+        {t("draftOrders.convertToOrder")}
       </Button>
     </div>
   )

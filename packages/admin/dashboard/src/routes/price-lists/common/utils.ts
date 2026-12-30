@@ -92,25 +92,24 @@ const extractPricesFromVariants = (
     if (priceType === "region") {
       rules.region_id = id
     }
-    if (price.min_quantity) {
-      rules.min_quantity = price.min_quantity.toString()
-    }
-    if (price.max_quantity) {
-      rules.max_quantity = price.max_quantity.toString()
-    }
 
     return {
       amount: castNumber(price.amount!),
       currency_code: currencyCode,
       variant_id: variantId,
+      ...(price.min_quantity
+        ? { min_quantity: castNumber(price.min_quantity) }
+        : {}),
+      ...(price.max_quantity
+        ? { max_quantity: castNumber(price.max_quantity) }
+        : {}),
       rules: Object.keys(rules).length > 0 ? rules : undefined,
     }
   }
 
   const processPrices = (
     pricesMap:
-      | Record<string, PriceListCreateCurrencyPrice[] | undefined>
-      | undefined,
+      Record<string, PriceListCreateCurrencyPrice[] | undefined> | undefined,
     priceType: "region" | "currency"
   ) => {
     return Object.entries(pricesMap || {}).flatMap(([id, prices]) => {
@@ -161,7 +160,14 @@ export function initRecord(
 
     const isRegionPrice = !!price.rules?.region_id
 
-    const isTiered = !!(price.rules?.min_quantity || price.rules?.max_quantity)
+    const minQuantity = (
+      price.min_quantity ?? price.rules?.min_quantity
+    )?.toString()
+    const maxQuantity = (
+      price.max_quantity ?? price.rules?.max_quantity
+    )?.toString()
+
+    const isTiered = !!(minQuantity || maxQuantity)
 
     if (isRegionPrice) {
       const regionId = price.rules.region_id as string
@@ -171,8 +177,8 @@ export function initRecord(
         {
           amount: price.amount.toString(),
           id: price.id,
-          min_quantity: price.rules?.min_quantity?.toString(),
-          max_quantity: price.rules?.max_quantity?.toString(),
+          min_quantity: minQuantity,
+          max_quantity: maxQuantity,
         },
       ]
     } else {
@@ -184,8 +190,8 @@ export function initRecord(
         {
           amount: price.amount.toString(),
           id: price.id,
-          min_quantity: price.rules?.min_quantity?.toString(),
-          max_quantity: price.rules?.max_quantity?.toString(),
+          min_quantity: minQuantity,
+          max_quantity: maxQuantity,
         },
       ]
     }
@@ -230,10 +236,13 @@ export function convertToPriceArray(
 ) {
   const prices: PriceObject[] = []
 
-  const regionCurrencyMap = regions.reduce((map, region) => {
-    map[region.id] = region.currency_code
-    return map
-  }, {} as Record<string, string>)
+  const regionCurrencyMap = regions.reduce(
+    (map, region) => {
+      map[region.id] = region.currency_code
+      return map
+    },
+    {} as Record<string, string>
+  )
 
   for (const [_productId, product] of Object.entries(data || {})) {
     const { variants } = product || {}
@@ -246,8 +255,7 @@ export function convertToPriceArray(
 
       const processCurrencyPrices = (
         currencyPricesMap:
-          | Record<string, PriceListUpdateCurrencyPrice[] | undefined>
-          | undefined
+          Record<string, PriceListUpdateCurrencyPrice[] | undefined> | undefined
       ) => {
         for (const [currencyCode, currencyPrices] of Object.entries(
           currencyPricesMap || {}
@@ -281,8 +289,7 @@ export function convertToPriceArray(
 
       const processRegionPrices = (
         regionPricesMap:
-          | Record<string, PriceListUpdateRegionPrice[] | undefined>
-          | undefined
+          Record<string, PriceListUpdateRegionPrice[] | undefined> | undefined
       ) => {
         for (const [regionId, regionPrices] of Object.entries(
           regionPricesMap || {}
@@ -332,12 +339,6 @@ function createMapKey(obj: PriceObject) {
 function buildPriceRules(price: PriceObject): Record<string, string> {
   return {
     ...(price.regionId ? { region_id: price.regionId } : {}),
-    ...(price.minQuantity
-      ? { min_quantity: price.minQuantity.toString() }
-      : {}),
-    ...(price.maxQuantity
-      ? { max_quantity: price.maxQuantity.toString() }
-      : {}),
   }
 }
 
@@ -349,15 +350,21 @@ export function comparePrices(
   const pricesToCreate: HttpTypes.AdminCreatePriceListPrice[] = []
   const pricesToDelete: string[] = []
 
-  const initialPriceMap = initialPrices.reduce((map, price) => {
-    map[createMapKey(price)] = price
-    return map
-  }, {} as Record<string, (typeof initialPrices)[0]>)
+  const initialPriceMap = initialPrices.reduce(
+    (map, price) => {
+      map[createMapKey(price)] = price
+      return map
+    },
+    {} as Record<string, (typeof initialPrices)[0]>
+  )
 
-  const newPriceMap = newPrices.reduce((map, price) => {
-    map[createMapKey(price)] = price
-    return map
-  }, {} as Record<string, (typeof newPrices)[0]>)
+  const newPriceMap = newPrices.reduce(
+    (map, price) => {
+      map[createMapKey(price)] = price
+      return map
+    },
+    {} as Record<string, (typeof newPrices)[0]>
+  )
 
   const keys = new Set([
     ...Object.keys(initialPriceMap),
@@ -384,6 +391,8 @@ export function comparePrices(
             variant_id: newPrice.variantId,
             currency_code: newPrice.currencyCode,
             amount: newPrice.amount,
+            min_quantity: newPrice.minQuantity ?? null,
+            max_quantity: newPrice.maxQuantity ?? null,
             rules: Object.keys(rules).length > 0 ? rules : undefined,
           })
         }
@@ -397,6 +406,12 @@ export function comparePrices(
         variant_id: newPrice.variantId,
         currency_code: newPrice.currencyCode,
         amount: newPrice.amount,
+        ...(newPrice.minQuantity
+          ? { min_quantity: newPrice.minQuantity }
+          : {}),
+        ...(newPrice.maxQuantity
+          ? { max_quantity: newPrice.maxQuantity }
+          : {}),
         rules: Object.keys(rules).length > 0 ? rules : undefined,
       })
     }

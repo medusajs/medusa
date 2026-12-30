@@ -101,7 +101,7 @@ export class RoutesSorter<T extends Route> {
     keyof RoutesBranch<T>,
     keyof RoutesBranch<T>,
     keyof RoutesBranch<T>,
-    keyof RoutesBranch<T>
+    keyof RoutesBranch<T>,
   ] = ["global", "wildcard", "regex", "static", "params"]
 
   /**
@@ -206,7 +206,7 @@ export class RoutesSorter<T extends Route> {
 
       if (!route.methods && !route.method) {
         bucket = "global"
-      } else if (segment.startsWith("*")) {
+      } else if (segment.startsWith("*") || segment.startsWith("{*")) {
         bucket = "wildcard"
       } else if (segment.startsWith(":")) {
         bucket = "params"
@@ -236,7 +236,7 @@ export class RoutesSorter<T extends Route> {
       keyof RoutesBranch<T>,
       keyof RoutesBranch<T>,
       keyof RoutesBranch<T>,
-      keyof RoutesBranch<T>
+      keyof RoutesBranch<T>,
     ]
   ) {
     const branchRoutes = Object.keys(routeBranch).reduce<{
@@ -313,7 +313,7 @@ export class RoutesSorter<T extends Route> {
       keyof RoutesBranch<T>,
       keyof RoutesBranch<T>,
       keyof RoutesBranch<T>,
-      keyof RoutesBranch<T>
+      keyof RoutesBranch<T>,
     ]
   ) {
     this.#routesToProcess.map((route) => this.#processRoute(route))

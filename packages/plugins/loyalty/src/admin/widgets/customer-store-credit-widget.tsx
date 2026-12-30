@@ -1,5 +1,7 @@
 import { defineWidgetConfig } from "@medusajs/admin-sdk";
+import { usePermissions } from "@medusajs/dashboard/hooks";
 import { Button, Container } from "@medusajs/ui";
+import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 import { Header } from "../components/header";
 import { NoRecords } from "../components/no-records";
@@ -9,14 +11,21 @@ import CreditCardIcon from "../routes/store-credit-accounts/[id]/components/cred
 import { formatAmount } from "../utils/format-amount";
 
 const CustomerStoreCreditWidget = () => {
+  const { t } = useTranslation();
   const params = useParams();
+  const { hasPermission } = usePermissions();
+  const canRead = hasPermission("store_credit_account:read");
+  const canCreate = hasPermission("store_credit_account:create");
 
   const { store_credit_accounts: storeCreditAccounts, isPending } =
-    useStoreCreditAccounts({
-      customer_id: params.id!,
-    });
+    useStoreCreditAccounts(
+      {
+        customer_id: params.id!,
+      },
+      { enabled: canRead }
+    );
 
-  if (isPending) {
+  if (!canRead || isPending) {
     return null;
   }
 
@@ -25,26 +34,34 @@ const CustomerStoreCreditWidget = () => {
   return (
     <Container className="p-0">
       <Header
-        title="Store Credit Accounts"
-        actions={[
-          {
-            type: "custom",
-            children: (
-              <Link to={createHref}>
-                <Button variant="secondary" size="small">
-                  Create
-                </Button>
-              </Link>
-            ),
-          },
-        ]}
+        title={t("storeCredits.accounts")}
+        actions={
+          canCreate
+            ? [
+                {
+                  type: "custom",
+                  children: (
+                    <Link to={createHref}>
+                      <Button variant="secondary" size="small">
+                        {t("actions.create")}
+                      </Button>
+                    </Link>
+                  ),
+                },
+              ]
+            : []
+        }
       />
 
       {!storeCreditAccounts?.length && (
         <NoRecords
           className="border-t"
-          title="No store credit accounts"
-          message="Create an account to credit this customer"
+          title={t("storeCredits.customerWidget.emptyHeading")}
+          message={
+            canCreate
+              ? t("storeCredits.customerWidget.emptyDescription")
+              : t("storeCredits.customerWidget.emptyDescriptionReadOnly")
+          }
           icon={null}
         />
       )}
@@ -53,7 +70,9 @@ const CustomerStoreCreditWidget = () => {
         <SidebarLink
           icon={<CreditCardIcon className="w-[32px] h-[24px]" />}
           key={storeCreditAccount.id}
-          labelKey={`${storeCreditAccount.currency_code.toUpperCase()} Account`}
+          labelKey={t("storeCredits.currencyAccount", {
+            currency: storeCreditAccount.currency_code.toUpperCase(),
+          })}
           descriptionKey={formatAmount(
             (storeCreditAccount.balance as number) ?? 0,
             storeCreditAccount.currency_code

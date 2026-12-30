@@ -16,6 +16,7 @@ import {
 } from "@medusajs/ui"
 import { ComponentPropsWithoutRef, forwardRef } from "react"
 import { useFieldArray, useForm } from "react-hook-form"
+import { useTranslation } from "react-i18next"
 import { z } from "zod"
 
 import { useParams } from "react-router-dom"
@@ -26,6 +27,8 @@ import { KeyboundForm } from "../../../../components/common/keybound-form"
 import { RouteDrawer, useRouteModal } from "../../../../components/modals"
 import { useUpdateDraftOrder } from "../../../../hooks/api/draft-orders"
 import { useOrder } from "../../../../hooks/api/orders"
+import { EDIT_DRAFT_ORDER_PERMISSIONS } from "../../../../lib/permissions"
+import { parseValues } from "../../../../lib/utils/metadata-utils"
 
 const MetadataFieldSchema = z.object({
   key: z.string(),
@@ -38,6 +41,7 @@ const MetadataSchema = z.object({
 })
 
 const Metadata = () => {
+  const { t } = useTranslation()
   const { id } = useParams()
 
   const { order, isPending, isError, error } = useOrder(id!, {
@@ -54,10 +58,12 @@ const Metadata = () => {
     <RouteDrawer>
       <RouteDrawer.Header>
         <RouteDrawer.Title asChild>
-          <Heading>Metadata</Heading>
+          <Heading>{t("metadata.header")}</Heading>
         </RouteDrawer.Title>
         <RouteDrawer.Description asChild>
-          <span className="sr-only">Add metadata to the draft order.</span>
+          <span className="sr-only">
+            {t("draftOrders.metadata.description")}
+          </span>
         </RouteDrawer.Description>
       </RouteDrawer.Header>
       {!isReady ? (
@@ -78,6 +84,7 @@ interface MetadataFormProps {
 }
 
 const MetadataForm = ({ orderId, metadata }: MetadataFormProps) => {
+  const { t } = useTranslation()
   const { handleSuccess } = useRouteModal()
 
   const hasUneditableRows = getHasUneditableRows(metadata)
@@ -92,7 +99,7 @@ const MetadataForm = ({ orderId, metadata }: MetadataFormProps) => {
   })
 
   const handleSubmit = form.handleSubmit(async (data) => {
-    const parsedData = parseValues(data)
+    const parsedData = parseValues(data, metadata)
 
     await mutateAsync(
       {
@@ -100,7 +107,7 @@ const MetadataForm = ({ orderId, metadata }: MetadataFormProps) => {
       },
       {
         onSuccess: () => {
-          toast.success("Metadata updated")
+          toast.success(t("metadata.edit.successToast"))
           handleSuccess()
         },
         onError: (error) => {
@@ -146,10 +153,14 @@ const MetadataForm = ({ orderId, metadata }: MetadataFormProps) => {
           <div className="bg-ui-bg-base shadow-elevation-card-rest grid grid-cols-1 divide-y rounded-lg">
             <div className="bg-ui-bg-subtle grid grid-cols-2 divide-x rounded-t-lg">
               <div className="txt-compact-small-plus text-ui-fg-subtle px-2 py-1.5">
-                <label id={METADATA_KEY_LABEL_ID}>Key</label>
+                <label id={METADATA_KEY_LABEL_ID}>
+                  {t("metadata.edit.labels.key")}
+                </label>
               </div>
               <div className="txt-compact-small-plus text-ui-fg-subtle px-2 py-1.5">
-                <label id={METADATA_VALUE_LABEL_ID}>Value</label>
+                <label id={METADATA_VALUE_LABEL_ID}>
+                  {t("metadata.edit.labels.value")}
+                </label>
               </div>
             </div>
             {fields.map((field, index) => {
@@ -167,7 +178,7 @@ const MetadataForm = ({ orderId, metadata }: MetadataFormProps) => {
               return (
                 <ConditionalTooltip
                   showTooltip={isDisabled}
-                  content="This row is disabled because it contains non-primitive data."
+                  content={t("metadata.edit.complexRow.tooltip")}
                   key={field.id}
                 >
                   <div className="group/table relative">
@@ -188,7 +199,7 @@ const MetadataForm = ({ orderId, metadata }: MetadataFormProps) => {
                                   aria-labelledby={METADATA_KEY_LABEL_ID}
                                   {...field}
                                   disabled={isDisabled}
-                                  placeholder="Key"
+                                  placeholder={t("metadata.edit.labels.key")}
                                 />
                               </Form.Control>
                             </Form.Item>
@@ -207,7 +218,7 @@ const MetadataForm = ({ orderId, metadata }: MetadataFormProps) => {
                                   {...field}
                                   value={isDisabled ? placeholder : value}
                                   disabled={isDisabled}
-                                  placeholder="Value"
+                                  placeholder={t("metadata.edit.labels.value")}
                                 />
                               </Form.Control>
                             </Form.Item>
@@ -236,14 +247,14 @@ const MetadataForm = ({ orderId, metadata }: MetadataFormProps) => {
                           onClick={() => insertRow(index, "above")}
                         >
                           <ArrowUpMini className="text-ui-fg-subtle" />
-                          Insert row above
+                          {t("metadata.edit.actions.insertRowAbove")}
                         </DropdownMenu.Item>
                         <DropdownMenu.Item
                           className="gap-x-2"
                           onClick={() => insertRow(index, "below")}
                         >
                           <ArrowDownMini className="text-ui-fg-subtle" />
-                          Insert row below
+                          {t("metadata.edit.actions.insertRowBelow")}
                         </DropdownMenu.Item>
                         <DropdownMenu.Separator />
                         <DropdownMenu.Item
@@ -251,7 +262,7 @@ const MetadataForm = ({ orderId, metadata }: MetadataFormProps) => {
                           onClick={() => deleteRow(index)}
                         >
                           <Trash className="text-ui-fg-subtle" />
-                          Delete row
+                          {t("metadata.edit.actions.deleteRow")}
                         </DropdownMenu.Item>
                       </DropdownMenu.Content>
                     </DropdownMenu>
@@ -261,10 +272,11 @@ const MetadataForm = ({ orderId, metadata }: MetadataFormProps) => {
             })}
           </div>
           {hasUneditableRows && (
-            <InlineTip variant="warning" label={"Some rows are disabled"}>
-              This object contains non-primitive metadata, such as arrays or
-              objects, that can't be edited here. To edit the disabled rows, use
-              the API directly.
+            <InlineTip
+              variant="warning"
+              label={t("metadata.edit.complexRow.label")}
+            >
+              {t("metadata.edit.complexRow.description")}
             </InlineTip>
           )}
         </RouteDrawer.Body>
@@ -272,11 +284,11 @@ const MetadataForm = ({ orderId, metadata }: MetadataFormProps) => {
           <div className="flex items-center justify-end gap-x-2">
             <RouteDrawer.Close asChild>
               <Button size="small" variant="secondary" type="button">
-                Cancel
+                {t("actions.cancel")}
               </Button>
             </RouteDrawer.Close>
             <Button size="small" type="submit" isLoading={isPending}>
-              Save
+              {t("actions.save")}
             </Button>
           </div>
         </RouteDrawer.Footer>
@@ -295,7 +307,7 @@ const GridInput = forwardRef<
       {...props}
       autoComplete="off"
       className={clx(
-        "txt-compact-small text-ui-fg-base placeholder:text-ui-fg-muted disabled:text-ui-fg-disabled disabled:bg-ui-bg-base bg-transparent px-2 py-1.5 outline-none",
+        "txt-compact-small text-ui-fg-base placeholder:text-ui-fg-muted disabled:text-ui-fg-disabled disabled:bg-ui-bg-base bg-transparent px-2 py-1.5 outline-hidden",
         className
       )}
     />
@@ -357,56 +369,6 @@ function getDefaultValues(
   })
 }
 
-function parseValues(
-  values: z.infer<typeof MetadataSchema>
-): Record<string, any> | null {
-  const metadata = values.metadata
-
-  const isEmpty =
-    !metadata.length ||
-    (metadata.length === 1 && !metadata[0].key && !metadata[0].value)
-
-  if (isEmpty) {
-    return null
-  }
-
-  const update: Record<string, any> = {}
-
-  metadata.forEach((field) => {
-    let key = field.key
-    let value = field.value
-    const disabled = field.disabled
-
-    if (!key || !value) {
-      return
-    }
-
-    if (disabled) {
-      update[key] = value
-      return
-    }
-
-    key = key.trim()
-    value = value.trim()
-
-    // We try to cast the value to a boolean or number if possible
-    if (value === "true") {
-      update[key] = true
-    } else if (value === "false") {
-      update[key] = false
-    } else {
-      const parsedNumber = parseFloat(value)
-      if (!isNaN(parsedNumber)) {
-        update[key] = parsedNumber
-      } else {
-        update[key] = value
-      }
-    }
-  })
-
-  return update
-}
-
 function getHasUneditableRows(metadata?: Record<string, any> | null) {
   if (!metadata) {
     return false
@@ -415,6 +377,10 @@ function getHasUneditableRows(metadata?: Record<string, any> | null) {
   return Object.values(metadata).some(
     (value) => !EDITABLE_TYPES.includes(typeof value)
   )
+}
+
+export const handle = {
+  permissions: EDIT_DRAFT_ORDER_PERMISSIONS,
 }
 
 export default Metadata

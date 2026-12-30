@@ -82,6 +82,11 @@ export type PaymentProviderContext = {
    * Idempotency key for the request, if the payment provider supports it. It will be ignored otherwise.
    */
   idempotency_key?: string
+
+  /**
+   * The ID of the Medusa payment session the operation is for, if any.
+   */
+  session_id?: string
 }
 
 export type PaymentProviderInput = {

@@ -1,4 +1,5 @@
 import {
+  BigNumberInput,
   CampaignBudgetTypeValues,
   CampaignBudgetUsageDTO,
   Context,
@@ -204,6 +205,8 @@ export default class PromotionModuleService
   protected async registerCampaignBudgetUsageByAttribute_(
     budgetId: string,
     attributeValue: string,
+    amount: BigNumberInput,
+    limit: BigNumberInput | null | undefined,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<void> {
     // Re-read the per-attribute usage row under the budget row lock held by the
@@ -217,33 +220,32 @@ export default class PromotionModuleService
           budget_id: budgetId,
           attribute_value: attributeValue,
         },
-        { relations: ["budget"], options: { refresh: true } },
+        { options: { refresh: true } },
         sharedContext
       )
+
+    const newUsedValue = MathBN.add(
+      campaignBudgetUsagePerAttributeValue?.used ?? 0,
+      amount
+    )
+
+    if (limit && MathBN.gt(newUsedValue, limit)) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        "Promotion usage exceeds the budget limit."
+      )
+    }
 
     if (!campaignBudgetUsagePerAttributeValue) {
       await this.campaignBudgetUsageService_.create(
         {
           budget_id: budgetId,
           attribute_value: attributeValue,
-          used: MathBN.convert(1),
+          used: newUsedValue,
         },
         sharedContext
       )
     } else {
-      const limit = campaignBudgetUsagePerAttributeValue.budget.limit
-      const newUsedValue = MathBN.add(
-        campaignBudgetUsagePerAttributeValue.used ?? 0,
-        1
-      )
-
-      if (limit && MathBN.gt(newUsedValue, limit)) {
-        throw new MedusaError(
-          MedusaError.Types.NOT_ALLOWED,
-          "Promotion usage exceeds the budget limit."
-        )
-      }
-
       await this.campaignBudgetUsageService_.update(
         {
           id: campaignBudgetUsagePerAttributeValue.id,
@@ -258,6 +260,7 @@ export default class PromotionModuleService
   protected async revertCampaignBudgetUsageByAttribute_(
     budgetId: string,
     attributeValue: string,
+    amount: BigNumberInput,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<void> {
     const [campaignBudgetUsagePerAttributeValue] =
@@ -266,7 +269,7 @@ export default class PromotionModuleService
           budget_id: budgetId,
           attribute_value: attributeValue,
         },
-        {},
+        { options: { refresh: true } },
         sharedContext
       )
 
@@ -274,7 +277,12 @@ export default class PromotionModuleService
       return
     }
 
-    if (MathBN.lte(campaignBudgetUsagePerAttributeValue.used ?? 0, 1)) {
+    const newUsedValue = MathBN.sub(
+      campaignBudgetUsagePerAttributeValue.used ?? 0,
+      amount
+    )
+
+    if (MathBN.lte(newUsedValue, 0)) {
       await this.campaignBudgetUsageService_.delete(
         campaignBudgetUsagePerAttributeValue.id,
         sharedContext
@@ -283,10 +291,57 @@ export default class PromotionModuleService
       await this.campaignBudgetUsageService_.update(
         {
           id: campaignBudgetUsagePerAttributeValue.id,
-          used: MathBN.sub(campaignBudgetUsagePerAttributeValue.used ?? 0, 1),
+          used: newUsedValue,
         },
         sharedContext
       )
+    }
+  }
+
+  protected async lockUsageRows_(
+    promotions: InferEntityType<typeof Promotion>[],
+    methodName: string,
+    sharedContext: Context
+  ): Promise<void> {
+    // Only promotions with a numeric limit have their `used` updated, so only
+    // those rows are locked. Rows are locked in id order to avoid deadlocks.
+    const lockPromotionIds = promotions
+      .filter((promotion) => typeof promotion.limit === "number")
+      .map((promotion) => promotion.id)
+    const lockBudgetIds = Array.from(
+      new Set(
+        promotions
+          .map((promotion) => promotion.campaign?.budget?.id)
+          .filter(Boolean) as string[]
+      )
+    )
+    // The transaction context is required: a FOR UPDATE issued on a pooled
+    // (autocommit) connection would release the lock immediately and silently
+    // stop serializing, so fail explicitly instead of falling back.
+    const manager = sharedContext.transactionManager as SqlEntityManager
+    const knex = manager?.getTransactionContext()
+    if (!knex) {
+      throw new MedusaError(
+        MedusaError.Types.UNEXPECTED_STATE,
+        `${methodName} must run inside a transaction to serialize concurrent usage updates.`
+      )
+    }
+    // Bound the wait for these row locks so a contended usage update fails fast
+    // instead of hanging: `SET LOCAL` scopes the timeout to this transaction.
+    await knex.raw("SET LOCAL lock_timeout = '3s'")
+    if (lockPromotionIds.length) {
+      await knex("promotion")
+        .whereIn("id", lockPromotionIds)
+        .orderBy("id")
+        .forUpdate()
+        .select("id")
+    }
+    if (lockBudgetIds.length) {
+      await knex("promotion_campaign_budget")
+        .whereIn("id", lockBudgetIds)
+        .orderBy("id")
+        .forUpdate()
+        .select("id")
     }
   }
 
@@ -314,6 +369,14 @@ export default class PromotionModuleService
     const campaignBudgetMap = new Map<string, UpdateCampaignBudgetDTO>()
     const promotionCodeUsageMap = new Map<string, boolean>()
     const promotionUsageMap = new Map<string, { id: string; used: number }>()
+    const spendByAttributeUsageMap = new Map<
+      string,
+      {
+        attributeValue: string
+        amount: BigNumberInput
+        limit?: BigNumberInput | null
+      }
+    >()
 
     let existingPromotions = await this.listActivePromotions_(
       { code: promotionCodes },
@@ -321,56 +384,13 @@ export default class PromotionModuleService
       sharedContext
     )
 
-    // Serialize concurrent usage registration against the same promotions and
-    // budgets. Two concurrent registrations that read the same used value would
-    // both pass the limit guard below and both write, over-spending a spend
-    // budget or exceeding a usage limit. Lock the promotion and budget rows for
-    // the remainder of this transaction, then re-read the usage totals under the
-    // lock so the guards see committed values. Rows are locked in a stable id
-    // order to avoid deadlocks between concurrent multi-promotion registrations,
-    // and the re-read uses `refresh: true` (rather than detaching the identity
-    // map) so a surrounding transaction's pending state is preserved.
-    // Only promotions with a numeric usage limit have their `promotion` row
-    // updated below (see the `typeof promotion.limit === "number"` guard), so
-    // lock only those rows; budgets are locked separately just below.
-    const lockPromotionIds = existingPromotions
-      .filter((promotion) => typeof promotion.limit === "number")
-      .map((promotion) => promotion.id)
-    const lockBudgetIds = Array.from(
-      new Set(
-        existingPromotions
-          .map((promotion) => promotion.campaign?.budget?.id)
-          .filter(Boolean) as string[]
-      )
+    // Re-read under the row locks so the limit guards below see committed values.
+    // `refresh: true` keeps a surrounding transaction's pending state.
+    await this.lockUsageRows_(
+      existingPromotions,
+      "registerUsage",
+      sharedContext
     )
-    // The transaction context is required: a FOR UPDATE issued on a pooled
-    // (autocommit) connection would release the lock immediately and silently
-    // stop serializing, so fail explicitly instead of falling back.
-    const manager = sharedContext.transactionManager as SqlEntityManager
-    const knex = manager?.getTransactionContext()
-    if (!knex) {
-      throw new MedusaError(
-        MedusaError.Types.UNEXPECTED_STATE,
-        "registerUsage must run inside a transaction to serialize concurrent usage registration."
-      )
-    }
-    // Bound the wait for these row locks so a contended registration fails fast
-    // instead of hanging: `SET LOCAL` scopes the timeout to this transaction.
-    await knex.raw("SET LOCAL lock_timeout = '3s'")
-    if (lockPromotionIds.length) {
-      await knex("promotion")
-        .whereIn("id", lockPromotionIds)
-        .orderBy("id")
-        .forUpdate()
-        .select("id")
-    }
-    if (lockBudgetIds.length) {
-      await knex("promotion_campaign_budget")
-        .whereIn("id", lockBudgetIds)
-        .orderBy("id")
-        .forUpdate()
-        .select("id")
-    }
 
     existingPromotions = await this.listActivePromotions_(
       { code: promotionCodes },
@@ -394,6 +414,25 @@ export default class PromotionModuleService
       string,
       InferEntityType<typeof Promotion>
     >(existingPromotions.map((promotion) => [promotion.code!, promotion]))
+
+    const unresolvedCodes = promotionCodes.filter(
+      (code) => !existingPromotionsMap.has(code)
+    )
+
+    if (unresolvedCodes.length) {
+      const [inactivePromotion] = await this.promotionService_.list(
+        { code: unresolvedCodes },
+        { select: ["code"], take: 1, withDeleted: true },
+        sharedContext
+      )
+
+      if (inactivePromotion) {
+        throw new MedusaError(
+          MedusaError.Types.NOT_ALLOWED,
+          `Promotion ${inactivePromotion.code} is not active.`
+        )
+      }
+    }
 
     for (let computedAction of computedActions) {
       const promotion = existingPromotionsMap.get(computedAction.code)
@@ -460,7 +499,10 @@ export default class PromotionModuleService
           continue
         }
 
-        const newUsedValue = MathBN.add(campaignBudget.used ?? 0, 1)
+        const newUsedValue = MathBN.add(
+          campaignBudgetMap.get(campaignBudget.id)?.used ?? 0,
+          1
+        )
 
         if (
           campaignBudget.limit &&
@@ -498,10 +540,15 @@ export default class PromotionModuleService
         await this.registerCampaignBudgetUsageByAttribute_(
           campaignBudget.id,
           attributeValue,
+          1,
+          campaignBudget.limit,
           sharedContext
         )
 
-        const newUsedValue = MathBN.add(campaignBudget.used ?? 0, 1)
+        const newUsedValue = MathBN.add(
+          campaignBudgetMap.get(campaignBudget.id)?.used ?? 0,
+          1
+        )
 
         // update the global budget usage to keep track but it is not used anywhere atm
         campaignBudgetMap.set(campaignBudget.id, {
@@ -511,6 +558,44 @@ export default class PromotionModuleService
 
         promotionCodeUsageMap.set(promotion.code!, true)
       }
+
+      if (campaignBudget.type === CampaignBudgetType.SPEND_BY_ATTRIBUTE) {
+        const campaignBudgetData = campaignBudgetMap.get(campaignBudget.id)
+        const attributeValue = registrationContext[campaignBudget.attribute!]
+
+        if (!campaignBudgetData || !attributeValue) {
+          continue
+        }
+
+        const spendByAttributeUsage = spendByAttributeUsageMap.get(
+          campaignBudget.id
+        )
+
+        spendByAttributeUsageMap.set(campaignBudget.id, {
+          attributeValue,
+          amount: MathBN.add(
+            spendByAttributeUsage?.amount ?? 0,
+            computedAction.amount
+          ),
+          limit: campaignBudget.limit,
+        })
+
+        // update the global budget usage to keep track but it is not used anywhere atm
+        campaignBudgetData.used = MathBN.add(
+          campaignBudgetData.used ?? 0,
+          computedAction.amount
+        )
+      }
+    }
+
+    for (const [budgetId, usage] of spendByAttributeUsageMap) {
+      await this.registerCampaignBudgetUsageByAttribute_(
+        budgetId,
+        usage.attributeValue,
+        usage.amount,
+        usage.limit,
+        sharedContext
+      )
     }
 
     if (promotionUsageMap.size > 0) {
@@ -550,14 +635,31 @@ export default class PromotionModuleService
     const promotionCodeUsageMap = new Map<string, boolean>()
     const campaignBudgetMap = new Map<string, UpdateCampaignBudgetDTO>()
     const promotionUsageMap = new Map<string, { id: string; used: number }>()
+    const spendByAttributeUsageMap = new Map<
+      string,
+      { attributeValue: string; amount: BigNumberInput }
+    >()
 
-    const existingPromotions = await this.listActivePromotions_(
-      {
-        code: computedActions
-          .map((computedAction) => computedAction.code)
-          .filter(Boolean),
-      },
+    const promotionCodes = computedActions
+      .map((computedAction) => computedAction.code)
+      .filter(Boolean)
+
+    let existingPromotions = await this.listActivePromotions_(
+      { code: promotionCodes },
       { relations: ["campaign", "campaign.budget"] },
+      sharedContext
+    )
+
+    // Same locking as `registerUsage`: the decrements below are absolute writes,
+    // so they must be computed from values re-read under the row locks.
+    await this.lockUsageRows_(existingPromotions, "revertUsage", sharedContext)
+
+    existingPromotions = await this.listActivePromotions_(
+      { code: promotionCodes },
+      {
+        relations: ["campaign", "campaign.budget"],
+        options: { refresh: true },
+      },
       sharedContext
     )
 
@@ -623,7 +725,10 @@ export default class PromotionModuleService
         }
 
         // Calculate new used value and ensure it doesn't go below 0
-        const newUsedValue = MathBN.sub(campaignBudget.used ?? 0, 1)
+        const newUsedValue = MathBN.sub(
+          campaignBudgetMap.get(campaignBudget.id)?.used ?? 0,
+          1
+        )
         const usedValue = MathBN.lt(newUsedValue, 0) ? 0 : newUsedValue
 
         campaignBudgetMap.set(campaignBudget.id, {
@@ -652,9 +757,13 @@ export default class PromotionModuleService
         await this.revertCampaignBudgetUsageByAttribute_(
           campaignBudget.id,
           attributeValue,
+          1,
           sharedContext
         )
-        const newUsedValue = MathBN.sub(campaignBudget.used ?? 0, 1)
+        const newUsedValue = MathBN.sub(
+          campaignBudgetMap.get(campaignBudget.id)?.used ?? 0,
+          1
+        )
         const usedValue = MathBN.lt(newUsedValue, 0) ? 0 : newUsedValue
 
         // update the global budget usage to keep track but it is not used anywhere atm
@@ -665,6 +774,44 @@ export default class PromotionModuleService
 
         promotionCodeUsageMap.set(promotion.code!, true)
       }
+
+      if (campaignBudget.type === CampaignBudgetType.SPEND_BY_ATTRIBUTE) {
+        const campaignBudgetData = campaignBudgetMap.get(campaignBudget.id)
+        const attributeValue = registrationContext[campaignBudget.attribute!]
+
+        if (!campaignBudgetData || !attributeValue) {
+          continue
+        }
+
+        const spendByAttributeUsage = spendByAttributeUsageMap.get(
+          campaignBudget.id
+        )
+
+        spendByAttributeUsageMap.set(campaignBudget.id, {
+          attributeValue,
+          amount: MathBN.add(
+            spendByAttributeUsage?.amount ?? 0,
+            computedAction.amount
+          ),
+        })
+
+        // update the global budget usage to keep track but it is not used anywhere atm
+        const newUsedValue = MathBN.sub(
+          campaignBudgetData.used ?? 0,
+          computedAction.amount
+        )
+
+        campaignBudgetData.used = MathBN.lt(newUsedValue, 0) ? 0 : newUsedValue
+      }
+    }
+
+    for (const [budgetId, usage] of spendByAttributeUsageMap) {
+      await this.revertCampaignBudgetUsageByAttribute_(
+        budgetId,
+        usage.attributeValue,
+        usage.amount,
+        sharedContext
+      )
     }
 
     if (promotionUsageMap.size > 0) {
@@ -862,6 +1009,7 @@ export default class PromotionModuleService
       string,
       ComputeActionUtils.EligibleItem[]
     >()
+    const budgetAllottedAmounts = new Map<string, BigNumberInput>()
 
     for (const promotionToApply of sortedPromotionsToApply) {
       const promotion = existingPromotionsMap.get(promotionToApply.code!)!
@@ -874,9 +1022,13 @@ export default class PromotionModuleService
         rules: promotionRules = [],
       } = promotion
 
+      const budgetType = promotion.campaign?.budget?.type
+      let campaignBudgetUsagePerAttribute: CampaignBudgetUsageDTO | undefined
+
       if (
         !skipUsageLimitChecks &&
-        promotion.campaign?.budget?.type === CampaignBudgetType.USE_BY_ATTRIBUTE
+        (budgetType === CampaignBudgetType.USE_BY_ATTRIBUTE ||
+          budgetType === CampaignBudgetType.SPEND_BY_ATTRIBUTE)
       ) {
         const attribute = promotion.campaign?.budget?.attribute!
         const budgetUsageContext =
@@ -886,13 +1038,17 @@ export default class PromotionModuleService
         const attributeValue = budgetUsageContext[attribute]
 
         if (!attributeValue) {
+          if (promotion.is_automatic) {
+            continue
+          }
+
           throw new MedusaError(
             MedusaError.Types.INVALID_DATA,
             `Attribute value for "${attribute}" is required by promotion campaing budget`
           )
         }
 
-        const [campaignBudgetUsagePerAttribute] =
+        ;[campaignBudgetUsagePerAttribute] =
           (await this.campaignBudgetUsageService_.list(
             {
               budget_id: promotion.campaign?.budget?.id,
@@ -902,11 +1058,15 @@ export default class PromotionModuleService
             sharedContext
           )) as unknown as CampaignBudgetUsageDTO[]
 
-        if (campaignBudgetUsagePerAttribute) {
+        if (
+          budgetType === CampaignBudgetType.USE_BY_ATTRIBUTE &&
+          campaignBudgetUsagePerAttribute
+        ) {
           const action = ComputeActionUtils.computeActionForBudgetExceeded(
             promotion,
             1,
-            campaignBudgetUsagePerAttribute
+            campaignBudgetUsagePerAttribute,
+            budgetAllottedAmounts
           )
 
           if (action) {
@@ -941,6 +1101,10 @@ export default class PromotionModuleService
         continue
       }
 
+      const promotionActions: PromotionTypes.ComputeActions[] = []
+      const appliedValuesSnapshot = new Map(methodIdPromoValueMap)
+      const budgetAllottedAmountsSnapshot = new Map(budgetAllottedAmounts)
+
       if (promotion.type === PromotionType.BUYGET) {
         const computedActionsForItems =
           ComputeActionUtils.getComputedActionsForBuyGet(
@@ -948,10 +1112,12 @@ export default class PromotionModuleService
             applicationContext[ApplicationMethodTargetType.ITEMS]!,
             methodIdPromoValueMap,
             eligibleBuyItemMap,
-            eligibleTargetItemMap
+            eligibleTargetItemMap,
+            campaignBudgetUsagePerAttribute,
+            budgetAllottedAmounts
           )
 
-        computedActions.push(...computedActionsForItems)
+        promotionActions.push(...computedActionsForItems)
       } else if (promotion.type === PromotionType.STANDARD) {
         const isTargetOrder =
           applicationMethod.target_type === ApplicationMethodTargetType.ORDER
@@ -970,10 +1136,12 @@ export default class PromotionModuleService
               promotion,
               applicationContext[ApplicationMethodTargetType.ITEMS],
               methodIdPromoValueMap,
-              allocationOverride
+              allocationOverride,
+              campaignBudgetUsagePerAttribute,
+              budgetAllottedAmounts
             )
 
-          computedActions.push(...computedActionsForItems)
+          promotionActions.push(...computedActionsForItems)
         }
 
         if (isTargetShipping) {
@@ -981,12 +1149,54 @@ export default class PromotionModuleService
             ComputeActionUtils.getComputedActionsForShippingMethods(
               promotion,
               applicationContext[ApplicationMethodTargetType.SHIPPING_METHODS],
-              methodIdPromoValueMap
+              methodIdPromoValueMap,
+              campaignBudgetUsagePerAttribute,
+              budgetAllottedAmounts
             )
 
-          computedActions.push(...computedActionsForShippingMethods)
+          promotionActions.push(...computedActionsForShippingMethods)
         }
       }
+
+      const isBudgetExceeded = promotionActions.some(
+        (action) => action.action === ComputedActions.CAMPAIGN_BUDGET_EXCEEDED
+      )
+
+      if (!isBudgetExceeded) {
+        const budgetId = promotion.campaign?.budget?.id
+        if (
+          budgetId &&
+          promotionActions.length &&
+          (budgetType === CampaignBudgetType.USAGE ||
+            budgetType === CampaignBudgetType.USE_BY_ATTRIBUTE)
+        ) {
+          budgetAllottedAmounts.set(
+            budgetId,
+            MathBN.add(budgetAllottedAmounts.get(budgetId) ?? 0, 1)
+          )
+        }
+
+        computedActions.push(...promotionActions)
+        continue
+      }
+
+      // The helpers already recorded the adjustments that fit, so undo them
+      // before the next promotion reads these maps.
+      methodIdPromoValueMap.clear()
+      appliedValuesSnapshot.forEach((value, id) =>
+        methodIdPromoValueMap.set(id, value)
+      )
+      budgetAllottedAmounts.clear()
+      budgetAllottedAmountsSnapshot.forEach((value, id) =>
+        budgetAllottedAmounts.set(id, value)
+      )
+      eligibleBuyItemMap.delete(promotion.code!)
+      eligibleTargetItemMap.delete(promotion.code!)
+
+      computedActions.push({
+        action: ComputedActions.CAMPAIGN_BUDGET_EXCEEDED,
+        code: promotion.code!,
+      })
     }
 
     transformPropertiesToBigNumber(computedActions, { include: ["amount"] })
@@ -1011,8 +1221,7 @@ export default class PromotionModuleService
   // @ts-expect-error
   async createPromotions(
     data:
-      | PromotionTypes.CreatePromotionDTO
-      | PromotionTypes.CreatePromotionDTO[],
+      PromotionTypes.CreatePromotionDTO | PromotionTypes.CreatePromotionDTO[],
     @MedusaContext() sharedContext: Context = {}
   ): Promise<PromotionTypes.PromotionDTO | PromotionTypes.PromotionDTO[]> {
     const input = Array.isArray(data) ? data : [data]
@@ -1301,8 +1510,7 @@ export default class PromotionModuleService
   // @ts-expect-error
   async updatePromotions(
     data:
-      | PromotionTypes.UpdatePromotionDTO
-      | PromotionTypes.UpdatePromotionDTO[],
+      PromotionTypes.UpdatePromotionDTO | PromotionTypes.UpdatePromotionDTO[],
     @MedusaContext() sharedContext: Context = {}
   ): Promise<PromotionTypes.PromotionDTO | PromotionTypes.PromotionDTO[]> {
     const input = Array.isArray(data) ? data : [data]
@@ -1409,6 +1617,16 @@ export default class PromotionModuleService
       ) {
         applicationMethodData.max_quantity = null
         existingApplicationMethod.max_quantity = null
+      }
+
+      // line_item_min_quantity only applies to `items`, so drop it when the target
+      // type changes away, the same way max_quantity is dropped above
+      if (
+        applicationMethodData.target_type &&
+        applicationMethodData.target_type !== ApplicationMethodTargetType.ITEMS
+      ) {
+        applicationMethodData.line_item_min_quantity = null
+        existingApplicationMethod.line_item_min_quantity = null
       }
 
       validateApplicationMethodAttributes(

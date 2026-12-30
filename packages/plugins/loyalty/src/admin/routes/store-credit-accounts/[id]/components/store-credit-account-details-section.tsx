@@ -1,5 +1,7 @@
+import { usePermissions } from "@medusajs/dashboard/hooks";
 import { Container, Text } from "@medusajs/ui";
 import { CreditCard, MinusMini } from "@medusajs/icons";
+import { useTranslation } from "react-i18next";
 
 import { AdminStoreCreditAccount } from "../../../../../types";
 import DisplayId from "../../../../components/display-id";
@@ -11,6 +13,10 @@ const StoreCreditAccountDetailsSection = ({
 }: {
   storeCreditAccount: AdminStoreCreditAccount;
 }) => {
+  const { t } = useTranslation();
+  const { hasPermission } = usePermissions();
+  const canUpdate = hasPermission("store_credit_account:update");
+
   if (
     !storeCreditAccount ||
     typeof storeCreditAccount.balance === "undefined"
@@ -30,7 +36,9 @@ const StoreCreditAccountDetailsSection = ({
         </div>
         <div>
           <div className="text-ui-fg-subtle">
-            {storeCreditAccount.currency_code.toUpperCase()} Account
+            {t("storeCredits.currencyAccount", {
+              currency: storeCreditAccount.currency_code.toUpperCase(),
+            })}
           </div>
           <div className="text-ui-fg-base">
             <Text
@@ -44,27 +52,29 @@ const StoreCreditAccountDetailsSection = ({
         </div>
       </Text>
 
-      <div className="flex items-center gap-x-4">
-        <ActionMenu
-          groups={[
-            {
-              actions: [
-                {
-                  icon: <CreditCard />,
-                  label: "Credit the account",
-                  to: "credit",
-                },
-                {
-                  icon: <MinusMini />,
-                  label: "Debit the account",
-                  to: "debit",
-                  disabled: !Number(storeCreditAccount.balance),
-                },
-              ],
-            },
-          ]}
-        />
-      </div>
+      {canUpdate && (
+        <div className="flex items-center gap-x-4">
+          <ActionMenu
+            groups={[
+              {
+                actions: [
+                  {
+                    icon: <CreditCard />,
+                    label: t("storeCredits.credit.action"),
+                    to: "credit",
+                  },
+                  {
+                    icon: <MinusMini />,
+                    label: t("storeCredits.debit.action"),
+                    to: "debit",
+                    disabled: !Number(storeCreditAccount.balance),
+                  },
+                ],
+              },
+            ]}
+          />
+        </div>
+      )}
     </Container>
   );
 };

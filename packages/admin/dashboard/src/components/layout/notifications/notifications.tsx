@@ -14,6 +14,7 @@ import {
   useMe,
   useNotifications,
 } from "../../../hooks/api"
+import { useNotificationPermissions } from "../../../hooks/use-resource-permissions"
 import { sdk } from "../../../lib/client"
 import { FilePreview } from "../../common/file-preview"
 import { InfiniteList } from "../../common/infinite-list"
@@ -32,6 +33,7 @@ const LAST_READ_NOTIFICATION_KEY = "notificationsLastReadAt"
 
 export const Notifications = () => {
   const { t } = useTranslation()
+  const { canRead } = useNotificationPermissions()
   const [open, setOpen] = useState(false)
   const [hasUnread, setHasUnread] = useUnreadNotifications()
   // This is used to show the unread icon on the notification when the drawer is open,
@@ -66,6 +68,10 @@ export const Notifications = () => {
     }
   }
 
+  if (!canRead) {
+    return null
+  }
+
   return (
     <Drawer open={open} onOpenChange={handleOnOpen}>
       <Drawer.Trigger asChild>
@@ -73,12 +79,13 @@ export const Notifications = () => {
           variant="transparent"
           size="small"
           className="text-ui-fg-muted hover:text-ui-fg-subtle"
+          aria-label={t("notifications.domain")}
         >
           {hasUnread ? <BellAlertDone /> : <BellAlert />}
         </IconButton>
       </Drawer.Trigger>
       <Drawer.Content>
-        <Drawer.Header>
+        <Drawer.Header translations={{ close: t("actions.close") }}>
           <Drawer.Title asChild>
             <Heading>{t("notifications.domain")}</Heading>
           </Drawer.Title>
@@ -164,7 +171,7 @@ const Notification = ({
                 </Text>
                 {unread && (
                   <div
-                    className="bg-ui-bg-interactive h-2 w-2 rounded"
+                    className="bg-ui-bg-interactive h-2 w-2 rounded-sm"
                     role="status"
                   />
                 )}

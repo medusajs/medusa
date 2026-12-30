@@ -39,11 +39,6 @@ export const toolsSidebar = [
           },
         ],
       },
-      {
-        type: "link",
-        path: "/medusa-oas-cli",
-        title: "medusa-oas-cli",
-      },
     ],
   },
   {
@@ -118,6 +113,19 @@ export const toolsSidebar = [
             type: "category",
             title: "admin Methods",
             autogenerate_path: "/references/js_sdk/admin/Admin/properties",
+          },
+        ],
+      },
+      {
+        type: "link",
+        title: "InstantSearch Adapter",
+        childSidebarTitle: "InstantSearch Adapter",
+        path: "/instantsearch",
+        children: [
+          {
+            type: "link",
+            path: "/instantsearch/examples/filtering-sorting-pagination",
+            title: "Filtering, Sorting, and Pagination",
           },
         ],
       },

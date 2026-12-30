@@ -11,6 +11,7 @@ import { Fragment, ReactNode } from "react"
 import { Control, useWatch, useFormContext } from "react-hook-form"
 import { Trans, useTranslation } from "react-i18next"
 import { z } from "zod"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { castNumber } from "../../../../../lib/cast-number"
 import { CurrencyInfo } from "../../../../../lib/data/currencies"
 import { getLocaleAmount } from "../../../../../lib/money-amount-helpers"
@@ -40,7 +41,7 @@ interface ConditionalPriceFormProps {
 }
 
 const ConditionContainer = ({ children }: { children: ReactNode }) => (
-  <div className="text-ui-fg-subtle txt-small flex flex-wrap items-center gap-1.5">
+  <div className="txt-small flex flex-wrap items-center gap-1.5 text-ui-fg-subtle">
     {children}
   </div>
 )
@@ -150,7 +151,7 @@ const ConditionalConditionItem = ({
   control: Control<ConditionalPriceFormSchemaType>
   currency: CurrencyInfo
 }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   return (
     <>
@@ -171,6 +172,9 @@ const ConditionalConditionItem = ({
               <div className="flex flex-col gap-y-1">
                 <Form.Control>
                   <CurrencyInput
+                    intlConfig={{
+                      locale: getCurrencyInputLocale(i18n.language),
+                    }}
                     className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                     placeholder={formatValue({
                       value: "0",
@@ -206,6 +210,7 @@ const ConditionalConditionItem = ({
             toggleValues={{ active: "", inactive: null }}
             renderInput={({ field: { onChange, ...fieldProps }, value }) => (
               <CurrencyInput
+                intlConfig={{ locale: getCurrencyInputLocale(i18n.language) }}
                 className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                 placeholder={formatValue({
                   value: "10",
@@ -238,6 +243,7 @@ const ConditionalConditionItem = ({
             toggleValues={{ active: "", inactive: null }}
             renderInput={({ field: { onChange, ...fieldProps }, value }) => (
               <CurrencyInput
+                intlConfig={{ locale: getCurrencyInputLocale(i18n.language) }}
                 className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                 placeholder={formatValue({
                   value: "10",
@@ -271,7 +277,7 @@ const ReadOnlyConditions = ({
   control: Control<ConditionalPriceFormSchemaType>
   currency: CurrencyInfo
 }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   const item = useWatch({
     control,
@@ -310,6 +316,7 @@ const ReadOnlyConditions = ({
               </Label>
             </div>
             <CurrencyInput
+              intlConfig={{ locale: getCurrencyInputLocale(i18n.language) }}
               className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
               symbol={currency.symbol_native}
               code={currency.code}
@@ -330,6 +337,7 @@ const ReadOnlyConditions = ({
                 </Label>
               </div>
               <CurrencyInput
+                intlConfig={{ locale: getCurrencyInputLocale(i18n.language) }}
                 className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                 symbol={currency.symbol_native}
                 code={currency.code}
@@ -351,6 +359,7 @@ const ReadOnlyConditions = ({
                 </Label>
               </div>
               <CurrencyInput
+                intlConfig={{ locale: getCurrencyInputLocale(i18n.language) }}
                 className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                 symbol={currency.symbol_native}
                 code={currency.code}

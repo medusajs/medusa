@@ -3,7 +3,11 @@ import { RouteDrawer, useRouteModal } from "../../../components/modals"
 import { useTranslation } from "react-i18next"
 import { ExportFilters } from "./components/export-filters"
 import { useExportProducts } from "../../../hooks/api"
-import { useProductTableQuery } from "../../../hooks/table/query"
+import {
+  useProductTableQuery,
+  useTableExportQuery,
+} from "../../../hooks/table/query"
+import { useProductTableAdapter } from "../product-list/components/product-list-table/product-table-adapter"
 
 export const ProductExport = () => {
   const { t } = useTranslation()
@@ -25,8 +29,11 @@ export const ProductExport = () => {
 
 const ProductExportContent = () => {
   const { t } = useTranslation()
-  const { searchParams } = useProductTableQuery({ prefix: "p" })
-  delete searchParams.fields
+  const adapter = useProductTableAdapter()
+  const {
+    searchParams: { fields: _fields, ...legacyQuery },
+  } = useProductTableQuery({})
+  const exportQuery = useTableExportQuery(adapter, legacyQuery)
 
   const { mutateAsync } = useExportProducts()
   const { handleSuccess } = useRouteModal()
@@ -35,7 +42,7 @@ const ProductExportContent = () => {
     await mutateAsync(
       {
         payload: {},
-        query: searchParams,
+        query: exportQuery,
       },
       {
         onSuccess: () => {

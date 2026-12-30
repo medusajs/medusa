@@ -74,7 +74,7 @@ export class OrderEdit {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderEditPreviewResponse>(
-      `/admin/order-edits/${id}/request`,
+      `/admin/order-edits/${encodeURIComponent(id)}/request`,
       {
         method: "POST",
         headers,
@@ -106,7 +106,7 @@ export class OrderEdit {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderEditPreviewResponse>(
-      `/admin/order-edits/${id}/confirm`,
+      `/admin/order-edits/${encodeURIComponent(id)}/confirm`,
       {
         method: "POST",
         headers,
@@ -137,7 +137,7 @@ export class OrderEdit {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderEditDeleteResponse>(
-      `/admin/order-edits/${id}`,
+      `/admin/order-edits/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -178,7 +178,7 @@ export class OrderEdit {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderEditPreviewResponse>(
-      `/admin/order-edits/${id}/items`,
+      `/admin/order-edits/${encodeURIComponent(id)}/items`,
       {
         method: "POST",
         headers,
@@ -222,7 +222,7 @@ export class OrderEdit {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderEditPreviewResponse>(
-      `/admin/order-edits/${id}/items/item/${itemId}`,
+      `/admin/order-edits/${encodeURIComponent(id)}/items/item/${encodeURIComponent(itemId)}`,
       {
         method: "POST",
         headers,
@@ -269,7 +269,7 @@ export class OrderEdit {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderEditPreviewResponse>(
-      `/admin/order-edits/${id}/items/${actionId}`,
+      `/admin/order-edits/${encodeURIComponent(id)}/items/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -307,7 +307,7 @@ export class OrderEdit {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminOrderEditPreviewResponse>(
-      `/admin/order-edits/${id}/items/${actionId}`,
+      `/admin/order-edits/${encodeURIComponent(id)}/items/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,

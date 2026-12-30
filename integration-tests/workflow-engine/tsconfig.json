@@ -1,0 +1,9 @@
+{
+  "extends": "../../_tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "${configDir}",
+    "noEmit": true,
+    "types": ["jest", "node"]
+  },
+  "include": ["${configDir}/harness", "${configDir}/fixtures", "${configDir}/__tests__", "${configDir}/chaos"]
+}

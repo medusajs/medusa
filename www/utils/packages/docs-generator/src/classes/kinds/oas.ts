@@ -232,10 +232,11 @@ class OasKindGenerator extends FunctionKindGenerator {
 
   /**
    * Resolve the request's type reference node from a function's first parameter type.
-   * This supports both a direct type reference, such as `MedusaRequest<T>`, and a union
-   * of request types, such as `MedusaRequest<T> | AuthenticatedMedusaRequest<T>`. In the
-   * union case, the first member matching {@link REQUEST_TYPE_NAMES} is returned, as the
-   * union members share the same type arguments.
+   * This supports a direct type reference, such as `MedusaRequest<T>`, a union of request
+   * types, such as `MedusaRequest<T> | AuthenticatedMedusaRequest<T>`, and an intersection
+   * with additional request properties, such as `MedusaStoreRequest<T> & ConfiguredStoreSearch`.
+   * In both composite cases, the first member matching {@link REQUEST_TYPE_NAMES} is returned,
+   * as union members share the same type arguments and intersection members are mixins.
    *
    * @param typeNode - The first parameter's type node.
    * @returns The matching request type reference node, if any.
@@ -247,9 +248,10 @@ class OasKindGenerator extends FunctionKindGenerator {
       return undefined
     }
 
-    const candidateNodes: ts.TypeNode[] = ts.isUnionTypeNode(typeNode)
-      ? [...typeNode.types]
-      : [typeNode]
+    const candidateNodes: ts.TypeNode[] =
+      ts.isUnionTypeNode(typeNode) || ts.isIntersectionTypeNode(typeNode)
+        ? [...typeNode.types]
+        : [typeNode]
 
     return candidateNodes.find(
       (candidate): candidate is ts.TypeReferenceNode =>
@@ -1885,16 +1887,35 @@ class OasKindGenerator extends FunctionKindGenerator {
           }
         }
 
-        const oneOfItems = cleanedUpTypes.map((unionType) =>
-          this.typeToSchema({
-            itemType: unionType,
-            level: maybeIncrementLevel(level, "oneOf"),
-            title,
-            descriptionOptions,
-            saveSchema,
-            ...rest,
-          })
+        const stringLiteralTypes = cleanedUpTypes.filter((unionType) =>
+          unionType.isStringLiteral()
         )
+        const groupStringLiterals = stringLiteralTypes.length > 1
+
+        const oneOfItems: OpenApiSchema[] = cleanedUpTypes
+          .filter(
+            (unionType) => !groupStringLiterals || !unionType.isStringLiteral()
+          )
+          .map((unionType) =>
+            this.typeToSchema({
+              itemType: unionType,
+              level: maybeIncrementLevel(level, "oneOf"),
+              title,
+              descriptionOptions,
+              saveSchema,
+              ...rest,
+            })
+          )
+
+        if (groupStringLiterals) {
+          oneOfItems.unshift({
+            type: "string",
+            description,
+            enum: stringLiteralTypes.map(
+              (unionType) => (unionType as ts.StringLiteralType).value
+            ),
+          })
+        }
 
         if (oneOfItems.length === 1) {
           return {
@@ -2012,10 +2033,14 @@ class OasKindGenerator extends FunctionKindGenerator {
         const isDeleteResponse =
           baseType?.aliasSymbol?.getEscapedName() === "DeleteResponse"
 
+        // `Pick` and `Omit` types are resolved with the full type, so naming them
+        // would overwrite the full type's schema with a subset of its properties.
+        const isSubset = !!allowedChildren || !!disallowedChildren
         const schemaName =
-          itemType.isClassOrInterface() ||
-          itemType.isTypeParameter() ||
-          (isZodObject(itemType) && zodObjectTypeName)
+          !isSubset &&
+          (itemType.isClassOrInterface() ||
+            itemType.isTypeParameter() ||
+            (isZodObject(itemType) && zodObjectTypeName))
             ? this.oasSchemaHelper.normalizeSchemaName(typeAsString)
             : undefined
 
@@ -2412,7 +2437,11 @@ class OasKindGenerator extends FunctionKindGenerator {
           updateResult?.schema ||
           (updatedParameter.schema as OpenAPIV3.ArraySchemaObject).items
         wasUpdated = updateResult?.wasUpdated || wasUpdated
-      } else if ((updatedParameter.schema as OpenApiSchema).type === "object") {
+      } else if (
+        ["object", "oneOf", "anyOf", "allOf"].includes(
+          this.inferOasSchemaType(updatedParameter.schema as OpenApiSchema)!
+        )
+      ) {
         const updateResult = this.updateSchema({
           oldSchema: parameter.schema,
           newSchema: updatedParameter.schema,
@@ -2515,6 +2544,21 @@ class OasKindGenerator extends FunctionKindGenerator {
         : newSchema
     ) as OpenApiSchema | undefined
 
+    if (
+      level > 1 &&
+      oldSchemaObj?.["x-schemaName"] &&
+      oldSchema &&
+      "$ref" in oldSchema &&
+      newSchemaObj?.properties &&
+      !newSchemaObj["x-schemaName"]
+    ) {
+      // a nested type without a name is inline, so the merged schema must not
+      // overwrite the schema it previously referenced. Request bodies (level 1)
+      // are excluded since their Zod types can be unnamed.
+      delete oldSchemaObj["x-schemaName"]
+      wasUpdated = true
+    }
+
     const oldSchemaKeys = oldSchemaObj ? Object.keys(oldSchemaObj) : []
     const hasOldSchemaObj =
       oldSchemaObj !== undefined && oldSchemaKeys.length > 0
@@ -2527,6 +2571,16 @@ class OasKindGenerator extends FunctionKindGenerator {
         oldSchemaKeys.length === 1 &&
         newSchemaObj !== undefined &&
         oldSchemaKeys[0] === "description"
+      if (!useOldSchema && hasNewSchemaObj && newSchemaObj.properties) {
+        // the new schema replaces the old one, but its nested named schemas
+        // may have existing output whose manual changes must be kept.
+        Object.entries(newSchemaObj.properties).forEach(([key, property]) => {
+          newSchemaObj.properties![key] = this.mergeWithExistingSchema({
+            schema: property,
+            level: maybeIncrementLevel(level, "object"),
+          }).schema
+        })
+      }
       return {
         schema: hasNewSchemaObj
           ? newSchemaObj
@@ -2570,6 +2624,44 @@ class OasKindGenerator extends FunctionKindGenerator {
     ) {
       oldSchemaObj.anyOf = newSchemaObj.anyOf
       wasUpdated = true
+    } else if (oldSchemaType === "allOf") {
+      const getPropertyType = (
+        property: OpenApiSchema | OpenAPIV3.ReferenceObject
+      ) => {
+        return this.oasSchemaHelper.isRefObject(property)
+          ? "object"
+          : this.inferOasSchemaType(property)
+      }
+
+      oldSchemaObj!.allOf!.forEach((oldItem, index) => {
+        const newItem = newSchemaObj.allOf![index]
+        if (
+          this.oasSchemaHelper.isRefObject(oldItem) ||
+          this.oasSchemaHelper.isRefObject(newItem) ||
+          !oldItem.properties ||
+          !newItem.properties
+        ) {
+          return
+        }
+
+        Object.entries(oldItem.properties).forEach(
+          ([propertyName, oldProperty]) => {
+            const newProperty = newItem.properties![propertyName]
+            if (
+              !newProperty ||
+              getPropertyType(oldProperty) === getPropertyType(newProperty)
+            ) {
+              return
+            }
+
+            oldItem.properties![propertyName] = this.mergeWithExistingSchema({
+              schema: newProperty,
+              level: maybeIncrementLevel(level, "object"),
+            }).schema
+            wasUpdated = true
+          }
+        )
+      })
     } else if (oldSchemaType === "object") {
       if (!oldSchemaObj?.properties && newSchemaObj?.properties) {
         oldSchemaObj!.properties = newSchemaObj.properties
@@ -2633,50 +2725,13 @@ class OasKindGenerator extends FunctionKindGenerator {
               !Object.hasOwn(oldSchemaObj!.properties!, propertyKey)
           )
           .forEach((newPropertyKey) => {
-            const tryToUpdateSchema = (
-              schema: OpenAPIV3.SchemaObject | OpenAPIV3.ReferenceObject
-            ) => {
-              let updatedSchema = schema
-              const newPropertySchemaName = this.oasSchemaHelper.isRefObject(
-                schema
-              )
-                ? schema.$ref
-                : "x-schemaName" in schema
-                  ? (schema["x-schemaName"] as string)
-                  : undefined
-              if (newPropertySchemaName) {
-                const schemaToUpdate = this.oasSchemaHelper.getSchemaByName(
-                  newPropertySchemaName,
-                  true,
-                  true
-                )
+            const updateResult = this.mergeWithExistingSchema({
+              schema: newSchemaObj!.properties![newPropertyKey],
+              level: maybeIncrementLevel(level, "object"),
+            })
+            wasUpdated = updateResult.wasUpdated || wasUpdated
 
-                if (schemaToUpdate) {
-                  const updateResult = this.updateSchema({
-                    oldSchema: schemaToUpdate.schema,
-                    newSchema: schema,
-                    level: maybeIncrementLevel(level, "object"),
-                  })
-                  updatedSchema = updateResult?.schema || newProperty
-                  wasUpdated = updateResult?.wasUpdated || wasUpdated
-                }
-              }
-
-              return updatedSchema
-            }
-
-            let newProperty = newSchemaObj!.properties![newPropertyKey]
-
-            if (
-              !this.oasSchemaHelper.isRefObject(newProperty) &&
-              newProperty.type === "array"
-            ) {
-              newProperty.items = tryToUpdateSchema(newProperty.items)
-            } else {
-              newProperty = tryToUpdateSchema(newProperty)
-            }
-
-            oldSchemaObj!.properties![newPropertyKey] = newProperty
+            oldSchemaObj!.properties![newPropertyKey] = updateResult.schema
           })
       }
     } else if (
@@ -2747,6 +2802,56 @@ class OasKindGenerator extends FunctionKindGenerator {
     return {
       schema: oldSchemaObj,
       wasUpdated,
+    }
+  }
+
+  /**
+   * Merges a schema, or an array schema's items, that references a named schema
+   * with the named schema's existing output, so that its manual changes are kept.
+   *
+   * @returns The merged schema and whether the named schema was updated.
+   */
+  mergeWithExistingSchema({
+    schema,
+    level,
+  }: {
+    schema: OpenApiSchema | OpenAPIV3.ReferenceObject
+    level: number
+  }): {
+    schema: OpenApiSchema | OpenAPIV3.ReferenceObject
+    wasUpdated: boolean
+  } {
+    if (!this.oasSchemaHelper.isRefObject(schema) && schema.type === "array") {
+      const updateResult = this.mergeWithExistingSchema({
+        schema: schema.items,
+        level,
+      })
+      return {
+        schema: { ...schema, items: updateResult.schema },
+        wasUpdated: updateResult.wasUpdated,
+      }
+    }
+
+    const schemaName = this.oasSchemaHelper.isRefObject(schema)
+      ? schema.$ref
+      : (schema["x-schemaName"] as string | undefined)
+    const existingSchema = schemaName
+      ? this.oasSchemaHelper.getSchemaByName(schemaName, true, true)
+      : undefined
+
+    if (!existingSchema) {
+      return { schema, wasUpdated: false }
+    }
+
+    const updateResult = this.updateSchema({
+      oldSchema: existingSchema.schema,
+      newSchema: schema,
+      level,
+    })
+
+    return {
+      schema: updateResult?.schema || schema,
+      wasUpdated: updateResult?.wasUpdated || false,
     }
   }
 

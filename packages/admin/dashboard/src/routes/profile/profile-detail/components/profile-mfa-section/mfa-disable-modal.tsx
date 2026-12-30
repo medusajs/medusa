@@ -46,7 +46,7 @@ export const MfaDisableModal = ({
   return (
     <FocusModal open onOpenChange={(open) => !open && onClose()}>
       <FocusModal.Content>
-        <FocusModal.Header>
+        <FocusModal.Header translations={{ close: t("actions.close") }}>
           <FocusModal.Title>{t("profile.mfa.disableTitle")}</FocusModal.Title>
         </FocusModal.Header>
         <FocusModal.Body className="flex flex-1 items-center justify-center">

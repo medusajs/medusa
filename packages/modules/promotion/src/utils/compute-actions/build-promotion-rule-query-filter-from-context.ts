@@ -96,13 +96,12 @@ export async function buildPromotionRuleQueryFilterFromContext(
   }
 
   const sqlConditions: string[] = []
+  const conditionBindings: string[] = []
 
   // For each attribute, check if the values don't satisfy the rules
   attributeValueMap.forEach((valueSet, attribute) => {
-    const values = Array.from(valueSet)
-    const stringValues = values
-      .map((v) => `'${v.toString().replace(/'/g, "''")}'`)
-      .join(",")
+    const values = Array.from(valueSet).map((v) => v.toString())
+    const stringValues = values.map(() => "?").join(",")
 
     const numericValues = values
       .map((v) => {
@@ -111,16 +110,17 @@ export async function buildPromotionRuleQueryFilterFromContext(
       })
       .filter((v) => v !== null) as number[]
 
-    const escapedAttribute = `'${attribute.replace(/'/g, "''")}'`
-
     // For 'in' and 'eq' operators - rule is unsatisfiable if NO rule values overlap with context
     // This requires checking that ALL rule values for a given rule are not in context
     if (stringValues.length) {
+      conditionBindings.push(attribute, ...values)
       sqlConditions.push(
-        `(pr.attribute = ${escapedAttribute} AND pr.operator IN ('in', 'eq') AND pr.id NOT IN (
-        SELECT DISTINCT prv_inner.promotion_rule_id
+        `(pr.attribute = ? AND pr.operator IN ('in', 'eq') AND NOT EXISTS (
+        SELECT 1
         FROM promotion_rule_value prv_inner
-        WHERE prv_inner.value IN (${stringValues})
+        WHERE prv_inner.promotion_rule_id = pr.id
+          AND prv_inner.deleted_at IS NULL
+          AND prv_inner.value IN (${stringValues})
       ))`
       )
     }
@@ -130,49 +130,39 @@ export async function buildPromotionRuleQueryFilterFromContext(
       const maxValue = Math.max(...numericValues)
 
       // For gt - rule is unsatisfiable if rule_value >= context_max_value
+      conditionBindings.push(attribute)
       sqlConditions.push(
-        `(pr.attribute = ${escapedAttribute} AND pr.operator = 'gt' AND CAST(prv.value AS DECIMAL) >= ${maxValue})`
+        `(pr.attribute = ? AND pr.operator = 'gt' AND CAST(prv.value AS DECIMAL) >= ${maxValue})`
       )
 
       // For gte - rule is unsatisfiable if rule_value > context_max_value
+      conditionBindings.push(attribute, ...values)
       sqlConditions.push(
-        `(pr.attribute = ${escapedAttribute} AND pr.operator = 'gte' AND prv.value NOT IN (${stringValues}) AND CAST(prv.value AS DECIMAL) > ${maxValue})`
+        `(pr.attribute = ? AND pr.operator = 'gte' AND prv.value NOT IN (${stringValues}) AND CAST(prv.value AS DECIMAL) > ${maxValue})`
       )
 
       // For lt - rule is unsatisfiable if rule_value <= context_min_value
+      conditionBindings.push(attribute)
       sqlConditions.push(
-        `(pr.attribute = ${escapedAttribute} AND pr.operator = 'lt' AND CAST(prv.value AS DECIMAL) <= ${minValue})`
+        `(pr.attribute = ? AND pr.operator = 'lt' AND CAST(prv.value AS DECIMAL) <= ${minValue})`
       )
 
       // For lte - rule is unsatisfiable if rule_value < context_min_value
+      conditionBindings.push(attribute, ...values)
       sqlConditions.push(
-        `(pr.attribute = ${escapedAttribute} AND pr.operator = 'lte' AND prv.value NOT IN (${stringValues}) AND CAST(prv.value AS DECIMAL) < ${minValue})`
+        `(pr.attribute = ? AND pr.operator = 'lte' AND prv.value NOT IN (${stringValues}) AND CAST(prv.value AS DECIMAL) < ${minValue})`
       )
     }
   })
 
   // Handle the case where context has no attributes at all, it means
-  // that any promotion that have a rule cant be satisfied by the context
+  // that any promotion that have a non-'ne' rule cant be satisfied by the context
   if (attributeValueMap.size === 0) {
-    // If context has no attributes, exclude all promotions that have any rules (promotion rules, target rules, or buy rules)
-    const noRulesSubquery = (alias: string) =>
-      `
-      ${alias}.id NOT IN (
-        SELECT DISTINCT ppr.promotion_id
-        FROM promotion_promotion_rule ppr
-        UNION
-        SELECT DISTINCT am.promotion_id
-        FROM promotion_application_method am
-        JOIN application_method_target_rules amtr ON am.id = amtr.application_method_id
-        UNION
-        SELECT DISTINCT am2.promotion_id
-        FROM promotion_application_method am2
-        JOIN application_method_buy_rules ambr ON am2.id = ambr.application_method_id
-      )
-    `.trim()
-
+    // If context has no attributes, exclude all promotions that have any non-'ne' rules (promotion rules, target rules, or buy rules)
     return {
-      [raw((alias) => noRulesSubquery(alias))]: true,
+      [raw((alias) =>
+        excludePromotionsWithRuleMatching(alias, "pr.operator <> 'ne'")
+      )]: [],
     }
   }
 
@@ -185,69 +175,79 @@ export async function buildPromotionRuleQueryFilterFromContext(
     return null
   }
 
-  const attributeKeys = Array.from(attributeValueMap.keys())
-    .map((attr) => `'${attr.replace(/'/g, "''")}'`)
-    .join(",")
+  const attributes = Array.from(attributeValueMap.keys())
+  const attributeKeys = attributes.map(() => "?").join(",")
 
-  // Use anti-join approach for better performance than NOT IN
-  const antiJoinSubquery = (alias: string) =>
-    `
-    NOT EXISTS (
-      SELECT 1 FROM (
-        -- Promotions with rules for attributes not in context
-        SELECT ppr.promotion_id
-        FROM promotion_promotion_rule ppr
-        JOIN promotion_rule pr ON ppr.promotion_rule_id = pr.id
-        WHERE pr.attribute NOT IN (${attributeKeys})
+  // A promotion is excluded if any of its non-'ne' rules targets an attribute missing
+  // from the context, or targets a context attribute with an unsatisfiable value
+  const unsatisfiableRule = `(
+    (pr.attribute NOT IN (${attributeKeys}) AND pr.operator <> 'ne')
+    OR (pr.attribute IN (${attributeKeys}) AND (${joinedConditions}))
+  )`
 
-        UNION
-
-        SELECT am.promotion_id
-        FROM promotion_application_method am
-        JOIN application_method_target_rules amtr ON am.id = amtr.application_method_id
-        JOIN promotion_rule pr ON amtr.promotion_rule_id = pr.id
-        WHERE pr.attribute NOT IN (${attributeKeys})
-
-        UNION
-
-        SELECT am2.promotion_id
-        FROM promotion_application_method am2
-        JOIN application_method_buy_rules ambr ON am2.id = ambr.application_method_id
-        JOIN promotion_rule pr ON ambr.promotion_rule_id = pr.id
-        WHERE pr.attribute NOT IN (${attributeKeys})
-
-        UNION
-
-        -- Promotions with unsatisfiable rules for context attributes
-        SELECT ppr.promotion_id
-        FROM promotion_promotion_rule ppr
-        JOIN promotion_rule pr ON ppr.promotion_rule_id = pr.id
-        LEFT JOIN promotion_rule_value prv ON prv.promotion_rule_id = pr.id
-        WHERE pr.attribute IN (${attributeKeys}) AND (${joinedConditions})
-
-        UNION
-
-        SELECT am.promotion_id
-        FROM promotion_application_method am
-        JOIN application_method_target_rules amtr ON am.id = amtr.application_method_id
-        JOIN promotion_rule pr ON amtr.promotion_rule_id = pr.id
-        LEFT JOIN promotion_rule_value prv ON prv.promotion_rule_id = pr.id
-        WHERE pr.attribute IN (${attributeKeys}) AND (${joinedConditions})
-
-        UNION
-
-        SELECT am2.promotion_id
-        FROM promotion_application_method am2
-        JOIN application_method_buy_rules ambr ON am2.id = ambr.application_method_id
-        JOIN promotion_rule pr ON ambr.promotion_rule_id = pr.id
-        LEFT JOIN promotion_rule_value prv ON prv.promotion_rule_id = pr.id
-        WHERE pr.attribute IN (${attributeKeys}) AND (${joinedConditions})
-      ) excluded_promotions
-      WHERE excluded_promotions.promotion_id = ${alias}.id
-    )
-  `.trim()
+  const ruleBindings = [...attributes, ...attributes, ...conditionBindings]
 
   return {
-    [raw((alias) => antiJoinSubquery(alias))]: true,
+    [raw(
+      (alias) => excludePromotionsWithRuleMatching(alias, unsatisfiableRule),
+      RULE_SOURCES.flatMap(() => ruleBindings)
+    )]: [],
   }
+}
+
+/**
+ * Promotion rules can be attached to a promotion in three ways: directly, as
+ * target rules of its application method, or as buy rules of its application
+ * method.
+ */
+const RULE_SOURCES = [
+  {
+    from: `promotion_promotion_rule ppr
+      JOIN promotion_rule pr ON ppr.promotion_rule_id = pr.id`,
+    promotionId: "ppr.promotion_id",
+  },
+  {
+    from: `promotion_application_method am
+      JOIN application_method_target_rules amtr ON am.id = amtr.application_method_id
+        AND am.deleted_at IS NULL
+      JOIN promotion_rule pr ON amtr.promotion_rule_id = pr.id`,
+    promotionId: "am.promotion_id",
+  },
+  {
+    from: `promotion_application_method am
+      JOIN application_method_buy_rules ambr ON am.id = ambr.application_method_id
+        AND am.deleted_at IS NULL
+      JOIN promotion_rule pr ON ambr.promotion_rule_id = pr.id`,
+    promotionId: "am.promotion_id",
+  },
+]
+
+/**
+ * Excludes the promotions having at least one rule, from any source, matching
+ * the given condition.
+ *
+ * Each source gets its own subquery correlated with the outer promotion, so
+ * that Postgres can probe the rules of the candidate promotions through the
+ * join tables primary keys. An uncorrelated UNION of all sources would instead
+ * be materialized with the rules of every promotion on each call, making the
+ * cost grow with the total number of promotions rather than with the number of
+ * candidates (e.g. only the automatic ones in computeActions).
+ *
+ * Use it as `{ [raw(...)]: [] }`: any other value makes MikroORM append
+ * `= <value>`, which binds to the last NOT EXISTS only and keeps Postgres from
+ * turning it into an anti join.
+ */
+function excludePromotionsWithRuleMatching(
+  alias: string,
+  condition: string
+): string {
+  return RULE_SOURCES.map(
+    ({ from, promotionId }) => `NOT EXISTS (
+      SELECT 1
+      FROM ${from}
+      LEFT JOIN promotion_rule_value prv
+        ON prv.promotion_rule_id = pr.id AND prv.deleted_at IS NULL
+      WHERE ${promotionId} = ${alias}.id AND ${condition}
+    )`
+  ).join(" AND ")
 }

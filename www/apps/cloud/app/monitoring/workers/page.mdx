@@ -17,7 +17,9 @@ The Workers monitoring page covers the performance of your environment's worker 
 
 ## Worker Metrics Overview
 
-For your [long-lived environments](../../environments/long-lived/page.mdx), Medusa hosts server and worker instances. Worker instances handle background jobs, such as subscribers and scheduled jobs.
+For your [long-lived environments](../../environments/long-lived/page.mdx) that use the Scale or Enterprise [infrastructure specs](../../environments/long-lived/page.mdx#change-infrastructure-specifications-for-long-lived-environment), Medusa hosts separate server and worker instances. Worker instances handle background jobs, such as subscribers and scheduled jobs.
+
+Environments that use the Develop or Launch specs don't have worker instances, so their server instances run background jobs. Monitor those environments in the [Servers monitoring page](../servers/page.mdx) instead.
 
 The Workers monitoring dashboard provides insights into the performance of your worker instances, allowing you to track key metrics such as CPU usage, memory usage, and restarts.
 
@@ -112,6 +114,8 @@ If the metrics don't show a cause related to your application, [check the Cloud 
 
 ## View Worker Metrics
 
+<RolesBadge roles={["developer"]} />
+
 To view your project environment's worker performance:
 
 1. Go to the [environment's dashboard](../../environments/long-lived/page.mdx#open-environment-dashboard).
@@ -121,6 +125,8 @@ This opens the Workers monitoring dashboard, where you can analyze your environm
 
 ### Change Time Range
 
+<RolesBadge roles={["developer"]} />
+
 By default, the dashboard shows metrics for the last hour. To change the time range:
 
 1. Click on the time range selector at the top right of the dashboard.
@@ -129,6 +135,8 @@ By default, the dashboard shows metrics for the last hour. To change the time ra
 The charts will update to show metrics for the selected time range, allowing you to analyze performance trends and patterns over different periods.
 
 ### Refresh Metrics
+
+<RolesBadge roles={["developer"]} />
 
 To refresh the metrics displayed on the dashboard, click the <InlineIcon Icon={ArrowPath} alt="refresh" /> button.
 

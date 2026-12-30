@@ -628,6 +628,10 @@ export const filesMap = [
     "pathname": "/commerce-modules/payment/payment-flow"
   },
   {
+    "filePath": "/www/apps/resources/app/commerce-modules/payment/payment-provider/adyen/page.mdx",
+    "pathname": "/commerce-modules/payment/payment-provider/adyen"
+  },
+  {
     "filePath": "/www/apps/resources/app/commerce-modules/payment/payment-provider/page.mdx",
     "pathname": "/commerce-modules/payment/payment-provider"
   },
@@ -694,6 +698,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/app/commerce-modules/product/guides/filter-products/page.mdx",
     "pathname": "/commerce-modules/product/guides/filter-products"
+  },
+  {
+    "filePath": "/www/apps/resources/app/commerce-modules/product/guides/manage-with-admin-api/page.mdx",
+    "pathname": "/commerce-modules/product/guides/manage-with-admin-api"
   },
   {
     "filePath": "/www/apps/resources/app/commerce-modules/product/guides/price/page.mdx",
@@ -1008,6 +1016,10 @@ export const filesMap = [
     "pathname": "/commerce-modules/user/js-sdk"
   },
   {
+    "filePath": "/www/apps/resources/app/commerce-modules/user/links-to-other-modules/page.mdx",
+    "pathname": "/commerce-modules/user/links-to-other-modules"
+  },
+  {
     "filePath": "/www/apps/resources/app/commerce-modules/user/module-options/page.mdx",
     "pathname": "/commerce-modules/user/module-options"
   },
@@ -1076,8 +1088,96 @@ export const filesMap = [
     "pathname": "/deployment"
   },
   {
-    "filePath": "/www/apps/resources/app/deployment/storefront/vercel/page.mdx",
-    "pathname": "/deployment/storefront/vercel"
+    "filePath": "/www/apps/resources/app/enterprise/audit/js-sdk/page.mdx",
+    "pathname": "/enterprise/audit/js-sdk"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/audit/module-options/page.mdx",
+    "pathname": "/enterprise/audit/module-options"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/audit/page.mdx",
+    "pathname": "/enterprise/audit"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/audit/read-audit-logs/page.mdx",
+    "pathname": "/enterprise/audit/read-audit-logs"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/audit/record-api-requests/page.mdx",
+    "pathname": "/enterprise/audit/record-api-requests"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/audit/record-custom-audit-logs/page.mdx",
+    "pathname": "/enterprise/audit/record-custom-audit-logs"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/rbac/admin-customizations/page.mdx",
+    "pathname": "/enterprise/rbac/admin-customizations"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/rbac/api-routes/page.mdx",
+    "pathname": "/enterprise/rbac/api-routes"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/rbac/concepts/page.mdx",
+    "pathname": "/enterprise/rbac/concepts"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/rbac/define-policies/page.mdx",
+    "pathname": "/enterprise/rbac/define-policies"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/rbac/js-sdk/page.mdx",
+    "pathname": "/enterprise/rbac/js-sdk"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/rbac/links-to-other-modules/page.mdx",
+    "pathname": "/enterprise/rbac/links-to-other-modules"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/rbac/module-options/page.mdx",
+    "pathname": "/enterprise/rbac/module-options"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/rbac/page.mdx",
+    "pathname": "/enterprise/rbac"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/rbac/protect-routes/page.mdx",
+    "pathname": "/enterprise/rbac/protect-routes"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/rbac/scopes/page.mdx",
+    "pathname": "/enterprise/rbac/scopes"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/rbac/workflows/page.mdx",
+    "pathname": "/enterprise/rbac/workflows"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/sso/admin-login/page.mdx",
+    "pathname": "/enterprise/sso/admin-login"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/sso/custom-frontend/page.mdx",
+    "pathname": "/enterprise/sso/custom-frontend"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/sso/how-it-works/page.mdx",
+    "pathname": "/enterprise/sso/how-it-works"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/sso/identity-providers/page.mdx",
+    "pathname": "/enterprise/sso/identity-providers"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/sso/page.mdx",
+    "pathname": "/enterprise/sso"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/sso/provider-options/page.mdx",
+    "pathname": "/enterprise/sso/provider-options"
   },
   {
     "filePath": "/www/apps/resources/app/examples/guides/custom-item-price/page.mdx",
@@ -1280,6 +1380,50 @@ export const filesMap = [
     "pathname": "/infrastructure-modules"
   },
   {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/search/admin-search/page.mdx",
+    "pathname": "/infrastructure-modules/search/admin-search"
+  },
+  {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/search/index-definitions/fields/page.mdx",
+    "pathname": "/infrastructure-modules/search/index-definitions/fields"
+  },
+  {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/search/index-definitions/linked-data/page.mdx",
+    "pathname": "/infrastructure-modules/search/index-definitions/linked-data"
+  },
+  {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/search/index-definitions/modifiers/page.mdx",
+    "pathname": "/infrastructure-modules/search/index-definitions/modifiers"
+  },
+  {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/search/index-definitions/page.mdx",
+    "pathname": "/infrastructure-modules/search/index-definitions"
+  },
+  {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/search/page.mdx",
+    "pathname": "/infrastructure-modules/search"
+  },
+  {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/search/product-index-examples/page.mdx",
+    "pathname": "/infrastructure-modules/search/product-index-examples"
+  },
+  {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/search/providers/page.mdx",
+    "pathname": "/infrastructure-modules/search/providers"
+  },
+  {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/search/providers/postgres/page.mdx",
+    "pathname": "/infrastructure-modules/search/providers/postgres"
+  },
+  {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/search/reindexing/page.mdx",
+    "pathname": "/infrastructure-modules/search/reindexing"
+  },
+  {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/search/store-search/page.mdx",
+    "pathname": "/infrastructure-modules/search/store-search"
+  },
+  {
     "filePath": "/www/apps/resources/app/infrastructure-modules/workflow-engine/how-to-use/page.mdx",
     "pathname": "/infrastructure-modules/workflow-engine/how-to-use"
   },
@@ -1294,6 +1438,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/app/infrastructure-modules/workflow-engine/redis/page.mdx",
     "pathname": "/infrastructure-modules/workflow-engine/redis"
+  },
+  {
+    "filePath": "/www/apps/resources/app/instantsearch/examples/filtering-sorting-pagination/page.mdx",
+    "pathname": "/instantsearch/examples/filtering-sorting-pagination"
+  },
+  {
+    "filePath": "/www/apps/resources/app/instantsearch/page.mdx",
+    "pathname": "/instantsearch"
   },
   {
     "filePath": "/www/apps/resources/app/integrations/guides/algolia/page.mdx",
@@ -1358,10 +1510,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/app/integrations/guides/strapi/page.mdx",
     "pathname": "/integrations/guides/strapi"
-  },
-  {
-    "filePath": "/www/apps/resources/app/integrations/page.mdx",
-    "pathname": "/integrations"
   },
   {
     "filePath": "/www/apps/resources/app/js-sdk/auth/overview/page.mdx",
@@ -1680,6 +1828,10 @@ export const filesMap = [
     "pathname": "/medusa-cli/commands/build"
   },
   {
+    "filePath": "/www/apps/resources/app/medusa-cli/commands/bundle-analyze/page.mdx",
+    "pathname": "/medusa-cli/commands/bundle-analyze"
+  },
+  {
     "filePath": "/www/apps/resources/app/medusa-cli/commands/codemod/page.mdx",
     "pathname": "/medusa-cli/commands/codemod"
   },
@@ -1810,6 +1962,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/app/recipes/multi-region-store/page.mdx",
     "pathname": "/recipes/multi-region-store"
+  },
+  {
+    "filePath": "/www/apps/resources/app/recipes/omnichannel/marketplaces/page.mdx",
+    "pathname": "/recipes/omnichannel/marketplaces"
   },
   {
     "filePath": "/www/apps/resources/app/recipes/omnichannel/page.mdx",
@@ -2188,6 +2344,10 @@ export const filesMap = [
     "pathname": "/troubleshooting/medusa-admin/build-error"
   },
   {
+    "filePath": "/www/apps/resources/app/troubleshooting/medusa-admin/error-occurred/page.mdx",
+    "pathname": "/troubleshooting/medusa-admin/error-occurred"
+  },
+  {
     "filePath": "/www/apps/resources/app/troubleshooting/medusa-admin/no-widget-route/page.mdx",
     "pathname": "/troubleshooting/medusa-admin/no-widget-route"
   },
@@ -2230,6 +2390,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/app/troubleshooting/query/metadata-filtering/page.mdx",
     "pathname": "/troubleshooting/query/metadata-filtering"
+  },
+  {
+    "filePath": "/www/apps/resources/app/troubleshooting/query/not-assignable-type/page.mdx",
+    "pathname": "/troubleshooting/query/not-assignable-type"
   },
   {
     "filePath": "/www/apps/resources/app/troubleshooting/query/service-list/page.mdx",
@@ -2392,6 +2556,14 @@ export const filesMap = [
     "pathname": "/references/api_key/interfaces/api_key.UpdateApiKeyDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/api_key/interfaces/api_key.UpdateApiKeyWithIdDTO/page.json",
+    "pathname": "/references/api_key/interfaces/api_key.UpdateApiKeyWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/api_key/interfaces/api_key.UpdateApiKeyWithSelectorDTO/page.json",
+    "pathname": "/references/api_key/interfaces/api_key.UpdateApiKeyWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/api_key/interfaces/api_key.UpsertApiKeyDTO/page.json",
     "pathname": "/references/api_key/interfaces/api_key.UpsertApiKeyDTO"
   },
@@ -2418,6 +2590,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/api_key/types/api_key.Event/page.json",
     "pathname": "/references/api_key/types/api_key.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/api_key/types/api_key.EventBusEmitOptions/page.json",
+    "pathname": "/references/api_key/types/api_key.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/api_key/types/api_key.EventMetadata/page.json",
@@ -2504,6 +2680,98 @@ export const filesMap = [
     "pathname": "/references/api-key/models/ApiKey"
   },
   {
+    "filePath": "/www/apps/resources/references/audit/IAuditModuleService/methods/audit.IAuditModuleService.createAuditLogs/page.json",
+    "pathname": "/references/audit/createAuditLogs"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/IAuditModuleService/methods/audit.IAuditModuleService.flush/page.json",
+    "pathname": "/references/audit/flush"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/IAuditModuleService/methods/audit.IAuditModuleService.listAndCountAuditLogs/page.json",
+    "pathname": "/references/audit/listAndCountAuditLogs"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/IAuditModuleService/methods/audit.IAuditModuleService.listAuditLogs/page.json",
+    "pathname": "/references/audit/listAuditLogs"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/IAuditModuleService/methods/audit.IAuditModuleService.retrieveAuditLog/page.json",
+    "pathname": "/references/audit/retrieveAuditLog"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/IModuleService/methods/audit.IModuleService.__joinerConfig/page.json",
+    "pathname": "/references/audit/IModuleService/methods/audit.IModuleService.__joinerConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.AuditLogDTO/page.json",
+    "pathname": "/references/audit/interfaces/audit.AuditLogDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.AuditLogDateRange/page.json",
+    "pathname": "/references/audit/interfaces/audit.AuditLogDateRange"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.AuditLogFindConfig/page.json",
+    "pathname": "/references/audit/interfaces/audit.AuditLogFindConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.AuditLogRequest/page.json",
+    "pathname": "/references/audit/interfaces/audit.AuditLogRequest"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.CreateAuditLogDTO/page.json",
+    "pathname": "/references/audit/interfaces/audit.CreateAuditLogDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.FilterableAuditLogProps/page.json",
+    "pathname": "/references/audit/interfaces/audit.FilterableAuditLogProps"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.IAuditModuleService/page.json",
+    "pathname": "/references/audit"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.IModuleService/page.json",
+    "pathname": "/references/audit/interfaces/audit.IModuleService"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.JoinerServiceConfig/page.json",
+    "pathname": "/references/audit/interfaces/audit.JoinerServiceConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.JoinerServiceConfigAlias/page.json",
+    "pathname": "/references/audit/interfaces/audit.JoinerServiceConfigAlias"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/types/audit.AuditOutcome/page.json",
+    "pathname": "/references/audit/types/audit.AuditOutcome"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/types/audit.JoinerRelationship/page.json",
+    "pathname": "/references/audit/types/audit.JoinerRelationship"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/types/audit.LinkModulesExtraFields/page.json",
+    "pathname": "/references/audit/types/audit.LinkModulesExtraFields"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/types/audit.ModuleJoinerConfig/page.json",
+    "pathname": "/references/audit/types/audit.ModuleJoinerConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/types/audit.ModuleJoinerRelationship/page.json",
+    "pathname": "/references/audit/types/audit.ModuleJoinerRelationship"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit_models/variables/audit_models.AuditLog/page.json",
+    "pathname": "/references/audit/models/AuditLog"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit_provider/classes/audit_provider.AbstractAuditProviderService/page.json",
+    "pathname": "/references/audit/provider"
+  },
+  {
     "filePath": "/www/apps/resources/references/auth/IAuthModuleService/methods/auth.IAuthModuleService.authenticate/page.json",
     "pathname": "/references/auth/authenticate"
   },
@@ -2546,6 +2814,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/auth/IAuthModuleService/methods/auth.IAuthModuleService.generateAuthMfaRecoveryCodes/page.json",
     "pathname": "/references/auth/generateAuthMfaRecoveryCodes"
+  },
+  {
+    "filePath": "/www/apps/resources/references/auth/IAuthModuleService/methods/auth.IAuthModuleService.getCredentialsUpdatedAt/page.json",
+    "pathname": "/references/auth/getCredentialsUpdatedAt"
   },
   {
     "filePath": "/www/apps/resources/references/auth/IAuthModuleService/methods/auth.IAuthModuleService.listAndCountAuthIdentities/page.json",
@@ -2830,6 +3102,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/auth/types/auth.Event/page.json",
     "pathname": "/references/auth/types/auth.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/auth/types/auth.EventBusEmitOptions/page.json",
+    "pathname": "/references/auth/types/auth.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/auth/types/auth.EventMetadata/page.json",
@@ -3488,6 +3764,10 @@ export const filesMap = [
     "pathname": "/references/cart/types/cart.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/cart/types/cart.EventBusEmitOptions/page.json",
+    "pathname": "/references/cart/types/cart.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/cart/types/cart.EventMetadata/page.json",
     "pathname": "/references/cart/types/cart.EventMetadata"
   },
@@ -3716,6 +3996,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/steps/setAuthAppMetadataStep"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Auth/Steps_Auth/functions/core_flows.Auth.Steps_Auth.validateAuthCallbackStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validateAuthCallbackStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Auth/Steps_Auth/variables/core_flows.Auth.Steps_Auth.createPasswordResetTokenStepId/page.json",
     "pathname": "/references/core_flows/Auth/Steps_Auth/variables/core_flows.Auth.Steps_Auth.createPasswordResetTokenStepId"
   },
@@ -3732,6 +4016,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/Auth/Steps_Auth/variables/core_flows.Auth.Steps_Auth.setAuthAppMetadataStepId"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Auth/Steps_Auth/variables/core_flows.Auth.Steps_Auth.validateAuthCallbackStepId/page.json",
+    "pathname": "/references/core_flows/Auth/Steps_Auth/variables/core_flows.Auth.Steps_Auth.validateAuthCallbackStepId"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Auth/Workflows_Auth/functions/core_flows.Auth.Workflows_Auth.generateResetPasswordTokenWorkflow/page.json",
     "pathname": "/references/medusa-workflows/generateResetPasswordTokenWorkflow"
   },
@@ -3744,12 +4032,20 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/setAuthAppMetadataWorkflow"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Auth/Workflows_Auth/functions/core_flows.Auth.Workflows_Auth.validateAuthCallbackWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/validateAuthCallbackWorkflow"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Auth/Workflows_Auth/variables/core_flows.Auth.Workflows_Auth.requestVerificationWorkflowId/page.json",
     "pathname": "/references/core_flows/Auth/Workflows_Auth/variables/core_flows.Auth.Workflows_Auth.requestVerificationWorkflowId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Auth/Workflows_Auth/variables/core_flows.Auth.Workflows_Auth.setAuthAppMetadataWorkflowId/page.json",
     "pathname": "/references/core_flows/Auth/Workflows_Auth/variables/core_flows.Auth.Workflows_Auth.setAuthAppMetadataWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Auth/Workflows_Auth/variables/core_flows.Auth.Workflows_Auth.validateAuthCallbackWorkflowId/page.json",
+    "pathname": "/references/core_flows/Auth/Workflows_Auth/variables/core_flows.Auth.Workflows_Auth.validateAuthCallbackWorkflowId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Auth/core_flows.Auth.Steps_Auth/page.json",
@@ -3888,6 +4184,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/steps/validateCartPaymentsStep"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateCartShippingCountryStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validateCartShippingCountryStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateCartShippingOptionsPriceStep/page.json",
     "pathname": "/references/medusa-workflows/steps/validateCartShippingOptionsPriceStep"
   },
@@ -3898,6 +4198,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateCartStep/page.json",
     "pathname": "/references/medusa-workflows/steps/validateCartStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateCartTaxCountryStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validateCartTaxCountryStep"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateLineItemPricesStep/page.json",
@@ -4040,6 +4344,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartPaymentsStepId"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartShippingCountryStepId/page.json",
+    "pathname": "/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartShippingCountryStepId"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartShippingOptionsPriceStepId/page.json",
     "pathname": "/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartShippingOptionsPriceStepId"
   },
@@ -4050,6 +4358,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartStepId/page.json",
     "pathname": "/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartTaxCountryStepId/page.json",
+    "pathname": "/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartTaxCountryStepId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateLineItemPricesStepId/page.json",
@@ -4144,6 +4456,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/refreshCartItemsWorkflow"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.refreshCartPromotionAdjustmentsWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/refreshCartPromotionAdjustmentsWorkflow"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.refreshCartShippingMethodsWorkflow/page.json",
     "pathname": "/references/medusa-workflows/refreshCartShippingMethodsWorkflow"
   },
@@ -4166,6 +4482,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.transferCartCustomerWorkflow/page.json",
     "pathname": "/references/medusa-workflows/transferCartCustomerWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.updateCartPromotionsValidateInput/page.json",
+    "pathname": "/references/medusa-workflows/updateCartPromotionsValidateInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.updateCartPromotionsWorkflow/page.json",
@@ -4194,6 +4514,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.validateCartStep/page.json",
     "pathname": "/references/medusa-workflows/validateCartStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.validateCreditAccountsCurrencyStep/page.json",
+    "pathname": "/references/medusa-workflows/validateCreditAccountsCurrencyStep"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.validateCustomerStoreCreditAccountStep/page.json",
@@ -4262,6 +4586,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/variables/core_flows.Cart.Workflows_Cart.refreshCartItemsWorkflowId/page.json",
     "pathname": "/references/core_flows/Cart/Workflows_Cart/variables/core_flows.Cart.Workflows_Cart.refreshCartItemsWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/variables/core_flows.Cart.Workflows_Cart.refreshCartPromotionAdjustmentsWorkflowId/page.json",
+    "pathname": "/references/core_flows/Cart/Workflows_Cart/variables/core_flows.Cart.Workflows_Cart.refreshCartPromotionAdjustmentsWorkflowId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/variables/core_flows.Cart.Workflows_Cart.refreshCartShippingMethodsWorkflowId/page.json",
@@ -4436,6 +4764,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/Common/core_flows.Common.Workflows_Common"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Customer/Steps_Customer/functions/core_flows.Customer.Steps_Customer.collectCustomerIdsToExportStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/collectCustomerIdsToExportStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Customer/Steps_Customer/functions/core_flows.Customer.Steps_Customer.createCustomerAddressesStep/page.json",
     "pathname": "/references/medusa-workflows/steps/createCustomerAddressesStep"
   },
@@ -4450,6 +4782,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Customer/Steps_Customer/functions/core_flows.Customer.Steps_Customer.deleteCustomersStep/page.json",
     "pathname": "/references/medusa-workflows/steps/deleteCustomersStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Customer/Steps_Customer/functions/core_flows.Customer.Steps_Customer.exportCustomersStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/exportCustomersStep"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Customer/Steps_Customer/functions/core_flows.Customer.Steps_Customer.maybeUnsetDefaultBillingAddressesStep/page.json",
@@ -4472,6 +4808,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/steps/validateCustomerAccountCreation"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Customer/Steps_Customer/variables/core_flows.Customer.Steps_Customer.collectCustomerIdsToExportStepId/page.json",
+    "pathname": "/references/core_flows/Customer/Steps_Customer/variables/core_flows.Customer.Steps_Customer.collectCustomerIdsToExportStepId"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Customer/Steps_Customer/variables/core_flows.Customer.Steps_Customer.createCustomerAddressesStepId/page.json",
     "pathname": "/references/core_flows/Customer/Steps_Customer/variables/core_flows.Customer.Steps_Customer.createCustomerAddressesStepId"
   },
@@ -4486,6 +4826,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Customer/Steps_Customer/variables/core_flows.Customer.Steps_Customer.deleteCustomersStepId/page.json",
     "pathname": "/references/core_flows/Customer/Steps_Customer/variables/core_flows.Customer.Steps_Customer.deleteCustomersStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Customer/Steps_Customer/variables/core_flows.Customer.Steps_Customer.exportCustomersStepId/page.json",
+    "pathname": "/references/core_flows/Customer/Steps_Customer/variables/core_flows.Customer.Steps_Customer.exportCustomersStepId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Customer/Steps_Customer/variables/core_flows.Customer.Steps_Customer.maybeUnsetDefaultBillingAddressesStepId/page.json",
@@ -4528,6 +4872,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/deleteCustomersWorkflow"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Customer/Workflows_Customer/functions/core_flows.Customer.Workflows_Customer.exportCustomersWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/exportCustomersWorkflow"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Customer/Workflows_Customer/functions/core_flows.Customer.Workflows_Customer.getCustomerAuthIdentityStep/page.json",
     "pathname": "/references/medusa-workflows/getCustomerAuthIdentityStep"
   },
@@ -4562,6 +4910,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Customer/Workflows_Customer/variables/core_flows.Customer.Workflows_Customer.deleteCustomersWorkflowId/page.json",
     "pathname": "/references/core_flows/Customer/Workflows_Customer/variables/core_flows.Customer.Workflows_Customer.deleteCustomersWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Customer/Workflows_Customer/variables/core_flows.Customer.Workflows_Customer.exportCustomersWorkflowId/page.json",
+    "pathname": "/references/core_flows/Customer/Workflows_Customer/variables/core_flows.Customer.Workflows_Customer.exportCustomersWorkflowId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Customer/Workflows_Customer/variables/core_flows.Customer.Workflows_Customer.removeCustomerAccountWorkflowId/page.json",
@@ -4898,6 +5250,46 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Draft_Order/core_flows.Draft_Order.Workflows_Draft_Order/page.json",
     "pathname": "/references/core_flows/Draft_Order/core_flows.Draft_Order.Workflows_Draft_Order"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Steps_Event/functions/core_flows.Event.Steps_Event.discardFailedEventsStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/discardFailedEventsStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Steps_Event/functions/core_flows.Event.Steps_Event.retryFailedEventsStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/retryFailedEventsStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Steps_Event/variables/core_flows.Event.Steps_Event.discardFailedEventsStepId/page.json",
+    "pathname": "/references/core_flows/Event/Steps_Event/variables/core_flows.Event.Steps_Event.discardFailedEventsStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Steps_Event/variables/core_flows.Event.Steps_Event.retryFailedEventsStepId/page.json",
+    "pathname": "/references/core_flows/Event/Steps_Event/variables/core_flows.Event.Steps_Event.retryFailedEventsStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Workflows_Event/functions/core_flows.Event.Workflows_Event.discardFailedEventsWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/discardFailedEventsWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Workflows_Event/functions/core_flows.Event.Workflows_Event.retryFailedEventsWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/retryFailedEventsWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Workflows_Event/variables/core_flows.Event.Workflows_Event.discardFailedEventsWorkflowId/page.json",
+    "pathname": "/references/core_flows/Event/Workflows_Event/variables/core_flows.Event.Workflows_Event.discardFailedEventsWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Workflows_Event/variables/core_flows.Event.Workflows_Event.retryFailedEventsWorkflowId/page.json",
+    "pathname": "/references/core_flows/Event/Workflows_Event/variables/core_flows.Event.Workflows_Event.retryFailedEventsWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/core_flows.Event.Steps_Event/page.json",
+    "pathname": "/references/core_flows/Event/core_flows.Event.Steps_Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/core_flows.Event.Workflows_Event/page.json",
+    "pathname": "/references/core_flows/Event/core_flows.Event.Workflows_Event"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/File/Steps_File/functions/core_flows.File.Steps_File.deleteFilesStep/page.json",
@@ -5308,6 +5700,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/validateGiftCardRedeemStep"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Gift_Card/Workflows_Gift_Card/functions/core_flows.Gift_Card.Workflows_Gift_Card.voidOrderGiftCardsWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/voidOrderGiftCardsWorkflow"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Gift_Card/core_flows.Gift_Card.Steps_Gift_Card/page.json",
     "pathname": "/references/core_flows/Gift_Card/core_flows.Gift_Card.Steps_Gift_Card"
   },
@@ -5504,6 +5900,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/steps/deleteInvitesStep"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Invite/Steps_Invite/functions/core_flows.Invite.Steps_Invite.getInviteRolesStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/getInviteRolesStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Invite/Steps_Invite/functions/core_flows.Invite.Steps_Invite.refreshInviteTokensStep/page.json",
     "pathname": "/references/medusa-workflows/steps/refreshInviteTokensStep"
   },
@@ -5518,6 +5918,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Invite/Steps_Invite/variables/core_flows.Invite.Steps_Invite.deleteInvitesStepId/page.json",
     "pathname": "/references/core_flows/Invite/Steps_Invite/variables/core_flows.Invite.Steps_Invite.deleteInvitesStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Invite/Steps_Invite/variables/core_flows.Invite.Steps_Invite.getInviteRolesStepId/page.json",
+    "pathname": "/references/core_flows/Invite/Steps_Invite/variables/core_flows.Invite.Steps_Invite.getInviteRolesStepId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Invite/Steps_Invite/variables/core_flows.Invite.Steps_Invite.refreshInviteTokensStepId/page.json",
@@ -5580,6 +5984,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/steps/updateLineItemsStepWithSelector"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Line_Item/Steps_Line_Item/functions/core_flows.Line_Item.Steps_Line_Item.validateLineItemsInCartStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validateLineItemsInCartStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Line_Item/Steps_Line_Item/variables/core_flows.Line_Item.Steps_Line_Item.deleteLineItemsStepId/page.json",
     "pathname": "/references/core_flows/Line_Item/Steps_Line_Item/variables/core_flows.Line_Item.Steps_Line_Item.deleteLineItemsStepId"
   },
@@ -5590,6 +5998,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Line_Item/Steps_Line_Item/variables/core_flows.Line_Item.Steps_Line_Item.updateLineItemsStepWithSelectorId/page.json",
     "pathname": "/references/core_flows/Line_Item/Steps_Line_Item/variables/core_flows.Line_Item.Steps_Line_Item.updateLineItemsStepWithSelectorId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Line_Item/Steps_Line_Item/variables/core_flows.Line_Item.Steps_Line_Item.validateLineItemsInCartStepId/page.json",
+    "pathname": "/references/core_flows/Line_Item/Steps_Line_Item/variables/core_flows.Line_Item.Steps_Line_Item.validateLineItemsInCartStepId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Line_Item/Workflows_Line_Item/functions/core_flows.Line_Item.Workflows_Line_Item.deleteLineItemsWorkflow/page.json",
@@ -6376,6 +6788,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/orderFulfillmentDeliverablilityValidationStep"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Order/Workflows_Order/functions/core_flows.Order.Workflows_Order.prepareInventoryUpdate/page.json",
+    "pathname": "/references/medusa-workflows/prepareInventoryUpdate"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Order/Workflows_Order/functions/core_flows.Order.Workflows_Order.receiveAndCompleteReturnOrderWorkflow/page.json",
     "pathname": "/references/medusa-workflows/receiveAndCompleteReturnOrderWorkflow"
   },
@@ -6638,6 +7054,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Order/Workflows_Order/functions/core_flows.Order.Workflows_Order.validateOrderCreditLinesStep/page.json",
     "pathname": "/references/medusa-workflows/validateOrderCreditLinesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Order/Workflows_Order/functions/core_flows.Order.Workflows_Order.validateReturnShippingOptionStep/page.json",
+    "pathname": "/references/medusa-workflows/validateReturnShippingOptionStep"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Order/Workflows_Order/variables/core_flows.Order.Workflows_Order.acceptOrderTransferWorkflowId/page.json",
@@ -7148,8 +7568,20 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/steps/deleteRefundReasonsStep"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/functions/core_flows.Payment_Collection.Steps_Payment_Collection.replacePaymentAccountHolderStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/replacePaymentAccountHolderStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/functions/core_flows.Payment_Collection.Steps_Payment_Collection.tryCreatePaymentSessionStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/tryCreatePaymentSessionStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/functions/core_flows.Payment_Collection.Steps_Payment_Collection.updatePaymentCollectionStep/page.json",
     "pathname": "/references/medusa-workflows/steps/updatePaymentCollectionStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/functions/core_flows.Payment_Collection.Steps_Payment_Collection.updatePaymentSessionStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/updatePaymentSessionStep"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/functions/core_flows.Payment_Collection.Steps_Payment_Collection.updateRefundReasonsStep/page.json",
@@ -7162,6 +7594,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/functions/core_flows.Payment_Collection.Steps_Payment_Collection.validatePaymentProviderInRegionStep/page.json",
     "pathname": "/references/medusa-workflows/steps/validatePaymentProviderInRegionStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/functions/core_flows.Payment_Collection.Steps_Payment_Collection.validatePaymentSessionUpdateStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validatePaymentSessionUpdateStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/functions/core_flows.Payment_Collection.Steps_Payment_Collection.validatePaymentSessionsDeletableStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validatePaymentSessionsDeletableStep"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.createPaymentAccountHolderStepId/page.json",
@@ -7184,8 +7624,20 @@ export const filesMap = [
     "pathname": "/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.deleteRefundReasonsStepId"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.replacePaymentAccountHolderStepId/page.json",
+    "pathname": "/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.replacePaymentAccountHolderStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.tryCreatePaymentSessionStepId/page.json",
+    "pathname": "/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.tryCreatePaymentSessionStepId"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.updatePaymentCollectionStepId/page.json",
     "pathname": "/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.updatePaymentCollectionStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.updatePaymentSessionStepId/page.json",
+    "pathname": "/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.updatePaymentSessionStepId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.updateRefundReasonStepId/page.json",
@@ -7198,6 +7650,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.validatePaymentProviderInRegionStepId/page.json",
     "pathname": "/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.validatePaymentProviderInRegionStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.validatePaymentSessionUpdateStepId/page.json",
+    "pathname": "/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.validatePaymentSessionUpdateStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.validatePaymentSessionsDeletableStepId/page.json",
+    "pathname": "/references/core_flows/Payment_Collection/Steps_Payment_Collection/variables/core_flows.Payment_Collection.Steps_Payment_Collection.validatePaymentSessionsDeletableStepId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Workflows_Payment_Collection/functions/core_flows.Payment_Collection.Workflows_Payment_Collection.createPaymentSessionsWorkflow/page.json",
@@ -7214,6 +7674,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Workflows_Payment_Collection/functions/core_flows.Payment_Collection.Workflows_Payment_Collection.deleteRefundReasonsWorkflow/page.json",
     "pathname": "/references/medusa-workflows/deleteRefundReasonsWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Workflows_Payment_Collection/functions/core_flows.Payment_Collection.Workflows_Payment_Collection.updatePaymentSessionClientDataWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/updatePaymentSessionClientDataWorkflow"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Workflows_Payment_Collection/functions/core_flows.Payment_Collection.Workflows_Payment_Collection.updateRefundReasonsWorkflow/page.json",
@@ -7234,6 +7698,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Workflows_Payment_Collection/variables/core_flows.Payment_Collection.Workflows_Payment_Collection.deleteRefundReasonsWorkflowId/page.json",
     "pathname": "/references/core_flows/Payment_Collection/Workflows_Payment_Collection/variables/core_flows.Payment_Collection.Workflows_Payment_Collection.deleteRefundReasonsWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Workflows_Payment_Collection/variables/core_flows.Payment_Collection.Workflows_Payment_Collection.updatePaymentSessionClientDataWorkflowId/page.json",
+    "pathname": "/references/core_flows/Payment_Collection/Workflows_Payment_Collection/variables/core_flows.Payment_Collection.Workflows_Payment_Collection.updatePaymentSessionClientDataWorkflowId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Payment_Collection/Workflows_Payment_Collection/variables/core_flows.Payment_Collection.Workflows_Payment_Collection.updateRefundReasonsWorkflowId/page.json",
@@ -7500,6 +7968,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/steps/createProductTypesStep"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.createProductVariantsDefaultInventoryStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/createProductVariantsDefaultInventoryStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.createProductVariantsStep/page.json",
     "pathname": "/references/medusa-workflows/steps/createProductVariantsStep"
   },
@@ -7592,6 +8064,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/steps/removeProductOptionsFromProductStep"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.setProductOptionRanksStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/setProductOptionRanksStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.updateCollectionsStep/page.json",
     "pathname": "/references/medusa-workflows/steps/updateCollectionsStep"
   },
@@ -7662,6 +8138,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.createProductTypesStepId/page.json",
     "pathname": "/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.createProductTypesStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.createProductVariantsDefaultInventoryStepId/page.json",
+    "pathname": "/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.createProductVariantsDefaultInventoryStepId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.createProductVariantsStepId/page.json",
@@ -7754,6 +8234,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.removeProductOptionsFromProductStepId/page.json",
     "pathname": "/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.removeProductOptionsFromProductStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.setProductOptionRanksStepId/page.json",
+    "pathname": "/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.setProductOptionRanksStepId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.updateCollectionsStepId/page.json",
@@ -8312,6 +8796,266 @@ export const filesMap = [
     "pathname": "/references/core_flows/Promotion/core_flows.Promotion.Workflows_Promotion"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.createRbacPoliciesStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/createRbacPoliciesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.createRbacRolePoliciesStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/createRbacRolePoliciesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.createRbacRolesStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/createRbacRolesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.createRoleAssignmentsStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/createRoleAssignmentsStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.deleteRbacPoliciesStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/deleteRbacPoliciesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.deleteRbacRolePoliciesStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/deleteRbacRolePoliciesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.deleteRbacRolesStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/deleteRbacRolesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.deleteRoleAssignmentsStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/deleteRoleAssignmentsStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.ensureSuperAdminRemainsStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/ensureSuperAdminRemainsStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.getAssignablePoliciesStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/getAssignablePoliciesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.getAssignableRolesStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/getAssignableRolesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.getRoleAssignmentsStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/getRoleAssignmentsStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.updateRbacPoliciesStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/updateRbacPoliciesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.updateRbacRolesStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/updateRbacRolesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.validateActorPermissionsStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validateActorPermissionsStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.validateActorRolePermissionsStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validateActorRolePermissionsStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.validateAssignmentReferencesStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validateAssignmentReferencesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/functions/core_flows.Rbac.Steps_Rbac.validateRolesExistStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validateRolesExistStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.SUPER_ADMIN_GUARD_LOCK_KEY/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.SUPER_ADMIN_GUARD_LOCK_KEY"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.createRbacPoliciesStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.createRbacPoliciesStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.createRbacRolePoliciesStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.createRbacRolePoliciesStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.createRbacRolesStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.createRbacRolesStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.createRoleAssignmentsStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.createRoleAssignmentsStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.deleteRbacPoliciesStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.deleteRbacPoliciesStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.deleteRbacRolePoliciesStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.deleteRbacRolePoliciesStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.deleteRbacRolesStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.deleteRbacRolesStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.deleteRoleAssignmentsStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.deleteRoleAssignmentsStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.ensureSuperAdminRemainsStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.ensureSuperAdminRemainsStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.getAssignablePoliciesStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.getAssignablePoliciesStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.getAssignableRolesStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.getAssignableRolesStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.getRoleAssignmentsStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.getRoleAssignmentsStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.updateRbacPoliciesStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.updateRbacPoliciesStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.updateRbacRolesStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.updateRbacRolesStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.validateActorPermissionsStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.validateActorPermissionsStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.validateActorRolePermissionsStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.validateActorRolePermissionsStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.validateAssignmentReferencesStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.validateAssignmentReferencesStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.validateRolesExistStepId/page.json",
+    "pathname": "/references/core_flows/Rbac/Steps_Rbac/variables/core_flows.Rbac.Steps_Rbac.validateRolesExistStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/functions/core_flows.Rbac.Workflows_Rbac.assignRolesWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/assignRolesWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/functions/core_flows.Rbac.Workflows_Rbac.createRbacPoliciesWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/createRbacPoliciesWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/functions/core_flows.Rbac.Workflows_Rbac.createRbacRolePoliciesWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/createRbacRolePoliciesWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/functions/core_flows.Rbac.Workflows_Rbac.createRbacRolesWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/createRbacRolesWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/functions/core_flows.Rbac.Workflows_Rbac.deleteRbacPoliciesWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/deleteRbacPoliciesWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/functions/core_flows.Rbac.Workflows_Rbac.deleteRbacRolePoliciesWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/deleteRbacRolePoliciesWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/functions/core_flows.Rbac.Workflows_Rbac.deleteRbacRolesWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/deleteRbacRolesWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/functions/core_flows.Rbac.Workflows_Rbac.getAssignablePoliciesWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/getAssignablePoliciesWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/functions/core_flows.Rbac.Workflows_Rbac.getAssignableRolesWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/getAssignableRolesWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/functions/core_flows.Rbac.Workflows_Rbac.unassignRolesWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/unassignRolesWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/functions/core_flows.Rbac.Workflows_Rbac.updateRbacPoliciesWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/updateRbacPoliciesWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/functions/core_flows.Rbac.Workflows_Rbac.updateRbacRolesWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/updateRbacRolesWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.assignRolesWorkflowId/page.json",
+    "pathname": "/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.assignRolesWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.createRbacPoliciesWorkflowId/page.json",
+    "pathname": "/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.createRbacPoliciesWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.createRbacRolePoliciesWorkflowId/page.json",
+    "pathname": "/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.createRbacRolePoliciesWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.createRbacRolesWorkflowId/page.json",
+    "pathname": "/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.createRbacRolesWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.deleteRbacPoliciesWorkflowId/page.json",
+    "pathname": "/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.deleteRbacPoliciesWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.deleteRbacRolePoliciesWorkflowId/page.json",
+    "pathname": "/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.deleteRbacRolePoliciesWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.deleteRbacRolesWorkflowId/page.json",
+    "pathname": "/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.deleteRbacRolesWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.getAssignablePoliciesWorkflowId/page.json",
+    "pathname": "/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.getAssignablePoliciesWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.getAssignableRolesWorkflowId/page.json",
+    "pathname": "/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.getAssignableRolesWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.unassignRolesWorkflowId/page.json",
+    "pathname": "/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.unassignRolesWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.updateRbacPoliciesWorkflowId/page.json",
+    "pathname": "/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.updateRbacPoliciesWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.updateRbacRolesWorkflowId/page.json",
+    "pathname": "/references/core_flows/Rbac/Workflows_Rbac/variables/core_flows.Rbac.Workflows_Rbac.updateRbacRolesWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/core_flows.Rbac.Steps_Rbac/page.json",
+    "pathname": "/references/core_flows/Rbac/core_flows.Rbac.Steps_Rbac"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/core_flows.Rbac.Workflows_Rbac/page.json",
+    "pathname": "/references/core_flows/Rbac/core_flows.Rbac.Workflows_Rbac"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/functions/core_flows.Rbac.canActorGrantPolicies/page.json",
+    "pathname": "/references/core_flows/Rbac/functions/core_flows.Rbac.canActorGrantPolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Rbac/functions/core_flows.Rbac.canActorGrantRoles/page.json",
+    "pathname": "/references/core_flows/Rbac/functions/core_flows.Rbac.canActorGrantRoles"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Region/Steps_Region/functions/core_flows.Region.Steps_Region.createRegionsStep/page.json",
     "pathname": "/references/medusa-workflows/steps/createRegionsStep"
   },
@@ -8616,12 +9360,20 @@ export const filesMap = [
     "pathname": "/references/core_flows/Sales_Channel/core_flows.Sales_Channel.Workflows_Sales_Channel"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Search/Steps_Search/functions/core_flows.Search.Steps_Search.deleteSearchIndexStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/deleteSearchIndexStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Search/Steps_Search/functions/core_flows.Search.Steps_Search.reindexSearchIndexesStep/page.json",
     "pathname": "/references/medusa-workflows/steps/reindexSearchIndexesStep"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Search/Steps_Search/functions/core_flows.Search.Steps_Search.validateSearchIndexesExistStep/page.json",
     "pathname": "/references/medusa-workflows/steps/validateSearchIndexesExistStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Search/Steps_Search/variables/core_flows.Search.Steps_Search.deleteSearchIndexStepId/page.json",
+    "pathname": "/references/core_flows/Search/Steps_Search/variables/core_flows.Search.Steps_Search.deleteSearchIndexStepId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Search/Steps_Search/variables/core_flows.Search.Steps_Search.reindexSearchIndexesStepId/page.json",
@@ -8632,8 +9384,16 @@ export const filesMap = [
     "pathname": "/references/core_flows/Search/Steps_Search/variables/core_flows.Search.Steps_Search.validateSearchIndexesExistStepId"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Search/Workflows_Search/functions/core_flows.Search.Workflows_Search.deleteSearchIndexWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/deleteSearchIndexWorkflow"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Search/Workflows_Search/functions/core_flows.Search.Workflows_Search.reindexSearchIndexesWorkflow/page.json",
     "pathname": "/references/medusa-workflows/reindexSearchIndexesWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Search/Workflows_Search/variables/core_flows.Search.Workflows_Search.deleteSearchIndexWorkflowId/page.json",
+    "pathname": "/references/core_flows/Search/Workflows_Search/variables/core_flows.Search.Workflows_Search.deleteSearchIndexWorkflowId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Search/Workflows_Search/variables/core_flows.Search.Workflows_Search.reindexSearchIndexesWorkflowId/page.json",
@@ -9012,6 +9772,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/Store/core_flows.Store.Workflows_Store"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.claimAccountStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/claimAccountStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.createStoreCreditAccountsStep/page.json",
     "pathname": "/references/medusa-workflows/steps/createStoreCreditAccountsStep"
   },
@@ -9022,6 +9786,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.debitAccountStep/page.json",
     "pathname": "/references/medusa-workflows/steps/debitAccountStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.voidAccountsStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/voidAccountsStep"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Workflows_Store_Credit/functions/core_flows.Store_Credit.Workflows_Store_Credit.claimStoreCreditAccountWorkflow/page.json",
@@ -9042,6 +9810,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Workflows_Store_Credit/functions/core_flows.Store_Credit.Workflows_Store_Credit.debitAccountsWorkflow/page.json",
     "pathname": "/references/medusa-workflows/debitAccountsWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Workflows_Store_Credit/functions/core_flows.Store_Credit.Workflows_Store_Credit.debitStoreCreditAccountWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/debitStoreCreditAccountWorkflow"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Workflows_Store_Credit/functions/core_flows.Store_Credit.Workflows_Store_Credit.validateClaimStoreCreditAccountInputStep/page.json",
@@ -9640,6 +10412,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.DeletePropertyLabelsWorkflowInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.DeleteSearchIndexStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.DeleteSearchIndexStepInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.DeleteStockLocationWorkflowInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.DeleteStockLocationWorkflowInput"
   },
@@ -9674,6 +10450,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.GetActionsToComputeFromPromotionsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.GetActionsToComputeFromPromotionsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.GetInviteRolesStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.GetInviteRolesStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.GetItemTaxLinesStepInput/page.json",
@@ -9812,6 +10592,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ShippingOptionsPriceCurrencyCode"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.TryCreatePaymentSessionStepOutput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.TryCreatePaymentSessionStepOutput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.UpdateCartItemsTranslationsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.UpdateCartItemsTranslationsStepInput"
   },
@@ -9856,6 +10640,14 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.UpdatePaymentCollectionStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.UpdatePaymentSessionClientDataWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.UpdatePaymentSessionClientDataWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.UpdatePaymentSessionStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.UpdatePaymentSessionStepInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.UpdatePropertyLabelsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.UpdatePropertyLabelsStepInput"
   },
@@ -9876,12 +10668,20 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartPaymentsStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartShippingCountryStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartShippingCountryStepInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartShippingOptionsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartShippingOptionsStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartTaxCountryStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartTaxCountryStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateDeletedPaymentSessionsStepInput/page.json",
@@ -9900,8 +10700,20 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateLineItemPricesStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateLineItemsInCartStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateLineItemsInCartStepInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidatePaymentProviderInRegionStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidatePaymentProviderInRegionStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidatePaymentSessionUpdateStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidatePaymentSessionUpdateStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidatePaymentSessionsDeletableStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidatePaymentSessionsDeletableStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateProductInputStepInput/page.json",
@@ -9960,8 +10772,20 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ArchiveOrdersWorkflowOutput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AssignRole/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AssignRole"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AssignRolesWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AssignRolesWorkflowInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AttachInventoryItemToVariantsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AttachInventoryItemToVariantsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AuthCallbackValidatedHookInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AuthCallbackValidatedHookInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AuthorizePaymentSessionForOrderInput/page.json",
@@ -10006,6 +10830,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CalculateShippingOptionsPriceStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CalculateShippingOptionsPriceStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CanActorGrantPoliciesInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CanActorGrantPoliciesInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CanActorGrantRolesInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CanActorGrantRolesInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CanDeleteSalesChannelsOrThrowStepInput/page.json",
@@ -10110,6 +10942,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ClearLayoutConfigurationWorkflowInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ClearLayoutConfigurationWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CollectCustomerIdsToExportStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CollectCustomerIdsToExportStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CompleteCartWorkflowInput/page.json",
@@ -10372,6 +11208,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateProductTypesWorkflowInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateProductVariantsDefaultInventoryStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateProductVariantsDefaultInventoryStepInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateProductVariantsWorkflowInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateProductVariantsWorkflowInput"
   },
@@ -10382,6 +11222,34 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreatePromotionsWorkflowInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreatePromotionsWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacPoliciesStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacPoliciesStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacPoliciesWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacPoliciesWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacRoleDTO/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacRoleDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacRolePoliciesStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacRolePoliciesStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacRolePoliciesWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacRolePoliciesWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacRolesStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacRolesStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacRolesWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRbacRolesWorkflowInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRefundReasonStepInput/page.json",
@@ -10410,6 +11278,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateReturnShippingMethodWorkflowInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateReturnShippingMethodWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRoleAssignmentsStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateRoleAssignmentsStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateSalesChannelsWorkflowInput/page.json",
@@ -10518,6 +11390,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateViewConfigurationWorkflowInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CreateViewConfigurationWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CustomerDataExportHookResult/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.CustomerDataExportHookResult"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeclineTransferOrderRequestValidationStepInput/page.json",
@@ -10728,6 +11604,30 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeletePromotionsWorkflowInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRbacPoliciesStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRbacPoliciesStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRbacPoliciesWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRbacPoliciesWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRbacRolePoliciesStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRbacRolePoliciesStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRbacRolePoliciesWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRbacRolePoliciesWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRbacRolesStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRbacRolesStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRbacRolesWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRbacRolesWorkflowInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRefundReasonsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRefundReasonsStepInput"
   },
@@ -10768,12 +11668,20 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteReturnStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRoleAssignmentsStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteRoleAssignmentsStepInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteSalesChannelsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteSalesChannelsStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteSalesChannelsWorkflowInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteSalesChannelsWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteSearchIndexWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteSearchIndexWorkflowInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteServiceZonesStepInput/page.json",
@@ -10856,6 +11764,14 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteUsersStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DiscardFailedEventsStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DiscardFailedEventsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DiscardFailedEventsWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DiscardFailedEventsWorkflowInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DismissItemReturnRequestValidationStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DismissItemReturnRequestValidationStepInput"
   },
@@ -10872,12 +11788,28 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DismissRemoteLinksStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.EnsureSuperAdminRemainsStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.EnsureSuperAdminRemainsStepInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ExchangeAddNewItemValidationStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ExchangeAddNewItemValidationStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ExchangeRequestItemReturnValidationStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ExchangeRequestItemReturnValidationStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ExportCustomersDTO/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ExportCustomersDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ExportCustomersStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ExportCustomersStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ExportCustomersStepOutput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ExportCustomersStepOutput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ExportOrdersDTO/page.json",
@@ -10916,8 +11848,44 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GenerateProductCsvStepOutput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GenerateResetPasswordTokenWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GenerateResetPasswordTokenWorkflowInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAllProductsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAllProductsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignablePoliciesStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignablePoliciesStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignablePoliciesStepOutput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignablePoliciesStepOutput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignablePoliciesWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignablePoliciesWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignablePoliciesWorkflowOutput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignablePoliciesWorkflowOutput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignableRolesStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignableRolesStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignableRolesStepOutput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignableRolesStepOutput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignableRolesWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignableRolesWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignableRolesWorkflowOutput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetAssignableRolesWorkflowOutput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetExistingPriceListsPriceIdsStepInput/page.json",
@@ -10942,6 +11910,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetPromotionCodesToApplyStepOutput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetPromotionCodesToApplyStepOutput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetRoleAssignmentsStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetRoleAssignmentsStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.GetVariantAvailabilityStepInput/page.json",
@@ -11088,6 +12060,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RefreshCartItemsWorkflowInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RefreshCartPromotionAdjustmentsWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RefreshCartPromotionAdjustmentsWorkflowInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RefreshCartShippingMethodsWorkflowInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RefreshCartShippingMethodsWorkflowInput"
   },
@@ -11212,6 +12188,14 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RequestOrderTransferValidationStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RetryFailedEventsStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RetryFailedEventsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RetryFailedEventsWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RetryFailedEventsWorkflowInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RevokeApiKeysStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RevokeApiKeysStepInput"
   },
@@ -11248,6 +12232,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.SetLayoutConfigurationWorkflowInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.SetProductOptionRanksStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.SetProductOptionRanksStepInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.SetProductProductOptionsWorkflowInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.SetProductProductOptionsWorkflowInput"
   },
@@ -11272,6 +12260,14 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.TransferOrderToGuestValidationStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UnassignRole/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UnassignRole"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UnassignRolesWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UnassignRolesWorkflowInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateApiKeysStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateApiKeysStepInput"
   },
@@ -11286,6 +12282,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateCampaignsWorkflowInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateCampaignsWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateCartPromotionsValidateInputStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateCartPromotionsValidateInputStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateCartPromotionsWorkflowInput/page.json",
@@ -11500,6 +12500,22 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdatePromotionsWorkflowInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateRbacPoliciesStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateRbacPoliciesStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateRbacPoliciesWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateRbacPoliciesWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateRbacRolesStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateRbacRolesStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateRbacRolesWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateRbacRolesWorkflowInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateReceiveItemReturnRequestValidationStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UpdateReceiveItemReturnRequestValidationStepInput"
   },
@@ -11676,6 +12692,22 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.UseQueryGraphStepOutput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateActorPermissionsStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateActorPermissionsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateActorRolePermissionsStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateActorRolePermissionsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateAuthCallbackStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateAuthCallbackStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateAuthCallbackWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateAuthCallbackWorkflowInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateCartShippingOptionsPriceInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateCartShippingOptionsPriceInput"
   },
@@ -11702,6 +12734,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidatePriceListsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidatePriceListsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateReturnShippingOptionStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateReturnShippingOptionStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateShipmentStepInput/page.json",
@@ -11772,6 +12808,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_flows.Draft_Order"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_flows.Event/page.json",
+    "pathname": "/references/core_flows/core_flows.Event"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_flows.File/page.json",
     "pathname": "/references/core_flows/core_flows.File"
   },
@@ -11836,6 +12876,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_flows.Promotion"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_flows.Rbac/page.json",
+    "pathname": "/references/core_flows/core_flows.Rbac"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_flows.Region/page.json",
     "pathname": "/references/core_flows/core_flows.Region"
   },
@@ -11890,6 +12934,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_flows.User/page.json",
     "pathname": "/references/core_flows/core_flows.User"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_flows.__tests__/page.json",
+    "pathname": "/references/core_flows/core_flows.__tests__"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/modules/core_flows.core_core_flows_src/page.json",
@@ -11948,6 +12996,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateClaimStoreCreditAccountInputStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateCreditAccountsCurrencyStepInput/page.json",
+    "pathname": "/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateCreditAccountsCurrencyStepInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateCustomerStoreCreditAccountStepInput/page.json",
     "pathname": "/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateCustomerStoreCreditAccountStepInput"
   },
@@ -11974,6 +13026,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateStoreCreditAccountStepInput/page.json",
     "pathname": "/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateStoreCreditAccountStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.VoidOrderGiftCardsWorkflowInput/page.json",
+    "pathname": "/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.VoidOrderGiftCardsWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.ClaimAccountStepInput/page.json",
+    "pathname": "/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.ClaimAccountStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.ClaimGiftCardWorkflowInput/page.json",
@@ -12020,6 +13080,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.DebitAccountsWorkflowInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.DebitStoreCreditAccountWorkflowInput/page.json",
+    "pathname": "/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.DebitStoreCreditAccountWorkflowInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.RefreshCartGiftCardsWorkflowInput/page.json",
     "pathname": "/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.RefreshCartGiftCardsWorkflowInput"
   },
@@ -12030,6 +13094,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.UpdateGiftCardsWorkflowInput/page.json",
     "pathname": "/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.UpdateGiftCardsWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.VoidAccountsStepInput/page.json",
+    "pathname": "/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.VoidAccountsStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/currency/ICurrencyModuleService/methods/currency.ICurrencyModuleService.listAndCountCurrencies/page.json",
@@ -12126,6 +13194,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/currency/types/currency.Event/page.json",
     "pathname": "/references/currency/types/currency.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/currency/types/currency.EventBusEmitOptions/page.json",
+    "pathname": "/references/currency/types/currency.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/currency/types/currency.EventMetadata/page.json",
@@ -12452,6 +13524,10 @@ export const filesMap = [
     "pathname": "/references/customer/types/customer.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/customer/types/customer.EventBusEmitOptions/page.json",
+    "pathname": "/references/customer/types/customer.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/customer/types/customer.EventMetadata/page.json",
     "pathname": "/references/customer/types/customer.EventMetadata"
   },
@@ -12680,6 +13756,10 @@ export const filesMap = [
     "pathname": "/references/dml/entity/DmlEntity/methods/dml.entity.DmlEntity.parse"
   },
   {
+    "filePath": "/www/apps/resources/references/dml/entity/DmlEntity/methods/dml.entity.DmlEntity.skipDeletedAtIndex/page.json",
+    "pathname": "/references/dml/entity/DmlEntity/methods/dml.entity.DmlEntity.skipDeletedAtIndex"
+  },
+  {
     "filePath": "/www/apps/resources/references/dml/entity/classes/dml.entity.DmlEntity/page.json",
     "pathname": "/references/dml/entity/classes/dml.entity.DmlEntity"
   },
@@ -12788,6 +13868,10 @@ export const filesMap = [
     "pathname": "/references/events/Payment/variables/events.Payment.PaymentEvents"
   },
   {
+    "filePath": "/www/apps/resources/references/events/Pricing/variables/events.Pricing.PriceListWorkflowEvents/page.json",
+    "pathname": "/references/events/Pricing/variables/events.Pricing.PriceListWorkflowEvents"
+  },
+  {
     "filePath": "/www/apps/resources/references/events/Product/variables/events.Product.ProductCategoryWorkflowEvents/page.json",
     "pathname": "/references/events/Product/variables/events.Product.ProductCategoryWorkflowEvents"
   },
@@ -12818,6 +13902,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/events/Product/variables/events.Product.ProductWorkflowEvents/page.json",
     "pathname": "/references/events/Product/variables/events.Product.ProductWorkflowEvents"
+  },
+  {
+    "filePath": "/www/apps/resources/references/events/Promotion/variables/events.Promotion.CampaignWorkflowEvents/page.json",
+    "pathname": "/references/events/Promotion/variables/events.Promotion.CampaignWorkflowEvents"
+  },
+  {
+    "filePath": "/www/apps/resources/references/events/Promotion/variables/events.Promotion.PromotionWorkflowEvents/page.json",
+    "pathname": "/references/events/Promotion/variables/events.Promotion.PromotionWorkflowEvents"
   },
   {
     "filePath": "/www/apps/resources/references/events/Region/variables/events.Region.RegionWorkflowEvents/page.json",
@@ -12868,8 +13960,16 @@ export const filesMap = [
     "pathname": "/references/events/events.Payment"
   },
   {
+    "filePath": "/www/apps/resources/references/events/events.Pricing/page.json",
+    "pathname": "/references/events/events.Pricing"
+  },
+  {
     "filePath": "/www/apps/resources/references/events/events.Product/page.json",
     "pathname": "/references/events/events.Product"
+  },
+  {
+    "filePath": "/www/apps/resources/references/events/events.Promotion/page.json",
+    "pathname": "/references/events/events.Promotion"
   },
   {
     "filePath": "/www/apps/resources/references/events/events.Region/page.json",
@@ -13580,6 +14680,14 @@ export const filesMap = [
     "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateServiceZoneDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateServiceZoneWithIdDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateServiceZoneWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateServiceZoneWithSelectorDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateServiceZoneWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionDTO/page.json",
     "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionDTO"
   },
@@ -13592,8 +14700,32 @@ export const filesMap = [
     "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionTypeDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionTypeWithIdDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionTypeWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionTypeWithSelectorDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionTypeWithSelectorDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionWithIdDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionWithSelectorDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingProfileDTO/page.json",
     "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingProfileDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingProfileWithIdDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingProfileWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingProfileWithSelectorDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingProfileWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateZipGeoZoneDTO/page.json",
@@ -13658,6 +14790,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/fulfillment/types/fulfillment.Event/page.json",
     "pathname": "/references/fulfillment/types/fulfillment.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/fulfillment/types/fulfillment.EventBusEmitOptions/page.json",
+    "pathname": "/references/fulfillment/types/fulfillment.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/fulfillment/types/fulfillment.EventMetadata/page.json",
@@ -14276,6 +15412,10 @@ export const filesMap = [
     "pathname": "/references/inventory_next/types/inventory_next.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/inventory_next/types/inventory_next.EventBusEmitOptions/page.json",
+    "pathname": "/references/inventory_next/types/inventory_next.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/inventory_next/types/inventory_next.EventMetadata/page.json",
     "pathname": "/references/inventory_next/types/inventory_next.EventMetadata"
   },
@@ -14372,6 +15512,10 @@ export const filesMap = [
     "pathname": "/references/js-sdk/admin/apiKey"
   },
   {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.auditLog/page.json",
+    "pathname": "/references/js-sdk/admin/auditLog"
+  },
+  {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.campaign/page.json",
     "pathname": "/references/js-sdk/admin/campaign"
   },
@@ -14394,6 +15538,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.draftOrder/page.json",
     "pathname": "/references/js-sdk/admin/draftOrder"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.event/page.json",
+    "pathname": "/references/js-sdk/admin/event"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.exchange/page.json",
@@ -14426,6 +15574,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.locale/page.json",
     "pathname": "/references/js-sdk/admin/locale"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.module/page.json",
+    "pathname": "/references/js-sdk/admin/module"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.notification/page.json",
@@ -14614,6 +15766,18 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/ApiKey/properties/js_sdk.admin.ApiKey.client/page.json",
     "pathname": "/references/js_sdk/admin/ApiKey/properties/js_sdk.admin.ApiKey.client"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/AuditLog/methods/js_sdk.admin.AuditLog.list/page.json",
+    "pathname": "/references/js_sdk/admin/AuditLog/methods/js_sdk.admin.AuditLog.list"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/AuditLog/methods/js_sdk.admin.AuditLog.retrieve/page.json",
+    "pathname": "/references/js_sdk/admin/AuditLog/methods/js_sdk.admin.AuditLog.retrieve"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/AuditLog/properties/js_sdk.admin.AuditLog.client/page.json",
+    "pathname": "/references/js_sdk/admin/AuditLog/properties/js_sdk.admin.AuditLog.client"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Campaign/methods/js_sdk.admin.Campaign.batchPromotions/page.json",
@@ -14860,6 +16024,10 @@ export const filesMap = [
     "pathname": "/references/js_sdk/admin/Customer/methods/js_sdk.admin.Customer.deleteAddress"
   },
   {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Customer/methods/js_sdk.admin.Customer.export/page.json",
+    "pathname": "/references/js_sdk/admin/Customer/methods/js_sdk.admin.Customer.export"
+  },
+  {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Customer/methods/js_sdk.admin.Customer.list/page.json",
     "pathname": "/references/js_sdk/admin/Customer/methods/js_sdk.admin.Customer.list"
   },
@@ -15002,6 +16170,58 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/DraftOrder/properties/js_sdk.admin.DraftOrder.client/page.json",
     "pathname": "/references/js_sdk/admin/DraftOrder/properties/js_sdk.admin.DraftOrder.client"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.discard/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.discard"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listDelivered/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listDelivered"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listFailed/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listFailed"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listQueued/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listQueued"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listSubscribers/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listSubscribers"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.previewRetry/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.previewRetry"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveDelivered/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveDelivered"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveDeliveredPayload/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveDeliveredPayload"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveFailed/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveFailed"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveFailedPayload/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveFailedPayload"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveSummary/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveSummary"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retry/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retry"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/properties/js_sdk.admin.Event.client/page.json",
+    "pathname": "/references/js_sdk/admin/Event/properties/js_sdk.admin.Event.client"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Exchange/methods/js_sdk.admin.Exchange.addInboundItems/page.json",
@@ -15250,6 +16470,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Locale/properties/js_sdk.admin.Locale.client/page.json",
     "pathname": "/references/js_sdk/admin/Locale/properties/js_sdk.admin.Locale.client"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Module/methods/js_sdk.admin.Module.list/page.json",
+    "pathname": "/references/js_sdk/admin/Module/methods/js_sdk.admin.Module.list"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Module/properties/js_sdk.admin.Module.client/page.json",
+    "pathname": "/references/js_sdk/admin/Module/properties/js_sdk.admin.Module.client"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Notification/methods/js_sdk.admin.Notification.list/page.json",
@@ -15564,6 +16792,10 @@ export const filesMap = [
     "pathname": "/references/js_sdk/admin/Product/methods/js_sdk.admin.Product.listOptions"
   },
   {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Product/methods/js_sdk.admin.Product.listVariantImages/page.json",
+    "pathname": "/references/js_sdk/admin/Product/methods/js_sdk.admin.Product.listVariantImages"
+  },
+  {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Product/methods/js_sdk.admin.Product.listVariants/page.json",
     "pathname": "/references/js_sdk/admin/Product/methods/js_sdk.admin.Product.listVariants"
   },
@@ -15848,6 +17080,10 @@ export const filesMap = [
     "pathname": "/references/js_sdk/admin/RbacPolicy/properties/js_sdk.admin.RbacPolicy.client"
   },
   {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.addAssignments/page.json",
+    "pathname": "/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.addAssignments"
+  },
+  {
     "filePath": "/www/apps/resources/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.addPolicies/page.json",
     "pathname": "/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.addPolicies"
   },
@@ -15872,6 +17108,10 @@ export const filesMap = [
     "pathname": "/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.listAssignable"
   },
   {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.listAssignments/page.json",
+    "pathname": "/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.listAssignments"
+  },
+  {
     "filePath": "/www/apps/resources/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.listPolicies/page.json",
     "pathname": "/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.listPolicies"
   },
@@ -15882,6 +17122,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.mePermissions/page.json",
     "pathname": "/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.mePermissions"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.removeAssignments/page.json",
+    "pathname": "/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.removeAssignments"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.removePolicies/page.json",
+    "pathname": "/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.removePolicies"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/RbacRole/methods/js_sdk.admin.RbacRole.removePolicy/page.json",
@@ -16122,6 +17370,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/SalesChannel/properties/js_sdk.admin.SalesChannel.client/page.json",
     "pathname": "/references/js_sdk/admin/SalesChannel/properties/js_sdk.admin.SalesChannel.client"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Search/methods/js_sdk.admin.Search.deleteIndex/page.json",
+    "pathname": "/references/js_sdk/admin/Search/methods/js_sdk.admin.Search.deleteIndex"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Search/methods/js_sdk.admin.Search.list/page.json",
@@ -16436,6 +17688,10 @@ export const filesMap = [
     "pathname": "/references/js_sdk/admin/User/methods/js_sdk.admin.User.update"
   },
   {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/User/methods/js_sdk.admin.User.updateMe/page.json",
+    "pathname": "/references/js_sdk/admin/User/methods/js_sdk.admin.User.updateMe"
+  },
+  {
     "filePath": "/www/apps/resources/references/js_sdk/admin/User/properties/js_sdk.admin.User.client/page.json",
     "pathname": "/references/js_sdk/admin/User/properties/js_sdk.admin.User.client"
   },
@@ -16480,12 +17736,32 @@ export const filesMap = [
     "pathname": "/references/js_sdk/admin/Views/properties/js_sdk.admin.Views.client"
   },
   {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.cancel/page.json",
+    "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.cancel"
+  },
+  {
     "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.list/page.json",
     "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.list"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.retrieve/page.json",
     "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.retrieve"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.retryCompensation/page.json",
+    "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.retryCompensation"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.run/page.json",
+    "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.run"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.setStepFailure/page.json",
+    "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.setStepFailure"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.setStepSuccess/page.json",
+    "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.setStepSuccess"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/properties/js_sdk.admin.WorkflowExecution.client/page.json",
@@ -16498,6 +17774,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/classes/js_sdk.admin.ApiKey/page.json",
     "pathname": "/references/js_sdk/admin/classes/js_sdk.admin.ApiKey"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/classes/js_sdk.admin.AuditLog/page.json",
+    "pathname": "/references/js_sdk/admin/classes/js_sdk.admin.AuditLog"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/classes/js_sdk.admin.Campaign/page.json",
@@ -16526,6 +17806,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/classes/js_sdk.admin.DraftOrder/page.json",
     "pathname": "/references/js_sdk/admin/classes/js_sdk.admin.DraftOrder"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/classes/js_sdk.admin.Event/page.json",
+    "pathname": "/references/js_sdk/admin/classes/js_sdk.admin.Event"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/classes/js_sdk.admin.Exchange/page.json",
@@ -16558,6 +17842,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/classes/js_sdk.admin.Locale/page.json",
     "pathname": "/references/js_sdk/admin/classes/js_sdk.admin.Locale"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/classes/js_sdk.admin.Module/page.json",
+    "pathname": "/references/js_sdk/admin/classes/js_sdk.admin.Module"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/classes/js_sdk.admin.Notification/page.json",
@@ -16856,6 +18144,10 @@ export const filesMap = [
     "pathname": "/references/js_sdk/auth/types/js_sdk.auth.AuthMfaVerifyPayload"
   },
   {
+    "filePath": "/www/apps/resources/references/js_sdk/auth/types/js_sdk.auth.AuthMfaVerifyResponse/page.json",
+    "pathname": "/references/js_sdk/auth/types/js_sdk.auth.AuthMfaVerifyResponse"
+  },
+  {
     "filePath": "/www/apps/resources/references/js_sdk/auth/types/js_sdk.auth.AuthRedirectResponse/page.json",
     "pathname": "/references/js_sdk/auth/types/js_sdk.auth.AuthRedirectResponse"
   },
@@ -16964,6 +18256,10 @@ export const filesMap = [
     "pathname": "/references/loyalty/deleteGiftCards"
   },
   {
+    "filePath": "/www/apps/resources/references/loyalty/ILoyaltyModuleService/methods/loyalty.ILoyaltyModuleService.getOptions/page.json",
+    "pathname": "/references/loyalty/getOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/loyalty/ILoyaltyModuleService/methods/loyalty.ILoyaltyModuleService.listGiftCards/page.json",
     "pathname": "/references/loyalty/listGiftCards"
   },
@@ -17048,16 +18344,60 @@ export const filesMap = [
     "pathname": "/references/loyalty/interfaces/loyalty.ModuleGiftCardFilters"
   },
   {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.Constructor/page.json",
+    "pathname": "/references/loyalty/types/loyalty.Constructor"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.CrossModuleJoinLink/page.json",
+    "pathname": "/references/loyalty/types/loyalty.CrossModuleJoinLink"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.CrossModuleJoinSpec/page.json",
+    "pathname": "/references/loyalty/types/loyalty.CrossModuleJoinSpec"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.CrossModuleJoinTarget/page.json",
+    "pathname": "/references/loyalty/types/loyalty.CrossModuleJoinTarget"
+  },
+  {
     "filePath": "/www/apps/resources/references/loyalty/types/loyalty.Event/page.json",
     "pathname": "/references/loyalty/types/loyalty.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.EventBusEmitOptions/page.json",
+    "pathname": "/references/loyalty/types/loyalty.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/loyalty/types/loyalty.EventMetadata/page.json",
     "pathname": "/references/loyalty/types/loyalty.EventMetadata"
   },
   {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.ExpandScalar/page.json",
+    "pathname": "/references/loyalty/types/loyalty.ExpandScalar"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.FilterQuery/page.json",
+    "pathname": "/references/loyalty/types/loyalty.FilterQuery"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.FilterQueryProperties/page.json",
+    "pathname": "/references/loyalty/types/loyalty.FilterQueryProperties"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.FilterValue/page.json",
+    "pathname": "/references/loyalty/types/loyalty.FilterValue"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.FilterValue2/page.json",
+    "pathname": "/references/loyalty/types/loyalty.FilterValue2"
+  },
+  {
     "filePath": "/www/apps/resources/references/loyalty/types/loyalty.FindConfigOrder/page.json",
     "pathname": "/references/loyalty/types/loyalty.FindConfigOrder"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.InternalQueryOptions/page.json",
+    "pathname": "/references/loyalty/types/loyalty.InternalQueryOptions"
   },
   {
     "filePath": "/www/apps/resources/references/loyalty/types/loyalty.JoinerRelationship/page.json",
@@ -17066,6 +18406,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/loyalty/types/loyalty.LinkModulesExtraFields/page.json",
     "pathname": "/references/loyalty/types/loyalty.LinkModulesExtraFields"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.LoyaltyPluginOptions/page.json",
+    "pathname": "/references/loyalty/types/loyalty.LoyaltyPluginOptions"
   },
   {
     "filePath": "/www/apps/resources/references/loyalty/types/loyalty.Message/page.json",
@@ -17092,20 +18436,40 @@ export const filesMap = [
     "pathname": "/references/loyalty/types/loyalty.ModuleUpdateGiftCard"
   },
   {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.OperatorMap/page.json",
+    "pathname": "/references/loyalty/types/loyalty.OperatorMap"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.PrevLimit/page.json",
+    "pathname": "/references/loyalty/types/loyalty.PrevLimit"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.Primary/page.json",
+    "pathname": "/references/loyalty/types/loyalty.Primary"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.Query/page.json",
+    "pathname": "/references/loyalty/types/loyalty.Query"
+  },
+  {
     "filePath": "/www/apps/resources/references/loyalty/types/loyalty.RawMessageFormat/page.json",
     "pathname": "/references/loyalty/types/loyalty.RawMessageFormat"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.ReadonlyPrimary/page.json",
+    "pathname": "/references/loyalty/types/loyalty.ReadonlyPrimary"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.Scalar/page.json",
+    "pathname": "/references/loyalty/types/loyalty.Scalar"
   },
   {
     "filePath": "/www/apps/resources/references/loyalty_models/variables/loyalty_models.GiftCard/page.json",
     "pathname": "/references/loyalty/models/GiftCard"
   },
   {
-    "filePath": "/www/apps/resources/references/medusa/classes/medusa.RestrictedFields/page.json",
-    "pathname": "/references/medusa/classes/medusa.RestrictedFields"
-  },
-  {
-    "filePath": "/www/apps/resources/references/medusa/interfaces/medusa.DefaultPolicyResources/page.json",
-    "pathname": "/references/medusa/interfaces/medusa.DefaultPolicyResources"
+    "filePath": "/www/apps/resources/references/medusa/interfaces/medusa.AuthContext/page.json",
+    "pathname": "/references/medusa/interfaces/medusa.AuthContext"
   },
   {
     "filePath": "/www/apps/resources/references/medusa/interfaces/medusa.FindConfig/page.json",
@@ -17124,8 +18488,32 @@ export const filesMap = [
     "pathname": "/references/medusa/interfaces/medusa.RequestQueryFields"
   },
   {
+    "filePath": "/www/apps/resources/references/medusa/interfaces/medusa.RestrictedFieldsSet/page.json",
+    "pathname": "/references/medusa/interfaces/medusa.RestrictedFieldsSet"
+  },
+  {
     "filePath": "/www/apps/resources/references/medusa/interfaces/medusa.SubscriberContext/page.json",
     "pathname": "/references/medusa/interfaces/medusa.SubscriberContext"
+  },
+  {
+    "filePath": "/www/apps/resources/references/medusa/types/medusa.AuditMiddlewaresConfig/page.json",
+    "pathname": "/references/medusa/types/medusa.AuditMiddlewaresConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/medusa/types/medusa.AuditRequest/page.json",
+    "pathname": "/references/medusa/types/medusa.AuditRequest"
+  },
+  {
+    "filePath": "/www/apps/resources/references/medusa/types/medusa.AuditResource/page.json",
+    "pathname": "/references/medusa/types/medusa.AuditResource"
+  },
+  {
+    "filePath": "/www/apps/resources/references/medusa/types/medusa.AuditRouteConfig/page.json",
+    "pathname": "/references/medusa/types/medusa.AuditRouteConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/medusa/types/medusa.AuditRouteSetting/page.json",
+    "pathname": "/references/medusa/types/medusa.AuditRouteSetting"
   },
   {
     "filePath": "/www/apps/resources/references/medusa/types/medusa.ClassConstructor/page.json",
@@ -17146,14 +18534,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/medusa/types/medusa.CrossModuleJoinTarget/page.json",
     "pathname": "/references/medusa/types/medusa.CrossModuleJoinTarget"
-  },
-  {
-    "filePath": "/www/apps/resources/references/medusa/types/medusa.DefaultResourceKey/page.json",
-    "pathname": "/references/medusa/types/medusa.DefaultResourceKey"
-  },
-  {
-    "filePath": "/www/apps/resources/references/medusa/types/medusa.DefaultResourceValue/page.json",
-    "pathname": "/references/medusa/types/medusa.DefaultResourceValue"
   },
   {
     "filePath": "/www/apps/resources/references/medusa/types/medusa.Event/page.json",
@@ -17186,6 +18566,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/medusa/types/medusa.FindConfigOrder/page.json",
     "pathname": "/references/medusa/types/medusa.FindConfigOrder"
+  },
+  {
+    "filePath": "/www/apps/resources/references/medusa/types/medusa.HttpInstrumentationOptions/page.json",
+    "pathname": "/references/medusa/types/medusa.HttpInstrumentationOptions"
   },
   {
     "filePath": "/www/apps/resources/references/medusa/types/medusa.InternalQueryOptions/page.json",
@@ -17316,8 +18700,16 @@ export const filesMap = [
     "pathname": "/references/payment/events"
   },
   {
+    "filePath": "/www/apps/resources/references/module_events/module_events.Pricing/page.json",
+    "pathname": "/references/pricing/events"
+  },
+  {
     "filePath": "/www/apps/resources/references/module_events/module_events.Product/page.json",
     "pathname": "/references/product/events"
+  },
+  {
+    "filePath": "/www/apps/resources/references/module_events/module_events.Promotion/page.json",
+    "pathname": "/references/promotion/events"
   },
   {
     "filePath": "/www/apps/resources/references/module_events/module_events.Region/page.json",
@@ -17350,6 +18742,18 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/modules/api_key_models/page.json",
     "pathname": "/references/api-key/models"
+  },
+  {
+    "filePath": "/www/apps/resources/references/modules/audit/page.json",
+    "pathname": "/references/modules/audit"
+  },
+  {
+    "filePath": "/www/apps/resources/references/modules/audit_models/page.json",
+    "pathname": "/references/audit/models"
+  },
+  {
+    "filePath": "/www/apps/resources/references/modules/audit_provider/page.json",
+    "pathname": "/references/modules/audit_provider"
   },
   {
     "filePath": "/www/apps/resources/references/modules/auth/page.json",
@@ -17528,6 +18932,14 @@ export const filesMap = [
     "pathname": "/references/promotion/models"
   },
   {
+    "filePath": "/www/apps/resources/references/modules/rbac/page.json",
+    "pathname": "/references/modules/rbac"
+  },
+  {
+    "filePath": "/www/apps/resources/references/modules/rbac_models/page.json",
+    "pathname": "/references/rbac/models"
+  },
+  {
     "filePath": "/www/apps/resources/references/modules/region/page.json",
     "pathname": "/references/modules/region"
   },
@@ -17542,6 +18954,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/modules/sales_channel_models/page.json",
     "pathname": "/references/sales-channel/models"
+  },
+  {
+    "filePath": "/www/apps/resources/references/modules/search/page.json",
+    "pathname": "/references/modules/search"
+  },
+  {
+    "filePath": "/www/apps/resources/references/modules/search_provider/page.json",
+    "pathname": "/references/modules/search_provider"
   },
   {
     "filePath": "/www/apps/resources/references/modules/settings/page.json",
@@ -18680,6 +20100,14 @@ export const filesMap = [
     "pathname": "/references/order/interfaces/order.UpdateOrderReturnReasonDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/order/interfaces/order.UpdateOrderReturnReasonWithIdDTO/page.json",
+    "pathname": "/references/order/interfaces/order.UpdateOrderReturnReasonWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/order/interfaces/order.UpdateOrderReturnReasonWithSelectorDTO/page.json",
+    "pathname": "/references/order/interfaces/order.UpdateOrderReturnReasonWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/order/interfaces/order.UpdateOrderReturnWithSelectorDTO/page.json",
     "pathname": "/references/order/interfaces/order.UpdateOrderReturnWithSelectorDTO"
   },
@@ -18750,6 +20178,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/order/types/order.Event/page.json",
     "pathname": "/references/order/types/order.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/order/types/order.EventBusEmitOptions/page.json",
+    "pathname": "/references/order/types/order.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/order/types/order.EventMetadata/page.json",
@@ -19088,6 +20520,10 @@ export const filesMap = [
     "pathname": "/references/payment/refundPayment"
   },
   {
+    "filePath": "/www/apps/resources/references/payment/IPaymentModuleService/methods/payment.IPaymentModuleService.replaceAccountHolder/page.json",
+    "pathname": "/references/payment/replaceAccountHolder"
+  },
+  {
     "filePath": "/www/apps/resources/references/payment/IPaymentModuleService/methods/payment.IPaymentModuleService.restorePaymentCollections/page.json",
     "pathname": "/references/payment/restorePaymentCollections"
   },
@@ -19296,6 +20732,10 @@ export const filesMap = [
     "pathname": "/references/payment/interfaces/payment.RefundReasonDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/payment/interfaces/payment.ReplaceAccountHolderDTO/page.json",
+    "pathname": "/references/payment/interfaces/payment.ReplaceAccountHolderDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/payment/interfaces/payment.RestoreReturn/page.json",
     "pathname": "/references/payment/interfaces/payment.RestoreReturn"
   },
@@ -19306,6 +20746,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/payment/interfaces/payment.UpdateAccountHolderDTO/page.json",
     "pathname": "/references/payment/interfaces/payment.UpdateAccountHolderDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/payment/interfaces/payment.UpdatePaymentCollectionWithIdDTO/page.json",
+    "pathname": "/references/payment/interfaces/payment.UpdatePaymentCollectionWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/payment/interfaces/payment.UpdatePaymentCollectionWithSelectorDTO/page.json",
+    "pathname": "/references/payment/interfaces/payment.UpdatePaymentCollectionWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/payment/interfaces/payment.UpdatePaymentDTO/page.json",
@@ -19366,6 +20814,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/payment/types/payment.Event/page.json",
     "pathname": "/references/payment/types/payment.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/payment/types/payment.EventBusEmitOptions/page.json",
+    "pathname": "/references/payment/types/payment.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/payment/types/payment.EventMetadata/page.json",
@@ -19908,12 +21360,28 @@ export const filesMap = [
     "pathname": "/references/pricing/interfaces/pricing.UpdatePricePreferenceDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpdatePricePreferenceWithIdDTO/page.json",
+    "pathname": "/references/pricing/interfaces/pricing.UpdatePricePreferenceWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpdatePricePreferenceWithSelectorDTO/page.json",
+    "pathname": "/references/pricing/interfaces/pricing.UpdatePricePreferenceWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpdatePriceRuleDTO/page.json",
     "pathname": "/references/pricing/interfaces/pricing.UpdatePriceRuleDTO"
   },
   {
     "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpdatePriceSetDTO/page.json",
     "pathname": "/references/pricing/interfaces/pricing.UpdatePriceSetDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpdatePriceSetWithIdDTO/page.json",
+    "pathname": "/references/pricing/interfaces/pricing.UpdatePriceSetWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpdatePriceSetWithSelectorDTO/page.json",
+    "pathname": "/references/pricing/interfaces/pricing.UpdatePriceSetWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpsertPricePreferenceDTO/page.json",
@@ -19954,6 +21422,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/pricing/types/pricing.Event/page.json",
     "pathname": "/references/pricing/types/pricing.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/pricing/types/pricing.EventBusEmitOptions/page.json",
+    "pathname": "/references/pricing/types/pricing.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/pricing/types/pricing.EventMetadata/page.json",
@@ -20556,8 +22028,24 @@ export const filesMap = [
     "pathname": "/references/product/interfaces/product.UpdateProductCategoryDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductCategoryWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductCategoryWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductCategoryWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductCategoryWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductCollectionDTO/page.json",
     "pathname": "/references/product/interfaces/product.UpdateProductCollectionDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductCollectionWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductCollectionWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductCollectionWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductCollectionWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductDTO/page.json",
@@ -20576,16 +22064,64 @@ export const filesMap = [
     "pathname": "/references/product/interfaces/product.UpdateProductOptionValueDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductOptionValueWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductOptionValueWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductOptionValueWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductOptionValueWithSelectorDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductOptionWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductOptionWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductOptionWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductOptionWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductTagDTO/page.json",
     "pathname": "/references/product/interfaces/product.UpdateProductTagDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductTagWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductTagWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductTagWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductTagWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductTypeDTO/page.json",
     "pathname": "/references/product/interfaces/product.UpdateProductTypeDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductTypeWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductTypeWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductTypeWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductTypeWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductVariantDTO/page.json",
     "pathname": "/references/product/interfaces/product.UpdateProductVariantDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductVariantWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductVariantWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductVariantWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductVariantWithSelectorDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/product/interfaces/product.UpsertProductCategoryDTO/page.json",
@@ -20638,6 +22174,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/product/types/product.Event/page.json",
     "pathname": "/references/product/types/product.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/types/product.EventBusEmitOptions/page.json",
+    "pathname": "/references/product/types/product.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/product/types/product.EventMetadata/page.json",
@@ -21100,6 +22640,10 @@ export const filesMap = [
     "pathname": "/references/promotion/types/promotion.ApplicationMethodAllocationValues"
   },
   {
+    "filePath": "/www/apps/resources/references/promotion/types/promotion.ApplicationMethodTargetSelectionStrategyValues/page.json",
+    "pathname": "/references/promotion/types/promotion.ApplicationMethodTargetSelectionStrategyValues"
+  },
+  {
     "filePath": "/www/apps/resources/references/promotion/types/promotion.ApplicationMethodTargetTypeValues/page.json",
     "pathname": "/references/promotion/types/promotion.ApplicationMethodTargetTypeValues"
   },
@@ -21146,6 +22690,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/promotion/types/promotion.Event/page.json",
     "pathname": "/references/promotion/types/promotion.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/promotion/types/promotion.EventBusEmitOptions/page.json",
+    "pathname": "/references/promotion/types/promotion.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/promotion/types/promotion.EventMetadata/page.json",
@@ -21274,6 +22822,426 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/promotion_models/variables/promotion_models.PromotionRuleValue/page.json",
     "pathname": "/references/promotion/models/PromotionRuleValue"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IMessageAggregator/methods/rbac.IMessageAggregator.clearMessages/page.json",
+    "pathname": "/references/rbac/IMessageAggregator/methods/rbac.IMessageAggregator.clearMessages"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IMessageAggregator/methods/rbac.IMessageAggregator.getMessages/page.json",
+    "pathname": "/references/rbac/IMessageAggregator/methods/rbac.IMessageAggregator.getMessages"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IMessageAggregator/methods/rbac.IMessageAggregator.save/page.json",
+    "pathname": "/references/rbac/IMessageAggregator/methods/rbac.IMessageAggregator.save"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IMessageAggregator/methods/rbac.IMessageAggregator.saveRawMessageData/page.json",
+    "pathname": "/references/rbac/IMessageAggregator/methods/rbac.IMessageAggregator.saveRawMessageData"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IModuleService/methods/rbac.IModuleService.__joinerConfig/page.json",
+    "pathname": "/references/rbac/IModuleService/methods/rbac.IModuleService.__joinerConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.createRbacPolicies/page.json",
+    "pathname": "/references/rbac/createRbacPolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.createRbacRoleAssignments/page.json",
+    "pathname": "/references/rbac/createRbacRoleAssignments"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.createRbacRolePolicies/page.json",
+    "pathname": "/references/rbac/createRbacRolePolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.createRbacRoles/page.json",
+    "pathname": "/references/rbac/createRbacRoles"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.deleteRbacPolicies/page.json",
+    "pathname": "/references/rbac/deleteRbacPolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.deleteRbacRoleAssignments/page.json",
+    "pathname": "/references/rbac/deleteRbacRoleAssignments"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.deleteRbacRolePolicies/page.json",
+    "pathname": "/references/rbac/deleteRbacRolePolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.deleteRbacRoles/page.json",
+    "pathname": "/references/rbac/deleteRbacRoles"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.listAndCountRbacPolicies/page.json",
+    "pathname": "/references/rbac/listAndCountRbacPolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.listAndCountRbacRoleAssignments/page.json",
+    "pathname": "/references/rbac/listAndCountRbacRoleAssignments"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.listAndCountRbacRolePolicies/page.json",
+    "pathname": "/references/rbac/listAndCountRbacRolePolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.listAndCountRbacRoles/page.json",
+    "pathname": "/references/rbac/listAndCountRbacRoles"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.listGranteeEntities/page.json",
+    "pathname": "/references/rbac/listGranteeEntities"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.listPoliciesForRole/page.json",
+    "pathname": "/references/rbac/listPoliciesForRole"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.listRbacPolicies/page.json",
+    "pathname": "/references/rbac/listRbacPolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.listRbacRoleAssignments/page.json",
+    "pathname": "/references/rbac/listRbacRoleAssignments"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.listRbacRolePolicies/page.json",
+    "pathname": "/references/rbac/listRbacRolePolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.listRbacRoles/page.json",
+    "pathname": "/references/rbac/listRbacRoles"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.restoreRbacPolicies/page.json",
+    "pathname": "/references/rbac/restoreRbacPolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.restoreRbacRoleAssignments/page.json",
+    "pathname": "/references/rbac/restoreRbacRoleAssignments"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.restoreRbacRolePolicies/page.json",
+    "pathname": "/references/rbac/restoreRbacRolePolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.restoreRbacRoles/page.json",
+    "pathname": "/references/rbac/restoreRbacRoles"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.retrieveActorAuthzContextConfig/page.json",
+    "pathname": "/references/rbac/retrieveActorAuthzContextConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.retrieveRbacPolicy/page.json",
+    "pathname": "/references/rbac/retrieveRbacPolicy"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.retrieveRbacRole/page.json",
+    "pathname": "/references/rbac/retrieveRbacRole"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.retrieveRbacRoleAssignment/page.json",
+    "pathname": "/references/rbac/retrieveRbacRoleAssignment"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.retrieveRbacRolePolicy/page.json",
+    "pathname": "/references/rbac/retrieveRbacRolePolicy"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.softDeleteRbacPolicies/page.json",
+    "pathname": "/references/rbac/softDeleteRbacPolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.softDeleteRbacRoleAssignments/page.json",
+    "pathname": "/references/rbac/softDeleteRbacRoleAssignments"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.softDeleteRbacRolePolicies/page.json",
+    "pathname": "/references/rbac/softDeleteRbacRolePolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.softDeleteRbacRoles/page.json",
+    "pathname": "/references/rbac/softDeleteRbacRoles"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.updateRbacPolicies/page.json",
+    "pathname": "/references/rbac/updateRbacPolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.updateRbacRoleAssignments/page.json",
+    "pathname": "/references/rbac/updateRbacRoleAssignments"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.updateRbacRolePolicies/page.json",
+    "pathname": "/references/rbac/updateRbacRolePolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/IRbacModuleService/methods/rbac.IRbacModuleService.updateRbacRoles/page.json",
+    "pathname": "/references/rbac/updateRbacRoles"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.BaseFilterable/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.BaseFilterable"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.Context/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.Context"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.FilterableRbacRoleAssignmentProps/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.FilterableRbacRoleAssignmentProps"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.FindConfig/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.FindConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.IMessageAggregator/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.IMessageAggregator"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.IModuleService/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.IModuleService"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.IRbacModuleService/page.json",
+    "pathname": "/references/rbac"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.IRbacModuleServiceOptions/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.IRbacModuleServiceOptions"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.JoinerServiceConfig/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.JoinerServiceConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.JoinerServiceConfigAlias/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.JoinerServiceConfigAlias"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.MessageAggregatorFormat/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.MessageAggregatorFormat"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.PolicyOperationRegistry/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.PolicyOperationRegistry"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.PolicyResourceRegistry/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.PolicyResourceRegistry"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.RestoreReturn/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.RestoreReturn"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/interfaces/rbac.SoftDeleteReturn/page.json",
+    "pathname": "/references/rbac/interfaces/rbac.SoftDeleteReturn"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.AuthzContextConfig/page.json",
+    "pathname": "/references/rbac/types/rbac.AuthzContextConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.Constructor/page.json",
+    "pathname": "/references/rbac/types/rbac.Constructor"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.CorePolicyResourceMap/page.json",
+    "pathname": "/references/rbac/types/rbac.CorePolicyResourceMap"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.CreateRbacPolicyDTO/page.json",
+    "pathname": "/references/rbac/types/rbac.CreateRbacPolicyDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.CreateRbacRoleAssignmentDTO/page.json",
+    "pathname": "/references/rbac/types/rbac.CreateRbacRoleAssignmentDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.CreateRbacRoleDTO/page.json",
+    "pathname": "/references/rbac/types/rbac.CreateRbacRoleDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.CreateRbacRolePolicyDTO/page.json",
+    "pathname": "/references/rbac/types/rbac.CreateRbacRolePolicyDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.CrossModuleJoinLink/page.json",
+    "pathname": "/references/rbac/types/rbac.CrossModuleJoinLink"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.CrossModuleJoinSpec/page.json",
+    "pathname": "/references/rbac/types/rbac.CrossModuleJoinSpec"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.CrossModuleJoinTarget/page.json",
+    "pathname": "/references/rbac/types/rbac.CrossModuleJoinTarget"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.Event/page.json",
+    "pathname": "/references/rbac/types/rbac.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.EventBusEmitOptions/page.json",
+    "pathname": "/references/rbac/types/rbac.EventBusEmitOptions"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.EventMetadata/page.json",
+    "pathname": "/references/rbac/types/rbac.EventMetadata"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.ExpandScalar/page.json",
+    "pathname": "/references/rbac/types/rbac.ExpandScalar"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.FilterQuery/page.json",
+    "pathname": "/references/rbac/types/rbac.FilterQuery"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.FilterQueryProperties/page.json",
+    "pathname": "/references/rbac/types/rbac.FilterQueryProperties"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.FilterValue/page.json",
+    "pathname": "/references/rbac/types/rbac.FilterValue"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.FilterValue2/page.json",
+    "pathname": "/references/rbac/types/rbac.FilterValue2"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.FilterableRbacPolicyProps/page.json",
+    "pathname": "/references/rbac/types/rbac.FilterableRbacPolicyProps"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.FilterableRbacRolePolicyProps/page.json",
+    "pathname": "/references/rbac/types/rbac.FilterableRbacRolePolicyProps"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.FilterableRbacRoleProps/page.json",
+    "pathname": "/references/rbac/types/rbac.FilterableRbacRoleProps"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.FindConfigOrder/page.json",
+    "pathname": "/references/rbac/types/rbac.FindConfigOrder"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.InternalQueryOptions/page.json",
+    "pathname": "/references/rbac/types/rbac.InternalQueryOptions"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.JoinerRelationship/page.json",
+    "pathname": "/references/rbac/types/rbac.JoinerRelationship"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.LinkModulesExtraFields/page.json",
+    "pathname": "/references/rbac/types/rbac.LinkModulesExtraFields"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.Message/page.json",
+    "pathname": "/references/rbac/types/rbac.Message"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.ModuleJoinerConfig/page.json",
+    "pathname": "/references/rbac/types/rbac.ModuleJoinerConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.ModuleJoinerRelationship/page.json",
+    "pathname": "/references/rbac/types/rbac.ModuleJoinerRelationship"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.OperatorMap/page.json",
+    "pathname": "/references/rbac/types/rbac.OperatorMap"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.PolicyOperationValue/page.json",
+    "pathname": "/references/rbac/types/rbac.PolicyOperationValue"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.PolicyResourceValue/page.json",
+    "pathname": "/references/rbac/types/rbac.PolicyResourceValue"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.PrevLimit/page.json",
+    "pathname": "/references/rbac/types/rbac.PrevLimit"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.Primary/page.json",
+    "pathname": "/references/rbac/types/rbac.Primary"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.Query/page.json",
+    "pathname": "/references/rbac/types/rbac.Query"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.RawMessageFormat/page.json",
+    "pathname": "/references/rbac/types/rbac.RawMessageFormat"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.RbacPolicyDTO/page.json",
+    "pathname": "/references/rbac/types/rbac.RbacPolicyDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.RbacRoleAssignmentDTO/page.json",
+    "pathname": "/references/rbac/types/rbac.RbacRoleAssignmentDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.RbacRoleDTO/page.json",
+    "pathname": "/references/rbac/types/rbac.RbacRoleDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.RbacRolePolicyDTO/page.json",
+    "pathname": "/references/rbac/types/rbac.RbacRolePolicyDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.ReadonlyPrimary/page.json",
+    "pathname": "/references/rbac/types/rbac.ReadonlyPrimary"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.Scalar/page.json",
+    "pathname": "/references/rbac/types/rbac.Scalar"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.UpdateRbacPolicyDTO/page.json",
+    "pathname": "/references/rbac/types/rbac.UpdateRbacPolicyDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.UpdateRbacRoleAssignmentDTO/page.json",
+    "pathname": "/references/rbac/types/rbac.UpdateRbacRoleAssignmentDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.UpdateRbacRoleDTO/page.json",
+    "pathname": "/references/rbac/types/rbac.UpdateRbacRoleDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.UpdateRbacRolePolicyDTO/page.json",
+    "pathname": "/references/rbac/types/rbac.UpdateRbacRolePolicyDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac/variables/rbac.CORE_POLICY_RESOURCES/page.json",
+    "pathname": "/references/rbac/variables/rbac.CORE_POLICY_RESOURCES"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac_models/variables/rbac_models.RbacPolicy/page.json",
+    "pathname": "/references/rbac/models/RbacPolicy"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac_models/variables/rbac_models.RbacRole/page.json",
+    "pathname": "/references/rbac/models/RbacRole"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac_models/variables/rbac_models.RbacRoleAssignment/page.json",
+    "pathname": "/references/rbac/models/RbacRoleAssignment"
+  },
+  {
+    "filePath": "/www/apps/resources/references/rbac_models/variables/rbac_models.RbacRolePolicy/page.json",
+    "pathname": "/references/rbac/models/RbacRolePolicy"
   },
   {
     "filePath": "/www/apps/resources/references/region/IMessageAggregator/methods/region.IMessageAggregator.clearMessages/page.json",
@@ -21416,6 +23384,14 @@ export const filesMap = [
     "pathname": "/references/region/interfaces/region.UpdateRegionDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/region/interfaces/region.UpdateRegionWithIdDTO/page.json",
+    "pathname": "/references/region/interfaces/region.UpdateRegionWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/region/interfaces/region.UpdateRegionWithSelectorDTO/page.json",
+    "pathname": "/references/region/interfaces/region.UpdateRegionWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/region/interfaces/region.UpsertRegionDTO/page.json",
     "pathname": "/references/region/interfaces/region.UpsertRegionDTO"
   },
@@ -21438,6 +23414,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/region/types/region.Event/page.json",
     "pathname": "/references/region/types/region.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/region/types/region.EventBusEmitOptions/page.json",
+    "pathname": "/references/region/types/region.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/region/types/region.EventMetadata/page.json",
@@ -21652,6 +23632,14 @@ export const filesMap = [
     "pathname": "/references/sales_channel/interfaces/sales_channel.UpdateSalesChannelDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/sales_channel/interfaces/sales_channel.UpdateSalesChannelWithIdDTO/page.json",
+    "pathname": "/references/sales_channel/interfaces/sales_channel.UpdateSalesChannelWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/sales_channel/interfaces/sales_channel.UpdateSalesChannelWithSelectorDTO/page.json",
+    "pathname": "/references/sales_channel/interfaces/sales_channel.UpdateSalesChannelWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/sales_channel/interfaces/sales_channel.UpsertSalesChannelDTO/page.json",
     "pathname": "/references/sales_channel/interfaces/sales_channel.UpsertSalesChannelDTO"
   },
@@ -21674,6 +23662,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/sales_channel/types/sales_channel.Event/page.json",
     "pathname": "/references/sales_channel/types/sales_channel.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/sales_channel/types/sales_channel.EventBusEmitOptions/page.json",
+    "pathname": "/references/sales_channel/types/sales_channel.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/sales_channel/types/sales_channel.EventMetadata/page.json",
@@ -21762,6 +23754,30 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/sales_channel_models/variables/sales_channel_models.SalesChannel/page.json",
     "pathname": "/references/sales-channel/models/SalesChannel"
+  },
+  {
+    "filePath": "/www/apps/resources/references/search/interfaces/search.ISearchModuleService/page.json",
+    "pathname": "/references/search/service"
+  },
+  {
+    "filePath": "/www/apps/resources/references/search/interfaces/search.SearchIndexDeleteResult/page.json",
+    "pathname": "/references/search/interfaces/search.SearchIndexDeleteResult"
+  },
+  {
+    "filePath": "/www/apps/resources/references/search/interfaces/search.SearchReindexInput/page.json",
+    "pathname": "/references/search/interfaces/search.SearchReindexInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/search/interfaces/search.SearchReindexResult/page.json",
+    "pathname": "/references/search/interfaces/search.SearchReindexResult"
+  },
+  {
+    "filePath": "/www/apps/resources/references/search/types/search.SearchReindexStrategy/page.json",
+    "pathname": "/references/search/types/search.SearchReindexStrategy"
+  },
+  {
+    "filePath": "/www/apps/resources/references/search_provider/classes/search_provider.AbstractSearchProviderService/page.json",
+    "pathname": "/references/search/provider"
   },
   {
     "filePath": "/www/apps/resources/references/settings/IMessageAggregator/methods/settings.IMessageAggregator.clearMessages/page.json",
@@ -22084,6 +24100,10 @@ export const filesMap = [
     "pathname": "/references/settings/types/settings.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/settings/types/settings.EventBusEmitOptions/page.json",
+    "pathname": "/references/settings/types/settings.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/settings/types/settings.EventMetadata/page.json",
     "pathname": "/references/settings/types/settings.EventMetadata"
   },
@@ -22348,6 +24368,14 @@ export const filesMap = [
     "pathname": "/references/stock_location_next/interfaces/stock_location_next.SoftDeleteReturn"
   },
   {
+    "filePath": "/www/apps/resources/references/stock_location_next/interfaces/stock_location_next.UpdateStockLocationWithIdInput/page.json",
+    "pathname": "/references/stock_location_next/interfaces/stock_location_next.UpdateStockLocationWithIdInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/stock_location_next/interfaces/stock_location_next.UpdateStockLocationWithSelectorInput/page.json",
+    "pathname": "/references/stock_location_next/interfaces/stock_location_next.UpdateStockLocationWithSelectorInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/stock_location_next/interfaces/stock_location_next.UpsertStockLocationInput/page.json",
     "pathname": "/references/stock_location_next/interfaces/stock_location_next.UpsertStockLocationInput"
   },
@@ -22374,6 +24402,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/stock_location_next/types/stock_location_next.Event/page.json",
     "pathname": "/references/stock_location_next/types/stock_location_next.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/stock_location_next/types/stock_location_next.EventBusEmitOptions/page.json",
+    "pathname": "/references/stock_location_next/types/stock_location_next.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/stock_location_next/types/stock_location_next.EventMetadata/page.json",
@@ -22628,6 +24660,14 @@ export const filesMap = [
     "pathname": "/references/store/interfaces/store.UpdateStoreDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/store/interfaces/store.UpdateStoreWithIdDTO/page.json",
+    "pathname": "/references/store/interfaces/store.UpdateStoreWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store/interfaces/store.UpdateStoreWithSelectorDTO/page.json",
+    "pathname": "/references/store/interfaces/store.UpdateStoreWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/store/interfaces/store.UpsertStoreDTO/page.json",
     "pathname": "/references/store/interfaces/store.UpsertStoreDTO"
   },
@@ -22650,6 +24690,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/store/types/store.Event/page.json",
     "pathname": "/references/store/types/store.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store/types/store.EventBusEmitOptions/page.json",
+    "pathname": "/references/store/types/store.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/store/types/store.EventMetadata/page.json",
@@ -22760,6 +24804,10 @@ export const filesMap = [
     "pathname": "/references/store_credit/IModuleService/methods/store_credit.IModuleService.__joinerConfig"
   },
   {
+    "filePath": "/www/apps/resources/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.claimAccount/page.json",
+    "pathname": "/references/store-credit/claimAccount"
+  },
+  {
     "filePath": "/www/apps/resources/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.createStoreCreditAccounts/page.json",
     "pathname": "/references/store-credit/createStoreCreditAccounts"
   },
@@ -22806,6 +24854,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.updateStoreCreditAccounts/page.json",
     "pathname": "/references/store-credit/updateStoreCreditAccounts"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.voidAccounts/page.json",
+    "pathname": "/references/store-credit/voidAccounts"
   },
   {
     "filePath": "/www/apps/resources/references/store_credit/interfaces/store_credit.BaseFilterable/page.json",
@@ -22868,16 +24920,60 @@ export const filesMap = [
     "pathname": "/references/store_credit/types/store_credit.BigNumberValue"
   },
   {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.Constructor/page.json",
+    "pathname": "/references/store_credit/types/store_credit.Constructor"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.CrossModuleJoinLink/page.json",
+    "pathname": "/references/store_credit/types/store_credit.CrossModuleJoinLink"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.CrossModuleJoinSpec/page.json",
+    "pathname": "/references/store_credit/types/store_credit.CrossModuleJoinSpec"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.CrossModuleJoinTarget/page.json",
+    "pathname": "/references/store_credit/types/store_credit.CrossModuleJoinTarget"
+  },
+  {
     "filePath": "/www/apps/resources/references/store_credit/types/store_credit.Event/page.json",
     "pathname": "/references/store_credit/types/store_credit.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.EventBusEmitOptions/page.json",
+    "pathname": "/references/store_credit/types/store_credit.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/store_credit/types/store_credit.EventMetadata/page.json",
     "pathname": "/references/store_credit/types/store_credit.EventMetadata"
   },
   {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.ExpandScalar/page.json",
+    "pathname": "/references/store_credit/types/store_credit.ExpandScalar"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.FilterQuery/page.json",
+    "pathname": "/references/store_credit/types/store_credit.FilterQuery"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.FilterQueryProperties/page.json",
+    "pathname": "/references/store_credit/types/store_credit.FilterQueryProperties"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.FilterValue/page.json",
+    "pathname": "/references/store_credit/types/store_credit.FilterValue"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.FilterValue2/page.json",
+    "pathname": "/references/store_credit/types/store_credit.FilterValue2"
+  },
+  {
     "filePath": "/www/apps/resources/references/store_credit/types/store_credit.FindConfigOrder/page.json",
     "pathname": "/references/store_credit/types/store_credit.FindConfigOrder"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.InternalQueryOptions/page.json",
+    "pathname": "/references/store_credit/types/store_credit.InternalQueryOptions"
   },
   {
     "filePath": "/www/apps/resources/references/store_credit/types/store_credit.JoinerRelationship/page.json",
@@ -22898,6 +24994,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/store_credit/types/store_credit.ModuleAccountTransaction/page.json",
     "pathname": "/references/store_credit/types/store_credit.ModuleAccountTransaction"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.ModuleClaimAccount/page.json",
+    "pathname": "/references/store_credit/types/store_credit.ModuleClaimAccount"
   },
   {
     "filePath": "/www/apps/resources/references/store_credit/types/store_credit.ModuleCreateStoreCreditAccount/page.json",
@@ -22932,8 +25032,36 @@ export const filesMap = [
     "pathname": "/references/store_credit/types/store_credit.ModuleUpdateStoreCreditAccount"
   },
   {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.ModuleVoidAccount/page.json",
+    "pathname": "/references/store_credit/types/store_credit.ModuleVoidAccount"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.OperatorMap/page.json",
+    "pathname": "/references/store_credit/types/store_credit.OperatorMap"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.PrevLimit/page.json",
+    "pathname": "/references/store_credit/types/store_credit.PrevLimit"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.Primary/page.json",
+    "pathname": "/references/store_credit/types/store_credit.Primary"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.Query/page.json",
+    "pathname": "/references/store_credit/types/store_credit.Query"
+  },
+  {
     "filePath": "/www/apps/resources/references/store_credit/types/store_credit.RawMessageFormat/page.json",
     "pathname": "/references/store_credit/types/store_credit.RawMessageFormat"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.ReadonlyPrimary/page.json",
+    "pathname": "/references/store_credit/types/store_credit.ReadonlyPrimary"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.Scalar/page.json",
+    "pathname": "/references/store_credit/types/store_credit.Scalar"
   },
   {
     "filePath": "/www/apps/resources/references/store_credit/types/store_credit.TransactionTypeValues/page.json",
@@ -23246,6 +25374,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/tax/types/tax.Event/page.json",
     "pathname": "/references/tax/types/tax.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/tax/types/tax.EventBusEmitOptions/page.json",
+    "pathname": "/references/tax/types/tax.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/tax/types/tax.EventMetadata/page.json",
@@ -23620,6 +25752,10 @@ export const filesMap = [
     "pathname": "/references/translation/types/translation.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/translation/types/translation.EventBusEmitOptions/page.json",
+    "pathname": "/references/translation/types/translation.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/translation/types/translation.EventMetadata/page.json",
     "pathname": "/references/translation/types/translation.EventMetadata"
   },
@@ -23758,6 +25894,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/CommonTypes/interfaces/types.CommonTypes.HttpCompressionOptions/page.json",
     "pathname": "/references/types/CommonTypes/interfaces/types.CommonTypes.HttpCompressionOptions"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/CommonTypes/interfaces/types.CommonTypes.HttpCorsOptions/page.json",
+    "pathname": "/references/types/CommonTypes/interfaces/types.CommonTypes.HttpCorsOptions"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/CommonTypes/interfaces/types.CommonTypes.HttpSecurityHeadersOptions/page.json",
+    "pathname": "/references/types/CommonTypes/interfaces/types.CommonTypes.HttpSecurityHeadersOptions"
   },
   {
     "filePath": "/www/apps/resources/references/types/CommonTypes/interfaces/types.CommonTypes.MedusaCloudOptions/page.json",
@@ -24112,12 +26256,64 @@ export const filesMap = [
     "pathname": "/references/types/EventBusTypes/interfaces/types.EventBusTypes.IEventBusService"
   },
   {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/interfaces/types.EventBusTypes.IEventBusStoredEvents/page.json",
+    "pathname": "/references/types/EventBusTypes/interfaces/types.EventBusTypes.IEventBusStoredEvents"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.DeliveredEventDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.DeliveredEventDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.DeliveredEventWithPayloadDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.DeliveredEventWithPayloadDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.Event/page.json",
     "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.EventBusEmitOptions/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.EventMetadata/page.json",
     "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.EventMetadata"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.EventQueueSummaryDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.EventQueueSummaryDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.EventSubscriberDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.EventSubscriberDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.EventSubscriberErrorDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.EventSubscriberErrorDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FailedEventDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FailedEventDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FailedEventWithPayloadDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FailedEventWithPayloadDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FilterableDeliveredEventProps/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FilterableDeliveredEventProps"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FilterableFailedEventProps/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FilterableFailedEventProps"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FilterableQueuedEventProps/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FilterableQueuedEventProps"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FinishedEventDateRange/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FinishedEventDateRange"
   },
   {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.InterceptorSubscriber/page.json",
@@ -24128,8 +26324,24 @@ export const filesMap = [
     "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.Message"
   },
   {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.QueuedEventDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.QueuedEventDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.QueuedEventState/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.QueuedEventState"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.RawMessageFormat/page.json",
     "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.RawMessageFormat"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.RetryFailedEventsPreviewDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.RetryFailedEventsPreviewDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.RetryFailedEventsResultDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.RetryFailedEventsResultDTO"
   },
   {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.Subscriber/page.json",
@@ -24276,6 +26488,10 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAddRolePolicies"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminApiKey/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminApiKey"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminApiKeyResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminApiKeyResponse"
   },
@@ -24290,6 +26506,30 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAssignUserRoles/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAssignUserRoles"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAuditLog/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAuditLog"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAuditLogDateRange/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAuditLogDateRange"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAuditLogListParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAuditLogListParams"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAuditLogParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAuditLogParams"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAuditLogRequest/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAuditLogRequest"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAuditLogResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAuditLogResponse"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminAuthorizeOrderPaymentSession/page.json",
@@ -24438,6 +26678,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCancelOrderFulfillment/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCancelOrderFulfillment"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCancelWorkflowExecution/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCancelWorkflowExecution"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCapturePayment/page.json",
@@ -24708,6 +26952,10 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCreateReturnReason"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCreateRoleAssignments/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCreateRoleAssignments"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCreateSalesChannel/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCreateSalesChannel"
   },
@@ -24848,6 +27096,38 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeletePaymentCollectionResponse"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEvent/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEvent"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventDetail/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventDetail"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventListParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventListParams"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventPayloadResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventPayloadResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventSubscriber/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventSubscriber"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDiscardFailedEvents/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDiscardFailedEvents"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDiscardFailedEventsResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDiscardFailedEventsResponse"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDismissItems/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDismissItems"
   },
@@ -24886,6 +27166,22 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEntityListResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEntityListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventQueueSummary/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventQueueSummary"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventSubscriber/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventSubscriber"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventSubscriberListResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventSubscriberListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventSummaryResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventSummaryResponse"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminExchange/page.json",
@@ -24936,6 +27232,14 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminExchangeUpdateOutboundShipping"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminExportCustomerRequest/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminExportCustomerRequest"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminExportCustomerResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminExportCustomerResponse"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminExportInventoryItemRequest/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminExportInventoryItemRequest"
   },
@@ -24954,6 +27258,46 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminExportProductResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminExportProductResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEvent/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEvent"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventDateRange/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventDateRange"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventDetail/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventDetail"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventError/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventError"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventFilters/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventFilters"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventListParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventListParams"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventPayload/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventPayload"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventPayloadResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventPayloadResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventSubscriber/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventSubscriber"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFile/page.json",
@@ -25336,6 +27680,14 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminMarkPaymentCollectionAsPaid"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminModule/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminModule"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminModulesListResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminModulesListResponse"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminNotification/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminNotification"
   },
@@ -25704,6 +28056,10 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminProductVariantDeleteResponse"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminProductVariantImageListParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminProductVariantImageListParams"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminProductVariantInventoryBatchResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminProductVariantInventoryBatchResponse"
   },
@@ -25764,12 +28120,28 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminPropertyLabelResponse"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminQueuedEvent/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminQueuedEvent"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminQueuedEventListParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminQueuedEventListParams"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacAssignablePoliciesListResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacAssignablePoliciesListResponse"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacAssignablePolicyListParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacAssignablePolicyListParams"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacAssignableRolesListResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacAssignableRolesListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacMePermissionsParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacMePermissionsParams"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacMePermissionsResponse/page.json",
@@ -25812,6 +28184,26 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRole"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleAssignment/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleAssignment"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleAssignmentListParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleAssignmentListParams"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleAssignmentListResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleAssignmentListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleAssignmentsDeleteResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleAssignmentsDeleteResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleAssignmentsResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleAssignmentsResponse"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleDeleteResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleDeleteResponse"
   },
@@ -25826,6 +28218,18 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleParams/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleParams"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRolePoliciesDeleteResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRolePoliciesDeleteResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRolePoliciesResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRolePoliciesResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRolePolicyDeleteResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRolePolicyDeleteResponse"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleResponse/page.json",
@@ -25846,6 +28250,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleUsersResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacRoleUsersResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacScopeParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacScopeParams"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminReceiveItems/page.json",
@@ -25916,12 +28324,16 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRemoveDraftOrderPromotions"
   },
   {
-    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRemoveRoleUsers/page.json",
-    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRemoveRoleUsers"
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRemoveRoleAssignments/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRemoveRoleAssignments"
   },
   {
-    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRemoveUserRoles/page.json",
-    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRemoveUserRoles"
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRemoveRolePolicies/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRemoveRolePolicies"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRemoveRoleUsers/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRemoveRoleUsers"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRequestClaim/page.json",
@@ -25950,6 +28362,18 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminReservationResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminReservationResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRetryFailedEventsPreviewResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRetryFailedEventsPreviewResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRetryFailedEventsResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRetryFailedEventsResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRetryWorkflowCompensation/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRetryWorkflowCompensation"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminReturn/page.json",
@@ -26030,6 +28454,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminSearchIndex/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminSearchIndex"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminSearchIndexDeleteResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminSearchIndexDeleteResponse"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminSearchIndexField/page.json",
@@ -26302,6 +28730,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminTranslationsResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminTranslationsResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminUnassignUserRole/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminUnassignUserRole"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminUnassignUserRoles/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminUnassignUserRoles"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminUpdateApiKey/page.json",
@@ -27096,10 +29532,6 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.StoreProductResponse"
   },
   {
-    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.StoreProductSearchParams/page.json",
-    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.StoreProductSearchParams"
-  },
-  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.StoreProductTag/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.StoreProductTag"
   },
@@ -27204,6 +29636,10 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.StoreReturnResponse"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.StoreSearchResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.StoreSearchResponse"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.StoreShippingOption/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.StoreShippingOption"
   },
@@ -27240,6 +29676,10 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.StoreUpdateCustomerAddress"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.StoreUpdatePaymentSession/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.StoreUpdatePaymentSession"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.WorkflowExecutionContext/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.WorkflowExecutionContext"
   },
@@ -27270,6 +29710,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminApiKeyListResponse/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminApiKeyListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminAuditLogListResponse/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminAuditLogListResponse"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminCampaignDeleteResponse/page.json",
@@ -27312,8 +29756,24 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminCustomerListResponse"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminDeliveredEventListResponse/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminDeliveredEventListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminDeliveredEventSubscriberStatus/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminDeliveredEventSubscriberStatus"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminExchangeListResponse/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminExchangeListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminFailedEventListResponse/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminFailedEventListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminFailedEventSubscriberStatus/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminFailedEventSubscriberStatus"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminFileDeleteResponse/page.json",
@@ -27388,6 +29848,10 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminProductStatus"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminProductVariantImageListResponse/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminProductVariantImageListResponse"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminProductVariantInventoryResponse/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminProductVariantInventoryResponse"
   },
@@ -27412,6 +29876,14 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminPromotionRuleListResponse"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminQueuedEventListResponse/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminQueuedEventListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminQueuedEventState/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminQueuedEventState"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminRefundsResponse/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminRefundsResponse"
   },
@@ -27430,6 +29902,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminReservationListResponse/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminReservationListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminRetryFailedEvents/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminRetryFailedEvents"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminReturnDeleteResponse/page.json",
@@ -27592,10 +30068,6 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.StoreProductOptionListResponse"
   },
   {
-    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.StoreProductSearchResponse/page.json",
-    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.StoreProductSearchResponse"
-  },
-  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.StoreProductStatus/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.StoreProductStatus"
   },
@@ -27616,6 +30088,14 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.StoreReturnReasonListResponse"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.StoreSearch/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.StoreSearch"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.StoreSearchQuery/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.StoreSearchQuery"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.TransactionState/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.TransactionState"
   },
@@ -27626,6 +30106,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.TransactionStepStatus/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.TransactionStepStatus"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.WorkflowExecutionStatus/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.WorkflowExecutionStatus"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.WorkflowExecutionStepStatus/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.WorkflowExecutionStepStatus"
   },
   {
     "filePath": "/www/apps/resources/references/types/IndexTypes/interfaces/types.IndexTypes.IIndexService/page.json",
@@ -28028,6 +30516,10 @@ export const filesMap = [
     "pathname": "/references/types/SearchTypes/interfaces/types.SearchTypes.SearchIndexDefinition"
   },
   {
+    "filePath": "/www/apps/resources/references/types/SearchTypes/interfaces/types.SearchTypes.SearchIndexDeleteResult/page.json",
+    "pathname": "/references/types/SearchTypes/interfaces/types.SearchTypes.SearchIndexDeleteResult"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/SearchTypes/interfaces/types.SearchTypes.SearchIndexDetails/page.json",
     "pathname": "/references/types/SearchTypes/interfaces/types.SearchTypes.SearchIndexDetails"
   },
@@ -28202,6 +30694,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.IStockLocationService/page.json",
     "pathname": "/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.IStockLocationService"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.UpdateStockLocationWithIdInput/page.json",
+    "pathname": "/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.UpdateStockLocationWithIdInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.UpdateStockLocationWithSelectorInput/page.json",
+    "pathname": "/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.UpdateStockLocationWithSelectorInput"
   },
   {
     "filePath": "/www/apps/resources/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.UpsertStockLocationInput/page.json",
@@ -28900,12 +31400,72 @@ export const filesMap = [
     "pathname": "/references/types/WorkflowsSdkTypes/interfaces/types.WorkflowsSdkTypes.WorkflowOrchestratorRunDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/interfaces/types.WorkflowsSdkTypes.WorkflowTransaction/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/interfaces/types.WorkflowsSdkTypes.WorkflowTransaction"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.Acknowledgement/page.json",
     "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.Acknowledgement"
   },
   {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.FlowRunOptions/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.FlowRunOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.IdempotencyKeyParts/page.json",
     "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.IdempotencyKeyParts"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.RegisteredWorkflow/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.RegisteredWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.SchedulerOptions/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.SchedulerOptions"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.TransactionStepError/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.TransactionStepError"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowConfigOptions/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowConfigOptions"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowIdOrObject/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowIdOrObject"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowInputOf/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowInputOf"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowResultOf/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowResultOf"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowRunEvents/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowRunEvents"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowRunResult/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowRunResult"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowStepConfig/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowStepConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowTransactionFlow/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowTransactionFlow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowTransactionStep/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowTransactionStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowTypesKey/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowTypesKey"
   },
   {
     "filePath": "/www/apps/resources/references/types/enums/types.ClaimReason/page.json",
@@ -28914,10 +31474,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.AddToCartWorkflowInputDTO/page.json",
     "pathname": "/references/types/interfaces/types.AddToCartWorkflowInputDTO"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.AdminApiKey/page.json",
-    "pathname": "/references/types/interfaces/types.AdminApiKey"
   },
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.AdminBatchUpdateProduct/page.json",
@@ -29036,12 +31592,20 @@ export const filesMap = [
     "pathname": "/references/types/interfaces/types.AdminUpsertGeoZone"
   },
   {
+    "filePath": "/www/apps/resources/references/types/interfaces/types.AuthContext/page.json",
+    "pathname": "/references/types/interfaces/types.AuthContext"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/interfaces/types.AuthIdentityProviderService/page.json",
     "pathname": "/references/types/interfaces/types.AuthIdentityProviderService"
   },
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.AuthProviderInfoDTO/page.json",
     "pathname": "/references/types/interfaces/types.AuthProviderInfoDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/interfaces/types.AuthenticatedMedusaRequest/page.json",
+    "pathname": "/references/types/interfaces/types.AuthenticatedMedusaRequest"
   },
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.AuthenticationInput/page.json",
@@ -29612,6 +32176,10 @@ export const filesMap = [
     "pathname": "/references/types/interfaces/types.IAnalyticsProvider"
   },
   {
+    "filePath": "/www/apps/resources/references/types/interfaces/types.IAuditProvider/page.json",
+    "pathname": "/references/types/interfaces/types.IAuditProvider"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/interfaces/types.IAuthProvider/page.json",
     "pathname": "/references/types/interfaces/types.IAuthProvider"
   },
@@ -29646,10 +32214,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.IPaymentProvider/page.json",
     "pathname": "/references/types/interfaces/types.IPaymentProvider"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.IRbacModuleService/page.json",
-    "pathname": "/references/types/interfaces/types.IRbacModuleService"
   },
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.ITaxProvider/page.json",
@@ -29708,6 +32272,14 @@ export const filesMap = [
     "pathname": "/references/types/interfaces/types.LocalAnalyticsServiceOptions"
   },
   {
+    "filePath": "/www/apps/resources/references/types/interfaces/types.MedusaRequest/page.json",
+    "pathname": "/references/types/interfaces/types.MedusaRequest"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/interfaces/types.MedusaStoreRequest/page.json",
+    "pathname": "/references/types/interfaces/types.MedusaStoreRequest"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/interfaces/types.MessageAggregatorFormat/page.json",
     "pathname": "/references/types/interfaces/types.MessageAggregatorFormat"
   },
@@ -29740,6 +32312,10 @@ export const filesMap = [
     "pathname": "/references/types/interfaces/types.ProductCategoryTransformOptions"
   },
   {
+    "filePath": "/www/apps/resources/references/types/interfaces/types.PublishableKeyContext/page.json",
+    "pathname": "/references/types/interfaces/types.PublishableKeyContext"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/interfaces/types.ReceiveReturnItem/page.json",
     "pathname": "/references/types/interfaces/types.ReceiveReturnItem"
   },
@@ -29758,6 +32334,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.RemoteJoinerQuery/page.json",
     "pathname": "/references/types/interfaces/types.RemoteJoinerQuery"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/interfaces/types.RestrictedFieldsSet/page.json",
+    "pathname": "/references/types/interfaces/types.RestrictedFieldsSet"
   },
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.RetrieveAccountHolderInput/page.json",
@@ -29782,6 +32362,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.SavePaymentMethodOutput/page.json",
     "pathname": "/references/types/interfaces/types.SavePaymentMethodOutput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/interfaces/types.SecretKeyContext/page.json",
+    "pathname": "/references/types/interfaces/types.SecretKeyContext"
   },
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.StoreCreateReturnItem/page.json",
@@ -29964,22 +32548,6 @@ export const filesMap = [
     "pathname": "/references/types/types/types.CreateProductWorkflowInputDTO"
   },
   {
-    "filePath": "/www/apps/resources/references/types/types/types.CreateRbacPolicyDTO/page.json",
-    "pathname": "/references/types/types/types.CreateRbacPolicyDTO"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.CreateRbacRoleDTO/page.json",
-    "pathname": "/references/types/types/types.CreateRbacRoleDTO"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.CreateRbacRoleParentDTO/page.json",
-    "pathname": "/references/types/types/types.CreateRbacRoleParentDTO"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.CreateRbacRolePolicyDTO/page.json",
-    "pathname": "/references/types/types/types.CreateRbacRolePolicyDTO"
-  },
-  {
     "filePath": "/www/apps/resources/references/types/types/types.CrossModuleJoinLink/page.json",
     "pathname": "/references/types/types/types.CrossModuleJoinLink"
   },
@@ -30042,26 +32610,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/types/types.FilterValue2/page.json",
     "pathname": "/references/types/types/types.FilterValue2"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.FilterableRbacPolicyProps/page.json",
-    "pathname": "/references/types/types/types.FilterableRbacPolicyProps"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.FilterableRbacRoleParentProps/page.json",
-    "pathname": "/references/types/types/types.FilterableRbacRoleParentProps"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.FilterableRbacRolePolicyProps/page.json",
-    "pathname": "/references/types/types/types.FilterableRbacRolePolicyProps"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.FilterableRbacRoleProps/page.json",
-    "pathname": "/references/types/types/types.FilterableRbacRoleProps"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.FlowRunOptions/page.json",
-    "pathname": "/references/types/types/types.FlowRunOptions"
   },
   {
     "filePath": "/www/apps/resources/references/types/types/types.FulfillmentOption/page.json",
@@ -30216,6 +32764,18 @@ export const filesMap = [
     "pathname": "/references/types/types/types.Maybe"
   },
   {
+    "filePath": "/www/apps/resources/references/types/types/types.MedusaNextFunction/page.json",
+    "pathname": "/references/types/types/types.MedusaNextFunction"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/types/types.MedusaRequestHandler/page.json",
+    "pathname": "/references/types/types/types.MedusaRequestHandler"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/types/types.MedusaResponse/page.json",
+    "pathname": "/references/types/types/types.MedusaResponse"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/types/types.ModuleConfigForResolve/page.json",
     "pathname": "/references/types/types/types.ModuleConfigForResolve"
   },
@@ -30332,22 +32892,6 @@ export const filesMap = [
     "pathname": "/references/types/types/types.RawBigNumberPrefix"
   },
   {
-    "filePath": "/www/apps/resources/references/types/types/types.RbacPolicyDTO/page.json",
-    "pathname": "/references/types/types/types.RbacPolicyDTO"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.RbacRoleDTO/page.json",
-    "pathname": "/references/types/types/types.RbacRoleDTO"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.RbacRoleParentDTO/page.json",
-    "pathname": "/references/types/types/types.RbacRoleParentDTO"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.RbacRolePolicyDTO/page.json",
-    "pathname": "/references/types/types/types.RbacRolePolicyDTO"
-  },
-  {
     "filePath": "/www/apps/resources/references/types/types/types.ReadonlyPrimary/page.json",
     "pathname": "/references/types/types/types.ReadonlyPrimary"
   },
@@ -30404,6 +32948,14 @@ export const filesMap = [
     "pathname": "/references/types/types/types.SplitAnyCase"
   },
   {
+    "filePath": "/www/apps/resources/references/types/types/types.StepEventArgs/page.json",
+    "pathname": "/references/types/types/types.StepEventArgs"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/types/types.TransactionEventArgs/page.json",
+    "pathname": "/references/types/types/types.TransactionEventArgs"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/types/types.TypeOnly/page.json",
     "pathname": "/references/types/types/types.TypeOnly"
   },
@@ -30430,22 +32982,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/types/types.UpdatePromotionRulesWorkflowDTO/page.json",
     "pathname": "/references/types/types/types.UpdatePromotionRulesWorkflowDTO"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.UpdateRbacPolicyDTO/page.json",
-    "pathname": "/references/types/types/types.UpdateRbacPolicyDTO"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.UpdateRbacRoleDTO/page.json",
-    "pathname": "/references/types/types/types.UpdateRbacRoleDTO"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.UpdateRbacRoleParentDTO/page.json",
-    "pathname": "/references/types/types/types.UpdateRbacRoleParentDTO"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.UpdateRbacRolePolicyDTO/page.json",
-    "pathname": "/references/types/types/types.UpdateRbacRolePolicyDTO"
   },
   {
     "filePath": "/www/apps/resources/references/types/types/types.ValidateFulfillmentDataContext/page.json",
@@ -30640,6 +33176,10 @@ export const filesMap = [
     "pathname": "/references/user/interfaces/user.Context"
   },
   {
+    "filePath": "/www/apps/resources/references/user/interfaces/user.CreateActorRoleDTO/page.json",
+    "pathname": "/references/user/interfaces/user.CreateActorRoleDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/user/interfaces/user.CreateInviteDTO/page.json",
     "pathname": "/references/user/interfaces/user.CreateInviteDTO"
   },
@@ -30724,6 +33264,10 @@ export const filesMap = [
     "pathname": "/references/user/types/user.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/user/types/user.EventBusEmitOptions/page.json",
+    "pathname": "/references/user/types/user.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/user/types/user.EventMetadata/page.json",
     "pathname": "/references/user/types/user.EventMetadata"
   },
@@ -30794,6 +33338,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/user/types/user.RawMessageFormat/page.json",
     "pathname": "/references/user/types/user.RawMessageFormat"
+  },
+  {
+    "filePath": "/www/apps/resources/references/user/types/user.RbacScope/page.json",
+    "pathname": "/references/user/types/user.RbacScope"
   },
   {
     "filePath": "/www/apps/resources/references/user/types/user.ReadonlyPrimary/page.json",
@@ -30924,6 +33472,10 @@ export const filesMap = [
     "pathname": "/references/utils/Payment/variables/utils.Payment.PaymentEvents"
   },
   {
+    "filePath": "/www/apps/resources/references/utils/Pricing/variables/utils.Pricing.PriceListWorkflowEvents/page.json",
+    "pathname": "/references/utils/Pricing/variables/utils.Pricing.PriceListWorkflowEvents"
+  },
+  {
     "filePath": "/www/apps/resources/references/utils/PricingUtils/enums/utils.PricingUtils.PriceListStatus/page.json",
     "pathname": "/references/utils/PricingUtils/enums/utils.PricingUtils.PriceListStatus"
   },
@@ -30984,8 +33536,20 @@ export const filesMap = [
     "pathname": "/references/utils/ProductUtils/utils.ProductUtils.productValidators"
   },
   {
+    "filePath": "/www/apps/resources/references/utils/Promotion/variables/utils.Promotion.CampaignWorkflowEvents/page.json",
+    "pathname": "/references/utils/Promotion/variables/utils.Promotion.CampaignWorkflowEvents"
+  },
+  {
+    "filePath": "/www/apps/resources/references/utils/Promotion/variables/utils.Promotion.PromotionWorkflowEvents/page.json",
+    "pathname": "/references/utils/Promotion/variables/utils.Promotion.PromotionWorkflowEvents"
+  },
+  {
     "filePath": "/www/apps/resources/references/utils/PromotionUtils/enums/utils.PromotionUtils.ApplicationMethodAllocation/page.json",
     "pathname": "/references/utils/PromotionUtils/enums/utils.PromotionUtils.ApplicationMethodAllocation"
+  },
+  {
+    "filePath": "/www/apps/resources/references/utils/PromotionUtils/enums/utils.PromotionUtils.ApplicationMethodTargetSelectionStrategy/page.json",
+    "pathname": "/references/utils/PromotionUtils/enums/utils.PromotionUtils.ApplicationMethodTargetSelectionStrategy"
   },
   {
     "filePath": "/www/apps/resources/references/utils/PromotionUtils/enums/utils.PromotionUtils.ApplicationMethodTargetType/page.json",
@@ -31054,6 +33618,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/utils/SearchUtils/types/utils.SearchUtils.SearchConsumeEvent/page.json",
     "pathname": "/references/utils/SearchUtils/types/utils.SearchUtils.SearchConsumeEvent"
+  },
+  {
+    "filePath": "/www/apps/resources/references/utils/SearchUtils/types/utils.SearchUtils.SearchGraphQueryContext/page.json",
+    "pathname": "/references/utils/SearchUtils/types/utils.SearchUtils.SearchGraphQueryContext"
   },
   {
     "filePath": "/www/apps/resources/references/utils/ShippingProfileUtils/enums/utils.ShippingProfileUtils.ShippingProfileType/page.json",
@@ -31148,6 +33716,10 @@ export const filesMap = [
     "pathname": "/references/utils/enums/utils.PaymentWebhookEvents"
   },
   {
+    "filePath": "/www/apps/resources/references/utils/enums/utils.RefundStatus/page.json",
+    "pathname": "/references/utils/enums/utils.RefundStatus"
+  },
+  {
     "filePath": "/www/apps/resources/references/utils/interfaces/utils.Argument/page.json",
     "pathname": "/references/utils/interfaces/utils.Argument"
   },
@@ -31158,6 +33730,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/utils/interfaces/utils.Entity/page.json",
     "pathname": "/references/utils/interfaces/utils.Entity"
+  },
+  {
+    "filePath": "/www/apps/resources/references/utils/interfaces/utils.License/page.json",
+    "pathname": "/references/utils/interfaces/utils.License"
   },
   {
     "filePath": "/www/apps/resources/references/utils/interfaces/utils.StepResourceData/page.json",
@@ -31172,8 +33748,32 @@ export const filesMap = [
     "pathname": "/references/utils/interfaces/utils.WorkflowResourceData"
   },
   {
+    "filePath": "/www/apps/resources/references/utils/types/utils.BuildPoliciesForResourceInput/page.json",
+    "pathname": "/references/utils/types/utils.BuildPoliciesForResourceInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/utils/types/utils.BuildPoliciesForResourcesInput/page.json",
+    "pathname": "/references/utils/types/utils.BuildPoliciesForResourcesInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/utils/types/utils.BuildPoliciesInput/page.json",
+    "pathname": "/references/utils/types/utils.BuildPoliciesInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/utils/types/utils.BuiltPolicy/page.json",
+    "pathname": "/references/utils/types/utils.BuiltPolicy"
+  },
+  {
+    "filePath": "/www/apps/resources/references/utils/types/utils.CSVNormalizerContext/page.json",
+    "pathname": "/references/utils/types/utils.CSVNormalizerContext"
+  },
+  {
     "filePath": "/www/apps/resources/references/utils/types/utils.GraphRow/page.json",
     "pathname": "/references/utils/types/utils.GraphRow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/utils/types/utils.LicenseFeature/page.json",
+    "pathname": "/references/utils/types/utils.LicenseFeature"
   },
   {
     "filePath": "/www/apps/resources/references/utils/types/utils.NormalizedRow/page.json",
@@ -31256,6 +33856,10 @@ export const filesMap = [
     "pathname": "/references/utils/utils.Payment"
   },
   {
+    "filePath": "/www/apps/resources/references/utils/utils.Pricing/page.json",
+    "pathname": "/references/utils/utils.Pricing"
+  },
+  {
     "filePath": "/www/apps/resources/references/utils/utils.PricingUtils/page.json",
     "pathname": "/references/utils/utils.PricingUtils"
   },
@@ -31266,6 +33870,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/utils/utils.ProductUtils/page.json",
     "pathname": "/references/utils/utils.ProductUtils"
+  },
+  {
+    "filePath": "/www/apps/resources/references/utils/utils.Promotion/page.json",
+    "pathname": "/references/utils/utils.Promotion"
   },
   {
     "filePath": "/www/apps/resources/references/utils/utils.PromotionUtils/page.json",
@@ -31304,138 +33912,6 @@ export const filesMap = [
     "pathname": "/references/utils/utils.UserUtils"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/BaseStepErrror/methods/workflows.BaseStepErrror.getStepResponse/page.json",
-    "pathname": "/references/workflows/BaseStepErrror/methods/workflows.BaseStepErrror.getStepResponse"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.addError/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.addError"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.addResponse/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.addResponse"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.canInvoke/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.canInvoke"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.canRevert/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.canRevert"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.clearRetry/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.clearRetry"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.clearStepTimeout/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.clearStepTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.clearTransactionTimeout/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.clearTransactionTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getContext/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getContext"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getErrors/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getErrors"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getFlow/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getFlow"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getState/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getState"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getTemporaryData/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getTemporaryData"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getTimeout/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.hasFinished/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.hasFinished"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.hasTemporaryData/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.hasTemporaryData"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.hasTimeout/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.hasTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.loadTransaction/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.loadTransaction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.saveCheckpoint/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.saveCheckpoint"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.scheduleRetry/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.scheduleRetry"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.scheduleStepTimeout/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.scheduleStepTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.scheduleTransactionTimeout/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.scheduleTransactionTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.setStorage/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.setStorage"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.setTemporaryData/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.setTemporaryData"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearExpiredExecutions/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearExpiredExecutions"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearRetry/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearRetry"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearStepTimeout/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearStepTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearTransactionTimeout/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearTransactionTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.get/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.get"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.save/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.save"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.scheduleRetry/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.scheduleRetry"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.scheduleStepTimeout/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.scheduleStepTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.scheduleTransactionTimeout/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.scheduleTransactionTimeout"
-  },
-  {
     "filePath": "/www/apps/resources/references/workflows/IMessageAggregator/methods/workflows.IMessageAggregator.clearMessages/page.json",
     "pathname": "/references/workflows/IMessageAggregator/methods/workflows.IMessageAggregator.clearMessages"
   },
@@ -31450,86 +33926,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/workflows/IMessageAggregator/methods/workflows.IMessageAggregator.saveRawMessageData/page.json",
     "pathname": "/references/workflows/IMessageAggregator/methods/workflows.IMessageAggregator.saveRawMessageData"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.addAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.addAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.appendAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.appendAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.assertHandler/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.assertHandler"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.cancel/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.cancel"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.commit/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.commit"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.deleteAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.deleteAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.getFlow/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.getFlow"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.getRunningTransaction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.getRunningTransaction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.insertActionAfter/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.insertActionAfter"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.insertActionBefore/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.insertActionBefore"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.mergeActions/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.mergeActions"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.moveAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.moveAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.moveAndMergeNextAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.moveAndMergeNextAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.pruneAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.pruneAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.registerStepFailure/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.registerStepFailure"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.registerStepSuccess/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.registerStepSuccess"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.replaceAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.replaceAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.retryStep/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.retryStep"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.run/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.run"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.setOptions/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.setOptions"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/Logger/methods/workflows.Logger.activity/page.json",
@@ -31596,88 +33992,12 @@ export const filesMap = [
     "pathname": "/references/workflows/Logger/methods/workflows.Logger.warn"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.addAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.addAction"
+    "filePath": "/www/apps/resources/references/workflows/PermanentStepFailureError/methods/workflows.PermanentStepFailureError.getStepResponse/page.json",
+    "pathname": "/references/workflows/PermanentStepFailureError/methods/workflows.PermanentStepFailureError.getStepResponse"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.appendAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.appendAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.appendTo/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.appendTo"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.build/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.build"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.deleteAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.deleteAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findLastStep/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findLastStep"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findOrThrowStepByAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findOrThrowStepByAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findParentStepByAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findParentStepByAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findStepByAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findStepByAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.insertActionAfter/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.insertActionAfter"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.insertActionBefore/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.insertActionBefore"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.load/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.load"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.mergeActions/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.mergeActions"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.move/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.move"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.moveAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.moveAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.moveAndMergeNextAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.moveAndMergeNextAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.pruneAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.pruneAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.replaceAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.replaceAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.updateDepths/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.updateDepths"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/SkipStepResponse/methods/workflows.SkipStepResponse.getStepResponse/page.json",
-    "pathname": "/references/workflows/SkipStepResponse/methods/workflows.SkipStepResponse.getStepResponse"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/SkipStepResponse/methods/workflows.SkipStepResponse.isSkipStepResponse/page.json",
-    "pathname": "/references/workflows/SkipStepResponse/methods/workflows.SkipStepResponse.isSkipStepResponse"
+    "filePath": "/www/apps/resources/references/workflows/PermanentStepFailureError/methods/workflows.PermanentStepFailureError.isPermanentStepFailureError/page.json",
+    "pathname": "/references/workflows/PermanentStepFailureError/methods/workflows.PermanentStepFailureError.isPermanentStepFailureError"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/StepExecutionContext/methods/workflows.StepExecutionContext._getStepResult/page.json",
@@ -31692,144 +34012,64 @@ export const filesMap = [
     "pathname": "/references/workflows/StepResponse/methods/workflows.StepResponse.skip"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionCheckpoint/methods/workflows.TransactionCheckpoint.mergeCheckpoints/page.json",
-    "pathname": "/references/workflows/TransactionCheckpoint/methods/workflows.TransactionCheckpoint.mergeCheckpoints"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.addCondition/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.addCondition"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.beginTransaction/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.beginTransaction"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.addStep/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.addStep"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.buildSteps/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.buildSteps"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.beginCondition/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.beginCondition"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.cancelTransaction/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.cancelTransaction"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.endCondition/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.endCondition"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.clone/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.clone"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.findStep/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.findStep"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.getKeyName/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.getKeyName"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.nextTransformId/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.nextTransformId"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.getOptions/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.getOptions"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.nextUnnamedWhen/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.nextUnnamedWhen"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.getWorkflowOptions/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.getWorkflowOptions"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.parallel/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.parallel"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.isExpectedError/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.isExpectedError"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.updateStep/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.updateStep"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.registerStepFailure/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.registerStepFailure"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getContext/page.json",
+    "pathname": "/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getContext"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.registerStepSuccess/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.registerStepSuccess"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getErrors/page.json",
+    "pathname": "/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getErrors"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.resume/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.resume"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getFlow/page.json",
+    "pathname": "/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getFlow"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.retrieveExistingTransaction/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.retrieveExistingTransaction"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getState/page.json",
+    "pathname": "/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getState"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.retryStep/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.retryStep"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.hasFinished/page.json",
+    "pathname": "/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.hasFinished"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.skipStep/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.skipStep"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.beginCompensation/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.beginCompensation"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.canCancel/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.canCancel"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.canCompensate/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.canCompensate"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.canInvoke/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.canInvoke"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.canRetry/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.canRetry"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.canRetryAwaiting/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.canRetryAwaiting"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.changeState/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.changeState"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.changeStatus/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.changeStatus"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.getStates/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.getStates"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.getTimeout/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.getTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasAwaitingRetry/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasAwaitingRetry"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasRetryInterval/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasRetryInterval"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasRetryScheduled/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasRetryScheduled"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasTimeout/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.isCompensating/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.isCompensating"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.isInvoking/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.isInvoking"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.BaseStepErrror/page.json",
-    "pathname": "/references/workflows/classes/workflows.BaseStepErrror"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.DistributedTransaction/page.json",
-    "pathname": "/references/workflows/classes/workflows.DistributedTransaction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.LocalWorkflow/page.json",
-    "pathname": "/references/workflows/classes/workflows.LocalWorkflow"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.OrchestratorBuilder/page.json",
-    "pathname": "/references/workflows/classes/workflows.OrchestratorBuilder"
+    "filePath": "/www/apps/resources/references/workflows/classes/workflows.PermanentStepFailureError/page.json",
+    "pathname": "/references/workflows/classes/workflows.PermanentStepFailureError"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/classes/workflows.SkipStepResponse/page.json",
@@ -31840,52 +34080,12 @@ export const filesMap = [
     "pathname": "/references/workflows/classes/workflows.StepResponse"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.TransactionCheckpoint/page.json",
-    "pathname": "/references/workflows/classes/workflows.TransactionCheckpoint"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.TransactionContext/page.json",
-    "pathname": "/references/workflows/classes/workflows.TransactionContext"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.TransactionOrchestrator/page.json",
-    "pathname": "/references/workflows/classes/workflows.TransactionOrchestrator"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.TransactionPayload/page.json",
-    "pathname": "/references/workflows/classes/workflows.TransactionPayload"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.TransactionStep/page.json",
-    "pathname": "/references/workflows/classes/workflows.TransactionStep"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.TransactionStepError/page.json",
-    "pathname": "/references/workflows/classes/workflows.TransactionStepError"
+    "filePath": "/www/apps/resources/references/workflows/classes/workflows.WorkflowRecorder/page.json",
+    "pathname": "/references/workflows/classes/workflows.WorkflowRecorder"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/classes/workflows.WorkflowResponse/page.json",
     "pathname": "/references/workflows/classes/workflows.WorkflowResponse"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/enums/workflows.TransactionHandlerType/page.json",
-    "pathname": "/references/workflows/enums/workflows.TransactionHandlerType"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/enums/workflows.TransactionState/page.json",
-    "pathname": "/references/workflows/enums/workflows.TransactionState"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/enums/workflows.TransactionStepState/page.json",
-    "pathname": "/references/workflows/enums/workflows.TransactionStepState"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/enums/workflows.TransactionStepStatus/page.json",
-    "pathname": "/references/workflows/enums/workflows.TransactionStepStatus"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/functions/workflows.applyStep/page.json",
-    "pathname": "/references/workflows/applyStep"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/functions/workflows.createHook/page.json",
@@ -31916,20 +34116,16 @@ export const filesMap = [
     "pathname": "/references/workflows/interfaces/workflows.ApplyStepOptions"
   },
   {
+    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.ConditionBlock/page.json",
+    "pathname": "/references/workflows/interfaces/workflows.ConditionBlock"
+  },
+  {
     "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.Context/page.json",
     "pathname": "/references/workflows/interfaces/workflows.Context"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.IDistributedTransactionStorage/page.json",
-    "pathname": "/references/workflows/interfaces/workflows.IDistributedTransactionStorage"
-  },
-  {
     "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.IMessageAggregator/page.json",
     "pathname": "/references/workflows/interfaces/workflows.IMessageAggregator"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.InternalStep/page.json",
-    "pathname": "/references/workflows/interfaces/workflows.InternalStep"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.JoinerServiceConfig/page.json",
@@ -31952,12 +34148,24 @@ export const filesMap = [
     "pathname": "/references/workflows/interfaces/workflows.ModuleImplementations"
   },
   {
+    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.RecordedStep/page.json",
+    "pathname": "/references/workflows/interfaces/workflows.RecordedStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.StepExecutionContext/page.json",
     "pathname": "/references/workflows/interfaces/workflows.StepExecutionContext"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.WorkflowDefinition/page.json",
-    "pathname": "/references/workflows/interfaces/workflows.WorkflowDefinition"
+    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.TransformContext/page.json",
+    "pathname": "/references/workflows/interfaces/workflows.TransformContext"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.WorkflowTransaction/page.json",
+    "pathname": "/references/workflows/interfaces/workflows.WorkflowTransaction"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.Acknowledgement/page.json",
+    "pathname": "/references/workflows/types/workflows.Acknowledgement"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.BaseFlowRunOptions/page.json",
@@ -31992,12 +34200,12 @@ export const filesMap = [
     "pathname": "/references/workflows/types/workflows.CustomModuleDefinition"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.DistributedTransactionEvents/page.json",
-    "pathname": "/references/workflows/types/workflows.DistributedTransactionEvents"
-  },
-  {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.Event/page.json",
     "pathname": "/references/workflows/types/workflows.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.EventBusEmitOptions/page.json",
+    "pathname": "/references/workflows/types/workflows.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.EventMetadata/page.json",
@@ -32120,8 +34328,12 @@ export const filesMap = [
     "pathname": "/references/workflows/types/workflows.SchedulerOptions"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.StepFeatures/page.json",
-    "pathname": "/references/workflows/types/workflows.StepFeatures"
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.StepCompensateFn/page.json",
+    "pathname": "/references/workflows/types/workflows.StepCompensateFn"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.StepEventArgs/page.json",
+    "pathname": "/references/workflows/types/workflows.StepEventArgs"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.StepFunction/page.json",
@@ -32136,36 +34348,20 @@ export const filesMap = [
     "pathname": "/references/workflows/types/workflows.StepFunctionReturnConfig"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.StepHandler/page.json",
-    "pathname": "/references/workflows/types/workflows.StepHandler"
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.StepInvokeFn/page.json",
+    "pathname": "/references/workflows/types/workflows.StepInvokeFn"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.ThenFunc/page.json",
     "pathname": "/references/workflows/types/workflows.ThenFunc"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionFlow/page.json",
-    "pathname": "/references/workflows/types/workflows.TransactionFlow"
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionEventArgs/page.json",
+    "pathname": "/references/workflows/types/workflows.TransactionEventArgs"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionMetadata/page.json",
-    "pathname": "/references/workflows/types/workflows.TransactionMetadata"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionModelOptions/page.json",
-    "pathname": "/references/workflows/types/workflows.TransactionModelOptions"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionOptions/page.json",
-    "pathname": "/references/workflows/types/workflows.TransactionOptions"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionStepHandler/page.json",
-    "pathname": "/references/workflows/types/workflows.TransactionStepHandler"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionStepsDefinition/page.json",
-    "pathname": "/references/workflows/types/workflows.TransactionStepsDefinition"
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionStepError/page.json",
+    "pathname": "/references/workflows/types/workflows.TransactionStepError"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.UnwrapWorkflowInputDataType/page.json",
@@ -32176,6 +34372,10 @@ export const filesMap = [
     "pathname": "/references/workflows/types/workflows.Void"
   },
   {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowConfigOptions/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowConfigOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowData/page.json",
     "pathname": "/references/workflows/types/workflows.WorkflowData"
   },
@@ -32184,24 +34384,36 @@ export const filesMap = [
     "pathname": "/references/workflows/types/workflows.WorkflowDataProperties"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowHandler/page.json",
-    "pathname": "/references/workflows/types/workflows.WorkflowHandler"
-  },
-  {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowResult/page.json",
     "pathname": "/references/workflows/types/workflows.WorkflowResult"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowStepHandler/page.json",
-    "pathname": "/references/workflows/types/workflows.WorkflowStepHandler"
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowRunEvents/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowRunEvents"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowStepHandlerArguments/page.json",
-    "pathname": "/references/workflows/types/workflows.WorkflowStepHandlerArguments"
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowRunResult/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowRunResult"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowStepConfig/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowStepConfig"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowTransactionContext/page.json",
     "pathname": "/references/workflows/types/workflows.WorkflowTransactionContext"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowTransactionFlow/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowTransactionFlow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowTransactionStep/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowTransactionStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowTypesKey/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowTypesKey"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.ZodLike/page.json",

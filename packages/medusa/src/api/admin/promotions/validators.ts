@@ -1,5 +1,6 @@
 import {
   ApplicationMethodAllocation,
+  ApplicationMethodTargetSelectionStrategy,
   ApplicationMethodTargetType,
   ApplicationMethodType,
   PromotionRuleOperator,
@@ -119,6 +120,7 @@ export const AdminCreateApplicationMethod = z
     value: z.number(),
     currency_code: z.string().nullish(),
     max_quantity: z.number().nullish(),
+    line_item_min_quantity: z.number().int().min(1).nullish(),
     type: z.nativeEnum(ApplicationMethodType),
     target_type: z.nativeEnum(ApplicationMethodTargetType),
     allocation: z.nativeEnum(ApplicationMethodAllocation).optional(),
@@ -126,6 +128,9 @@ export const AdminCreateApplicationMethod = z
     buy_rules: z.array(AdminCreatePromotionRule).optional(),
     apply_to_quantity: z.number().nullish(),
     buy_rules_min_quantity: z.number().nullish(),
+    target_selection_strategy: z
+      .nativeEnum(ApplicationMethodTargetSelectionStrategy)
+      .optional(),
   })
   .strict()
 
@@ -137,12 +142,16 @@ export const AdminUpdateApplicationMethod = z
     description: z.string().nullish(),
     value: z.number().optional(),
     max_quantity: z.number().nullish(),
+    line_item_min_quantity: z.number().int().min(1).nullish(),
     currency_code: z.string().nullish(),
     type: z.nativeEnum(ApplicationMethodType).optional(),
     target_type: z.nativeEnum(ApplicationMethodTargetType).optional(),
     allocation: z.nativeEnum(ApplicationMethodAllocation).optional(),
     apply_to_quantity: z.number().nullish(),
     buy_rules_min_quantity: z.number().nullish(),
+    target_selection_strategy: z
+      .nativeEnum(ApplicationMethodTargetSelectionStrategy)
+      .optional(),
   })
   .strict()
 

@@ -28,15 +28,17 @@ class WorkflowScheduler {
             ...schedule,
           }
 
-    await WorkflowScheduler.storage.schedule(workflow.id, normalizedSchedule)
+    // Without a legacy workflow engine module there is nothing to schedule
+    // with; the workflows module schedules workflows itself.
+    await WorkflowScheduler.storage?.schedule(workflow.id, normalizedSchedule)
   }
 
   public async clearWorkflow(workflow: WorkflowDefinition) {
-    await WorkflowScheduler.storage.remove(workflow.id)
+    await WorkflowScheduler.storage?.remove(workflow.id)
   }
 
   public async clear() {
-    await WorkflowScheduler.storage.removeAll()
+    await WorkflowScheduler.storage?.removeAll()
   }
 }
 

@@ -62,6 +62,14 @@ Now, when a product is created using the [Create Product API route](!api!/admin/
 
 A hook can have only one handler. So, you can't consume the same hook multiple times.
 
+If you register a second handler for the same hook, Medusa throws an error that names the hook, the workflow, and the files that register the handlers. For example:
+
+```bash
+Cannot define multiple hook handlers for the productsCreated hook of the "create-products" workflow. Handlers are registered in: src/workflows/hooks/product-created.ts, src/workflows/hooks/other-handler.ts
+```
+
+To fix the error, merge the logic of both handlers into a single hook handler.
+
 </Note>
 
 <Note title="Tip">

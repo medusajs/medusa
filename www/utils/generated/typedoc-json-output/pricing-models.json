@@ -1,5 +1,6 @@
 {
-	"id": 12470,
+	"schemaVersion": "2.0",
+	"id": 12825,
 	"name": "pricing-models",
 	"variant": "project",
 	"kind": 1,
@@ -18,7 +19,7 @@
 	},
 	"children": [
 		{
-			"id": 12580,
+			"id": 12935,
 			"name": "PriceListRule",
 			"variant": "declaration",
 			"kind": 32,
@@ -30,34 +31,36 @@
 					"fileName": "price-list-rule.ts",
 					"line": 4,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list-rule.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list-rule.ts#L4"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 12581,
+									"id": 12936,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 12582,
+											"id": 12937,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -75,20 +78,22 @@
 													"fileName": "price-list-rule.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list-rule.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list-rule.ts#L6"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -101,7 +106,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12583,
+											"id": 12938,
 											"name": "attribute",
 											"variant": "declaration",
 											"kind": 1024,
@@ -110,7 +115,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The attribute of the price list rule. For example, `region_id`."
+														"text": "The attribute of the price list rule."
 													}
 												]
 											},
@@ -119,13 +124,14 @@
 													"fileName": "price-list-rule.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list-rule.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list-rule.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -134,7 +140,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12584,
+											"id": 12939,
 											"name": "value",
 											"variant": "declaration",
 											"kind": 1024,
@@ -145,7 +151,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The value of the price list rule. For example, `reg_123`."
+														"text": "The value of the price list rule."
 													}
 												]
 											},
@@ -154,27 +160,30 @@
 													"fileName": "price-list-rule.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list-rule.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list-rule.ts#L8"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/json.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/json.ts",
 													"qualifiedName": "JSONProperty"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "NoInfer"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.es5.d.ts",
 																	"qualifiedName": "Record"
 																},
 																"typeArguments": [
@@ -201,7 +210,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12585,
+											"id": 12940,
 											"name": "price_list",
 											"variant": "declaration",
 											"kind": 1024,
@@ -210,7 +219,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `PriceList`."
+														"text": "The associated price list."
 													}
 												],
 												"modifierTags": [
@@ -222,19 +231,20 @@
 													"fileName": "price-list-rule.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list-rule.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list-rule.ts#L9"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 12537,
+														"target": 12892,
 														"name": "PriceList"
 													}
 												],
@@ -248,19 +258,11 @@
 										{
 											"title": "Properties",
 											"children": [
-												12582,
-												12583,
-												12584,
-												12585
+												12937,
+												12938,
+												12939,
+												12940
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "price-list-rule.ts",
-											"line": 5,
-											"character": 27,
-											"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list-rule.ts#L5"
 										}
 									]
 								}
@@ -280,7 +282,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 12537,
+			"id": 12892,
 			"name": "PriceList",
 			"variant": "declaration",
 			"kind": 32,
@@ -292,34 +294,36 @@
 					"fileName": "price-list.ts",
 					"line": 9,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list.ts#L9"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list.ts#L9"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 12538,
+									"id": 12893,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 12539,
+											"id": 12894,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -337,20 +341,22 @@
 													"fileName": "price-list.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list.ts#L11"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -363,7 +369,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12540,
+											"id": 12895,
 											"name": "title",
 											"variant": "declaration",
 											"kind": 1024,
@@ -381,13 +387,14 @@
 													"fileName": "price-list.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list.ts#L12"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -396,7 +403,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12541,
+											"id": 12896,
 											"name": "description",
 											"variant": "declaration",
 											"kind": 1024,
@@ -414,13 +421,14 @@
 													"fileName": "price-list.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list.ts#L13"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -429,7 +437,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12542,
+											"id": 12897,
 											"name": "status",
 											"variant": "declaration",
 											"kind": 1024,
@@ -447,13 +455,14 @@
 													"fileName": "price-list.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list.ts#L14"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/enum.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/enum.ts",
 													"qualifiedName": "EnumProperty"
 												},
 												"typeArguments": [
@@ -462,7 +471,8 @@
 														"queryType": {
 															"type": "reference",
 															"target": {
-																"sourceFileName": "../../../../packages/core/utils/src/pricing/price-list.ts",
+																"packageName": "@medusajs/utils",
+																"packagePath": "src/pricing/price-list.ts",
 																"qualifiedName": "PriceListStatus"
 															},
 															"name": "PriceListStatus",
@@ -477,7 +487,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12543,
+											"id": 12898,
 											"name": "type",
 											"variant": "declaration",
 											"kind": 1024,
@@ -495,13 +505,14 @@
 													"fileName": "price-list.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list.ts#L15"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/enum.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/enum.ts",
 													"qualifiedName": "EnumProperty"
 												},
 												"typeArguments": [
@@ -510,7 +521,8 @@
 														"queryType": {
 															"type": "reference",
 															"target": {
-																"sourceFileName": "../../../../packages/core/utils/src/pricing/price-list.ts",
+																"packageName": "@medusajs/utils",
+																"packagePath": "src/pricing/price-list.ts",
 																"qualifiedName": "PriceListType"
 															},
 															"name": "PriceListType",
@@ -525,7 +537,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12544,
+											"id": 12899,
 											"name": "starts_at",
 											"variant": "declaration",
 											"kind": 1024,
@@ -545,13 +557,14 @@
 													"fileName": "price-list.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list.ts#L16"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/date-time.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/date-time.ts",
 													"qualifiedName": "DateTimeProperty"
 												},
 												"name": "DateTimeProperty",
@@ -560,7 +573,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12545,
+											"id": 12900,
 											"name": "ends_at",
 											"variant": "declaration",
 											"kind": 1024,
@@ -580,13 +593,14 @@
 													"fileName": "price-list.ts",
 													"line": 17,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list.ts#L17"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list.ts#L17"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/date-time.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/date-time.ts",
 													"qualifiedName": "DateTimeProperty"
 												},
 												"name": "DateTimeProperty",
@@ -595,7 +609,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12546,
+											"id": 12901,
 											"name": "rules_count",
 											"variant": "declaration",
 											"kind": 1024,
@@ -606,7 +620,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The total number of rules of the price list."
+														"text": "The number of rules of the price list."
 													}
 												]
 											},
@@ -615,13 +629,14 @@
 													"fileName": "price-list.ts",
 													"line": 18,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list.ts#L18"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list.ts#L18"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/number.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/number.ts",
 													"qualifiedName": "NumberProperty"
 												},
 												"name": "NumberProperty",
@@ -630,7 +645,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12547,
+											"id": 12902,
 											"name": "prices",
 											"variant": "declaration",
 											"kind": 1024,
@@ -639,7 +654,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `Price` records."
+														"text": "The associated prices."
 													}
 												],
 												"modifierTags": [
@@ -651,19 +666,20 @@
 													"fileName": "price-list.ts",
 													"line": 19,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list.ts#L19"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list.ts#L19"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 12471,
+														"target": 12826,
 														"name": "Price"
 													}
 												],
@@ -673,7 +689,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12569,
+											"id": 12924,
 											"name": "price_list_rules",
 											"variant": "declaration",
 											"kind": 1024,
@@ -682,7 +698,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `PriceListRule` records."
+														"text": "The associated price list rules."
 													}
 												],
 												"modifierTags": [
@@ -694,19 +710,20 @@
 													"fileName": "price-list.ts",
 													"line": 22,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list.ts#L22"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list.ts#L22"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 12580,
+														"target": 12935,
 														"name": "PriceListRule"
 													}
 												],
@@ -716,7 +733,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12579,
+											"id": 12934,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -736,27 +753,30 @@
 													"fileName": "price-list.ts",
 													"line": 25,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list.ts#L25"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-list.ts#L25"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/json.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/json.ts",
 													"qualifiedName": "JSONProperty"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "NoInfer"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.es5.d.ts",
 																	"qualifiedName": "Record"
 																},
 																"typeArguments": [
@@ -787,26 +807,18 @@
 										{
 											"title": "Properties",
 											"children": [
-												12539,
-												12540,
-												12541,
-												12542,
-												12543,
-												12544,
-												12545,
-												12546,
-												12547,
-												12569,
-												12579
+												12894,
+												12895,
+												12896,
+												12897,
+												12898,
+												12899,
+												12900,
+												12901,
+												12902,
+												12924,
+												12934
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "price-list.ts",
-											"line": 10,
-											"character": 23,
-											"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-list.ts#L10"
 										}
 									]
 								}
@@ -826,7 +838,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 12658,
+			"id": 13013,
 			"name": "PricePreference",
 			"variant": "declaration",
 			"kind": 32,
@@ -838,34 +850,36 @@
 					"fileName": "price-preference.ts",
 					"line": 3,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-preference.ts#L3"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-preference.ts#L3"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 12659,
+									"id": 13014,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 12660,
+											"id": 13015,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -883,20 +897,22 @@
 													"fileName": "price-preference.ts",
 													"line": 5,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-preference.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-preference.ts#L5"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -909,7 +925,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12661,
+											"id": 13016,
 											"name": "attribute",
 											"variant": "declaration",
 											"kind": 1024,
@@ -918,7 +934,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The attribute of the price preference. For example, `region_id`."
+														"text": "The attribute of the price preference."
 													}
 												]
 											},
@@ -927,13 +943,14 @@
 													"fileName": "price-preference.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-preference.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-preference.ts#L6"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -942,7 +959,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12662,
+											"id": 13017,
 											"name": "value",
 											"variant": "declaration",
 											"kind": 1024,
@@ -953,7 +970,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The value of the price preference. For example, `reg_123`."
+														"text": "The value of the price preference."
 													}
 												]
 											},
@@ -962,13 +979,14 @@
 													"fileName": "price-preference.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-preference.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-preference.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -977,7 +995,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12663,
+											"id": 13018,
 											"name": "is_tax_inclusive",
 											"variant": "declaration",
 											"kind": 1024,
@@ -986,7 +1004,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "Whether prices matching this preference include taxes."
+														"text": "Whether the price preference is tax inclusive."
 													}
 												]
 											},
@@ -995,13 +1013,14 @@
 													"fileName": "price-preference.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-preference.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-preference.ts#L8"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/boolean.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/boolean.ts",
 													"qualifiedName": "BooleanProperty"
 												},
 												"name": "BooleanProperty",
@@ -1014,19 +1033,11 @@
 										{
 											"title": "Properties",
 											"children": [
-												12660,
-												12661,
-												12662,
-												12663
+												13015,
+												13016,
+												13017,
+												13018
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "price-preference.ts",
-											"line": 4,
-											"character": 29,
-											"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-preference.ts#L4"
 										}
 									]
 								}
@@ -1046,7 +1057,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 12604,
+			"id": 12959,
 			"name": "PriceRule",
 			"variant": "declaration",
 			"kind": 32,
@@ -1058,34 +1069,36 @@
 					"fileName": "price-rule.ts",
 					"line": 4,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-rule.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-rule.ts#L4"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 12605,
+									"id": 12960,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 12606,
+											"id": 12961,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1103,20 +1116,22 @@
 													"fileName": "price-rule.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-rule.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-rule.ts#L6"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -1129,7 +1144,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12607,
+											"id": 12962,
 											"name": "attribute",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1138,7 +1153,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The attribute of the price rule. For example, `region_id`."
+														"text": "The attribute of the price rule."
 													}
 												]
 											},
@@ -1147,13 +1162,14 @@
 													"fileName": "price-rule.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-rule.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-rule.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1162,7 +1178,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12608,
+											"id": 12963,
 											"name": "value",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1171,7 +1187,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The value of the price rule. For example, `reg_123`."
+														"text": "The value of the price rule."
 													}
 												]
 											},
@@ -1180,13 +1196,14 @@
 													"fileName": "price-rule.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-rule.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-rule.ts#L8"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1195,7 +1212,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12609,
+											"id": 12964,
 											"name": "operator",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1204,7 +1221,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The operator of the price rule. For example, `eq`."
+														"text": "The operator of the price rule."
 													}
 												]
 											},
@@ -1213,13 +1230,14 @@
 													"fileName": "price-rule.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-rule.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-rule.ts#L9"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/enum.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/enum.ts",
 													"qualifiedName": "EnumProperty"
 												},
 												"typeArguments": [
@@ -1228,7 +1246,8 @@
 														"queryType": {
 															"type": "reference",
 															"target": {
-																"sourceFileName": "../../../../packages/core/utils/src/pricing/enums.ts",
+																"packageName": "@medusajs/utils",
+																"packagePath": "src/pricing/enums.ts",
 																"qualifiedName": "PricingRuleOperator"
 															},
 															"name": "PricingRuleOperator",
@@ -1243,7 +1262,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12610,
+											"id": 12965,
 											"name": "priority",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1261,13 +1280,14 @@
 													"fileName": "price-rule.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-rule.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-rule.ts#L10"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/number.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/number.ts",
 													"qualifiedName": "NumberProperty"
 												},
 												"name": "NumberProperty",
@@ -1276,7 +1296,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12611,
+											"id": 12966,
 											"name": "price",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1285,7 +1305,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `Price`."
+														"text": "The associated price."
 													}
 												],
 												"modifierTags": [
@@ -1297,19 +1317,20 @@
 													"fileName": "price-rule.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-rule.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-rule.ts#L11"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 12471,
+														"target": 12826,
 														"name": "Price"
 													}
 												],
@@ -1323,21 +1344,13 @@
 										{
 											"title": "Properties",
 											"children": [
-												12606,
-												12607,
-												12608,
-												12609,
-												12610,
-												12611
+												12961,
+												12962,
+												12963,
+												12964,
+												12965,
+												12966
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "price-rule.ts",
-											"line": 5,
-											"character": 23,
-											"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-rule.ts#L5"
 										}
 									]
 								}
@@ -1357,7 +1370,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 12633,
+			"id": 12988,
 			"name": "PriceSet",
 			"variant": "declaration",
 			"kind": 32,
@@ -1369,34 +1382,36 @@
 					"fileName": "price-set.ts",
 					"line": 4,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-set.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-set.ts#L4"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 12634,
+									"id": 12989,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 12635,
+											"id": 12990,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1414,20 +1429,22 @@
 													"fileName": "price-set.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-set.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-set.ts#L6"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -1440,7 +1457,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12636,
+											"id": 12991,
 											"name": "prices",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1449,7 +1466,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `Price` records."
+														"text": "The associated prices."
 													}
 												],
 												"modifierTags": [
@@ -1461,19 +1478,20 @@
 													"fileName": "price-set.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-set.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price-set.ts#L7"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 12471,
+														"target": 12826,
 														"name": "Price"
 													}
 												],
@@ -1487,17 +1505,9 @@
 										{
 											"title": "Properties",
 											"children": [
-												12635,
-												12636
+												12990,
+												12991
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "price-set.ts",
-											"line": 5,
-											"character": 22,
-											"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price-set.ts#L5"
 										}
 									]
 								}
@@ -1517,7 +1527,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 12471,
+			"id": 12826,
 			"name": "Price",
 			"variant": "declaration",
 			"kind": 32,
@@ -1529,34 +1539,36 @@
 					"fileName": "price.ts",
 					"line": 6,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price.ts#L6"
+					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price.ts#L6"
 				}
 			],
 			"type": {
 				"type": "reference",
 				"target": {
-					"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+					"packageName": "@medusajs/utils",
+					"packagePath": "src/dml/entity.ts",
 					"qualifiedName": "DmlEntity"
 				},
 				"typeArguments": [
 					{
 						"type": "reference",
 						"target": {
-							"sourceFileName": "../../../../packages/core/utils/src/dml/entity.ts",
+							"packageName": "@medusajs/utils",
+							"packagePath": "src/dml/entity.ts",
 							"qualifiedName": "DMLEntitySchemaBuilder"
 						},
 						"typeArguments": [
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 12472,
+									"id": 12827,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 12473,
+											"id": 12828,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1574,20 +1586,22 @@
 													"fileName": "price.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price.ts#L8"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/primary-key.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/primary-key.ts",
 													"qualifiedName": "PrimaryKeyModifier"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/utils/src/dml/properties/id.ts",
+															"packageName": "@medusajs/utils",
+															"packagePath": "src/dml/properties/id.ts",
 															"qualifiedName": "IdProperty"
 														},
 														"name": "IdProperty",
@@ -1600,7 +1614,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12474,
+											"id": 12829,
 											"name": "title",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1611,7 +1625,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The title of the price"
+														"text": "The title of the price."
 													}
 												]
 											},
@@ -1620,13 +1634,14 @@
 													"fileName": "price.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price.ts#L9"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1635,7 +1650,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12475,
+											"id": 12830,
 											"name": "currency_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1644,7 +1659,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The currency code of the price. For example, `usd`."
+														"text": "The ISO 3 currency code of the price. For example, `usd`."
 													}
 												]
 											},
@@ -1653,13 +1668,14 @@
 													"fileName": "price.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price.ts#L10"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/text.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/text.ts",
 													"qualifiedName": "TextProperty"
 												},
 												"name": "TextProperty",
@@ -1668,7 +1684,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12476,
+											"id": 12831,
 											"name": "amount",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1686,13 +1702,14 @@
 													"fileName": "price.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price.ts#L11"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/big-number.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/big-number.ts",
 													"qualifiedName": "BigNumberProperty"
 												},
 												"name": "BigNumberProperty",
@@ -1701,7 +1718,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12477,
+											"id": 12832,
 											"name": "min_quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1712,7 +1729,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The minimum quantity that must be available in the cart for the price to be applied."
+														"text": "The minimum quantity of the price."
 													}
 												]
 											},
@@ -1721,13 +1738,14 @@
 													"fileName": "price.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price.ts#L12"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/big-number.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/big-number.ts",
 													"qualifiedName": "BigNumberProperty"
 												},
 												"name": "BigNumberProperty",
@@ -1736,7 +1754,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12478,
+											"id": 12833,
 											"name": "max_quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1747,7 +1765,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The maximum quantity allowed to be available in the cart for the price to be applied."
+														"text": "The maximum quantity of the price."
 													}
 												]
 											},
@@ -1756,13 +1774,14 @@
 													"fileName": "price.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price.ts#L13"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/big-number.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/big-number.ts",
 													"qualifiedName": "BigNumberProperty"
 												},
 												"name": "BigNumberProperty",
@@ -1771,7 +1790,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12479,
+											"id": 12834,
 											"name": "rules_count",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1782,7 +1801,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The total number of rules of the price."
+														"text": "The number of rules of the price."
 													}
 												]
 											},
@@ -1791,13 +1810,14 @@
 													"fileName": "price.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price.ts#L14"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/properties/number.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/properties/number.ts",
 													"qualifiedName": "NumberProperty"
 												},
 												"name": "NumberProperty",
@@ -1806,7 +1826,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12480,
+											"id": 12835,
 											"name": "price_set",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1815,7 +1835,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `PriceSet`."
+														"text": "The associated price set."
 													}
 												],
 												"modifierTags": [
@@ -1827,19 +1847,20 @@
 													"fileName": "price.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price.ts#L15"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 12633,
+														"target": 12988,
 														"name": "PriceSet"
 													}
 												],
@@ -1849,7 +1870,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12488,
+											"id": 12843,
 											"name": "price_rules",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1858,7 +1879,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `PriceRule` records."
+														"text": "The associated price rules."
 													}
 												],
 												"modifierTags": [
@@ -1870,19 +1891,20 @@
 													"fileName": "price.ts",
 													"line": 18,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price.ts#L18"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price.ts#L18"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/has-many.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/has-many.ts",
 													"qualifiedName": "HasMany"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 12604,
+														"target": 12959,
 														"name": "PriceRule"
 													}
 												],
@@ -1892,7 +1914,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 12500,
+											"id": 12855,
 											"name": "price_list",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1903,7 +1925,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The associated `PriceList`."
+														"text": "The associated price list."
 													}
 												],
 												"modifierTags": [
@@ -1915,19 +1937,20 @@
 													"fileName": "price.ts",
 													"line": 21,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price.ts#L21"
+													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/pricing/src/models/price.ts#L21"
 												}
 											],
 											"type": {
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/utils/src/dml/relations/belongs-to.ts",
+													"packageName": "@medusajs/utils",
+													"packagePath": "src/dml/relations/belongs-to.ts",
 													"qualifiedName": "BelongsTo"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 12537,
+														"target": 12892,
 														"name": "PriceList"
 													}
 												],
@@ -1941,25 +1964,17 @@
 										{
 											"title": "Properties",
 											"children": [
-												12473,
-												12474,
-												12475,
-												12476,
-												12477,
-												12478,
-												12479,
-												12480,
-												12488,
-												12500
+												12828,
+												12829,
+												12830,
+												12831,
+												12832,
+												12833,
+												12834,
+												12835,
+												12843,
+												12855
 											]
-										}
-									],
-									"sources": [
-										{
-											"fileName": "price.ts",
-											"line": 7,
-											"character": 19,
-											"url": "https://github.com/medusajs/medusa/blob/afd6d81eeacc83f812bcadd3f844e366842c605b/packages/modules/pricing/src/models/price.ts#L7"
 										}
 									]
 								}
@@ -1983,791 +1998,985 @@
 		{
 			"title": "Variables",
 			"children": [
-				12580,
-				12537,
-				12658,
-				12604,
-				12633,
-				12471
+				12935,
+				12892,
+				13013,
+				12959,
+				12988,
+				12826
 			]
 		}
 	],
 	"packageName": "@medusajs/pricing",
 	"symbolIdMap": {
-		"12470": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/index.ts",
+		"12825": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"12471": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12826": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "Price"
 		},
-		"12472": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12827": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object"
 		},
-		"12473": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12828": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12474": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12829": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.title"
 		},
-		"12475": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12830": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.currency_code"
 		},
-		"12476": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12831": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.amount"
 		},
-		"12477": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12832": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.min_quantity"
 		},
-		"12478": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12833": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.max_quantity"
 		},
-		"12479": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12834": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.rules_count"
 		},
-		"12480": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12835": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.price_set"
 		},
-		"12481": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12836": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12482": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12837": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12483": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-set.ts",
+		"12838": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-set.ts",
 			"qualifiedName": "__object"
 		},
-		"12484": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-set.ts",
+		"12839": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-set.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12485": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-set.ts",
+		"12840": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-set.ts",
 			"qualifiedName": "__object.prices"
 		},
-		"12486": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-set.ts",
+		"12841": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-set.ts",
 			"qualifiedName": "__function"
 		},
-		"12487": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-set.ts",
+		"12842": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-set.ts",
 			"qualifiedName": "__function"
 		},
-		"12488": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12843": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.price_rules"
 		},
-		"12489": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12844": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12490": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12845": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12491": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12846": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object"
 		},
-		"12492": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12847": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12493": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12848": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object.attribute"
 		},
-		"12494": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12849": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object.value"
 		},
-		"12495": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12850": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object.operator"
 		},
-		"12496": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12851": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object.priority"
 		},
-		"12497": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12852": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object.price"
 		},
-		"12498": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12853": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__function"
 		},
-		"12499": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12854": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__function"
 		},
-		"12500": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12855": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.price_list"
 		},
-		"12501": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12856": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12502": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12857": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12503": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12858": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object"
 		},
-		"12504": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12859": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12505": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12860": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.title"
 		},
-		"12506": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12861": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.description"
 		},
-		"12507": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12862": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.status"
 		},
-		"12508": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12863": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.type"
 		},
-		"12509": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12864": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.starts_at"
 		},
-		"12510": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12865": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.ends_at"
 		},
-		"12511": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12866": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.rules_count"
 		},
-		"12512": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12867": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.prices"
 		},
-		"12513": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12868": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12514": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12869": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12515": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12870": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.price_list_rules"
 		},
-		"12516": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12871": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12517": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12872": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12518": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12873": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"12519": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12874": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12520": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12875": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12521": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12876": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object"
 		},
-		"12522": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12877": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12523": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12878": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.title"
 		},
-		"12524": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12879": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.description"
 		},
-		"12525": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12880": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.status"
 		},
-		"12526": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12881": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.type"
 		},
-		"12527": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12882": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.starts_at"
 		},
-		"12528": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12883": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.ends_at"
 		},
-		"12529": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12884": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.rules_count"
 		},
-		"12530": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12885": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.prices"
 		},
-		"12531": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12886": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12532": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12887": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12533": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12888": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.price_list_rules"
 		},
-		"12534": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12889": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12535": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12890": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12536": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12891": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"12537": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12892": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "PriceList"
 		},
-		"12538": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12893": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object"
 		},
-		"12539": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12894": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12540": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12895": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.title"
 		},
-		"12541": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12896": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.description"
 		},
-		"12542": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12897": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.status"
 		},
-		"12543": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12898": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.type"
 		},
-		"12544": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12899": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.starts_at"
 		},
-		"12545": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12900": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.ends_at"
 		},
-		"12546": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12901": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.rules_count"
 		},
-		"12547": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12902": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.prices"
 		},
-		"12548": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12903": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12549": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12904": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12550": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12905": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object"
 		},
-		"12551": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12906": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12552": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12907": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.title"
 		},
-		"12553": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12908": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.currency_code"
 		},
-		"12554": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12909": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.amount"
 		},
-		"12555": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12910": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.min_quantity"
 		},
-		"12556": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12911": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.max_quantity"
 		},
-		"12557": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12912": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.rules_count"
 		},
-		"12558": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12913": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.price_set"
 		},
-		"12559": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12914": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12560": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12915": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12561": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12916": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.price_rules"
 		},
-		"12562": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12917": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12563": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12918": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12564": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12919": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.price_list"
 		},
-		"12565": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12920": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12566": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12921": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12567": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12922": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12568": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12923": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12569": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12924": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.price_list_rules"
 		},
-		"12570": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12925": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12571": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12926": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12572": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12927": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__object"
 		},
-		"12573": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12928": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12574": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12929": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__object.attribute"
 		},
-		"12575": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12930": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__object.value"
 		},
-		"12576": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12931": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__object.price_list"
 		},
-		"12577": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12932": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__function"
 		},
-		"12578": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12933": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__function"
 		},
-		"12579": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12934": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"12580": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12935": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "PriceListRule"
 		},
-		"12581": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12936": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__object"
 		},
-		"12582": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12937": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12583": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12938": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__object.attribute"
 		},
-		"12584": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12939": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__object.value"
 		},
-		"12585": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12940": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__object.price_list"
 		},
-		"12586": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12941": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__function"
 		},
-		"12587": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list-rule.ts",
+		"12942": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list-rule.ts",
 			"qualifiedName": "__function"
 		},
-		"12588": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12943": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object"
 		},
-		"12589": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12944": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12590": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12945": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.title"
 		},
-		"12591": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12946": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.description"
 		},
-		"12592": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12947": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.status"
 		},
-		"12593": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12948": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.type"
 		},
-		"12594": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12949": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.starts_at"
 		},
-		"12595": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12950": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.ends_at"
 		},
-		"12596": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12951": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.rules_count"
 		},
-		"12597": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12952": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.prices"
 		},
-		"12598": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12953": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12599": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12954": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12600": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12955": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.price_list_rules"
 		},
-		"12601": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12956": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12602": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12957": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__function"
 		},
-		"12603": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-list.ts",
+		"12958": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-list.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"12604": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12959": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "PriceRule"
 		},
-		"12605": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12960": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object"
 		},
-		"12606": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12961": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12607": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12962": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object.attribute"
 		},
-		"12608": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12963": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object.value"
 		},
-		"12609": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12964": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object.operator"
 		},
-		"12610": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12965": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object.priority"
 		},
-		"12611": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12966": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__object.price"
 		},
-		"12612": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12967": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__function"
 		},
-		"12613": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-rule.ts",
+		"12968": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-rule.ts",
 			"qualifiedName": "__function"
 		},
-		"12614": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12969": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object"
 		},
-		"12615": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12970": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12616": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12971": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.title"
 		},
-		"12617": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12972": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.currency_code"
 		},
-		"12618": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12973": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.amount"
 		},
-		"12619": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12974": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.min_quantity"
 		},
-		"12620": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12975": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.max_quantity"
 		},
-		"12621": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12976": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.rules_count"
 		},
-		"12622": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12977": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.price_set"
 		},
-		"12623": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12978": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12624": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12979": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12625": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12980": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.price_rules"
 		},
-		"12626": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12981": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12627": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12982": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12628": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12983": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.price_list"
 		},
-		"12629": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12984": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12630": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12985": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12631": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12986": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12632": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12987": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12633": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-set.ts",
+		"12988": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-set.ts",
 			"qualifiedName": "PriceSet"
 		},
-		"12634": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-set.ts",
+		"12989": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-set.ts",
 			"qualifiedName": "__object"
 		},
-		"12635": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-set.ts",
+		"12990": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-set.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12636": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-set.ts",
+		"12991": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-set.ts",
 			"qualifiedName": "__object.prices"
 		},
-		"12637": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-set.ts",
+		"12992": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-set.ts",
 			"qualifiedName": "__function"
 		},
-		"12638": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-set.ts",
+		"12993": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-set.ts",
 			"qualifiedName": "__function"
 		},
-		"12639": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12994": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object"
 		},
-		"12640": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12995": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12641": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12996": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.title"
 		},
-		"12642": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12997": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.currency_code"
 		},
-		"12643": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12998": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.amount"
 		},
-		"12644": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"12999": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.min_quantity"
 		},
-		"12645": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"13000": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.max_quantity"
 		},
-		"12646": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"13001": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.rules_count"
 		},
-		"12647": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"13002": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.price_set"
 		},
-		"12648": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"13003": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12649": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"13004": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12650": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"13005": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.price_rules"
 		},
-		"12651": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"13006": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12652": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"13007": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12653": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"13008": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__object.price_list"
 		},
-		"12654": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"13009": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12655": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"13010": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12656": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"13011": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12657": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price.ts",
+		"13012": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price.ts",
 			"qualifiedName": "__function"
 		},
-		"12658": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-preference.ts",
+		"13013": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-preference.ts",
 			"qualifiedName": "PricePreference"
 		},
-		"12659": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-preference.ts",
+		"13014": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-preference.ts",
 			"qualifiedName": "__object"
 		},
-		"12660": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-preference.ts",
+		"13015": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-preference.ts",
 			"qualifiedName": "__object.id"
 		},
-		"12661": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-preference.ts",
+		"13016": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-preference.ts",
 			"qualifiedName": "__object.attribute"
 		},
-		"12662": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-preference.ts",
+		"13017": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-preference.ts",
 			"qualifiedName": "__object.value"
 		},
-		"12663": {
-			"sourceFileName": "../../../../packages/modules/pricing/src/models/price-preference.ts",
+		"13018": {
+			"packageName": "@medusajs/pricing",
+			"packagePath": "src/models/price-preference.ts",
 			"qualifiedName": "__object.is_tax_inclusive"
 		}
 	},
@@ -2776,7 +2985,7 @@
 			"1": "../../../../packages/modules/pricing/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 12470
+			"1": 12825
 		}
 	}
 }

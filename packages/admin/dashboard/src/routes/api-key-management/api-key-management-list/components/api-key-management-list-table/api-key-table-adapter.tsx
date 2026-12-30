@@ -8,6 +8,7 @@ import {
   TableAdapter,
 } from "../../../../../lib/table/table-adapters"
 import { ApiKeyRowActions } from "./api-key-row-actions"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 // Registers the api_key_token / api_key_type / api_key_status renderers.
 import "./api-key-table-renderers"
 
@@ -44,14 +45,7 @@ export function createApiKeyTableAdapter({
           type: keyType,
         },
         {
-          placeholderData: (previousData, previousQuery: any) => {
-            const prevFields =
-              previousQuery?.[previousQuery?.length - 1]?.query?.fields
-            if (prevFields && prevFields !== fields) {
-              return undefined
-            }
-            return previousData
-          },
+          placeholderData: keepPreviousDataForFields(fields),
         }
       )
       return { data: api_keys, count, isLoading, isError, error }

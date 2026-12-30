@@ -1,6 +1,6 @@
 import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import { ICachingModuleService } from "@medusajs/framework/types"
-import { Modules } from "@medusajs/framework/utils"
+import { FeatureFlag, Modules } from "@medusajs/framework/utils"
 import { moduleIntegrationTestRunner } from "@medusajs/test-utils"
 import { setTimeout } from "timers/promises"
 import { EventBusServiceMock } from "../../__fixtures__/event-bus-mock"
@@ -56,6 +56,9 @@ jest.spyOn(MedusaModule, "getAllJoinerConfigs").mockReturnValue([
 ])
 
 const DEFAULT_WAIT_INTERVAL = 50
+
+FeatureFlag.setFlag("caching", true)
+
 const mockEventBus = new EventBusServiceMock()
 
 moduleIntegrationTestRunner<ICachingModuleService>({

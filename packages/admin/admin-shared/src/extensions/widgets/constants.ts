@@ -365,6 +365,17 @@ const LEGACY_POLICY_INJECTION_ZONES = [
 
 const POLICY_INJECTION_ZONES = ["policy.details", "policy.list"] as const
 
+const AUDIT_LOG_INJECTION_ZONES = [
+  "audit_log.details",
+  "audit_log.list",
+] as const
+
+const EVENT_INJECTION_ZONES = [
+  "event.details",
+  "event.list",
+  "delivered_event.details",
+] as const
+
 const LEGACY_DRAFT_ORDER_INJECTION_ZONES = [
   "draft_order.details.before",
   "draft_order.details.after",
@@ -431,6 +442,8 @@ const GIFT_CARD_PRODUCT_INJECTION_ZONES = [
 const PROPERTY_LABEL_INJECTION_ZONES = ["property_label.list"] as const
 
 const TOPBAR_INJECTION_ZONES = ["topbar"] as const
+
+const SIDEBAR_INJECTION_ZONES = ["sidebar.settings.before"] as const
 
 /**
  * All valid injection zones in the admin panel. An injection zone is a specific place
@@ -501,6 +514,8 @@ export const INJECTION_ZONES = [
   ...ROLE_INJECTION_ZONES,
   ...LEGACY_POLICY_INJECTION_ZONES,
   ...POLICY_INJECTION_ZONES,
+  ...AUDIT_LOG_INJECTION_ZONES,
+  ...EVENT_INJECTION_ZONES,
   ...LEGACY_DRAFT_ORDER_INJECTION_ZONES,
   ...DRAFT_ORDER_INJECTION_ZONES,
   ...LEGACY_STORE_CREDIT_ACCOUNT_INJECTION_ZONES,
@@ -510,5 +525,6 @@ export const INJECTION_ZONES = [
   ...LEGACY_GIFT_CARD_PRODUCT_INJECTION_ZONES,
   ...GIFT_CARD_PRODUCT_INJECTION_ZONES,
   ...TOPBAR_INJECTION_ZONES,
+  ...SIDEBAR_INJECTION_ZONES,
   ...PROPERTY_LABEL_INJECTION_ZONES,
 ] as const

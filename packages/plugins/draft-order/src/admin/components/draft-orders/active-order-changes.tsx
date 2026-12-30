@@ -1,5 +1,7 @@
+import { usePermissions } from "@medusajs/dashboard/hooks"
 import { ExclamationCircleSolid } from "@medusajs/icons"
 import { Button, Container, Divider, Heading, Text, toast } from "@medusajs/ui"
+import { useTranslation } from "react-i18next"
 import { useLocation } from "react-router-dom"
 import { useDraftOrderCancelEdit } from "../../hooks/api/draft-orders"
 import { useOrderPreview } from "../../hooks/api/orders"
@@ -10,8 +12,11 @@ interface ActiveOrderChangeProps {
 }
 
 export const ActiveOrderChange = ({ orderId }: ActiveOrderChangeProps) => {
+  const { t } = useTranslation()
   const { order: preview } = useOrderPreview(orderId)
   const location = useLocation()
+  const { hasPermission } = usePermissions()
+  const canUpdate = hasPermission("order:update")
 
   const isPending = preview?.order_change?.status === "pending"
   const isDetailsPage = DETAILS_PAGE_REGEX.test(location.pathname)
@@ -29,7 +34,7 @@ export const ActiveOrderChange = ({ orderId }: ActiveOrderChangeProps) => {
         toast.error(e.message)
       },
       onSuccess: () => {
-        toast.success("Edit cancelled")
+        toast.success(t("orders.edits.toast.canceledSuccessfully"))
       },
     })
   }
@@ -48,37 +53,41 @@ export const ActiveOrderChange = ({ orderId }: ActiveOrderChangeProps) => {
       <Container className="p-0 overflow-hidden">
         <div className="px-6 py-4 flex items-center gap-x-2">
           <ExclamationCircleSolid className="text-ui-fg-interactive" />
-          <Heading>Edit pending</Heading>
+          <Heading>{t("orders.edits.panel.titlePending")}</Heading>
         </div>
         <Divider variant="dashed" />
         <div className="px-6 py-4">
           <Text className="text-pretty">
             {noActions
-              ? "There is a pending edit on this draft order with no changes. Click below to cancel it, or open one of the menus to start making changes."
-              : "There is a pending edit on this draft order with changes. Click below to cancel it, or continue to complete the edit."}
+              ? t("draftOrders.pendingEdit.noChanges")
+              : t("draftOrders.pendingEdit.withChanges")}
           </Text>
         </div>
-        <Divider variant="dashed" />
-        <div className="bg-ui-bg-component px-6 py-4 justify-end items-center flex gap-x-2">
-          {!noActions && (
-            <Button
-              size="small"
-              variant="secondary"
-              isLoading={isMutating}
-              onClick={onCancel}
-            >
-              Continue
-            </Button>
-          )}
-          <Button
-            size="small"
-            variant="secondary"
-            isLoading={isMutating}
-            onClick={onCancel}
-          >
-            Cancel
-          </Button>
-        </div>
+        {canUpdate && (
+          <>
+            <Divider variant="dashed" />
+            <div className="bg-ui-bg-component px-6 py-4 justify-end items-center flex gap-x-2">
+              {!noActions && (
+                <Button
+                  size="small"
+                  variant="secondary"
+                  isLoading={isMutating}
+                  onClick={onCancel}
+                >
+                  {t("actions.continue")}
+                </Button>
+              )}
+              <Button
+                size="small"
+                variant="secondary"
+                isLoading={isMutating}
+                onClick={onCancel}
+              >
+                {t("actions.cancel")}
+              </Button>
+            </div>
+          </>
+        )}
       </Container>
     </div>
   )

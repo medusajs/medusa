@@ -4,6 +4,8 @@
     "fullList": "Kaikki",
     "ascending": "Nouseva",
     "descending": "Laskeva",
+    "showPassword": "Näytä salasana",
+    "hidePassword": "Piilota salasana",
     "add": "Lisää",
     "start": "Alku",
     "end": "Loppu",
@@ -72,6 +74,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Laajenna {{title}}",
     "numberOfKeys_one": "{{count}} avain",
     "numberOfKeys_other": "{{count}} avainta",
     "drawer": {
@@ -143,6 +146,7 @@
     "reset": "Palauta",
     "confirm": "Vahvista",
     "edit": "Muokkaa",
+    "view": "Näytä",
     "addItems": "Lisää tuotteita",
     "download": "Lataa",
     "clear": "Tyhjennä",
@@ -267,6 +271,7 @@
         "title": "Navigointi",
         "description": "Hallintapaneelin navigointivalikko."
       },
+      "toggleSidebar": "Vaihda sivupalkin tila",
       "common": {
         "extensions": "Laajennukset"
       },
@@ -368,8 +373,8 @@
     "sorting": {
       "alphabeticallyAsc": "A–Ö",
       "alphabeticallyDesc": "Ö–A",
-      "dateAsc": "Uusimmat ensin",
-      "dateDesc": "Vanhimmat ensin"
+      "dateAsc": "Vanhimmat ensin",
+      "dateDesc": "Uusimmat ensin"
     },
     "radio": {
       "yes": "Kyllä",
@@ -929,7 +934,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Tuotekohtainen valinta"
+      "exclusiveOption": "Tuotekohtainen valinta",
+      "globalOption": "Yleinen valinta: sen arvot jaetaan muiden tuotteiden kanssa, joten ne luodaan ja järjestetään valinnan omalta sivulta"
     },
     "edit": {
       "header": "Muokkaa tuotevalintaa",
@@ -1068,6 +1074,24 @@
       "hint": "Luo uusi asiakas ja hallinnoi hänen tietojaan.",
       "successToast": "Asiakas {{email}} luotiin onnistuneesti."
     },
+    "export": {
+      "header": "Vie asiakaslista",
+      "description": "Vie asiakaslista tiedostoon.",
+      "success": {
+        "title": "Käsittelemme vientiäsi",
+        "description": "Datan vieminen voi kestää muutaman minuutin. Ilmoitamme, kun olemme valmiit."
+      },
+      "format": {
+        "label": "Muoto",
+        "description": "Valitse viedyn tiedoston muoto. JSON tallentaa moduulien välisen sisäkkäisen datan ilman tietojen menetystä, mitä suositellaan rekisteröityjen tietopyyntöihin.",
+        "json": "JSON",
+        "csv": "CSV"
+      },
+      "filters": {
+        "title": "Suodattimet",
+        "description": "Muokkaa tätä näkymää soveltamalla suodattimia taulukon yleiskatsauksessa"
+      }
+    },
     "groups": {
       "label": "Asiakasryhmät",
       "remove": "Haluatko varmasti poistaa asiakkaan asiakasryhmästä \"{{name}}\"?",
@@ -1199,7 +1223,9 @@
         "paymentMethod": "Maksutapa",
         "paymentMethodDescription": "Palauta summa maksutapaan",
         "creditLine": "Hyvityssaldo",
-        "creditLineDescription": "Palauta summa hyvityssaldona"
+        "creditLineDescription": "Palauta summa hyvityssaldona",
+        "creditLineGuestDescription": "Vain asiakkaille, joilla on tili. Tämän tilauksen teki vieras.",
+        "creditLineNoOutstandingAmountDescription": "Vain tilauksille, joilla on avoin saldo. Luo ensin palautus tai tilausmuokkaus."
       }
     },
     "domain": "Tilaukset",
@@ -1247,6 +1273,7 @@
       "shippingSubtotal": "Toimitus välisumma",
       "discountSubtotal": "Alennus välisumma",
       "taxTotal": "Vero yhteensä",
+      "originalTotal": "Alkuperäinen yhteensä",
       "totalAfterDiscount": "Yhteensä alennuksen jälkeen"
     },
     "transfer": {
@@ -1269,6 +1296,8 @@
       "title": "Maksut",
       "isReadyToBeCaptured": "Maksu <0/> on valmis veloitettavaksi.",
       "totalPaidByCustomer": "Asiakkaan maksama summa yhteensä",
+      "totalPending": "Yhteensä odottaa",
+      "storeCreditRefund": "Myymäläkrediittihyvitys",
       "totalStoreCreditRefunds": "Hyvityssaldopalautukset yhteensä",
       "capture": "Veloita maksu",
       "capture_short": "Veloita",
@@ -1281,6 +1310,7 @@
         "authorized": "Varmennettu",
         "partiallyAuthorized": "Osittain varmennettu",
         "awaiting": "Odottaa",
+        "pending": "Odottaa",
         "captured": "Veloitettu",
         "partiallyRefunded": "Osittain hyvitetty",
         "partiallyCaptured": "Osittain veloitettu",
@@ -2232,6 +2262,8 @@
       "method": "Menetelmä",
       "allocation": "Kohdistus",
       "allocationTooltip": "Each-asetus rajoittaa määrän per tuote, kun taas Once-asetus rajoittaa määrän koko ostoskorin osalta",
+      "targetSelectionStrategy": "Alennettavat tuotteet",
+      "targetSelectionStrategyTooltip": "Mitkä ostoskorin hyväksyttävät tuotteet saavat alennuksen",
       "addCondition": "Lisää ehto",
       "clearAll": "Tyhjennä kaikki",
       "taxInclusive": "Sisältää veron",
@@ -2357,6 +2389,10 @@
         "title": "Enimmäismäärä",
         "description": "Tämän kampanjan koskema enimmäismäärä tuotteita."
       },
+      "line_item_min_quantity": {
+        "title": "Vähimmäismäärä",
+        "description": "Vähimmäismäärä, jonka yksittäisen tilausrivin tulee sisältää, jotta kampanja kohdistuu siihen."
+      },
       "type": {
         "standard": {
           "title": "Vakio",
@@ -2379,6 +2415,16 @@
         "once": {
           "title": "Kerran",
           "description": "Soveltaa arvoa rajattuun määrään tuotteita"
+        }
+      },
+      "target_selection_strategy": {
+        "most_expensive_first": {
+          "title": "Kallein ensin",
+          "description": "Antaa alennuksen ostoskorin kalleimmille hyväksyttäville tuotteille"
+        },
+        "cheapest_first": {
+          "title": "Halvin ensin",
+          "description": "Antaa alennuksen ostoskorin halvimmille hyväksyttäville tuotteille"
         }
       },
       "code": {
@@ -2743,7 +2789,7 @@
     "editUser": "Muokkaa käyttäjää",
     "inviteUser": "Kutsu käyttäjä",
     "inviteUserHint": "Kutsu uusi käyttäjä kauppaasi.",
-    "inviteRolesTooltip": "Jos roolia ei ole valittu, käyttäjä kutsutaan pääkäyttäjän roolilla.",
+    "inviteRolesTooltip": "Jos roolia ei valita, käyttäjä kutsutaan ilman oikeuksia. Voit määrittää roolit myöhemmin.",
     "sendInvite": "Lähetä kutsu",
     "pendingInvites": "Odottavat kutsut",
     "deleteInviteWarning": "Olet poistamassa kutsun käyttäjälle {{email}}. Tätä toimintoa ei voi peruuttaa.",
@@ -2808,6 +2854,8 @@
     "delete": {
       "title": "Poista rooli",
       "description": "Olet poistamassa roolin {{name}}. Tätä toimintoa ei voi peruuttaa.",
+      "descriptionWithUsers_one": "Olet poistamassa roolin {{name}}. {{count}} käyttäjällä on tämä rooli ja hän menettää sen myöntämän pääsyn. Tätä toimintoa ei voi peruuttaa.",
+      "descriptionWithUsers_other": "Olet poistamassa roolin {{name}}. {{count}} käyttäjällä on tämä rooli ja he menettävät sen myöntämän pääsyn. Tätä toimintoa ei voi peruuttaa.",
       "successToast": "Rooli {{name}} poistettu"
     },
     "fields": {
@@ -2818,7 +2866,6 @@
     },
     "users": {
       "alreadyAddedTooltip": "Käyttäjällä on jo tämä rooli.",
-      "unassignableRoleTooltip": "Sinulla ei ole oikeutta määrittää tätä roolia — luvatasi eivät kata kaikkia sen käytäntöjä.",
       "add": {
         "successToast_one": "Käyttäjä lisättiin rooliin onnistuneesti.",
         "successToast_other": "Käyttäjät lisättiin rooliin onnistuneesti.",
@@ -2846,6 +2893,140 @@
       "filtered": {
         "heading": "Ei tuloksia",
         "description": "Yksikään lupa ei vastaa nykyisiä suodatinehtoja."
+      },
+      "manage": {
+        "successToast": "Luvat päivitettiin onnistuneesti."
+      },
+      "matrix": {
+        "groups": {
+          "orders": {
+            "label": "Tilaukset",
+            "description": "Tilaukset, tilausmuutokset, reklamaatiot, vaihdot ja palautukset"
+          },
+          "payments": {
+            "label": "Maksut",
+            "description": "Maksut, maksukokoelmat, hyvitykset ja veloitukset"
+          },
+          "products": {
+            "label": "Tuotteet",
+            "description": "Tuotteet, variantit, valinnat, kategoriat, kokoelmat, tyypit ja tunnisteet"
+          },
+          "inventory": {
+            "label": "Varasto",
+            "description": "Varastonimikkeet, varastotasot, varaukset ja sijainnit"
+          },
+          "customers": {
+            "label": "Asiakkaat",
+            "description": "Asiakkaat, osoitteet ja asiakasryhmät"
+          },
+          "pricing": {
+            "label": "Hinnoittelu ja kampanjat",
+            "description": "Hinnastot, hinnat, kampanjat ja kampanjajaksot"
+          },
+          "shipping": {
+            "label": "Toimitus ja täyttäminen",
+            "description": "Toimitusvaihtoehdot ja -profiilit, toimitukset ja palveluvyöhykkeet"
+          },
+          "store": {
+            "label": "Kaupan asetukset",
+            "description": "Kaupan tiedot, alueet, myyntikanavat, valuutat, verot ja käännökset"
+          },
+          "team": {
+            "label": "Tiimi ja pääsy",
+            "description": "Käyttäjät, kutsut, roolit ja API-avaimet"
+          },
+          "system": {
+            "label": "Järjestelmä",
+            "description": "Tiedostot, ilmoitukset ja työnkulun suoritukset"
+          },
+          "custom": {
+            "label": "Mukautettu",
+            "description": "Liitännäistesi ja mukautettujen moduuliesi lisäämät luvat"
+          }
+        },
+        "levels": {
+          "none": "Ei pääsyä",
+          "view": "Vain luku",
+          "full": "Täysi pääsy",
+          "mixed": "Yhdistetty"
+        },
+        "levelControlLabel": "Pääsytaso kohteelle {{group}}",
+        "resourceColumn": "Resurssi",
+        "notAvailable": "ei sov.",
+        "notAvailableTooltip": "Tämä resurssi ei määritä tätä lupaa",
+        "rowToggle": "Kaikki {{resource}} -luvat",
+        "columnToggle": {
+          "on": "Ota käyttöön {{operation}} kaikille {{group}}",
+          "off": "Poista käytöstä {{operation}} kaikille {{group}}"
+        },
+        "search": {
+          "placeholder": "Hae lupia",
+          "emptyHeading": "Hakuasi vastaavia lupia ei löydy",
+          "emptyDescription": "Kokeile resurssin nimeä, kuten tilaukset tai varasto."
+        },
+        "showKeys": "Näytä luvan avaimet",
+        "clearAll": "Tyhjennä kaikki",
+        "lockedBadge_one": "{{count}} lukittu",
+        "lockedBadge_other": "{{count}} lukittu",
+        "lockedNote_one": "{{count}} lupa tässä ryhmässä ei ole muutettavissa tililläsi, koska sinulla itsellä ei ole sitä. Ei pääsyä, Vain luku ja Täysi pääsy koskevat loppuja.",
+        "lockedNote_other": "{{count}} lupaa tässä ryhmässä ei ole muutettavissa tililläsi, koska sinulla itsellä ei ole niitä. Ei pääsyä, Vain luku ja Täysi pääsy koskevat loppuja.",
+        "tooltips": {
+          "cannotGrant": "Et voi myöntää tätä, koska tililläsi ei ole sitä.",
+          "cannotRemove": "Tällä roolilla on tämä lupa. Et voi muuttaa sitä, koska tililläsi ei ole sitä.",
+          "viewRequired": "Muut tämän resurssin luvat edellyttävät katselupääsyä. Poista ne ensin."
+        },
+        "noViewAccess": "Ei katselupääsyä",
+        "templates": {
+          "heading": "Aloita mallista",
+          "hint": "Valinnainen. Mallin käyttäminen korvaa nykyisen valinnan.",
+          "full": {
+            "label": "Täysi pääsy",
+            "description": "Kaikki, mitä voit myöntää tänään, mukaan lukien tiimiasetukset ja mukautetut luvat."
+          },
+          "readonly": {
+            "label": "Vain luku",
+            "description": "Katso kaikkea, mitä voit myöntää tänään. Älä muuta mitään."
+          },
+          "snapshotNote": "Mallit käyttävät tänään olemassa olevia lupia. Myöhemmin lisättyjä lupia, esimerkiksi uuden liitännäisen kautta, ei sisällytetä automaattisesti."
+        },
+        "confirm": {
+          "template": {
+            "title": "Korvata valintasi?",
+            "description": "Mallin {{template}} käyttäminen korvaa valitsemasi luvat.",
+            "confirm": "Käytä mallia"
+          },
+          "clear": {
+            "title": "Tyhjentää kaikki luvat?",
+            "descriptionCreate": "Tämä poistaa kaikki valitsemasi luvat.",
+            "descriptionEdit": "Tämä poistaa kaikki luvat, joita voit muuttaa tästä roolista. Mitään ei tallenneta ennen kuin valitset Tallenna."
+          }
+        },
+        "summary": {
+          "heading": "Roolin yhteenveto",
+          "name": "Nimi",
+          "permissions": "Luvat",
+          "selectedOfTotal": "{{selected}} / {{total}} valittu",
+          "unsavedChanges": "Tallentamattomat muutokset",
+          "noChanges": "Ei muutoksia vielä",
+          "changes": "{{added}} lisätty, {{removed}} poistettu",
+          "footnote": "Ei pääsyä -tilassa olevat alueet on piilotettu tämän roolin jäseniltä. Täysi pääsy kattaa tänään olemassa olevat luvat. Myöhemmin lisätyt luvat on myönnettävä täällä.",
+          "wildcards": "Tällä roolilla on myös yleismerkkiset luvat ({{keys}}). Niitä hallitaan API:n kautta eikä niitä näytetä täällä."
+        },
+        "createHint": "Valitse vähintään yksi lupa luodaksesi roolin.",
+        "custom": {
+          "calloutHeading": "Lisää omat lupasi",
+          "calloutDescription": "Liitännäiset ja mukautetut moduulit voivat määrittää omat lupansa. Luotaessa ne näkyvät tässä ryhmässä, valmiina liitettäväksi mihin tahansa rooliin.",
+          "calloutAction": "Lue ohjeet"
+        },
+        "detail": {
+          "heading": "Luvat",
+          "count": "{{selected}} / {{total}} lupaa",
+          "countOnly_one": "{{count}} lupa",
+          "countOnly_other": "{{count}} lupaa",
+          "granted": "Myönnetty",
+          "notGranted": "Ei myönnetty",
+          "wildcards": "Tällä roolilla on yleismerkkiset luvat ({{keys}}). Ne myöntävät kaikki vastaavat luvat, myös myöhemmin lisätyt, ja niitä hallitaan API:n kautta."
+        }
       }
     },
     "list": {
@@ -2869,6 +3050,7 @@
     },
     "edit": {
       "header": "Muokkaa käytäntöä",
+      "identityHint": "Avain, resurssi ja toiminto yksilöivät käytännön eikä niitä voi muuttaa. Luo sen sijaan uusi käytäntö.",
       "successToast": "Käytäntö {{key}} päivitetty"
     },
     "delete": {
@@ -2898,6 +3080,250 @@
         "heading": "Ei rooleja",
         "description": "Yksikään rooli ei sisällä vielä tätä käytäntöä."
       }
+    }
+  },
+  "auditLogs": {
+    "domain": "Auditointilokit",
+    "subtitle": "Tarkastele, kuka teki mitä kaupassasi, mihin resurssiin ja mikä oli lopputulos.",
+    "impersonatedBy": "Tekeytyjä {{id}}",
+    "outcome": {
+      "succeeded": "Onnistui",
+      "denied": "Evätty",
+      "failed": "Epäonnistui"
+    },
+    "fields": {
+      "time": "Aika",
+      "actor": "Toimija",
+      "actorType": "Toimijan tyyppi",
+      "actorId": "Toimijan tunnus",
+      "impersonatorId": "Tekeytyjän tunnus",
+      "action": "Toiminto",
+      "resource": "Resurssi",
+      "resourceType": "Resurssin tyyppi",
+      "resourceId": "Resurssin tunnus",
+      "outcome": "Lopputulos",
+      "startedAt": "Aloitettu",
+      "endedAt": "Lopetettu",
+      "requestData": "Pyyntödata",
+      "responseData": "Vastausdata"
+    },
+    "request": {
+      "header": "Pyyntö",
+      "method": "Metodi",
+      "route": "Reitti",
+      "path": "Polku",
+      "statusCode": "Tilakoodi",
+      "requestId": "Pyynnön tunnus",
+      "ipAddress": "IP-osoite",
+      "userAgent": "Käyttäjäohjelma",
+      "none": "Tätä auditointilokia ei tallennettu API-pyynnolle."
+    },
+    "list": {
+      "empty": {
+        "heading": "Ei auditointilokeja vielä",
+        "description": "Kaupassasi suoritetut toiminnot näkyvät täällä."
+      },
+      "filtered": {
+        "heading": "Ei tuloksia",
+        "description": "Yksikään auditointiloki ei vastaa nykyisiä suodatinehtoja."
+      },
+      "searchError": {
+        "heading": "Haku epäonnistui"
+      }
+    }
+  },
+  "events": {
+    "domain": "Tapahtumat",
+    "subtitle": "Sovelluksesi lähettämät tapahtumat sekä niitä käsittelevät tilaajat.",
+    "tabs": {
+      "failed": "Epäonnistuneet",
+      "queue": "Jono",
+      "delivered": "Toimitetut",
+      "subscribers": "Tilaajat"
+    },
+    "status": {
+      "failed": "Epäonnistunut",
+      "delivered": "Toimitettu"
+    },
+    "unnamedSubscriber": "Nimetön tilaaja",
+    "notRegistered": "Ei rekisteröity",
+    "attemptsOf": "{{attempts}} / {{max}}",
+    "fields": {
+      "event": "Tapahtuma",
+      "eventId": "Tapahtuman tunnus",
+      "subscriber": "Tilaaja",
+      "failedSubscriber": "Epäonnistunut tilaaja",
+      "handledBy": "Käsittelijä",
+      "error": "Virhe",
+      "createdAt": "Luotu",
+      "failedAt": "Epäonnistui",
+      "deliveredAt": "Toimitettu",
+      "attempts": "Yritykset",
+      "failedAttempts": "Epäonnistuneet yritykset",
+      "orderingKey": "Järjestysavain",
+      "keptUntil": "Säilytys päättyy",
+      "state": "Tila",
+      "delivery": "Toimitus",
+      "listensTo": "Kuuntelee",
+      "source": "Lähde",
+      "failedEvents": "Epäonnistuneet tapahtumat"
+    },
+    "actions": {
+      "retry": "Yritä uudelleen",
+      "retryAll": "Yritä kaikki epäonnistuneet uudelleen",
+      "retryMatching": "Yritä kaikki vastaavat uudelleen",
+      "discard": "Hylkää",
+      "refresh": "Päivitä"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Ei epäonnistuneita tapahtumia",
+        "description": "Pysyvästi epäonnistuneet tapahtumat säilytetään täällä jonkin aikaa, jotta voit korjata syyn ja yrittää ne uudelleen."
+      },
+      "filtered": {
+        "heading": "Ei tuloksia",
+        "description": "Mikään epäonnistunut tapahtuma ei vastaa nykyisiä suodatinehtoja."
+      }
+    },
+    "retry": {
+      "title_one": "Yritä uudelleen {{count}} tapahtuma?",
+      "title_other": "Yritä uudelleen {{count}} tapahtumaa?",
+      "titleSome_one": "Yritä uudelleen {{retryable}} / {{count}} tapahtumasta?",
+      "titleSome_other": "Yritä uudelleen {{retryable}} / {{count}} tapahtumasta?",
+      "titleNone_one": "Tätä tapahtumaa ei voi yrittää uudelleen",
+      "titleNone_other": "Näitä tapahtumia ei voi yrittää uudelleen",
+      "titleLoading": "Yritä tapahtumia uudelleen?",
+      "checking": "Tarkistetaan, mitkä tapahtumat voidaan yrittää uudelleen.",
+      "description": "Tilaajat, jotka ovat jo onnistuneet, eivät suorita käsittelyä uudelleen.",
+      "nothing": "Uudelleen yritettäviä epäonnistuneita tapahtumia ei ole jäljellä.",
+      "staysLabel_one": "{{count}} tapahtuma jää epäonnistuneeksi",
+      "staysLabel_other": "{{count}} tapahtumaa jää epäonnistuneeksi",
+      "staysMissing_one": "Epäonnistunut tilaaja ei ole enää rekisteröity. Rekisteröi se uudelleen, jotta voit yrittää uudelleen.",
+      "staysMissing_other": "Epäonnistuneet tilaajat eivät ole enää rekisteröityjä. Rekisteröi ne uudelleen, jotta voit yrittää uudelleen.",
+      "staysNoSubscriber": "Yhtään tilaajaa ei ole jäljellä suoritettavaksi.",
+      "confirm_one": "Yritä uudelleen {{count}} tapahtuma",
+      "confirm_other": "Yritä uudelleen {{count}} tapahtumaa",
+      "success_one": "{{count}} tapahtuma lisättiin uudelleen jonoon",
+      "success_other": "{{count}} tapahtumaa lisättiin uudelleen jonoon",
+      "skipped_one": "{{count}} tapahtuma jäi epäonnistuneeksi",
+      "skipped_other": "{{count}} tapahtumaa jäi epäonnistuneeksi",
+      "droppedLabel": "Poistetut tilaajat jäävät paitsi",
+      "dropped_one": "Tämä tilaaja epäonnistui myös, mutta sitä ei ole enää rekisteröity. Kun muut onnistuvat, se ei käsittele näitä tapahtumia enää koskaan.",
+      "dropped_other": "Nämä tilaajat epäonnistuivat myös, mutta niitä ei ole enää rekisteröity. Kun muut onnistuvat, ne eivät käsittele näitä tapahtumia enää koskaan.",
+      "unverifiedLabel": "Tarkista, että tilaaja on yhä olemassa",
+      "unverified_one": "Tunnisteeton tilaaja epäonnistui {{count}} näistä tapahtumista, eikä tämä palvelin rekisteröi sitä. Jos työntekijäsi eivät rekisteröi sitä, se ei käsittele tapahtumaa koskaan, ja tapahtuma poistetaan, jos muita tilaajia ei ole jäljellä.",
+      "unverified_other": "Tunnisteettomat tilaajat epäonnistuivat {{count}} näistä tapahtumista, eikä tämä palvelin rekisteröi niitä. Jos työntekijäsi eivät rekisteröi niitä, ne eivät käsittele tapahtumia koskaan, ja tapahtumat poistetaan, jos muita tilaajia ei ole jäljellä."
+    },
+    "discard": {
+      "title_one": "Hylkää {{count}} tapahtuma?",
+      "title_other": "Hylkää {{count}} tapahtumaa?",
+      "description_one": "Tapahtuma poistetaan, eikä sen epäonnistuneet tilaajat käsittele sitä koskaan. Tätä ei voi peruuttaa.",
+      "description_other": "Tapahtumat poistetaan, eivätkä niiden epäonnistuneet tilaajat käsittele niitä koskaan. Tätä ei voi peruuttaa.",
+      "success_one": "{{count}} tapahtuma hylättiin",
+      "success_other": "{{count}} tapahtumaa hylättiin"
+    },
+    "queue": {
+      "updatedAt": "Päivitetty {{time}}",
+      "summary": {
+        "ready": "Valmiina toimitettavaksi",
+        "readyDetail": "{{delivering}} toimitetaan, {{ready}} valmiina",
+        "scheduled": "Ajastettu",
+        "scheduledDetail": "{{retrying}} yritetään uudelleen, {{scheduled}} tiettyyn aikaan",
+        "blocked": "Estetty tai pidossa",
+        "blockedDetail": "{{blocked}} odottaa avaimensa takana, {{held}} työnkulussa",
+        "oldest": "Vanhin valmis tapahtuma",
+        "oldestDetail": "Aika siitä, kun tapahtuma erääntyi"
+      },
+      "state": {
+        "delivering": "Toimitetaan",
+        "ready": "Valmis",
+        "retrying": "Yritetään uudelleen",
+        "scheduled": "Ajastettu",
+        "blocked": "Estetty",
+        "held": "Pidossa"
+      },
+      "delivery": {
+        "delivering": "Nyt",
+        "ready": "Seuraava vapaa työntekijä",
+        "retrying": "Viiveen jälkeen",
+        "scheduled": "Tiettyyn aikaan",
+        "blocked": "Saman avaimen aiemman tapahtuman jälkeen",
+        "held": "Kun sen työnkulku päättyy"
+      },
+      "empty": {
+        "heading": "Jono on tyhjä",
+        "description": "Tapahtumat näkyvät täällä, kunnes kaikki niiden tilaajat ovat käsitelleet ne."
+      },
+      "filtered": {
+        "heading": "Ei tuloksia",
+        "description": "Mikään jonossa oleva tapahtuma ei vastaa nykyisiä suodatinehtoja."
+      }
+    },
+    "delivered": {
+      "keptFor_one": "Säilytetään {{count}} minuutti toimituksen jälkeen.",
+      "keptFor_other": "Säilytetään {{count}} minuuttia toimituksen jälkeen.",
+      "subscribers_one": "{{count}} tilaaja",
+      "subscribers_other": "{{count}} tilaajaa",
+      "empty": {
+        "heading": "Ei toimitettuja tapahtumia",
+        "description": "Tapahtumia säilytetään täällä jonkin aikaa sen jälkeen, kun niiden tilaajat ovat käsitelleet ne."
+      },
+      "off": {
+        "heading": "Toimitettuja tapahtumia ei säilytetä",
+        "description": "Nähdäksesi ne täällä, aseta Postgres Event Module -moduulin deliveredRetentionMinutes-asetus."
+      },
+      "filtered": {
+        "heading": "Ei tuloksia",
+        "description": "Mikään toimitettu tapahtuma ei vastaa nykyisiä suodatinehtoja."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Sovelluksessasi, liitännäisissä ja moduuleissa rekisteröidyt tilaajat.",
+      "everyEvent": "Kaikki tapahtumat",
+      "inProcess": "Prosessissa",
+      "inProcessHint": "Suoritetaan instanssilla, joka lähettää tapahtuman. Sitä ei aseteta jonoon eikä yritetä uudelleen.",
+      "notRegisteredHint": "Epäonnistuneet tapahtumat nimeävät tämän tilaajan, mutta sovelluksesi ei enää rekisteröi sitä.",
+      "empty": {
+        "heading": "Ei tilaajia",
+        "description": "Sovellukseesi lisäämäsi tilaajat näkyvät täällä."
+      },
+      "filtered": {
+        "heading": "Ei tuloksia",
+        "description": "Mikään tilaaja ei vastaa hakuasi."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Tätä tapahtumaa ei voi yrittää uudelleen",
+        "missing_one": "{{ids}} epäonnistui, eikä sitä ole enää rekisteröity. Rekisteröi se uudelleen, jotta voit yrittää uudelleen.",
+        "missing_other": "{{ids}} epäonnistuivat, eikä niitä ole enää rekisteröity. Rekisteröi ne uudelleen, jotta voit yrittää uudelleen.",
+        "noSubscriber": "Yhtään tilaajaa ei ole jäljellä suoritettavaksi."
+      },
+      "subscriberStatus": {
+        "succeeded": "Onnistui",
+        "failed": "Epäonnistui",
+        "unfinished": "Ei valmistunut",
+        "not_run": "Ei suoritettu"
+      },
+      "wontRunAgain": "Ei suoriteta uudelleen",
+      "failedBefore": "Epäonnistui aiemmassa yrityksessä:",
+      "notRegisteredHint": "Sovelluksesi ei enää rekisteröi tätä tilaajaa.",
+      "noSubscribers": "Tälle tapahtumalle ei ole rekisteröity tilaajaa.",
+      "stacksHidden": "Näkyvissä ovat vain virheviestit. Sinulla ei ole oikeutta nähdä pinojälkiä."
+    },
+    "payload": {
+      "header": "Hyötykuorma",
+      "hidden": "Arkaluonteiset arvot on piilotettu.",
+      "hiddenAudited": "Arkaluonteiset arvot on piilotettu. Niiden paljastaminen kirjataan tarkastuslokeihin.",
+      "revealed": "Koko hyötykuorma näytetään.",
+      "forbidden": "Arkaluonteiset arvot on piilotettu. Sinulla ei ole oikeutta paljastaa niitä.",
+      "revealAction": "Paljasta",
+      "hideAction": "Piilota"
+    },
+    "unsupported": {
+      "heading": "Tämä tapahtumaväylä ei säilytä tapahtumia",
+      "description": "Käytä Postgres Event Module -moduulia nähdäksesi jonossa olevat tapahtumat ja yrittääksesi epäonnistuneita uudelleen.",
+      "action": "Lue asennusohje"
     }
   },
   "translations": {
@@ -3329,6 +3755,9 @@
     "invalidTokenTitle": "Kutsutunnuksesi on virheellinen",
     "invalidTokenHint": "Yritä pyytää uusi kutsulinkki.",
     "passwordMismatch": "Salasanat eivät täsmää",
+    "signedInTitle": "Olet jo kirjautunut sisään",
+    "signedInHint": "Olet kirjautunut sisään käyttäjänä {{email}}. Kirjaudu ulos hyväksyäksesi tämän kutsun.",
+    "signOut": "Kirjaudu ulos",
     "toast": {
       "accepted": "Kutsu hyväksyttiin onnistuneesti"
     }
@@ -3365,8 +3794,133 @@
     "progressLabel": "Edistyminen",
     "stepsCompletedLabel_one": "{{completed}}/{{count}} vaihe",
     "stepsCompletedLabel_other": "{{completed}}/{{count}} vaihetta",
+    "views": {
+      "label": "Suodata edistymisen mukaan",
+      "all": "Kaikki",
+      "in_progress": "Käynnissä",
+      "needs_attention": "Vaatii huomiota",
+      "finished": "Päättyneet"
+    },
+    "fields": {
+      "workflow": "Työnkulku",
+      "notableStep": "Nykyinen tai epäonnistunut vaihe",
+      "duration": "Kesto",
+      "started": "Aloitettu",
+      "startedBy": "Aloittaja",
+      "runId": "Suorituksen tunnus",
+      "keptUntil": "Säilytys päättyy"
+    },
+    "scheduledFor": "Ajastettu tehtävä, {{date}}",
+    "notFinished": "Ei valmis",
+    "noExpiry": "Ei vanhenemispäivää",
+    "startedBy": {
+      "workflow": "Toinen työnkulku",
+      "job": "Tehtävän aikataulu",
+      "code": "API tai koodi"
+    },
+    "status": {
+      "pending": "Ei aloitettu",
+      "running": "Käynnissä",
+      "waiting": "Odottaa",
+      "compensating": "Perutaan",
+      "succeeded": "Onnistui",
+      "compensated": "Peruttu",
+      "cancelled": "Keskeytetty",
+      "failed": "Peruminen epäonnistui"
+    },
+    "stepStatus": {
+      "pending": "Ei aloitettu",
+      "running": "Käynnissä",
+      "waiting": "Odottaa",
+      "retry_scheduled": "Yritetään uudelleen",
+      "succeeded": "Onnistui",
+      "skipped": "Ohitettu",
+      "failed": "Epäonnistui",
+      "timed_out": "Aikakatkaistu",
+      "compensating": "Perutaan",
+      "compensated": "Peruttu",
+      "compensation_failed": "Peruminen epäonnistui",
+      "not_reached": "Ei saavutettu"
+    },
+    "run": {
+      "again": "Suorita uudelleen",
+      "title": "Suorita {{name}}?",
+      "confirm": "Suorita",
+      "againDescription": "Tämä käynnistää uuden suorituksen samalla syötteellä. Kaikki, mitä työnkulku tekee, kuten tietueiden luominen tai sähköpostien lähettäminen, tapahtuu uudelleen.",
+      "success": "{{name}} käynnistettiin",
+      "failed": "{{name}} epäonnistui"
+    },
+    "cancel": {
+      "action": "Peruuta suoritus",
+      "keep": "Jatka suoritusta",
+      "title": "Peruuta tämä suoritus?",
+      "description": "Jo valmistuneet vaiheet perutaan, missä se on mahdollista. Suoritusta ei voi jatkaa myöhemmin.",
+      "success": "Suoritus peruttiin",
+      "revertFailed": "Suoritus peruttiin, mutta joitakin vaiheita ei voitu perua"
+    },
+    "notice": {
+      "failedTitle": "{{step}} epäonnistui",
+      "timedOutTitle": "{{step}} aikakatkaistiin",
+      "revertFailedTitle_one": "{{count}} vaihe ei voitu perua, joten tiedot voivat olla epäjohdonmukaisia",
+      "revertFailedTitle_other": "{{count}} vaihetta ei voitu perua, joten tiedot voivat olla epäjohdonmukaisia",
+      "revertFailedBody": "Vaiheen {{step}} peruminen epäonnistui: {{message}}. Korjaa syy ja yritä perumista uudelleen.",
+      "failedBody": "Suoritus pysähtyi, eikä sitä voitu perua.",
+      "retryRevert": "Yritä perumista uudelleen",
+      "retryRevertSuccess": "Jäljellä olevat vaiheet peruttiin",
+      "retryRevertFailed": "Osaa vaiheista ei vieläkään voitu perua",
+      "waitingTitle": "Odotetaan vastausta vaiheeseen {{step}}",
+      "waitingBody": "Tämä vaihe valmistuu, kun sovelluksesi tai käyttäjä vastaa.",
+      "waitingDeadline": "Jos mikään ei vastaa {{date}} mennessä, vaihe aikakatkaistaan.",
+      "retryingTitle": "Yritetään uudelleen {{step}}",
+      "retryingBody": "Yritys {{attempt}} epäonnistui: {{message}}"
+    },
+    "completeStep": {
+      "action": "Merkitse vaihe valmiiksi",
+      "description": "Suoritus jatkuu tämän jälkeen ajettavien vaiheiden kanssa. Tätä ei voi kumota.",
+      "outputLabel": "Tulos",
+      "outputHint": "JSON, jonka myöhemmät vaiheet saavat tämän vaiheen tuloksena.",
+      "invalidJson": "Anna kelvollinen JSON",
+      "success": "Vaihe merkittiin valmiiksi"
+    },
+    "failStep": {
+      "action": "Epäonnista vaihe",
+      "title": "Epäonnista {{step}}?",
+      "description": "Jos vaiheella ei ole jäljellä yrityksiä, suoritus epäonnistuu ja sen valmiit vaiheet perutaan.",
+      "reason": "Epäonnistettu manuaalisesti ylläpidosta",
+      "success": "Vaihe epäonnistui"
+    },
+    "steps": {
+      "title": "Vaiheet",
+      "step": "Vaihe",
+      "nested": "Sisäkkäinen",
+      "async": "Asynkroninen",
+      "selected": "Valittu vaihe",
+      "attempts": "Yritykset",
+      "timesOut": "Aikakatkaisu",
+      "maxRetries": "Uudelleenyritykset",
+      "revertible": "Voidaan perua",
+      "yes": "Kyllä",
+      "no": "Ei",
+      "none": "Ei mitään",
+      "nestedExecution": "Sisäkkäinen suoritus",
+      "viewExecution": "Näytä {{name}}",
+      "error": "Virhe",
+      "revertError": "Perumisvirhe",
+      "output": "Tulos",
+      "revertInput": "Perumisen syöte"
+    },
+    "inputTitle": "Syöte",
+    "resultTitle": "Tulos",
     "list": {
-      "noRecordsMessage": "Yhtään työnkulkua ei ole vielä suoritettu."
+      "noRecordsMessage": "Yhtään työnkulkua ei ole vielä suoritettu.",
+      "empty": {
+        "heading": "Ei suorituksia",
+        "description": "Valmistumisen jälkeen säilytettävät työnkulkujen suoritukset näkyvät täällä."
+      },
+      "filtered": {
+        "heading": "Ei tuloksia",
+        "description": "Mikään suoritus ei vastaa nykyisiä suodattimia."
+      }
     },
     "history": {
       "sectionTitle": "Historia",
@@ -3408,6 +3962,7 @@
     "subtitle": "Näytä rekisteröidyt hakuindeksit ja rakenna ne uudelleen lähdedatasta.",
     "fieldsLabel": "Indeksoidut kentät",
     "providerLabel": "Palveluntarjoaja",
+    "lastSyncedAtLabel": "Viimeksi synkronoitu",
     "reindex": "Uudelleenindeksoi",
     "reindexConfirmationTitle": "Uudelleenindeksoi {{name}}?",
     "reindexConfirmation": "Tämä rakentaa indeksin \"{{name}}\" uudelleen sen lähdedatasta. Tämän indeksin hakutulokset voivat olla puutteellisia, kunnes uudelleenrakennus valmistuu.",
@@ -3425,7 +3980,10 @@
       "building": "Rakennetaan",
       "ready": "Valmis",
       "error": "Virhe"
-    }
+    },
+    "delete": "Poista indeksi",
+    "deleteSuccess": "Indeksi {{name}} poistettu",
+    "deleteWarning": "Tämä poistaa \"{{name}}\"-indeksin ja kaikki sen versiot, mukaan lukien sen tiedot hakukoneessa. Mikään tästä indeksistä ei ole haettavissa ennen kuin seuraava siirto rakentaa sen uudelleen alusta. Tätä ei voi perua."
   },
   "shippingOptionTypes": {
     "domain": "Toimitusvaihtoehtojen tyypit",
@@ -3493,6 +4051,10 @@
     "domain": "Ominaisuusnimikkeet",
     "title": "Ominaisuusnimikkeet",
     "subtitle": "Hallinnoi entiteettiesi mukautettavien taulukoiden mukautettuja ominaisuusnimikkeitä.",
+    "editTitle": "Muokkaa ominaisuuksien otsikoita",
+    "editDescription": "Mukauta, miten ominaisuuksien nimet näytetään kohteelle {{entity}}",
+    "customLabel": "Mukautettu otsikko",
+    "updateSuccess": "Ominaisuuksien otsikot päivitetty onnistuneesti",
     "fields": {
       "module": "Moduuli",
       "model": "Malli",
@@ -3512,6 +4074,8 @@
   },
   "errors": {
     "serverError": "Palvelinvirhe - Yritä myöhemmin uudelleen.",
+    "passwordLoginBlocked": "Kirjautuminen estettiin. Jos tämä salasana on joutunut tietovuodon kohteeksi, palauta se tai käytä jotakin muuta kirjautumistapaa.",
+    "passwordChangeBlocked": "Tämä pyyntö estettiin. Kokeile uniikkia salasanaa, jota et ole aiemmin käyttänyt.",
     "invalidCredentials": "Väärä sähköposti tai salasana"
   },
   "statuses": {
@@ -3540,6 +4104,9 @@
   "fields": {
     "actions": "Toiminnot",
     "amount": "Summa",
+    "yes": "Kyllä",
+    "no": "Ei",
+    "field": "Kenttä",
     "reference": "Viite",
     "reference_id": "Viitetunnus",
     "refundAmount": "Hyvityssumma",
@@ -3727,6 +4294,16 @@
     "saveAsNew": "Tallenna uutena näkymänä",
     "updateDefaultForEveryone": "Päivitä oletus kaikille",
     "updateViewName": "Päivitä näkymä",
+    "saveDialog": {
+      "editTitle": "Muokkaa näkymän nimeä",
+      "createDescription": "Tallenna nykyiset asetukset uutena näkymänä",
+      "editDescription": "Muuta tallennetun näkymän nimeä",
+      "nameLabel": "Näkymän nimi",
+      "namePlaceholder": "Anna näkymän nimi",
+      "nameRequired": "Nimi on pakollinen",
+      "nameEmpty": "Nimi ei voi olla tyhjä",
+      "update": "Päivitä"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Päivitä oletusnäkymä",
@@ -3758,6 +4335,11 @@
       "description": "Sinulla ei ole oikeutta käyttää tätä sivua.",
       "requiredPermission": "Vaadittu lupa: {{permission}}",
       "action": "Sinulla ei ole oikeutta suorittaa tätä toimintoa."
+    },
+    "noPermissions": {
+      "title": "Ei lupia vielä",
+      "description": "Sinulle ei ole vielä määritetty lupia. Ota yhteyttä järjestelmänvalvojaan pyytääksesi pääsyä tarvitsemiisi alueisiin.",
+      "noRoleDescription": "Sinulle ei ole vielä määritetty roolia. Pyydä ylläpitäjää määrittämään rooli sinulle."
     },
     "requiredPermissions": {
       "title": "Vaaditut luvat",
@@ -3794,7 +4376,58 @@
       "return_reason": "Palautussyy",
       "refund_reason": "Hyvityssyy",
       "workflow": "Työnkulku",
-      "translation": "Käännös"
+      "translation": "Käännös",
+      "customer_address": "Asiakkaan osoitteet",
+      "inventory_item": "Varastonimikkeet",
+      "inventory_level": "Varastotasot",
+      "reservation_item": "Varaukset",
+      "order_item": "Tilauksen nimikkeet",
+      "order_change": "Tilausmuutokset",
+      "order_address": "Tilausosoitteet",
+      "order_claim": "Reklamaatiot",
+      "order_claim_item": "Reklamaatioiden nimikkeet",
+      "order_exchange": "Vaihdot",
+      "order_credit_line": "Tilauksen hyvitysrivit",
+      "return": "Palautukset",
+      "cart": "Ostoskorit",
+      "payment": "Maksut",
+      "payment_collection": "Maksukokoelmat",
+      "payment_method": "Maksutavat",
+      "payment_session": "Maksuistunnot",
+      "refund": "Hyvitykset",
+      "capture": "Veloitukset",
+      "account_holder": "Maksutilin haltijat",
+      "price_preference": "Hintamieltymykset",
+      "price": "Hinnat",
+      "currency": "Valuutat",
+      "product_variant": "Tuotevariantit",
+      "product_option": "Tuotevalinnat",
+      "product_option_value": "Tuotevalinta-arvot",
+      "property_label": "Ominaisuustunnisteet",
+      "shipping_option_type": "Toimitusvaihtoehtotyypit",
+      "fulfillment": "Toimitukset",
+      "fulfillment_provider": "Toimituspalveluntarjoajat",
+      "fulfillment_set": "Toimitusjoukot",
+      "service_zone": "Palveluvyöhykkeet",
+      "file": "Tiedostot",
+      "audit_log": "Auditointilokit",
+      "event": "Tapahtumat",
+      "event_payload": "Tapahtumien hyötykuormat",
+      "notification": "Ilmoitukset",
+      "workflow_execution": "Työnkulun suoritukset",
+      "search_index": "Hakuindeksit",
+      "search_index_sync": "Hakuindeksisynkronoinnit",
+      "index_engine": "Indeksimoduuli",
+      "view_configuration": "Taulukon oletusnäkymät",
+      "layout_configuration": "Sivun oletusasettelut",
+      "store_locale": "Kaupan kielet",
+      "tax_provider": "Veropalveluntarjoajat",
+      "tax_rate": "Verokannat",
+      "translation_setting": "Käännösasetukset",
+      "invite": "Kutsut",
+      "rbac_role": "Roolit",
+      "rbac_policy": "Luvat",
+      "rbac_role_assignment": "Roolimääritykset"
     },
     "actions": {
       "read": "Näytä",

@@ -1,4 +1,4 @@
-import { container, MedusaAppLoader, policiesLoader } from "@medusajs/framework"
+import { container, MedusaAppLoader } from "@medusajs/framework"
 import { asValue } from "@medusajs/framework/awilix"
 import { configLoader } from "@medusajs/framework/config"
 import { pgConnectionLoader } from "@medusajs/framework/database"
@@ -16,20 +16,23 @@ import {
 } from "@medusajs/framework/types"
 import {
   ContainerRegistrationKeys,
+  getBuildManifest,
   getResolvedPlugins,
   GraphQLSchema,
   mergePluginModules,
   promiseAll,
+  setDeferredLoadLogger,
   validateModuleName,
 } from "@medusajs/framework/utils"
 import { WorkflowLoader } from "@medusajs/framework/workflows"
 import { Express, NextFunction, Request, Response } from "express"
+import { randomUUID } from "crypto"
 import { join } from "path"
 import requestIp from "request-ip"
-import { v4 } from "uuid"
 import adminLoader from "./admin"
 import apiLoader from "./api"
 import { loadSearchIndexes } from "./search"
+import { registerCoreWorkflows } from "./helpers/register-core-workflows"
 
 type Options = {
   directory: string
@@ -102,7 +105,7 @@ async function loadEntrypoints(
    */
   expressApp.use((req: Request, res: Response, next: NextFunction) => {
     req.scope = container.createScope() as MedusaContainer
-    req.requestId = (req.headers["x-request-id"] as string) ?? v4()
+    req.requestId = (req.headers["x-request-id"] as string) ?? randomUUID()
     next()
   })
 
@@ -115,11 +118,13 @@ async function loadEntrypoints(
     next()
   })
 
-  const [{ shutdown }] = await promiseAll([
-    expressLoader({
-      app: expressApp,
-      container,
-    }),
+  // Must finish before the API loader mounts its router, so routes run after the session middleware
+  const { shutdown } = await expressLoader({
+    app: expressApp,
+    container,
+  })
+
+  await promiseAll([
     adminLoader({ app: expressApp, configModule, rootDirectory, plugins }),
     apiLoader({
       container,
@@ -143,10 +148,6 @@ export async function initializeContainer(
     throwOnValidationError: options?.throwOnValidationError,
   })
   await featureFlagsLoader(join(__dirname, ".."))
-
-  // Load policies from core medusa package and project root
-  await policiesLoader(join(__dirname, ".."))
-  await policiesLoader(rootDirectory)
 
   const customLogger = configDir.logger ?? defaultLogger
   container.register({
@@ -178,6 +179,12 @@ export default async ({
   )
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
 
+  // Failures to load what a build manifest deferred to first use surface long
+  // after boot: report them through the app's logger
+  if (getBuildManifest()) {
+    setDeferredLoadLogger(logger)
+  }
+
   const plugins = await getResolvedPlugins(rootDirectory, configModule, true)
   mergePluginModules(configModule, plugins, rootDirectory)
 
@@ -195,11 +202,6 @@ export default async ({
   // about. A no-op unless the module is registered.
   await loadSearchIndexes({ plugins, configModule, logger })
 
-  // Load policies from all plugins (rootDirectory already loaded in initializeContainer)
-  for (const plugin of plugins) {
-    await policiesLoader(plugin.resolve)
-  }
-
   const {
     onApplicationStart,
     onApplicationShutdown,
@@ -207,6 +209,8 @@ export default async ({
     modules,
     gqlSchema,
   } = await new MedusaAppLoader().load()
+
+  await registerCoreWorkflows(container)
 
   const workflowsSourcePaths = plugins.map((p) => join(p.resolve, "workflows"))
   const workflowLoader = new WorkflowLoader(workflowsSourcePaths, container)
@@ -224,7 +228,13 @@ export default async ({
     ? () => {}
     : await loadEntrypoints(plugins, container, expressApp, rootDirectory)
 
-  const { createDefaultsWorkflow } = await import("@medusajs/core-flows")
+  // With a build manifest, import only the defaults workflow: the package root
+  // evaluates every workflow in core-flows, which isn't needed to boot. Without
+  // one, keep the root import: worker processes rely on it to register the core
+  // workflows when the app is unbundled.
+  const { createDefaultsWorkflow } = getBuildManifest()
+    ? await import("@medusajs/core-flows/defaults")
+    : await import("@medusajs/core-flows")
   await createDefaultsWorkflow(container).run()
   await onApplicationStart()
 

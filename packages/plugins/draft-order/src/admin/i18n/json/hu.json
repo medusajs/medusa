@@ -1,0 +1,146 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Régió kiválasztása",
+      "chooseSalesChannelHint": "Válasszon értékesítési csatornát",
+      "selectSalesChannel": "Értékesítési csatorna kiválasztása",
+      "emailHint": "Adjon meg egy e-mail címet, amelyhez a rendelés kapcsolódik",
+      "emailDisabledTooltip": "Az e-mail cím nem módosítható, ha vásárló van kiválasztva",
+      "customerHint": "Válasszon egy meglévő vásárlót",
+      "selectCustomer": "Vásárló kiválasztása"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Vásárlót vagy e-mail címet meg kell adni",
+      "shippingAddressRequired": "A szállítási cím megadása kötelező",
+      "billingAddressRequired": "A számlázási cím megadása kötelező"
+    },
+    "header": "Piszkozat rendelés #{{displayId}}",
+    "total": "Összesen",
+    "deleteDraftOrder": "Piszkozat rendelés törlése",
+    "convertToOrder": "Átalakítás rendeléssé",
+    "convertWarning": "Ez a piszkozat rendelés rendeléssé alakul át. Ez a művelet nem vonható vissza.",
+    "convertSuccessToast": "A piszkozat rendelés rendeléssé lett alakítva",
+    "jsonDescription": "Tekintse meg a piszkozat rendelés JSON-reprezentációját.",
+    "loading": "A piszkozat rendelés adatai töltődnek, kérjük, várjon...",
+    "numberInput": {
+      "decrease": "Csökkentés ennyivel: {{step}}",
+      "increase": "Növelés ennyivel: {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "Ezen a piszkozat rendelésen függőben lévő szerkesztés található változtatások nélkül. Kattintson alább a megszakításhoz, vagy nyisson meg egy menüt a módosítások megkezdéséhez.",
+      "withChanges": "Ezen a piszkozat rendelésen függőben lévő szerkesztés található változtatásokkal. Kattintson alább a megszakításhoz, vagy folytassa a szerkesztés befejezését."
+    },
+    "edit": {
+      "requestError": "A rendelésszerkesztés kérése sikertelen: {{message}}",
+      "confirmError": "A rendelésszerkesztés megerősítése sikertelen: {{message}}"
+    },
+    "activity": {
+      "created": "Piszkozat rendelés létrehozva",
+      "transferred": "Átruházva",
+      "transferredDescription": "Piszkozat rendelés átruházva",
+      "customerUpdated": "Vásárló frissítve",
+      "salesChannelUpdated": "Értékesítési csatorna frissítve",
+      "items": {
+        "updated": "Tételek frissítve",
+        "added": "Tételek hozzáadva",
+        "removed": "Tételek eltávolítva",
+        "addedCount_one": "{{count}} tétel hozzáadva",
+        "addedCount_other": "{{count}} tétel hozzáadva",
+        "removedCount_one": "{{count}} tétel eltávolítva",
+        "removedCount_other": "{{count}} tétel eltávolítva"
+      },
+      "shipping": {
+        "updated": "Szállítási módok frissítve",
+        "added": "Szállítási módok hozzáadva",
+        "removed": "Szállítási módok eltávolítva",
+        "addedCount_one": "{{count}} szállítási mód hozzáadva",
+        "addedCount_other": "{{count}} szállítási mód hozzáadva",
+        "removedCount_one": "{{count}} szállítási mód eltávolítva",
+        "removedCount_other": "{{count}} szállítási mód eltávolítva"
+      },
+      "promotions": {
+        "updated": "Promóciók frissítve",
+        "added": "Promóciók hozzáadva",
+        "removed": "Promóciók eltávolítva",
+        "addedCount_one": "{{count}} promóció hozzáadva",
+        "addedCount_other": "{{count}} promóció hozzáadva",
+        "removedCount_one": "{{count}} promóció eltávolítva",
+        "removedCount_other": "{{count}} promóció eltávolítva"
+      }
+    },
+    "addresses": {
+      "billing": "Számlázás",
+      "shippingHint": "Szállításhoz használt cím",
+      "billingHint": "Számlázáshoz használt cím",
+      "sameAsShippingHint": "Ugyanazt a címet használja számlázáshoz és szállításhoz",
+      "savedAddressesLabel": "Mentett címek",
+      "savedAddressesHint": "Válasszon a vásárló mentett címei közül.",
+      "selectShippingAddress": "Szállítási cím kiválasztása",
+      "selectBillingAddress": "Számlázási cím kiválasztása",
+      "editShippingDescription": "Szerkessze a piszkozat rendelés szállítási címét",
+      "editBillingDescription": "Szerkessze a piszkozat rendelés számlázási címét"
+    },
+    "email": {
+      "description": "Szerkessze a piszkozat rendelés e-mail címét"
+    },
+    "metadata": {
+      "description": "Adjon metaadatokat a piszkozat rendeléshez."
+    },
+    "salesChannel": {
+      "description": "Módosítsa, hogy a piszkozat rendelés melyik értékesítési csatornához tartozzon"
+    },
+    "transferOwnership": {
+      "description": "A piszkozat rendelés tulajdonjogának átruházása új vásárlóra",
+      "currentOwnerHint": "Az a vásárló, amely jelenleg a piszkozat rendeléshez kapcsolódik.",
+      "newCustomerLabel": "Új vásárló",
+      "newCustomerHint": "Az a vásárló, akire a piszkozat rendelés átruházásra kerül."
+    },
+    "promotions": {
+      "edit": "Promóciók szerkesztése",
+      "applyLabel": "Promóciók alkalmazása",
+      "applyHint": "Kezelje azokat a promóciókat, amelyeket a rendelésre alkalmazni kell."
+    },
+    "items": {
+      "edit": "Tételek szerkesztése",
+      "editCustomItems": "Egyedi tételek szerkesztése",
+      "description": "A piszkozat rendelés tételeinek szerkesztése",
+      "hint": "Válasszon tételeket a termékkatalógusból.",
+      "search": "Tételek keresése",
+      "emptyHeading": "Ebben a rendelésben nincsenek tételek",
+      "emptyDescription": "Adjon tételeket a rendeléshez a kezdéshez.",
+      "notFoundHeading": "Nem található tétel",
+      "notFoundDescription": "Nem található tétel a következőre: „{{query}}”.",
+      "addVariantsHint": "Válasszon termékváltozatokat, amelyeket hozzá szeretne adni a rendeléshez.",
+      "update": "Tételek frissítése",
+      "stock": "Készlet",
+      "available": "{{quantity}} elérhető",
+      "customItemDescription": "Adjon egyedi tételt a rendeléshez. Ez egy új tételsort fog hozzáadni, amely nincs meglévő termékhez kapcsolva.",
+      "titleHint": "Adja meg a tétel nevét",
+      "unitPriceHint": "Adja meg a tétel egységárát",
+      "quantityHint": "Adja meg a tétel mennyiségét",
+      "add": "Tétel hozzáadása"
+    },
+    "shipping": {
+      "edit": "Szállítás szerkesztése",
+      "add": "Szállítás hozzáadása",
+      "noItems": "Ennek a piszkozat rendelésnek jelenleg nincsenek tételei. Adjon tételeket a rendeléshez a szállítás hozzáadása előtt.",
+      "hint": "Válassza ki, mely szállítási módokat használja a rendelés tételeire.",
+      "action": "Művelet",
+      "addOption": "Szállítási lehetőség hozzáadása",
+      "removeOption": "Szállítási lehetőség eltávolítása",
+      "update": "Frissítés",
+      "methodHint": "Adjon hozzá szállítási módot a kiválasztott szállítási profilhoz. Az alábbi előnézetben láthatja, mely tételek kerülnek szállításra ezzel a móddal.",
+      "itemsToShipLabel": "Szállítandó tételek",
+      "itemsToShipHint": "A kiválasztott szállítási profillal rendelkező tételek.",
+      "locationHint": "Válassza ki, honnan szeretné szállítani a tételeket.",
+      "selectLocation": "Helyszín kiválasztása",
+      "chooseLocationAndProfileFirst": "Először válasszon helyszínt és szállítási profilt.",
+      "chooseLocationFirst": "Először válasszon helyszínt.",
+      "chooseProfileFirst": "Először válasszon szállítási profilt.",
+      "optionHint": "Válassza ki a használandó szállítási lehetőséget.",
+      "selectOption": "Szállítási lehetőség kiválasztása",
+      "customAmountLabel": "Egyéni összeg",
+      "customAmountHint": "Állítson be egyéni összeget a szállítási lehetőséghez."
+    }
+  }
+}

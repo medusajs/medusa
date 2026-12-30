@@ -5,14 +5,34 @@ import {
   AuthIdentityProviderService,
   EmailPassAuthProviderOptions,
   Logger,
+  ProviderIdentityDTO,
 } from "@medusajs/framework/types"
 import {
   AbstractAuthModuleProvider,
   isString,
   MedusaError,
 } from "@medusajs/framework/utils"
-import Scrypt from "scrypt-kdf"
 import { isPresent } from "@medusajs/utils"
+import { randomUUID } from "crypto"
+
+type ScryptKdf = typeof import("scrypt-kdf", {
+  with: { "resolution-mode": "import" },
+})
+
+let scryptKdf: ScryptKdf | undefined
+
+// scrypt-kdf is ESM-only, and Jest run with --experimental-vm-modules rejects require() of ESM
+async function loadScrypt(): Promise<ScryptKdf> {
+  scryptKdf ??= (
+    (await import("scrypt-kdf")) as unknown as { default: ScryptKdf }
+  ).default
+  return scryptKdf
+}
+
+// A scrypt hash of a random string, made with the default hashConfig. Used when
+// a dummy hash can't be made with the configured one
+const FALLBACK_DUMMY_PASSWORD_HASH =
+  "c2NyeXB0AA8AAAAIAAAAAbILi6nEiqxctyznLIrjCTW8/P2D+ZVsQ4plnATdbvVNloBGa014BvNKMztXSqaJwsJ0QqpYCHOhMTPviPRt4Sc6tPSr8hbtzAJdDg8NQ7P8"
 
 type InjectedDependencies = {
   logger: Logger
@@ -26,6 +46,7 @@ type AuthIdentityParams = {
 
 type ProviderMetadata = {
   password?: unknown
+  password_updated_at?: unknown
 }
 
 interface LocalServiceConfig extends EmailPassAuthProviderOptions {}
@@ -36,6 +57,7 @@ export class EmailPassAuthService extends AbstractAuthModuleProvider {
 
   protected config_: LocalServiceConfig
   protected logger_: Logger
+  private dummyPasswordHash_: Promise<string>
 
   constructor(
     { logger }: InjectedDependencies,
@@ -45,12 +67,19 @@ export class EmailPassAuthService extends AbstractAuthModuleProvider {
     super(...arguments)
     this.config_ = options
     this.logger_ = logger
+    this.dummyPasswordHash_ = this.hashPassword(randomUUID()).catch((error) => {
+      this.logger_.error(
+        `Emailpass couldn't generate a dummy password hash: ${error.message}. Using the fallback dummy hash instead.`
+      )
+      return FALLBACK_DUMMY_PASSWORD_HASH
+    })
   }
 
   protected async hashPassword(password: string) {
     const hashConfig = this.config_.hashConfig ?? { logN: 15, r: 8, p: 1 }
+    const Scrypt = await loadScrypt()
     const passwordHash = await Scrypt.kdf(password, hashConfig)
-    return passwordHash.toString("base64")
+    return Buffer.from(passwordHash).toString("base64")
   }
 
   async update(
@@ -83,6 +112,7 @@ export class EmailPassAuthService extends AbstractAuthModuleProvider {
         provider_metadata: {
           ...providerMetadata,
           password: passwordHash,
+          password_updated_at: new Date().toISOString(),
         },
       })
     } catch (error) {
@@ -93,6 +123,12 @@ export class EmailPassAuthService extends AbstractAuthModuleProvider {
       success: true,
       authIdentity: this.sanitizeAuthIdentity_(authIdentity),
     }
+  }
+
+  getCredentialsUpdatedAt(providerIdentity: ProviderIdentityDTO): Date | null {
+    const updatedAt = providerIdentity.provider_metadata?.password_updated_at
+
+    return isString(updatedAt) ? new Date(updatedAt) : null
   }
 
   async authenticate(
@@ -123,6 +159,8 @@ export class EmailPassAuthService extends AbstractAuthModuleProvider {
       })
     } catch (error) {
       if (error.type === MedusaError.Types.NOT_FOUND) {
+        await this.isPasswordMatch_(password)
+
         return {
           success: false,
           error: "Invalid email or password",
@@ -132,20 +170,10 @@ export class EmailPassAuthService extends AbstractAuthModuleProvider {
       return { success: false, error: error.message }
     }
 
-    const providerIdentity = authIdentity.provider_identities?.find(
-      (pi) => pi.provider === this.provider
-    )!
-    const passwordHash = providerIdentity.provider_metadata?.password
-
-    if (isString(passwordHash)) {
-      const buf = Buffer.from(passwordHash as string, "base64")
-      const success = await Scrypt.verify(buf, password)
-
-      if (success) {
-        return {
-          success,
-          authIdentity: this.sanitizeAuthIdentity_(authIdentity),
-        }
+    if (await this.isPasswordMatch_(password, authIdentity)) {
+      return {
+        success: true,
+        authIdentity: this.sanitizeAuthIdentity_(authIdentity),
       }
     }
 
@@ -180,17 +208,13 @@ export class EmailPassAuthService extends AbstractAuthModuleProvider {
         entity_id: email,
       })
 
-      // If app_metadata is not defined or empty, it means no actor was assigned to the auth_identity yet (still "claimable")
-      if (!isPresent(identity.app_metadata)) {
-        const updatedAuthIdentity = await this.upsertAuthIdentity("update", {
-          email,
-          password,
-          authIdentityService,
-        })
-
+      if (
+        !isPresent(identity.app_metadata) &&
+        (await this.isPasswordMatch_(password, identity))
+      ) {
         return {
           success: true,
-          authIdentity: updatedAuthIdentity,
+          authIdentity: this.sanitizeAuthIdentity_(identity),
         }
       }
 
@@ -200,7 +224,7 @@ export class EmailPassAuthService extends AbstractAuthModuleProvider {
       }
     } catch (error) {
       if (error.type === MedusaError.Types.NOT_FOUND) {
-        const createdAuthIdentity = await this.upsertAuthIdentity("create", {
+        const createdAuthIdentity = await this.createAuthIdentity({
           email,
           password,
           authIdentityService,
@@ -216,29 +240,43 @@ export class EmailPassAuthService extends AbstractAuthModuleProvider {
     }
   }
 
-  private async upsertAuthIdentity(
-    type: "update" | "create",
-    { email, password, authIdentityService }: AuthIdentityParams
-  ) {
-    const passwordHash = await this.hashPassword(password)
-    const providerMetadata: ProviderMetadata =
-      type === "update"
-        ? await this.getProviderMetadata_(email, authIdentityService)
-        : {}
-
-    providerMetadata.password = passwordHash
-
-    const authIdentity =
-      type === "create"
-        ? await authIdentityService.create({
-            entity_id: email,
-            provider_metadata: providerMetadata,
-          })
-        : await authIdentityService.update(email, {
-            provider_metadata: providerMetadata,
-          })
+  private async createAuthIdentity({
+    email,
+    password,
+    authIdentityService,
+  }: AuthIdentityParams) {
+    const authIdentity = await authIdentityService.create({
+      entity_id: email,
+      provider_metadata: {
+        password: await this.hashPassword(password),
+      },
+    })
 
     return this.sanitizeAuthIdentity_(authIdentity)
+  }
+
+  // Without a stored hash, the password is checked against a dummy hash, so
+  // the answer takes as long as for an identity that has a password
+  private async isPasswordMatch_(
+    password: string,
+    authIdentity?: AuthIdentityDTO
+  ): Promise<boolean> {
+    const providerIdentity = authIdentity
+      ? this.getProviderIdentity_(authIdentity)
+      : undefined
+    const storedHash = providerIdentity?.provider_metadata?.password
+    const hasStoredHash = isString(storedHash)
+    const passwordHash = hasStoredHash
+      ? storedHash
+      : await this.dummyPasswordHash_
+
+    const Scrypt = await loadScrypt()
+    const matches = await Scrypt.verify(
+      Buffer.from(passwordHash, "base64"),
+      password
+    )
+
+    return hasStoredHash && matches
   }
 
   private async getProviderMetadata_(

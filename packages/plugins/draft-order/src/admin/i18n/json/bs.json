@@ -1,0 +1,152 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Odaberite regiju",
+      "chooseSalesChannelHint": "Odaberite prodajni kanal",
+      "selectSalesChannel": "Odaberite prodajni kanal",
+      "emailHint": "Unesite email koji će biti povezan s narudžbom",
+      "emailDisabledTooltip": "Email se ne može promijeniti kada je odabran kupac",
+      "customerHint": "Odaberite postojećeg kupca",
+      "selectCustomer": "Odaberite kupca"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Potrebno je unijeti kupca ili email",
+      "shippingAddressRequired": "Adresa za dostavu je obavezna",
+      "billingAddressRequired": "Adresa za naplatu je obavezna"
+    },
+    "header": "Nacrt narudžbe #{{displayId}}",
+    "total": "Ukupno",
+    "deleteDraftOrder": "Izbriši nacrt narudžbe",
+    "convertToOrder": "Pretvori u narudžbu",
+    "convertWarning": "Ovaj nacrt narudžbe ćete pretvoriti u narudžbu. Ova radnja se ne može poništiti.",
+    "convertSuccessToast": "Nacrt narudžbe je pretvoren u narudžbu",
+    "jsonDescription": "Pregledajte JSON prikaz nacrta narudžbe.",
+    "loading": "Učitavanje podataka o nacrtu narudžbe, sačekajte...",
+    "numberInput": {
+      "decrease": "Smanji za {{step}}",
+      "increase": "Povećaj za {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "Za ovaj nacrt narudžbe postoji izmjena na čekanju bez promjena. Kliknite ispod da je otkažete ili otvorite neki od menija da počnete s izmjenama.",
+      "withChanges": "Za ovaj nacrt narudžbe postoji izmjena na čekanju s promjenama. Kliknite ispod da je otkažete ili nastavite s dovršavanjem izmjene."
+    },
+    "edit": {
+      "requestError": "Zahtjev za izmjenu narudžbe nije uspio: {{message}}",
+      "confirmError": "Potvrda izmjene narudžbe nije uspjela: {{message}}"
+    },
+    "activity": {
+      "created": "Nacrt narudžbe kreiran",
+      "transferred": "Prenesen",
+      "transferredDescription": "Nacrt narudžbe je prenesen",
+      "customerUpdated": "Kupac ažuriran",
+      "salesChannelUpdated": "Prodajni kanal ažuriran",
+      "items": {
+        "updated": "Artikli ažurirani",
+        "added": "Artikli dodani",
+        "removed": "Artikli uklonjeni",
+        "addedCount_one": "Dodan {{count}} artikl",
+        "addedCount_few": "Dodano {{count}} artikla",
+        "addedCount_other": "Dodano {{count}} artikala",
+        "removedCount_one": "Uklonjen {{count}} artikl",
+        "removedCount_few": "Uklonjeno {{count}} artikla",
+        "removedCount_other": "Uklonjeno {{count}} artikala"
+      },
+      "shipping": {
+        "updated": "Metode dostave ažurirane",
+        "added": "Metode dostave dodane",
+        "removed": "Metode dostave uklonjene",
+        "addedCount_one": "Dodana {{count}} metoda dostave",
+        "addedCount_few": "Dodano {{count}} metode dostave",
+        "addedCount_other": "Dodano {{count}} metoda dostave",
+        "removedCount_one": "Uklonjena {{count}} metoda dostave",
+        "removedCount_few": "Uklonjeno {{count}} metode dostave",
+        "removedCount_other": "Uklonjeno {{count}} metoda dostave"
+      },
+      "promotions": {
+        "updated": "Promocije ažurirane",
+        "added": "Promocije dodane",
+        "removed": "Promocije uklonjene",
+        "addedCount_one": "Dodana {{count}} promocija",
+        "addedCount_few": "Dodano {{count}} promocije",
+        "addedCount_other": "Dodano {{count}} promocija",
+        "removedCount_one": "Uklonjena {{count}} promocija",
+        "removedCount_few": "Uklonjeno {{count}} promocije",
+        "removedCount_other": "Uklonjeno {{count}} promocija"
+      }
+    },
+    "addresses": {
+      "billing": "Naplata",
+      "shippingHint": "Adresa koja se koristi za dostavu",
+      "billingHint": "Adresa koja se koristi za naplatu",
+      "sameAsShippingHint": "Koristi istu adresu za naplatu i dostavu",
+      "savedAddressesLabel": "Sačuvane adrese",
+      "savedAddressesHint": "Odaberite jednu od sačuvanih adresa kupca.",
+      "selectShippingAddress": "Odaberite adresu za dostavu",
+      "selectBillingAddress": "Odaberite adresu za naplatu",
+      "editShippingDescription": "Uredite adresu za dostavu nacrta narudžbe",
+      "editBillingDescription": "Uredite adresu za naplatu nacrta narudžbe"
+    },
+    "email": {
+      "description": "Uredite email nacrta narudžbe"
+    },
+    "metadata": {
+      "description": "Dodajte metapodatke nacrtu narudžbe."
+    },
+    "salesChannel": {
+      "description": "Ažurirajte prodajni kanal s kojim je nacrt narudžbe povezan"
+    },
+    "transferOwnership": {
+      "description": "Prenesite vlasništvo nad ovim nacrtom narudžbe na novog kupca",
+      "currentOwnerHint": "Kupac koji je trenutno povezan s ovim nacrtom narudžbe.",
+      "newCustomerLabel": "Novi kupac",
+      "newCustomerHint": "Kupac na kojeg se prenosi ovaj nacrt narudžbe."
+    },
+    "promotions": {
+      "edit": "Uredi promocije",
+      "applyLabel": "Primijeni promocije",
+      "applyHint": "Upravljajte promocijama koje treba primijeniti na narudžbu."
+    },
+    "items": {
+      "edit": "Uredi artikle",
+      "editCustomItems": "Uredi prilagođene artikle",
+      "description": "Uredite artikle u nacrtu narudžbe",
+      "hint": "Odaberite artikle iz kataloga proizvoda.",
+      "search": "Pretraži artikle",
+      "emptyHeading": "U ovoj narudžbi nema artikala",
+      "emptyDescription": "Dodajte artikle u narudžbu da biste počeli.",
+      "notFoundHeading": "Nema pronađenih artikala",
+      "notFoundDescription": "Nema pronađenih artikala za \"{{query}}\".",
+      "addVariantsHint": "Odaberite varijante proizvoda za dodavanje u narudžbu.",
+      "update": "Ažuriraj artikle",
+      "stock": "Zalihe",
+      "available": "{{quantity}} dostupno",
+      "customItemDescription": "Dodajte prilagođeni artikal u narudžbu. Ovo će dodati novu stavku koja nije povezana s postojećim proizvodom.",
+      "titleHint": "Unesite naziv artikla",
+      "unitPriceHint": "Unesite jediničnu cijenu artikla",
+      "quantityHint": "Unesite količinu artikla",
+      "add": "Dodaj artikl"
+    },
+    "shipping": {
+      "edit": "Uredi dostavu",
+      "add": "Dodaj dostavu",
+      "noItems": "Ovaj nacrt narudžbe trenutno nema artikala. Dodajte artikle u narudžbu prije dodavanja dostave.",
+      "hint": "Odaberite metodu(e) dostave koje će se koristiti za artikle u narudžbi.",
+      "action": "Radnja",
+      "addOption": "Dodaj opciju dostave",
+      "removeOption": "Ukloni opciju dostave",
+      "update": "Ažuriraj",
+      "methodHint": "Dodajte metodu dostave za odabrani profil dostave. Artikle koji će se slati ovom metodom možete vidjeti u pregledu ispod.",
+      "itemsToShipLabel": "Artikli za slanje",
+      "itemsToShipHint": "Artikli s odabranim profilom dostave.",
+      "locationHint": "Odaberite lokaciju odakle želite slati artikle.",
+      "selectLocation": "Odaberite lokaciju",
+      "chooseLocationAndProfileFirst": "Prvo odaberite lokaciju i profil dostave.",
+      "chooseLocationFirst": "Prvo odaberite lokaciju.",
+      "chooseProfileFirst": "Prvo odaberite profil dostave.",
+      "optionHint": "Odaberite opciju dostave koju želite koristiti.",
+      "selectOption": "Odaberite opciju dostave",
+      "customAmountLabel": "Prilagođeni iznos",
+      "customAmountHint": "Postavite prilagođeni iznos za opciju dostave."
+    }
+  }
+}

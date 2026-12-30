@@ -12,6 +12,17 @@ export type AdminGetWorkflowExecutionDetailsParamsType = z.infer<
 
 export const AdminGetWorkflowExecutionDetailsParams = createSelectParams()
 
+const executionStatus = z.enum([
+  "pending",
+  "running",
+  "waiting",
+  "compensating",
+  "succeeded",
+  "compensated",
+  "cancelled",
+  "failed",
+])
+
 export type AdminGetWorkflowExecutionsParamsType = z.infer<
   typeof AdminGetWorkflowExecutionsParams
 >
@@ -24,6 +35,8 @@ export const AdminGetWorkflowExecutionsParams = createFindParams({
     transaction_id: z.union([z.string(), z.array(z.string())]).optional(),
     workflow_id: z.union([z.string(), z.array(z.string())]).optional(),
     state: z.union([z.string(), z.array(z.string())]).optional(),
+    status: z.union([executionStatus, z.array(executionStatus)]).optional(),
+    parent_run_id: z.string().optional(),
     created_at: createOperatorMap().optional(),
   })
 )
@@ -34,6 +47,20 @@ export type AdminCreateWorkflowsRunType = z.infer<
 export const AdminCreateWorkflowsRun = z.object({
   input: z.any().optional(),
   transaction_id: z.string().optional(),
+})
+
+export type AdminCancelWorkflowExecutionType = z.infer<
+  typeof AdminCancelWorkflowExecution
+>
+export const AdminCancelWorkflowExecution = z.object({
+  transaction_id: z.string(),
+})
+
+export type AdminRetryWorkflowCompensationType = z.infer<
+  typeof AdminRetryWorkflowCompensation
+>
+export const AdminRetryWorkflowCompensation = z.object({
+  transaction_id: z.string(),
 })
 
 export type AdminCreateWorkflowsAsyncResponseType = z.infer<

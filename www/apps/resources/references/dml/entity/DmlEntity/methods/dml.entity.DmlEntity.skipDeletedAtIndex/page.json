@@ -1,0 +1,1 @@
+{"slug":"/references/dml/entity/DmlEntity/methods/dml.entity.DmlEntity.skipDeletedAtIndex","title":"skipDeletedAtIndex","frontmatter":{},"toc":[],"blocks":[{"kind":"markdown","html":"Skips the partial index Medusa adds on `deleted_at`. Tables that are\nhard-deleted never look rows up by that column, and the index is then\nonly write cost."}]}

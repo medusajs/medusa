@@ -64,3 +64,5 @@ Before applying the transfer, the workflow validates that:
 The `transferOrderToGuestWorkflow` is intended for admin users and applies the transfer immediately.
 
 The `requestOrderTransferWorkflow`, on the other hand, sends a transfer request that the recipient customer must accept before the transfer is applied. Use that workflow when transferring an order to a registered customer account.
+
+When a customer requests the transfer, rather than an admin user, the `requestOrderTransferWorkflow` only allows transferring orders that belong to guest customers. If the order belongs to a registered customer, the workflow throws a `not_allowed` error.

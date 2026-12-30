@@ -12,7 +12,8 @@ jobs:
   setup:
     runs-on: ubuntu-latest
     env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      # Fix Bug workflow PRs run model-written code, so they don't get the remote cache token.
+      TURBO_TOKEN: ${{ !(github.event.pull_request.user.type == 'Bot' && startsWith(github.head_ref, 'fix/')) && secrets.TURBO_TOKEN || '' }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
     steps:
       # Only ever cancels runs that are older AND share this run's head branch
@@ -35,6 +36,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          check-latest: true
 
       - name: Assert changed
         run: ./scripts/assert-changed-files-actions.sh "packages"
@@ -61,7 +63,7 @@ jobs:
     name: Lint (Medusa rules)
     runs-on: ubuntu-latest
     env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TOKEN: ${{ !(github.event.pull_request.user.type == 'Bot' && startsWith(github.head_ref, 'fix/')) && secrets.TURBO_TOKEN || '' }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
     steps:
       - name: Checkout
@@ -81,7 +83,7 @@ jobs:
         run: yarn workspace @medusajs/eslint-plugin build
 
       # Runs ONLY the @medusajs/eslint-plugin convention rules (scope/rules from
-      # the root config, via eslint.medusa.cjs). ESLint exits non-zero on errors,
+      # the root config, via eslint.medusa.mjs). ESLint exits non-zero on errors,
       # so a Medusa rule error fails this check; warnings do not.
       - name: Lint Medusa rules
         run: yarn lint:medusa
@@ -91,7 +93,7 @@ jobs:
     name: Admin Bundle (Vite)
     runs-on: ubuntu-latest
     env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TOKEN: ${{ !(github.event.pull_request.user.type == 'Bot' && startsWith(github.head_ref, 'fix/')) && secrets.TURBO_TOKEN || '' }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
     steps:
       - name: Checkout
@@ -133,7 +135,7 @@ jobs:
           node ./scripts/assert-plugin-admin-bundle.mjs packages/plugins/draft-order
           node ./scripts/assert-plugin-admin-bundle.mjs packages/plugins/loyalty
 
-      # The dashboard's own `build` script is tsgo + tsup, so a real `vite build`
+      # The dashboard's own `build` script is tsc + tsup, so a real `vite build`
       # of the admin app runs nowhere else in CI. This targets a separate outDir
       # (`dist-vite`), and runs after the steps above, so it cannot clobber the
       # tsup output in `dist` that those steps depend on.
@@ -155,7 +157,7 @@ jobs:
       matrix:
         shard_index: [1, 2, 3, 4]
     env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TOKEN: ${{ !(github.event.pull_request.user.type == 'Bot' && startsWith(github.head_ref, 'fix/')) && secrets.TURBO_TOKEN || '' }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
     steps:
       - name: Checkout
@@ -207,7 +209,7 @@ jobs:
         group: ["slow", "fast"]
         shard_index: [1, 2, 3]
     env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TOKEN: ${{ !(github.event.pull_request.user.type == 'Bot' && startsWith(github.head_ref, 'fix/')) && secrets.TURBO_TOKEN || '' }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
 
     services:
@@ -278,14 +280,15 @@ jobs:
 
   integration-tests-http-matrix:
     needs: setup
-    name: HTTP Integration Tests - Shard ${{ matrix.shard_index }}
+    name: HTTP Integration Tests (${{ matrix.workflow_engine }} workflow engine) - Shard ${{ matrix.shard_index }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: true
       matrix:
         shard_index: [1, 2, 3, 4]
+        workflow_engine: [legacy, v2]
     env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TOKEN: ${{ !(github.event.pull_request.user.type == 'Bot' && startsWith(github.head_ref, 'fix/')) && secrets.TURBO_TOKEN || '' }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
 
     services:
@@ -339,6 +342,7 @@ jobs:
           DB_USERNAME: postgres
           DB_PASSWORD: postgres
           NODE_OPTIONS: "--max_old_space_size=4096"
+          MEDUSA_FF_WORKFLOW_ENGINE_V2: ${{ matrix.workflow_engine == 'v2' }}
 
   integration-tests-http:
     if: ${{ !cancelled() }}
@@ -355,6 +359,135 @@ jobs:
       - run: exit 0
         if: ${{ contains(needs.integration-tests-http-matrix.result, 'success') }}
 
+  workflow-engine-bench:
+    needs: setup
+    name: Workflow Engine Benchmarks
+    runs-on: ubuntu-latest
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+
+    services:
+      redis:
+        image: redis
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 1s
+          --health-timeout 10s
+          --health-retries 10
+        ports:
+          - 6379:6379
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 1s
+          --health-timeout 10s
+          --health-retries 10
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 100
+
+      - name: Install dependencies
+        uses: ./.github/actions/cache-deps
+        with:
+          extension: pipeline
+          skip-build: "true"
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifacts
+          path: .
+
+      - name: Run workflow engine benchmarks
+        run: yarn bench:workflows
+        env:
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+
+  workflow-engine-e2e:
+    needs: setup
+    name: Workflow Engine E2E Tests
+    runs-on: ubuntu-latest
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+
+    services:
+      redis:
+        image: redis
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 1s
+          --health-timeout 10s
+          --health-retries 10
+        ports:
+          - 6379:6379
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 1s
+          --health-timeout 10s
+          --health-retries 10
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 100
+
+      - name: Install dependencies
+        uses: ./.github/actions/cache-deps
+        with:
+          extension: pipeline
+          skip-build: "true"
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifacts
+          path: .
+
+      - name: Run workflow engine e2e tests
+        run: yarn test:e2e:workflows
+        env:
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+          REDIS_URL: redis://localhost:6379
+
+      - name: Run workflow engine chaos tests
+        run: yarn test:e2e:workflows:chaos
+        env:
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+          REDIS_URL: redis://localhost:6379
+          E2E_CHAOS_SEEDS: "1,2"
+          E2E_CHAOS_DURATION_MS: "30000"
+
+      - name: Upload artifacts of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: workflow-engine-e2e-artifacts
+          path: integration-tests/workflow-engine/.artifacts
+          if-no-files-found: ignore
+          retention-days: 7
+
   integration-tests-modules-matrix:
     needs: setup
     name: Module Integration Tests - Shard ${{ matrix.shard_index }}
@@ -363,7 +496,7 @@ jobs:
         shard_index: [1, 2, 3, 4]
     runs-on: ubuntu-latest
     env:
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TOKEN: ${{ !(github.event.pull_request.user.type == 'Bot' && startsWith(github.head_ref, 'fix/')) && secrets.TURBO_TOKEN || '' }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
 
     services:

@@ -879,6 +879,8 @@ export class TransactionOrchestrator extends EventEmitter {
       }
     }
 
+    step.retryRescheduledAt = null
+
     try {
       await transaction.saveCheckpoint({
         _v: step._v,
@@ -1214,8 +1216,9 @@ export class TransactionOrchestrator extends EventEmitter {
       .then(async (response: any) => {
         await this.handleStepExpiration(transaction, step, nextSteps)
 
-        const output =
-          response?.__type || response?.output?.__type
+        const output = SkipStepResponse.isSkipStepResponse(response)
+          ? response
+          : response?.__type || response?.output?.__type
             ? response.output
             : response
 
@@ -1257,8 +1260,9 @@ export class TransactionOrchestrator extends EventEmitter {
   ): Promise<void | unknown> {
     return promiseFn()
       .then(async (response: any) => {
-        const output =
-          response?.__type || response?.output?.__type
+        const output = SkipStepResponse.isSkipStepResponse(response)
+          ? response
+          : response?.__type || response?.output?.__type
             ? response.output
             : response
 
@@ -1454,7 +1458,12 @@ export class TransactionOrchestrator extends EventEmitter {
   }
 
   /**
-   * Cancel and revert a transaction compensating all its executed steps. It can be an ongoing transaction or a completed one
+   * Cancel and revert a transaction compensating all its executed steps. It can be an ongoing transaction or a completed one.
+   *
+   * To cancel a completed transaction, you must pass its instance, or the transaction must still be stored. A transaction
+   * is only stored after it's done if its workflow sets the `store` and `retentionTime` options. Otherwise, retrieving it
+   * by its ID throws a `Transaction {id} could not be found` error.
+   *
    * @param transaction - The transaction to be reverted
    */
   public async cancelTransaction(
@@ -1511,12 +1520,16 @@ export class TransactionOrchestrator extends EventEmitter {
     const hasTransactionTimeout = !!this.options.timeout
     const isIdempotent = !!this.options.idempotent
 
+    if (this.options.durability) {
+      this.options.store = this.options.durability !== "none"
+    }
+
     if (
       hasStepTimeouts ||
       hasRetriesTimeout ||
       hasTransactionTimeout ||
       isIdempotent ||
-      this.options.retentionTime ||
+      (this.options.retentionTime && this.options.store !== false) ||
       hasAsyncSteps
     ) {
       this.options.store = true

@@ -135,6 +135,13 @@ export class Migrations extends EventEmitter<MigrationsEvents> {
     })
 
     try {
+      if (!(await this.#pathExists(migrator["absolutePath"]))) {
+        return []
+      }
+      // Bundled builds serve this directory from a virtual file system, so
+      // MikroORM creating it on disk fails when the disk is read-only.
+      migrator["ensureMigrationsDirExists"] = async () => {}
+
       const res = await migrator.up(options)
       return res
     } finally {
@@ -160,6 +167,11 @@ export class Migrations extends EventEmitter<MigrationsEvents> {
     })
 
     try {
+      if (!(await this.#pathExists(migrator["absolutePath"]))) {
+        return []
+      }
+      migrator["ensureMigrationsDirExists"] = async () => {}
+
       return await migrator.down(options)
     } catch (error) {
       /**
@@ -188,6 +200,12 @@ export class Migrations extends EventEmitter<MigrationsEvents> {
       migrator["umzug"].clearListeners()
       await connection.close(true)
     }
+  }
+
+  async #pathExists(path: string) {
+    return await access(path)
+      .then(() => true)
+      .catch(() => false)
   }
 
   /**

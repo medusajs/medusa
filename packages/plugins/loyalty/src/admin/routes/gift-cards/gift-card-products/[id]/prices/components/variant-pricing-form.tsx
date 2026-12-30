@@ -1,6 +1,8 @@
+import { usePermissions } from "@medusajs/dashboard/hooks";
 import { HttpTypes } from "@medusajs/types";
 import { useMemo } from "react";
 import { UseFormReturn, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
   createDataGridHelper,
   createDataGridPriceColumns,
@@ -17,9 +19,18 @@ type VariantPricingFormProps = {
 };
 
 export const VariantPricingForm = ({ form }: VariantPricingFormProps) => {
+  const { hasPermission } = usePermissions();
   const { store } = useStore();
-  const { regions } = useRegions({ limit: 9999 });
-  const { price_preferences: pricePreferences } = usePricePreferences({});
+  // Region price columns and the tax-inclusive hints are optional: the grid
+  // still edits the currency prices without them.
+  const { regions } = useRegions(
+    { limit: 9999 },
+    { enabled: hasPermission("region:read") }
+  );
+  const { price_preferences: pricePreferences } = usePricePreferences(
+    {},
+    { enabled: hasPermission("price_preference:read") }
+  );
 
   const { setCloseOnEscape } = useRouteModal();
 
@@ -58,11 +69,12 @@ const useVariantPriceGridColumns = ({
   regions?: HttpTypes.AdminRegion[];
   pricePreferences?: HttpTypes.AdminPricePreference[];
 }) => {
+  const { t } = useTranslation();
   return useMemo(() => {
     return [
       columnHelper.column({
         id: "Title",
-        header: "Title",
+        header: t("fields.title"),
         cell: (context) => {
           const entity = context.row.original;
           return (
@@ -85,7 +97,8 @@ const useVariantPriceGridColumns = ({
         getFieldName: (context, value) => {
           return `variants.${context.row.index}.prices.${value}`;
         },
+        t,
       }),
     ];
-  }, [currencies, regions, pricePreferences]);
+  }, [t, currencies, regions, pricePreferences]);
 };

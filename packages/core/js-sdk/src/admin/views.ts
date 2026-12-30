@@ -58,11 +58,14 @@ export class Views {
     query?: SelectParams,
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminViewsEntityColumnsResponse> {
-    return await this.client.fetch(`/admin/views/${entity}/columns`, {
-      method: "GET",
-      headers,
-      query,
-    })
+    return await this.client.fetch(
+      `/admin/views/${encodeURIComponent(entity)}/columns`,
+      {
+        method: "GET",
+        headers,
+        query,
+      }
+    )
   }
 
   /**
@@ -106,11 +109,14 @@ export class Views {
     query?: HttpTypes.AdminGetViewConfigurationsParams,
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminViewConfigurationListResponse> {
-    return await this.client.fetch(`/admin/views/${entity}/configurations`, {
-      method: "GET",
-      headers,
-      query,
-    })
+    return await this.client.fetch(
+      `/admin/views/${encodeURIComponent(entity)}/configurations`,
+      {
+        method: "GET",
+        headers,
+        query,
+      }
+    )
   }
 
   /**
@@ -142,11 +148,14 @@ export class Views {
     body: HttpTypes.AdminCreateViewConfiguration,
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminViewConfigurationResponse> {
-    return await this.client.fetch(`/admin/views/${entity}/configurations`, {
-      method: "POST",
-      headers,
-      body,
-    })
+    return await this.client.fetch(
+      `/admin/views/${encodeURIComponent(entity)}/configurations`,
+      {
+        method: "POST",
+        headers,
+        body,
+      }
+    )
   }
 
   /**
@@ -190,7 +199,7 @@ export class Views {
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminViewConfigurationResponse> {
     return await this.client.fetch(
-      `/admin/views/${entity}/configurations/${id}`,
+      `/admin/views/${encodeURIComponent(entity)}/configurations/${encodeURIComponent(id)}`,
       {
         method: "GET",
         headers,
@@ -228,7 +237,7 @@ export class Views {
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminViewConfigurationResponse> {
     return await this.client.fetch(
-      `/admin/views/${entity}/configurations/${id}`,
+      `/admin/views/${encodeURIComponent(entity)}/configurations/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -261,7 +270,7 @@ export class Views {
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminViewConfigurationDeleteResponse> {
     return await this.client.fetch(
-      `/admin/views/${entity}/configurations/${id}`,
+      `/admin/views/${encodeURIComponent(entity)}/configurations/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -296,7 +305,7 @@ export class Views {
     }
   > {
     return await this.client.fetch(
-      `/admin/views/${entity}/configurations/active`,
+      `/admin/views/${encodeURIComponent(entity)}/configurations/active`,
       {
         method: "GET",
         headers,
@@ -330,7 +339,7 @@ export class Views {
     headers?: ClientHeaders
   ): Promise<{ success: boolean }> {
     return await this.client.fetch(
-      `/admin/views/${entity}/configurations/active`,
+      `/admin/views/${encodeURIComponent(entity)}/configurations/active`,
       {
         method: "POST",
         headers,

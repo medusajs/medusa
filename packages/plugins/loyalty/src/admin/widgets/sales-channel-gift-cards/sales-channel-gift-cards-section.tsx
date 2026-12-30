@@ -1,10 +1,17 @@
-/* eslint-disable @medusajs/widget-must-have-default-export */
-/* eslint-disable @medusajs/widget-must-export-config */
+/* eslint-disable @medusajs/widget-must-have-default-export, @medusajs/widget-must-export-config */
+import { usePermissions } from "@medusajs/dashboard/hooks";
 import { PencilSquare, Trash } from "@medusajs/icons";
 import { AdminSalesChannel, HttpTypes } from "@medusajs/types";
-import { Checkbox, Container, toast, usePrompt } from "@medusajs/ui";
-import { RowSelectionState, createColumnHelper } from "@tanstack/react-table";
+import {
+  Checkbox,
+  Container,
+  createDataTableColumnHelper,
+  DataTableRowSelectionState,
+  toast,
+  usePrompt,
+} from "@medusajs/ui";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { ActionMenu } from "../../components/action-menu";
 import { DataTable } from "../../components/data-table";
@@ -17,6 +24,17 @@ import { useGiftCardProductsTableQuery } from "./use-gift-card-products-table-qu
 
 const PAGE_SIZE = 10;
 
+const MANAGE_CHANNEL_PRODUCTS_PERMISSIONS = [
+  "sales_channel:update",
+  "product:update",
+] as const;
+
+const useCanManageChannelProducts = () => {
+  const { hasAllPermissions } = usePermissions();
+
+  return hasAllPermissions([...MANAGE_CHANNEL_PRODUCTS_PERMISSIONS]);
+};
+
 type SalesChannelGiftCardsSectionProps = {
   salesChannel: AdminSalesChannel;
 };
@@ -24,7 +42,8 @@ type SalesChannelGiftCardsSectionProps = {
 export const SalesChannelGiftCardsSection = ({
   salesChannel,
 }: SalesChannelGiftCardsSectionProps) => {
-  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+  const { t } = useTranslation();
+  const [rowSelection, setRowSelection] = useState<DataTableRowSelectionState>({});
   const { searchParams, raw } = useGiftCardProductsTableQuery({
     pageSize: PAGE_SIZE,
   });
@@ -40,7 +59,8 @@ export const SalesChannelGiftCardsSection = ({
     sales_channel_id: [salesChannel.id],
     is_giftcard: true,
   });
-  const columns = useColumns({ salesChannel });
+  const canManageProducts = useCanManageChannelProducts();
+  const columns = useColumns({ salesChannel, canManageProducts });
   const filters = useGiftCardProductsFilters();
   const { mutateAsync } = useSalesChannelRemoveProducts(salesChannel.id);
   const prompt = usePrompt();
@@ -49,10 +69,13 @@ export const SalesChannelGiftCardsSection = ({
     const ids = Object.keys(rowSelection);
 
     const result = await prompt({
-      title: "Are you sure?",
-      description: `Are you sure you want to remove ${ids.length} gift card products from ${salesChannel.name}?`,
-      confirmText: "Remove",
-      cancelText: "Cancel",
+      title: t("general.areYouSure"),
+      description: t("giftCardProducts.removeWarning", {
+        count: ids.length,
+        salesChannel: salesChannel.name,
+      }),
+      confirmText: t("actions.remove"),
+      cancelText: t("actions.cancel"),
     });
 
     if (!result) {
@@ -61,7 +84,7 @@ export const SalesChannelGiftCardsSection = ({
 
     await mutateAsync(ids, {
       onSuccess: () => {
-        toast.success("Gift card product(s) removed");
+        toast.success(t("giftCardProducts.removeSuccessToast"));
         setRowSelection({});
       },
       onError: (error: { message: string }) => {
@@ -79,17 +102,21 @@ export const SalesChannelGiftCardsSection = ({
   return (
     <Container className="divide-y p-0">
       <DataTable
-        heading="Gift Card Products"
+        heading={t("giftCardProducts.domain")}
         data={products ?? []}
         columns={columns}
         pageSize={PAGE_SIZE}
-        commands={[
-          {
-            action: handleRemove,
-            label: "Remove",
-            shortcut: "r",
-          },
-        ]}
+        commands={
+          canManageProducts
+            ? [
+                {
+                  action: handleRemove,
+                  label: t("actions.remove"),
+                  shortcut: "r",
+                },
+              ]
+            : []
+        }
         rowCount={count}
         pagination
         search
@@ -100,61 +127,42 @@ export const SalesChannelGiftCardsSection = ({
         navigateTo={(row: HttpTypes.AdminProduct) => `/products/${row.id}`}
         isLoading={isLoading}
         orderBy={[
-          { key: "title", label: "Title" },
-          { key: "status", label: "Status" },
-          { key: "created_at", label: "Created At" },
-          { key: "updated_at", label: "Updated At" },
+          { key: "title", label: t("fields.title") },
+          { key: "status", label: t("fields.status") },
+          { key: "created_at", label: t("fields.createdAt") },
+          { key: "updated_at", label: t("fields.updatedAt") },
         ]}
         queryObject={raw}
         emptyState={emptyState}
-        actions={[
-          {
-            label: "Add",
-            to: `/gift-cards/gift-card-products/${salesChannel.id}/add-gift-card-products`,
-          },
-        ]}
+        actions={
+          canManageProducts
+            ? [
+                {
+                  label: t("actions.add"),
+                  to: `/gift-cards/gift-card-products/${salesChannel.id}/add-gift-card-products`,
+                },
+              ]
+            : []
+        }
       />
     </Container>
   );
 };
 
-const columnHelper = createColumnHelper<HttpTypes.AdminProduct>();
+const columnHelper = createDataTableColumnHelper<HttpTypes.AdminProduct>();
 
-const useColumns = ({ salesChannel }: { salesChannel: AdminSalesChannel }) => {
+const useColumns = ({
+  salesChannel,
+  canManageProducts,
+}: {
+  salesChannel: AdminSalesChannel;
+  canManageProducts: boolean;
+}) => {
   const base = useProductTableColumns();
 
   return useMemo(
     () => [
-      columnHelper.display({
-        id: "select",
-        header: ({ table }) => {
-          return (
-            <Checkbox
-              checked={
-                table.getIsSomePageRowsSelected()
-                  ? "indeterminate"
-                  : table.getIsAllPageRowsSelected()
-              }
-              onCheckedChange={(value) =>
-                table.getRowModel().rows.forEach((row) => {
-                  row.toggleSelected(!!value);
-                })
-              }
-            />
-          );
-        },
-        cell: ({ row }) => {
-          return (
-            <Checkbox
-              checked={row.getIsSelected()}
-              onCheckedChange={(value) => row.toggleSelected(!!value)}
-              onClick={(e) => {
-                e.stopPropagation();
-              }}
-            />
-          );
-        },
-      }),
+      ...(canManageProducts ? [selectColumn] : []),
       ...base,
       columnHelper.display({
         id: "actions",
@@ -164,29 +172,65 @@ const useColumns = ({ salesChannel }: { salesChannel: AdminSalesChannel }) => {
               <ProductListCellActions
                 productId={row.original.id}
                 salesChannelId={salesChannel.id}
+                canManageProducts={canManageProducts}
               />
             </div>
           );
         },
       }),
     ],
-    [base]
+    [base, canManageProducts]
   );
 };
+
+const selectColumn = columnHelper.display({
+  id: "select",
+  header: ({ table }) => {
+    return (
+      <Checkbox
+        checked={
+          !table.getIsAllPageRowsSelected() &&
+          table.getIsSomePageRowsSelected()
+            ? "indeterminate"
+            : table.getIsAllPageRowsSelected()
+        }
+        onCheckedChange={(value) =>
+          table.getRowModel().rows.forEach((row) => {
+            row.toggleSelected(!!value);
+          })
+        }
+      />
+    );
+  },
+  cell: ({ row }) => {
+    return (
+      <Checkbox
+        checked={row.getIsSelected()}
+        onCheckedChange={(value) => row.toggleSelected(!!value)}
+        onClick={(e) => {
+          e.stopPropagation();
+        }}
+      />
+    );
+  },
+});
 
 const ProductListCellActions = ({
   salesChannelId,
   productId,
+  canManageProducts,
 }: {
   productId: string;
   salesChannelId: string;
+  canManageProducts: boolean;
 }) => {
+  const { t } = useTranslation();
   const { mutateAsync } = useSalesChannelRemoveProducts(salesChannelId);
 
   const onRemove = async () => {
     await mutateAsync([productId], {
       onSuccess: () => {
-        toast.success("Gift card product(s) removed");
+        toast.success(t("giftCardProducts.removeSuccessToast"));
       },
       onError: (e: { message: string }) => {
         toast.error(e.message);
@@ -201,19 +245,21 @@ const ProductListCellActions = ({
           actions: [
             {
               icon: <PencilSquare />,
-              label: "Edit",
+              label: t("actions.edit"),
               to: `/gift-cards/gift-card-products/${productId}`,
             },
           ],
         },
         {
-          actions: [
-            {
-              icon: <Trash />,
-              label: "Remove",
-              onClick: onRemove,
-            },
-          ],
+          actions: canManageProducts
+            ? [
+                {
+                  icon: <Trash />,
+                  label: t("actions.remove"),
+                  onClick: onRemove,
+                },
+              ]
+            : [],
         },
       ]}
     />

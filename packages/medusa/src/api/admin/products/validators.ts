@@ -105,6 +105,7 @@ export const AdminUpdateProductOptionValues = z.object({
     )
     .optional(),
   remove: z.array(z.string()).optional(),
+  ranks: z.record(z.string(), z.number().int()).optional(),
 })
 
 export type AdminLinkProductOptionsType = z.infer<
@@ -122,6 +123,7 @@ export const AdminLinkProductOptions = z.object({
     .optional(),
   remove: z.array(z.string()).optional(),
   update: z.array(AdminUpdateProductOptionValues).optional(),
+  ranks: z.record(z.string(), z.number().int()).optional(),
 })
 
 export type AdminUpdateProductOptionType = z.infer<typeof UpdateProductOption>
@@ -283,15 +285,18 @@ export const UpdateProduct = z
     title: z.string().optional(),
     discountable: booleanString().optional(),
     is_giftcard: booleanString().optional(),
-    options: z.any().superRefine((val, ctx) => {
-      if (val !== undefined) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message:
-            "The 'options' property was removed in version 2.16.0. Please remove it from your request payload.",
-        })
-      }
-    }),
+    options: z
+      .any()
+      .optional()
+      .superRefine((val, ctx) => {
+        if (val !== undefined) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message:
+              "The 'options' property was removed in version 2.16.0. Please remove it from your request payload.",
+          })
+        }
+      }),
     option_ids: z.array(z.string()).optional(),
     variants: z.array(UpdateProductVariant).optional(),
     status: statusEnum.optional(),
@@ -388,6 +393,11 @@ export const AdminBatchImageVariant = z.object({
   remove: z.array(z.string()).optional(),
 }) satisfies ZodType<HttpTypes.AdminBatchImageVariantRequest>
 export type AdminBatchImageVariantType = z.infer<typeof AdminBatchImageVariant>
+
+export const AdminGetProductVariantImagesParams = createFindParams({
+  offset: 0,
+  limit: 50,
+})
 
 export const AdminBatchVariantImages = z.object({
   add: z.array(z.string()).optional(),

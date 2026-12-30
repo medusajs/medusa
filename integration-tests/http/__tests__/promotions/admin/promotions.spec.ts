@@ -11,6 +11,7 @@ import {
   generateStoreHeaders,
 } from "../../../../helpers/create-admin-user"
 import { setupTaxStructure } from "../../../../modules/__tests__/fixtures/tax"
+import { createAuthenticatedCustomer } from "../../../../modules/helpers/create-authenticated-customer"
 import { medusaTshirtProduct } from "../../../__fixtures__/product"
 import {
   updateCampaignsWorkflow,
@@ -319,6 +320,84 @@ medusaIntegrationTestRunner({
           )
         })
 
+        it("should create and update a promotion with line_item_min_quantity", async () => {
+          const created = await api.post(
+            `/admin/promotions`,
+            {
+              ...standardPromotionPayload,
+              application_method: {
+                ...standardPromotionPayload.application_method,
+                type: "percentage",
+                value: 5,
+                line_item_min_quantity: 3,
+              },
+            },
+            adminHeaders
+          )
+
+          expect(created.status).toEqual(200)
+          expect(created.data.promotion.application_method).toEqual(
+            expect.objectContaining({ line_item_min_quantity: 3 })
+          )
+
+          const updated = await api.post(
+            `/admin/promotions/${created.data.promotion.id}`,
+            { application_method: { line_item_min_quantity: null } },
+            adminHeaders
+          )
+
+          expect(updated.status).toEqual(200)
+          expect(updated.data.promotion.application_method).toEqual(
+            expect.objectContaining({ line_item_min_quantity: null })
+          )
+        })
+
+        it("should throw an error if line_item_min_quantity is passed for a non-items target type", async () => {
+          const { response } = await api
+            .post(
+              `/admin/promotions`,
+              {
+                ...standardPromotionPayload,
+                application_method: {
+                  type: "percentage",
+                  target_type: "order",
+                  allocation: "across",
+                  value: 5,
+                  line_item_min_quantity: 3,
+                },
+              },
+              adminHeaders
+            )
+            .catch((e) => e)
+
+          expect(response.status).toEqual(400)
+          expect(response.data.message).toContain(
+            "application_method.line_item_min_quantity is only allowed when application_method.target_type is 'items'"
+          )
+        })
+
+        it.each([0, 1.5])(
+          "should throw an error if line_item_min_quantity is %s",
+          async (minQuantity) => {
+            const { response } = await api
+              .post(
+                `/admin/promotions`,
+                {
+                  ...standardPromotionPayload,
+                  application_method: {
+                    ...standardPromotionPayload.application_method,
+                    line_item_min_quantity: minQuantity,
+                  },
+                },
+                adminHeaders
+              )
+              .catch((e) => e)
+
+            expect(response.status).toEqual(400)
+            expect(response.data.message).toContain("line_item_min_quantity")
+          }
+        )
+
         it("should throw an error if buy_rules params are not passed", async () => {
           const { response } = await api
             .post(
@@ -510,6 +589,165 @@ medusaIntegrationTestRunner({
               ],
             })
           )
+        })
+
+        describe("target_selection_strategy", () => {
+          const buygetApplicationMethod = {
+            target_type: "items",
+            type: "percentage",
+            allocation: "each",
+            value: 100,
+            max_quantity: 1,
+            apply_to_quantity: 1,
+            buy_rules_min_quantity: 3,
+            target_rules: [promotionRule],
+            buy_rules: [promotionRule],
+          }
+
+          it("should create a buyget promotion with cheapest_first", async () => {
+            const response = await api.post(
+              `/admin/promotions`,
+              {
+                code: "BUY4PAY3",
+                type: PromotionType.BUYGET,
+                status: PromotionStatus.ACTIVE,
+                application_method: {
+                  ...buygetApplicationMethod,
+                  target_selection_strategy: "cheapest_first",
+                },
+              },
+              adminHeaders
+            )
+
+            expect(response.status).toEqual(200)
+            expect(response.data.promotion).toEqual(
+              expect.objectContaining({
+                code: "BUY4PAY3",
+                type: "buyget",
+                application_method: expect.objectContaining({
+                  target_selection_strategy: "cheapest_first",
+                }),
+              })
+            )
+          })
+
+          it("should default to most_expensive_first when not set", async () => {
+            const response = await api.post(
+              `/admin/promotions`,
+              {
+                code: "BUY4PAY3_DEFAULT",
+                type: PromotionType.BUYGET,
+                status: PromotionStatus.ACTIVE,
+                application_method: buygetApplicationMethod,
+              },
+              adminHeaders
+            )
+
+            expect(response.status).toEqual(200)
+            expect(
+              response.data.promotion.application_method
+                .target_selection_strategy
+            ).toEqual("most_expensive_first")
+          })
+
+          it("should throw an error when cheapest_first is set on a standard promotion", async () => {
+            const { response } = await api
+              .post(
+                `/admin/promotions`,
+                {
+                  code: "STANDARD_CHEAPEST",
+                  type: PromotionType.STANDARD,
+                  status: PromotionStatus.ACTIVE,
+                  application_method: {
+                    target_type: "items",
+                    type: "fixed",
+                    allocation: "each",
+                    value: 100,
+                    max_quantity: 1,
+                    currency_code: "usd",
+                    target_rules: [promotionRule],
+                    target_selection_strategy: "cheapest_first",
+                  },
+                },
+                adminHeaders
+              )
+              .catch((e) => e)
+
+            expect(response.status).toEqual(400)
+            expect(response.data.message).toEqual(
+              "application_method.target_selection_strategy 'cheapest_first' is only allowed for Promotion type of buyget"
+            )
+          })
+
+          it("should throw an error when the value is unknown", async () => {
+            const { response } = await api
+              .post(
+                `/admin/promotions`,
+                {
+                  code: "BUY4PAY3_UNKNOWN",
+                  type: PromotionType.BUYGET,
+                  status: PromotionStatus.ACTIVE,
+                  application_method: {
+                    ...buygetApplicationMethod,
+                    target_selection_strategy: "random_first",
+                  },
+                },
+                adminHeaders
+              )
+              .catch((e) => e)
+
+            expect(response.status).toEqual(400)
+          })
+
+          it("should update target_selection_strategy on a buyget promotion", async () => {
+            const buygetPromotion = (
+              await api.post(
+                `/admin/promotions`,
+                {
+                  code: "BUY4PAY3_UPDATE",
+                  type: PromotionType.BUYGET,
+                  status: PromotionStatus.ACTIVE,
+                  application_method: buygetApplicationMethod,
+                },
+                adminHeaders
+              )
+            ).data.promotion
+
+            const response = await api.post(
+              `/admin/promotions/${buygetPromotion.id}`,
+              {
+                application_method: {
+                  target_selection_strategy: "cheapest_first",
+                },
+              },
+              adminHeaders
+            )
+
+            expect(response.status).toEqual(200)
+            expect(
+              response.data.promotion.application_method
+                .target_selection_strategy
+            ).toEqual("cheapest_first")
+          })
+
+          it("should throw an error when updating a standard promotion to cheapest_first", async () => {
+            const { response } = await api
+              .post(
+                `/admin/promotions/${standardPromotion.id}`,
+                {
+                  application_method: {
+                    target_selection_strategy: "cheapest_first",
+                  },
+                },
+                adminHeaders
+              )
+              .catch((e) => e)
+
+            expect(response.status).toEqual(400)
+            expect(response.data.message).toEqual(
+              "application_method.target_selection_strategy 'cheapest_first' is only allowed for Promotion type of buyget"
+            )
+          })
         })
 
         describe("with cart", () => {
@@ -3822,6 +4060,13 @@ medusaIntegrationTestRunner({
                 field_type: "multiselect",
               }),
               expect.objectContaining({
+                id: "customer",
+                value: "customer.id",
+                label: "Customer",
+                required: false,
+                field_type: "multiselect",
+              }),
+              expect.objectContaining({
                 id: "region",
                 value: "region.id",
                 label: "Region",
@@ -4047,6 +4292,107 @@ medusaIntegrationTestRunner({
               value: group.id,
             },
           ])
+
+          const customer = (
+            await api.post(
+              "/admin/customers",
+              { email: "jane@example.com", first_name: "Jane" },
+              adminHeaders
+            )
+          ).data.customer
+
+          response = await api.get(
+            `/admin/promotions/rule-value-options/rules/customer?q=jane`,
+            adminHeaders
+          )
+
+          expect(response.status).toEqual(200)
+          expect(response.data.values).toEqual([
+            {
+              label: "jane@example.com (Jane, no account)",
+              value: customer.id,
+            },
+          ])
+
+          const publishableKey = await generatePublishableKey(appContainer)
+          const { customer: registeredCustomer } =
+            await createAuthenticatedCustomer(
+              api,
+              generateStoreHeaders({ publishableKey }),
+              {
+                email: "jane@example.com",
+                first_name: "Jane",
+                last_name: "Doe",
+              }
+            )
+
+          response = await api.get(
+            `/admin/promotions/rule-value-options/rules/customer?q=jane`,
+            adminHeaders
+          )
+
+          expect(response.status).toEqual(200)
+          expect(response.data.values).toHaveLength(2)
+          expect(response.data.values).toEqual(
+            expect.arrayContaining([
+              {
+                label: "jane@example.com (Jane, no account)",
+                value: customer.id,
+              },
+              {
+                label: "jane@example.com (Jane Doe)",
+                value: registeredCustomer.id,
+              },
+            ])
+          )
+
+          const customerPromotion = (
+            await api.post(
+              `/admin/promotions`,
+              {
+                code: "CUSTOMER_LABELS",
+                type: PromotionType.STANDARD,
+                status: PromotionStatus.ACTIVE,
+                rules: [
+                  {
+                    attribute: "customer.id",
+                    operator: "in",
+                    values: [customer.id, registeredCustomer.id],
+                  },
+                ],
+                application_method: {
+                  type: "percentage",
+                  target_type: "items",
+                  allocation: "across",
+                  value: 10,
+                },
+              },
+              adminHeaders
+            )
+          ).data.promotion
+
+          response = await api.get(
+            `/admin/promotions/${customerPromotion.id}/rules`,
+            adminHeaders
+          )
+
+          expect(response.status).toEqual(200)
+          expect(
+            response.data.rules.find(
+              (rule) => rule.attribute === "customer.id"
+            ).values
+          ).toEqual(
+            expect.arrayContaining([
+              {
+                label: "jane@example.com (Jane, no account)",
+                value: customer.id,
+              },
+              {
+                label: "jane@example.com (Jane Doe)",
+                value: registeredCustomer.id,
+              },
+            ])
+          )
 
           const salesChannel = (
             await api.post(

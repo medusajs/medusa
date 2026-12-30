@@ -1,7 +1,9 @@
 import { ContainerRegistrationKeys } from "@medusajs/utils"
+import { generateKeyPairSync } from "crypto"
 import { join } from "path"
 import { container } from "../../container"
 import { logger } from "../../logger"
+import { ConfigManager } from "../config"
 import { configLoader } from "../loader"
 
 describe("configLoader", () => {
@@ -69,6 +71,45 @@ describe("configLoader", () => {
     expect(configModule.projectConfig.http).toBeDefined()
     expect(configModule.projectConfig.http.jwtSecret).toBe("supersecret")
     expect(configModule.projectConfig.http.cookieSecret).toBe("supersecret")
+  })
+
+  describe("jwtPublicKey", () => {
+    const { publicKey } = generateKeyPairSync("rsa", {
+      modulusLength: 2048,
+      publicKeyEncoding: { type: "spki", format: "pem" },
+      privateKeyEncoding: { type: "pkcs8", format: "pem" },
+    })
+    const loadWithHttp = (http: Record<string, unknown>) =>
+      new ConfigManager().loadConfig({
+        projectConfig: {
+          projectConfig: {
+            http: {
+              jwtSecret: "secret",
+              cookieSecret: "secret",
+              ...http,
+            },
+          },
+        } as any,
+        baseDir: entryDirectory,
+      })
+
+    it("should throw outside production when the public key can't be parsed", () => {
+      expect(() =>
+        loadWithHttp({
+          jwtPublicKey: publicKey.replace(/\n/g, "\\n"),
+          jwtOptions: { algorithm: "RS256" },
+        })
+      ).toThrow("http.jwtPublicKey")
+    })
+
+    it("should load a public key that can be parsed", () => {
+      const config = loadWithHttp({
+        jwtPublicKey: publicKey,
+        jwtOptions: { algorithm: "RS256" },
+      })
+
+      expect(config.projectConfig.http.jwtPublicKey).toBe(publicKey)
+    })
   })
 
   it("should fail on config file errors", async () => {

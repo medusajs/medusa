@@ -54,7 +54,7 @@ export class PricePreference {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminPricePreferenceResponse>(
-      `/admin/price-preferences/${id}`,
+      `/admin/price-preferences/${encodeURIComponent(id)}`,
       {
         method: "GET",
         headers,
@@ -185,7 +185,7 @@ export class PricePreference {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminPricePreferenceResponse>(
-      `/admin/price-preferences/${id}`,
+      `/admin/price-preferences/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -212,7 +212,7 @@ export class PricePreference {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminPricePreferenceDeleteResponse>(
-      `/admin/price-preferences/${id}`,
+      `/admin/price-preferences/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,

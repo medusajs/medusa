@@ -31,7 +31,7 @@ export class FulfillmentSet {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminFulfillmentSetDeleteResponse>(
-      `/admin/fulfillment-sets/${id}`,
+      `/admin/fulfillment-sets/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -69,7 +69,7 @@ export class FulfillmentSet {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminFulfillmentSetResponse>(
-      `/admin/fulfillment-sets/${id}/service-zones`,
+      `/admin/fulfillment-sets/${encodeURIComponent(id)}/service-zones`,
       {
         method: "POST",
         headers,
@@ -127,7 +127,7 @@ export class FulfillmentSet {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminServiceZoneResponse>(
-      `/admin/fulfillment-sets/${fulfillmentSetId}/service-zones/${serviceZoneId}`,
+      `/admin/fulfillment-sets/${encodeURIComponent(fulfillmentSetId)}/service-zones/${encodeURIComponent(serviceZoneId)}`,
       {
         method: "GET",
         headers,
@@ -168,7 +168,7 @@ export class FulfillmentSet {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminFulfillmentSetResponse>(
-      `/admin/fulfillment-sets/${fulfillmentSetId}/service-zones/${serviceZoneId}`,
+      `/admin/fulfillment-sets/${encodeURIComponent(fulfillmentSetId)}/service-zones/${encodeURIComponent(serviceZoneId)}`,
       {
         method: "POST",
         headers,
@@ -203,7 +203,7 @@ export class FulfillmentSet {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminServiceZoneDeleteResponse>(
-      `/admin/fulfillment-sets/${fulfillmentSetId}/service-zones/${serviceZoneId}`,
+      `/admin/fulfillment-sets/${encodeURIComponent(fulfillmentSetId)}/service-zones/${encodeURIComponent(serviceZoneId)}`,
       {
         method: "DELETE",
         headers,

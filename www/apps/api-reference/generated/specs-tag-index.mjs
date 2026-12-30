@@ -6,6 +6,10 @@ export const specsTagIndex = {
       "admin_api-keys_{id}_revoke.yaml",
       "admin_api-keys_{id}_sales-channels.yaml"
     ],
+    "audit-logs": [
+      "admin_audit-logs.yaml",
+      "admin_audit-logs_{id}.yaml"
+    ],
     "campaigns": [
       "admin_campaigns.yaml",
       "admin_campaigns_{id}.yaml",
@@ -43,6 +47,7 @@ export const specsTagIndex = {
     ],
     "customers": [
       "admin_customers.yaml",
+      "admin_customers_export.yaml",
       "admin_customers_{id}.yaml",
       "admin_customers_{id}_addresses.yaml",
       "admin_customers_{id}_addresses_{address_id}.yaml",
@@ -62,6 +67,20 @@ export const specsTagIndex = {
       "admin_draft-orders_{id}_edit_shipping-methods.yaml",
       "admin_draft-orders_{id}_edit_shipping-methods_method_{method_id}.yaml",
       "admin_draft-orders_{id}_edit_shipping-methods_{action_id}.yaml"
+    ],
+    "events": [
+      "admin_events_delivered.yaml",
+      "admin_events_delivered_{id}.yaml",
+      "admin_events_delivered_{id}_payload.yaml",
+      "admin_events_failed.yaml",
+      "admin_events_failed_discard.yaml",
+      "admin_events_failed_retry.yaml",
+      "admin_events_failed_retry_preview.yaml",
+      "admin_events_failed_{id}.yaml",
+      "admin_events_failed_{id}_payload.yaml",
+      "admin_events_queue.yaml",
+      "admin_events_subscribers.yaml",
+      "admin_events_summary.yaml"
     ],
     "exchanges": [
       "admin_exchanges.yaml",
@@ -125,6 +144,9 @@ export const specsTagIndex = {
     "locales": [
       "admin_locales.yaml",
       "admin_locales_{code}.yaml"
+    ],
+    "modules": [
+      "admin_modules.yaml"
     ],
     "notifications": [
       "admin_notifications.yaml",
@@ -230,6 +252,7 @@ export const specsTagIndex = {
       "admin_products_{id}_variants_batch.yaml",
       "admin_products_{id}_variants_inventory-items_batch.yaml",
       "admin_products_{id}_variants_{variant_id}.yaml",
+      "admin_products_{id}_variants_{variant_id}_images.yaml",
       "admin_products_{id}_variants_{variant_id}_images_batch.yaml",
       "admin_products_{id}_variants_{variant_id}_inventory-items.yaml",
       "admin_products_{id}_variants_{variant_id}_inventory-items_{inventory_item_id}.yaml"
@@ -286,6 +309,11 @@ export const specsTagIndex = {
       "admin_sales-channels_{id}.yaml",
       "admin_sales-channels_{id}_products.yaml"
     ],
+    "search-indexes": [
+      "admin_search-indexes.yaml",
+      "admin_search-indexes_{id}.yaml",
+      "admin_search-indexes_{id}_reindex.yaml"
+    ],
     "search": [
       "admin_search.yaml"
     ],
@@ -313,6 +341,7 @@ export const specsTagIndex = {
       "admin_store-credit-accounts.yaml",
       "admin_store-credit-accounts_{id}.yaml",
       "admin_store-credit-accounts_{id}_credit.yaml",
+      "admin_store-credit-accounts_{id}_debit.yaml",
       "admin_store-credit-accounts_{id}_transactions.yaml"
     ],
     "stores": [
@@ -350,7 +379,9 @@ export const specsTagIndex = {
       "admin_users_me.yaml",
       "admin_users_{id}.yaml",
       "admin_users_{id}_auth-providers.yaml",
-      "admin_users_{id}_reset-password.yaml"
+      "admin_users_{id}_reset-password.yaml",
+      "admin_users_{id}_roles.yaml",
+      "admin_users_{id}_roles_{role_id}.yaml"
     ],
     "views": [
       "admin_views_entities.yaml",
@@ -362,6 +393,8 @@ export const specsTagIndex = {
     "workflows-executions": [
       "admin_workflows-executions.yaml",
       "admin_workflows-executions_{id}.yaml",
+      "admin_workflows-executions_{workflow_id}_cancel.yaml",
+      "admin_workflows-executions_{workflow_id}_compensation_retry.yaml",
       "admin_workflows-executions_{workflow_id}_run.yaml",
       "admin_workflows-executions_{workflow_id}_steps_failure.yaml",
       "admin_workflows-executions_{workflow_id}_steps_success.yaml",
@@ -454,7 +487,8 @@ export const specsTagIndex = {
     ],
     "payment-collections": [
       "store_payment-collections.yaml",
-      "store_payment-collections_{id}_payment-sessions.yaml"
+      "store_payment-collections_{id}_payment-sessions.yaml",
+      "store_payment-collections_{id}_payment-sessions_{session_id}.yaml"
     ],
     "payment-providers": [
       "store_payment-providers.yaml"
@@ -492,6 +526,9 @@ export const specsTagIndex = {
     ],
     "returns": [
       "store_returns.yaml"
+    ],
+    "search": [
+      "store_search.yaml"
     ],
     "shipping-options": [
       "store_shipping-options.yaml",
