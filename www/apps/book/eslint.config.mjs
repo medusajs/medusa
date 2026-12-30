@@ -30,6 +30,7 @@ export default [
       "**/public",
       "**/.eslintrc.js",
       "generated",
+      "**/__tests__",
     ],
   },
   ...compat.extends(
