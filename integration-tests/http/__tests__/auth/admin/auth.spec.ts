@@ -797,6 +797,115 @@ medusaIntegrationTestRunner({
       expect(freshRefresh.data).toEqual({ token: expect.any(String) })
     })
 
+    describe("sessions of deleted actors", () => {
+      const createSession = async (actorType: string, email: string) => {
+        const login = await api.post(`/auth/${actorType}/emailpass`, {
+          email,
+          password: "somepassword",
+        })
+        const response = await api.post(
+          "/auth/session",
+          {},
+          { headers: { authorization: `Bearer ${login.data.token}` } }
+        )
+
+        return response.headers["set-cookie"][0].split(";")[0]
+      }
+
+      it("should reject the session of a deleted user", async () => {
+        const email = "deleted@medusa.js"
+        const { user } = await createAdminUser(
+          dbConnection,
+          { headers: {} },
+          container,
+          { email }
+        )
+        const cookieHeaders = {
+          headers: { Cookie: await createSession("user", email) },
+        }
+
+        const beforeDelete = await api.get("/admin/customers", cookieHeaders)
+        expect(beforeDelete.status).toEqual(200)
+
+        await api.delete(`/admin/users/${user.id}`, adminHeaders)
+
+        const afterDelete = await api
+          .get("/admin/customers", cookieHeaders)
+          .catch((e) => e.response)
+        expect(afterDelete.status).toEqual(401)
+      })
+
+      it("should reject the session of a deleted user whose auth identity is kept for another actor", async () => {
+        const email = "deleted-shared@medusa.js"
+        const { user, authIdentity } = await createAdminUser(
+          dbConnection,
+          { headers: {} },
+          container,
+          { email }
+        )
+        const authModule: IAuthModuleService = container.resolve(Modules.AUTH)
+        await authModule.updateAuthIdentities({
+          id: authIdentity.id,
+          app_metadata: { user_id: user.id, customer_id: "cus_123" },
+        })
+        const publishableKey = await generatePublishableKey(container)
+        const storeHeaders = generateStoreHeaders({ publishableKey })
+        const userCookie = await createSession("user", email)
+        const customerCookie = await createSession("customer", email)
+
+        await api.delete(`/admin/users/${user.id}`, adminHeaders)
+
+        const userResponse = await api
+          .get("/admin/customers", { headers: { Cookie: userCookie } })
+          .catch((e) => e.response)
+        expect(userResponse.status).toEqual(401)
+
+        const customerResponse = await api.get("/store/orders", {
+          headers: { ...storeHeaders.headers, Cookie: customerCookie },
+        })
+        expect(customerResponse.status).toEqual(200)
+      })
+
+      it("should reject the session of a deleted customer", async () => {
+        const email = "deleted-customer@medusa.js"
+        const publishableKey = await generatePublishableKey(container)
+        const storeHeaders = generateStoreHeaders({ publishableKey })
+
+        const signup = await api.post("/auth/customer/emailpass/register", {
+          email,
+          password: "somepassword",
+        })
+        const {
+          data: { customer },
+        } = await api.post(
+          "/store/customers",
+          { email },
+          {
+            headers: {
+              ...storeHeaders.headers,
+              authorization: `Bearer ${signup.data.token}`,
+            },
+          }
+        )
+        const cookieHeaders = {
+          headers: {
+            ...storeHeaders.headers,
+            Cookie: await createSession("customer", email),
+          },
+        }
+
+        const beforeDelete = await api.get("/store/orders", cookieHeaders)
+        expect(beforeDelete.status).toEqual(200)
+
+        await api.delete(`/admin/customers/${customer.id}`, adminHeaders)
+
+        const afterDelete = await api
+          .get("/store/orders", cookieHeaders)
+          .catch((e) => e.response)
+        expect(afterDelete.status).toEqual(401)
+      })
+    })
+
     it("should reject a session created before the password was reset", async () => {
       const email = "admin@medusa.js"
 
