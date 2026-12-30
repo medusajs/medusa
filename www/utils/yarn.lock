@@ -15569,6 +15569,7 @@ __metadata:
     prettier: "npm:^3.4.2"
     rimraf: "npm:^5.0.5"
     typescript: "npm:^6.0.3"
+    vitest: "npm:^2.1.8"
   peerDependencies:
     typedoc: 0.28.x
   languageName: unknown
