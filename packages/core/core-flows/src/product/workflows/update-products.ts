@@ -158,7 +158,7 @@ function preparePreviousImagesQuery({
 }) {
   const { filters } = prepareProductsSelector(input, "images")
 
-  return Object.keys(filters).every((key) => key === "id")
+  return Object.keys(filters).join() === "id"
     ? {
         entity: "product_image",
         fields: ["id", "url"],
