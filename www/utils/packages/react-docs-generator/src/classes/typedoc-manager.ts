@@ -165,6 +165,9 @@ export default class TypedocManager {
 
     if (reflection.type?.type === "reference") {
       reflection = reflection.type.reflection as DeclarationReflection
+      if (!reflection) {
+        return spec
+      }
     }
 
     let signature: SignatureReflection | undefined
@@ -475,14 +478,38 @@ export default class TypedocManager {
         "@",
         defaultValueIndex + "@defaultValue".length
       )
-      normalizedDescription =
+      normalizedDescription = (
         normalizedDescription.slice(0, defaultValueIndex) +
         (possibleEndIndex === -1
           ? ""
           : normalizedDescription.slice(possibleEndIndex))
+      ).trim()
     }
 
     return normalizedDescription
+  }
+
+  // Removes ignored props, and the tags in the descriptions of the
+  // other props, including those that Typedoc has no data of.
+  normalizeProps(spec: Documentation): Documentation {
+    Object.entries(spec.props || {}).forEach(([propName, propDetails]) => {
+      const { description } = propDetails
+      if (!description) {
+        return
+      }
+      if (description.includes("@ignore")) {
+        delete spec.props![propName]
+        return
+      }
+      const defaultValue =
+        propDetails.defaultValue || this.getDescriptionDefaultValue(description)
+      if (defaultValue) {
+        propDetails.defaultValue = defaultValue
+      }
+      propDetails.description = this.normalizeDescription(description)
+    })
+
+    return spec
   }
 
   // Retrieve the description of a reflection (component or prop)
@@ -811,25 +838,32 @@ export default class TypedocManager {
         computed: boolean
       }
     | undefined {
-    let value: string | undefined
-    if (!reflection.defaultValue) {
-      // try to infer default value from description
-      const valueIndexInDescription = description
-        ? description.indexOf("@defaultValue")
-        : -1
-      if (valueIndexInDescription !== -1) {
-        const sliceStart = valueIndexInDescription + "@defaultValue ".length
-        // the default value ends either at the end of the description or
-        // until the next tag.
-        const sliceEnd = description!.indexOf("@", sliceStart)
-        value = description!.slice(
-          sliceStart,
-          sliceEnd !== -1 ? sliceEnd : undefined
-        )
+    return reflection.defaultValue
+      ? {
+          value: JSON.stringify(reflection.defaultValue),
+          computed: false,
+        }
+      : this.getDescriptionDefaultValue(description)
+  }
+
+  // Infers the default value from the `@defaultValue` tag in a description.
+  getDescriptionDefaultValue(description?: string):
+    | {
+        value: string
+        computed: boolean
       }
-    } else {
-      value = JSON.stringify(reflection.defaultValue)
+    | undefined {
+    if (!description?.includes("@defaultValue")) {
+      return undefined
     }
+    const sliceStart =
+      description.indexOf("@defaultValue") + "@defaultValue".length
+    // the default value ends either at the end of the description or
+    // until the next tag.
+    const sliceEnd = description.indexOf("@", sliceStart)
+    const value = description
+      .slice(sliceStart, sliceEnd !== -1 ? sliceEnd : undefined)
+      .trim()
 
     return value
       ? {

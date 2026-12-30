@@ -16,6 +16,34 @@
         "^build"
       ]
     },
+    "typedoc-config#test": {
+      "cache": false
+    },
+    "typedoc-plugin-custom#test": {
+      "dependsOn": [
+        "^build"
+      ],
+      "cache": false
+    },
+    "typedoc-plugin-medusa-theme#test": {
+      "dependsOn": [
+        "^build"
+      ],
+      "cache": false
+    },
+    "typedoc-plugin-workflows#test": {
+      "dependsOn": [
+        "^build"
+      ],
+      "cache": false
+    },
+    "typedoc-generate-references#test": {
+      "dependsOn": [
+        "types#build",
+        "utils#build"
+      ],
+      "cache": false
+    },
     "watch": { },
     "generate:references": {
       "dependsOn": [

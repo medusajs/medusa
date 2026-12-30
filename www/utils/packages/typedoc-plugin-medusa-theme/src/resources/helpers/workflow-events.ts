@@ -46,12 +46,14 @@ export default function () {
           ? commentContent.slice(3).findIndex((c) => c.trim() === "deprecated")
           : -1
         const isDeprecated = deprecatedIndex !== -1
-        const deprecatedText = (
-          isDeprecated ? commentContent[3 + deprecatedIndex] || "" : ""
-        ).trim()
         const since = isDeprecatedOrHasSince
           ? commentContent.slice(3).find((c) => c.trim().startsWith("since: "))
           : undefined
+        const deprecatedMessage = isDeprecated
+          ? commentContent[3 + deprecatedIndex + 1]
+          : undefined
+        const deprecatedText =
+          deprecatedMessage === since ? "" : (deprecatedMessage ?? "").trim()
         const sinceText = (since ? since.replace("since: ", "") : "").trim()
 
         if (isDeprecated) {

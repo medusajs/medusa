@@ -42,7 +42,11 @@ export default function (theme: MarkdownTheme) {
         `${this.flags.isRest ? "... " : ""} **${escapeChars(this.name)}**`
       )
       if (this instanceof DeclarationReflection && this.typeParameters) {
-        md.push(`\`<${this.typeParameters.join(", ")}>\``)
+        md.push(
+          `\`<${this.typeParameters
+            .map((typeParameter) => typeParameter.name)
+            .join(", ")}>\``
+        )
       }
 
       md.push(getType(this))

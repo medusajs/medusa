@@ -223,6 +223,7 @@ export class GenerateCustomNamespacePlugin {
     if (this.scannedComments) {
       return
     }
+    this.readOptions()
     this.currentContext = context
     const fileNames = context.program.getRootFileNames()
 
