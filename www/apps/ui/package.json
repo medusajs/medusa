@@ -13,6 +13,7 @@
     "start:monorepo": "yarn start -p 3005",
     "lint": "eslint app pages components lib src --no-error-on-unmatched-pattern --fix",
     "lint:content": "eslint --no-config-lookup -c .content.eslintrc.mjs app/**/*.mdx --fix --quiet",
+    "test": "vitest",
     "prep": "node ./scripts/prepare.mjs",
     "upload:r2": "node ./scripts/upload-specs-to-r2.mjs",
     "preview": "yarn build:cloudflare && opennextjs-cloudflare preview",
@@ -61,6 +62,8 @@
     "tsconfig": "*",
     "types": "*",
     "typescript": "^6.0.3",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^2.1.8",
     "wrangler": "^4.151.3"
   },
   "engines": {

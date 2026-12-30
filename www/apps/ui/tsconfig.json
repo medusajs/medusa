@@ -15,5 +15,8 @@
     ".next/types/**/*.ts",
     "tailwind.config.js",
     "postcss.config.js",
+  ],
+  "exclude": [
+    "**/__tests__"
   ]
 }
