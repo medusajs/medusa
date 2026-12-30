@@ -37,7 +37,7 @@ function updateCalendarDateTime(
     return createCalendarDateTime(value)
   }
 
-  date.set({
+  return date.set({
     day: value.getDate(),
     month: value.getMonth() + 1,
     year: value.getFullYear(),
@@ -46,8 +46,6 @@ function updateCalendarDateTime(
     second: value.getSeconds(),
     millisecond: value.getMilliseconds(),
   })
-
-  return date
 }
 
 function getDefaultCalendarDate(
@@ -81,13 +79,11 @@ function updateCalendarDate(
     return createCalendarDate(value)
   }
 
-  date.set({
+  return date.set({
     day: value.getDate(),
     month: value.getMonth() + 1,
     year: value.getFullYear(),
   })
-
-  return date
 }
 
 const USES_TIME = new Set<Granularity>(["hour", "minute", "second"])
