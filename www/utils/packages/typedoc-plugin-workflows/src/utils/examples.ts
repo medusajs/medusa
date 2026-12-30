@@ -4,13 +4,15 @@ export default class Examples {
   generateHookExample({
     hookName,
     workflowName,
+    packageName,
     parameter,
   }: {
     hookName: string
     workflowName: string
+    packageName: string
     parameter: ParameterReflection
   }): string {
-    let str = `import { ${workflowName} } from "@medusajs/medusa/core-flows"\n\n`
+    let str = `import { ${workflowName} } from "${packageName}"\n\n`
 
     str += `${workflowName}.hooks.${hookName}(\n\t(async ({`
 

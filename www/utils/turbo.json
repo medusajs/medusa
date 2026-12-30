@@ -31,6 +31,12 @@
       ],
       "cache": false
     },
+    "typedoc-plugin-workflows#test": {
+      "dependsOn": [
+        "^build"
+      ],
+      "cache": false
+    },
     "typedoc-generate-references#test": {
       "dependsOn": [
         "types#build",
