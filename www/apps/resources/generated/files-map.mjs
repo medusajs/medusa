@@ -2556,6 +2556,14 @@ export const filesMap = [
     "pathname": "/references/api_key/interfaces/api_key.UpdateApiKeyDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/api_key/interfaces/api_key.UpdateApiKeyWithIdDTO/page.json",
+    "pathname": "/references/api_key/interfaces/api_key.UpdateApiKeyWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/api_key/interfaces/api_key.UpdateApiKeyWithSelectorDTO/page.json",
+    "pathname": "/references/api_key/interfaces/api_key.UpdateApiKeyWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/api_key/interfaces/api_key.UpsertApiKeyDTO/page.json",
     "pathname": "/references/api_key/interfaces/api_key.UpsertApiKeyDTO"
   },
@@ -5690,6 +5698,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Gift_Card/Workflows_Gift_Card/functions/core_flows.Gift_Card.Workflows_Gift_Card.validateGiftCardRedeemStep/page.json",
     "pathname": "/references/medusa-workflows/validateGiftCardRedeemStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Gift_Card/Workflows_Gift_Card/functions/core_flows.Gift_Card.Workflows_Gift_Card.voidOrderGiftCardsWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/voidOrderGiftCardsWorkflow"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Gift_Card/core_flows.Gift_Card.Steps_Gift_Card/page.json",
@@ -9760,6 +9772,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/Store/core_flows.Store.Workflows_Store"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.claimAccountStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/claimAccountStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.createStoreCreditAccountsStep/page.json",
     "pathname": "/references/medusa-workflows/steps/createStoreCreditAccountsStep"
   },
@@ -9770,6 +9786,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.debitAccountStep/page.json",
     "pathname": "/references/medusa-workflows/steps/debitAccountStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Steps_Store_Credit/functions/core_flows.Store_Credit.Steps_Store_Credit.voidAccountsStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/voidAccountsStep"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Store_Credit/Workflows_Store_Credit/functions/core_flows.Store_Credit.Workflows_Store_Credit.claimStoreCreditAccountWorkflow/page.json",
@@ -13008,6 +13028,14 @@ export const filesMap = [
     "pathname": "/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateStoreCreditAccountStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.VoidOrderGiftCardsWorkflowInput/page.json",
+    "pathname": "/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.VoidOrderGiftCardsWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.ClaimAccountStepInput/page.json",
+    "pathname": "/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.ClaimAccountStepInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.ClaimGiftCardWorkflowInput/page.json",
     "pathname": "/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.ClaimGiftCardWorkflowInput"
   },
@@ -13066,6 +13094,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.UpdateGiftCardsWorkflowInput/page.json",
     "pathname": "/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.UpdateGiftCardsWorkflowInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.VoidAccountsStepInput/page.json",
+    "pathname": "/references/core_flows/plugins_loyalty_src_workflows/types/core_flows.plugins_loyalty_src_workflows.VoidAccountsStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/currency/ICurrencyModuleService/methods/currency.ICurrencyModuleService.listAndCountCurrencies/page.json",
@@ -14648,6 +14680,14 @@ export const filesMap = [
     "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateServiceZoneDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateServiceZoneWithIdDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateServiceZoneWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateServiceZoneWithSelectorDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateServiceZoneWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionDTO/page.json",
     "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionDTO"
   },
@@ -14660,8 +14700,32 @@ export const filesMap = [
     "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionTypeDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionTypeWithIdDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionTypeWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionTypeWithSelectorDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionTypeWithSelectorDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionWithIdDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionWithSelectorDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingOptionWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingProfileDTO/page.json",
     "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingProfileDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingProfileWithIdDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingProfileWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateShippingProfileWithSelectorDTO/page.json",
+    "pathname": "/references/fulfillment/interfaces/fulfillment.UpdateShippingProfileWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/fulfillment/interfaces/fulfillment.UpdateZipGeoZoneDTO/page.json",
@@ -16726,6 +16790,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Product/methods/js_sdk.admin.Product.listOptions/page.json",
     "pathname": "/references/js_sdk/admin/Product/methods/js_sdk.admin.Product.listOptions"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Product/methods/js_sdk.admin.Product.listVariantImages/page.json",
+    "pathname": "/references/js_sdk/admin/Product/methods/js_sdk.admin.Product.listVariantImages"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Product/methods/js_sdk.admin.Product.listVariants/page.json",
@@ -20032,6 +20100,14 @@ export const filesMap = [
     "pathname": "/references/order/interfaces/order.UpdateOrderReturnReasonDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/order/interfaces/order.UpdateOrderReturnReasonWithIdDTO/page.json",
+    "pathname": "/references/order/interfaces/order.UpdateOrderReturnReasonWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/order/interfaces/order.UpdateOrderReturnReasonWithSelectorDTO/page.json",
+    "pathname": "/references/order/interfaces/order.UpdateOrderReturnReasonWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/order/interfaces/order.UpdateOrderReturnWithSelectorDTO/page.json",
     "pathname": "/references/order/interfaces/order.UpdateOrderReturnWithSelectorDTO"
   },
@@ -20672,6 +20748,14 @@ export const filesMap = [
     "pathname": "/references/payment/interfaces/payment.UpdateAccountHolderDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/payment/interfaces/payment.UpdatePaymentCollectionWithIdDTO/page.json",
+    "pathname": "/references/payment/interfaces/payment.UpdatePaymentCollectionWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/payment/interfaces/payment.UpdatePaymentCollectionWithSelectorDTO/page.json",
+    "pathname": "/references/payment/interfaces/payment.UpdatePaymentCollectionWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/payment/interfaces/payment.UpdatePaymentDTO/page.json",
     "pathname": "/references/payment/interfaces/payment.UpdatePaymentDTO"
   },
@@ -21276,12 +21360,28 @@ export const filesMap = [
     "pathname": "/references/pricing/interfaces/pricing.UpdatePricePreferenceDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpdatePricePreferenceWithIdDTO/page.json",
+    "pathname": "/references/pricing/interfaces/pricing.UpdatePricePreferenceWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpdatePricePreferenceWithSelectorDTO/page.json",
+    "pathname": "/references/pricing/interfaces/pricing.UpdatePricePreferenceWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpdatePriceRuleDTO/page.json",
     "pathname": "/references/pricing/interfaces/pricing.UpdatePriceRuleDTO"
   },
   {
     "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpdatePriceSetDTO/page.json",
     "pathname": "/references/pricing/interfaces/pricing.UpdatePriceSetDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpdatePriceSetWithIdDTO/page.json",
+    "pathname": "/references/pricing/interfaces/pricing.UpdatePriceSetWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpdatePriceSetWithSelectorDTO/page.json",
+    "pathname": "/references/pricing/interfaces/pricing.UpdatePriceSetWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/pricing/interfaces/pricing.UpsertPricePreferenceDTO/page.json",
@@ -21928,8 +22028,24 @@ export const filesMap = [
     "pathname": "/references/product/interfaces/product.UpdateProductCategoryDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductCategoryWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductCategoryWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductCategoryWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductCategoryWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductCollectionDTO/page.json",
     "pathname": "/references/product/interfaces/product.UpdateProductCollectionDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductCollectionWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductCollectionWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductCollectionWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductCollectionWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductDTO/page.json",
@@ -21948,16 +22064,64 @@ export const filesMap = [
     "pathname": "/references/product/interfaces/product.UpdateProductOptionValueDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductOptionValueWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductOptionValueWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductOptionValueWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductOptionValueWithSelectorDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductOptionWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductOptionWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductOptionWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductOptionWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductTagDTO/page.json",
     "pathname": "/references/product/interfaces/product.UpdateProductTagDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductTagWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductTagWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductTagWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductTagWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductTypeDTO/page.json",
     "pathname": "/references/product/interfaces/product.UpdateProductTypeDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductTypeWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductTypeWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductTypeWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductTypeWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductVariantDTO/page.json",
     "pathname": "/references/product/interfaces/product.UpdateProductVariantDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductVariantWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductVariantWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductVariantWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductVariantWithSelectorDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductWithIdDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/product/interfaces/product.UpdateProductWithSelectorDTO/page.json",
+    "pathname": "/references/product/interfaces/product.UpdateProductWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/product/interfaces/product.UpsertProductCategoryDTO/page.json",
@@ -23220,6 +23384,14 @@ export const filesMap = [
     "pathname": "/references/region/interfaces/region.UpdateRegionDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/region/interfaces/region.UpdateRegionWithIdDTO/page.json",
+    "pathname": "/references/region/interfaces/region.UpdateRegionWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/region/interfaces/region.UpdateRegionWithSelectorDTO/page.json",
+    "pathname": "/references/region/interfaces/region.UpdateRegionWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/region/interfaces/region.UpsertRegionDTO/page.json",
     "pathname": "/references/region/interfaces/region.UpsertRegionDTO"
   },
@@ -23458,6 +23630,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/sales_channel/interfaces/sales_channel.UpdateSalesChannelDTO/page.json",
     "pathname": "/references/sales_channel/interfaces/sales_channel.UpdateSalesChannelDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/sales_channel/interfaces/sales_channel.UpdateSalesChannelWithIdDTO/page.json",
+    "pathname": "/references/sales_channel/interfaces/sales_channel.UpdateSalesChannelWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/sales_channel/interfaces/sales_channel.UpdateSalesChannelWithSelectorDTO/page.json",
+    "pathname": "/references/sales_channel/interfaces/sales_channel.UpdateSalesChannelWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/sales_channel/interfaces/sales_channel.UpsertSalesChannelDTO/page.json",
@@ -24188,6 +24368,14 @@ export const filesMap = [
     "pathname": "/references/stock_location_next/interfaces/stock_location_next.SoftDeleteReturn"
   },
   {
+    "filePath": "/www/apps/resources/references/stock_location_next/interfaces/stock_location_next.UpdateStockLocationWithIdInput/page.json",
+    "pathname": "/references/stock_location_next/interfaces/stock_location_next.UpdateStockLocationWithIdInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/stock_location_next/interfaces/stock_location_next.UpdateStockLocationWithSelectorInput/page.json",
+    "pathname": "/references/stock_location_next/interfaces/stock_location_next.UpdateStockLocationWithSelectorInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/stock_location_next/interfaces/stock_location_next.UpsertStockLocationInput/page.json",
     "pathname": "/references/stock_location_next/interfaces/stock_location_next.UpsertStockLocationInput"
   },
@@ -24472,6 +24660,14 @@ export const filesMap = [
     "pathname": "/references/store/interfaces/store.UpdateStoreDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/store/interfaces/store.UpdateStoreWithIdDTO/page.json",
+    "pathname": "/references/store/interfaces/store.UpdateStoreWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store/interfaces/store.UpdateStoreWithSelectorDTO/page.json",
+    "pathname": "/references/store/interfaces/store.UpdateStoreWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/store/interfaces/store.UpsertStoreDTO/page.json",
     "pathname": "/references/store/interfaces/store.UpsertStoreDTO"
   },
@@ -24608,6 +24804,10 @@ export const filesMap = [
     "pathname": "/references/store_credit/IModuleService/methods/store_credit.IModuleService.__joinerConfig"
   },
   {
+    "filePath": "/www/apps/resources/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.claimAccount/page.json",
+    "pathname": "/references/store-credit/claimAccount"
+  },
+  {
     "filePath": "/www/apps/resources/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.createStoreCreditAccounts/page.json",
     "pathname": "/references/store-credit/createStoreCreditAccounts"
   },
@@ -24654,6 +24854,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.updateStoreCreditAccounts/page.json",
     "pathname": "/references/store-credit/updateStoreCreditAccounts"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/IStoreCreditModuleService/methods/store_credit.IStoreCreditModuleService.voidAccounts/page.json",
+    "pathname": "/references/store-credit/voidAccounts"
   },
   {
     "filePath": "/www/apps/resources/references/store_credit/interfaces/store_credit.BaseFilterable/page.json",
@@ -24792,6 +24996,10 @@ export const filesMap = [
     "pathname": "/references/store_credit/types/store_credit.ModuleAccountTransaction"
   },
   {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.ModuleClaimAccount/page.json",
+    "pathname": "/references/store_credit/types/store_credit.ModuleClaimAccount"
+  },
+  {
     "filePath": "/www/apps/resources/references/store_credit/types/store_credit.ModuleCreateStoreCreditAccount/page.json",
     "pathname": "/references/store_credit/types/store_credit.ModuleCreateStoreCreditAccount"
   },
@@ -24822,6 +25030,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/store_credit/types/store_credit.ModuleUpdateStoreCreditAccount/page.json",
     "pathname": "/references/store_credit/types/store_credit.ModuleUpdateStoreCreditAccount"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.ModuleVoidAccount/page.json",
+    "pathname": "/references/store_credit/types/store_credit.ModuleVoidAccount"
   },
   {
     "filePath": "/www/apps/resources/references/store_credit/types/store_credit.OperatorMap/page.json",
@@ -27844,6 +28056,10 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminProductVariantDeleteResponse"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminProductVariantImageListParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminProductVariantImageListParams"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminProductVariantInventoryBatchResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminProductVariantInventoryBatchResponse"
   },
@@ -29632,6 +29848,10 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminProductStatus"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminProductVariantImageListResponse/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminProductVariantImageListResponse"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminProductVariantInventoryResponse/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminProductVariantInventoryResponse"
   },
@@ -30474,6 +30694,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.IStockLocationService/page.json",
     "pathname": "/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.IStockLocationService"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.UpdateStockLocationWithIdInput/page.json",
+    "pathname": "/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.UpdateStockLocationWithIdInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.UpdateStockLocationWithSelectorInput/page.json",
+    "pathname": "/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.UpdateStockLocationWithSelectorInput"
   },
   {
     "filePath": "/www/apps/resources/references/types/StockLocationTypes/interfaces/types.StockLocationTypes.UpsertStockLocationInput/page.json",

@@ -16696,6 +16696,14 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                     {
                       "loaded": true,
                       "type": "link",
+                      "path": "/references/store-credit/claimAccount",
+                      "title": "claimAccount",
+                      "description": "",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "link",
                       "path": "/references/store-credit/createStoreCreditAccounts",
                       "title": "createStoreCreditAccounts",
                       "description": "",
@@ -16786,6 +16794,14 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "link",
                       "path": "/references/store-credit/updateStoreCreditAccounts",
                       "title": "updateStoreCreditAccounts",
+                      "description": "",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "link",
+                      "path": "/references/store-credit/voidAccounts",
+                      "title": "voidAccounts",
                       "description": "",
                       "children": []
                     }
