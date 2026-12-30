@@ -623,6 +623,9 @@
   "POST /admin/products/{productid}/images/{imageid}/variants/batch": {
     "js-sdk": "sdk.admin.product.batchImageVariants(\"prod_123\", \"img_123\", {\n  add: [\"variant_123\", \"variant_456\"],\n  remove: [\"variant_789\"]\n})\n.then(({ added, removed }) => {\n  console.log(added, removed)\n})"
   },
+  "GET /admin/products/{productid}/variants/{variantid}/images": {
+    "js-sdk": "sdk.admin.product.listVariantImages(\"prod_123\", \"variant_123\")\n.then(({ images, count, limit, offset }) => {\n  console.log(images)\n})"
+  },
   "POST /admin/products/{productid}/variants/{variantid}/images/batch": {
     "js-sdk": "sdk.admin.product.batchVariantImages(\"prod_123\", \"variant_123\", {\n  add: [\"img_123\", \"img_456\"],\n  remove: [\"img_789\"]\n})\n.then(({ added, removed }) => {\n  console.log(added, removed)\n})"
   },

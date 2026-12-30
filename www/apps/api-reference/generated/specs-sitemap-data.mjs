@@ -468,6 +468,7 @@ export const specsSitemapData = {
         "products_getproductsidvariantsvariant_id",
         "products_postproductsidvariantsvariant_id",
         "products_deleteproductsidvariantsvariant_id",
+        "products_getproductsidvariantsvariant_idimages",
         "products_postproductsidvariantsvariant_idimagesbatch",
         "products_postproductsidvariantsvariant_idinventoryitems",
         "products_postproductsidvariantsvariant_idinventoryitemsinventory_item_id",

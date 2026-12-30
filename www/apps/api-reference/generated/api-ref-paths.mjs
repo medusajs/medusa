@@ -2151,6 +2151,13 @@ export const apiRefPaths = {
             "title": "List Options",
             "method": "get"
           },
+          "GetProductsIdVariantsVariant_idImages": {
+            "slug": "list-variant-images",
+            "path": "/admin/products/list-variant-images",
+            "oldHash": "products_getproductsidvariantsvariant_idimages",
+            "title": "List Variant Images",
+            "method": "get"
+          },
           "GetProducts": {
             "slug": "list-products",
             "path": "/admin/products/list-products",
@@ -4635,6 +4642,7 @@ export const apiRefRedirects = {
     "products_getproductsid": "/admin/products/get-a-product",
     "products_getproductsidvariantsvariant_id": "/admin/products/get-variant",
     "products_getproductsidoptions": "/admin/products/list-options",
+    "products_getproductsidvariantsvariant_idimages": "/admin/products/list-variant-images",
     "products_getproducts": "/admin/products/list-products",
     "products_getproductsidvariants": "/admin/products/list-variants",
     "products_postproductsidoptionsbatch": "/admin/products/add-options-to-product",
