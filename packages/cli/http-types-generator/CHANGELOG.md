@@ -1,5 +1,7 @@
 # @medusajs/http-types-generator
 
+## 2.25.8
+
 ## 2.25.7
 
 ## 2.25.6

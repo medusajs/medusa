@@ -1,5 +1,16 @@
 # Change Log
 
+## 2.25.8
+
+### Patch Changes
+
+- [#17688](https://github.com/medusajs/medusa/pull/17688) [`17d8355`](https://github.com/medusajs/medusa/commit/17d8355c780dbf8c4b4a2c92a2753a08ed2c1b46) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(test-utils): don't signal role-less backends when dropping test databases
+
+- Updated dependencies [[`e4fa128`](https://github.com/medusajs/medusa/commit/e4fa128f1c974857b0c4c769008fb7d54a30836b), [`a600837`](https://github.com/medusajs/medusa/commit/a600837f8da869fceba77bad40dcc0edb772560e), [`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712), [`2a3ebb4`](https://github.com/medusajs/medusa/commit/2a3ebb44db83ede0d680b0f83e8242e60b876c15), [`7a22a63`](https://github.com/medusajs/medusa/commit/7a22a63341a5bb02c91975c4210c6b0385aa72c7), [`850b5a4`](https://github.com/medusajs/medusa/commit/850b5a455b4c9ab161f8ca7d40812d262b80ec6b)]:
+  - @medusajs/medusa@2.25.8
+  - @medusajs/core-flows@2.25.8
+  - @medusajs/framework@2.25.8
+
 ## 2.25.7
 
 ### Patch Changes

@@ -1,5 +1,22 @@
 # @medusajs/workflows-sdk
 
+## 2.25.8
+
+### Patch Changes
+
+- [#18634](https://github.com/medusajs/medusa/pull/18634) [`55c04f6`](https://github.com/medusajs/medusa/commit/55c04f6bca87bc3dd2db7241d01e14e04e5bca2e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(workflows-sdk): name the workflow and files in duplicate hook handler errors
+
+- [#18633](https://github.com/medusajs/medusa/pull/18633) [`b0a5f18`](https://github.com/medusajs/medusa/commit/b0a5f188fee55eeec8a274cd635d78e1f3748044) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(workflows-sdk): throw an Error instance when a workflow fails
+
+  `JSON.stringify` on a caught workflow error no longer includes `message` and `stack`. Read `error.message` and `error.stack` directly instead.
+
+- Updated dependencies [[`8fe2781`](https://github.com/medusajs/medusa/commit/8fe2781ce5b179dc78414073f74fc656742089b7), [`b39d167`](https://github.com/medusajs/medusa/commit/b39d1671e8efde240f3830f5aaff9b4679f10322), [`08e7b25`](https://github.com/medusajs/medusa/commit/08e7b25a917bd81c260459e1bde0b45c55af8e4e), [`1a997e8`](https://github.com/medusajs/medusa/commit/1a997e8901c2ffc34b93f1b2670a65902d063a61), [`b0a5f18`](https://github.com/medusajs/medusa/commit/b0a5f188fee55eeec8a274cd635d78e1f3748044)]:
+  - @medusajs/utils@2.25.8
+  - @medusajs/modules-sdk@2.25.8
+  - @medusajs/orchestration@2.25.8
+  - @medusajs/workflow-engine@2.25.8
+  - @medusajs/deps@2.25.8
+
 ## 2.25.7
 
 ### Patch Changes
