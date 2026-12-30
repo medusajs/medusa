@@ -2662,30 +2662,77 @@ medusaIntegrationTestRunner({
             expect(await retrieveReferences(otherAsset.id)).toEqual([])
           })
 
-          it("removes the new reference if deleting the previous one fails", async () => {
+          it("restores the previous reference if creating the new one fails", async () => {
             const otherAsset = await createAsset()
             const product = await createProductWithImages([{ url: asset.url }])
             const referencesBefore = await retrieveReferences(asset.id)
-            const deleteSpy = jest
+            const createSpy = jest
               .spyOn(
                 getContainer().resolve(Modules.FILE),
-                "deleteAssetReferences"
+                "createAssetReferences"
               )
-              .mockRejectedValueOnce(new Error("Deletion failed"))
+              .mockRejectedValueOnce(new Error("Creation failed"))
 
             const error = await updateImages(product.id, [
               { id: product.images[0].id, url: otherAsset.url },
             ]).catch((e) => e)
-            const deleteCalls = deleteSpy.mock.calls.length
-            deleteSpy.mockRestore()
+            const createCalls = createSpy.mock.calls.length
+            createSpy.mockRestore()
 
             expect(error.response.status).toEqual(500)
-            // The failed deletion, and the one that rolls back the new reference.
-            expect(deleteCalls).toEqual(2)
-            expect(await retrieveReferences(asset.id)).toEqual(referencesBefore)
+            // The failed creation, and the one that rolls back the deleted reference.
+            expect(createCalls).toEqual(2)
+            expect(await retrieveReferences(asset.id)).toEqual(
+              referencesBefore.map((reference) => ({
+                ...reference,
+                created_at: expect.any(String),
+              }))
+            )
             expect(await retrieveReferences(otherAsset.id)).toEqual([])
             expect(await retrieveImageAssets(product.id)).toEqual([
               { url: asset.url, asset_id: asset.id },
+            ])
+          })
+
+          it("doesn't query or change references when the images stay the same", async () => {
+            const product = await createProductWithImages([
+              { url: asset.url },
+              { url: externalUrl },
+            ])
+            const referencesBefore = await retrieveReferences(asset.id)
+            const fileModule = getContainer().resolve(Modules.FILE)
+            const spies = [
+              jest.spyOn(fileModule, "listAssets"),
+              jest.spyOn(fileModule, "listAssetReferences"),
+              jest.spyOn(fileModule, "createAssetReferences"),
+              jest.spyOn(fileModule, "deleteAssetReferences"),
+            ]
+
+            await updateImages(
+              product.id,
+              product.images.map(({ id, url }) => ({ id, url }))
+            )
+            const calls = spies.map((spy) => spy.mock.calls.length)
+            spies.forEach((spy) => spy.mockRestore())
+
+            expect(calls).toEqual([0, 0, 0, 0])
+            expect(await retrieveReferences(asset.id)).toEqual(referencesBefore)
+          })
+
+          it("references the assets of products that aren't selected by ID", async () => {
+            const otherAsset = await createAsset()
+            const product = await createProductWithImages([{ url: asset.url }])
+
+            await updateProductsWorkflow(getContainer()).run({
+              input: {
+                selector: { handle: product.handle },
+                update: { images: [{ url: otherAsset.url }] },
+              },
+            })
+
+            expect(await retrieveReferences(asset.id)).toEqual([])
+            expect(await retrieveImageAssets(product.id)).toEqual([
+              { url: otherAsset.url, asset_id: otherAsset.id },
             ])
           })
 
@@ -2720,7 +2767,6 @@ medusaIntegrationTestRunner({
               { url: externalUrl },
             ])
 
-            expect(updated.images[0].id).not.toEqual(product.images[0].id)
             expect(await retrieveReferences(asset.id)).toEqual([
               expect.objectContaining({ reference_id: updated.images[0].id }),
             ])

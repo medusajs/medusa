@@ -3,29 +3,37 @@ import type {
   IFileModuleService,
 } from "@medusajs/framework/types"
 import {
-  ContainerRegistrationKeys,
   deduplicate,
   Modules,
   PRODUCT_IMAGE_ASSET_REFERENCE,
-  promiseAll,
 } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 
+type ProductImage = {
+  /**
+   * The ID of the image.
+   */
+  id: string
+  /**
+   * The URL of the image.
+   */
+  url: string
+}
+
 /**
- * The products whose images should reference their assets.
+ * The images of created or updated products.
  *
  * @since 2.25.8
  */
 export type GetProductImageAssetReferenceChangesStepInput = {
   /**
-   * The IDs of the products.
+   * The images that the products have.
    */
-  product_ids: string[]
+  images: ProductImage[]
   /**
-   * The IDs of the images that the products had before they were updated. The references of those
-   * that no longer exist are deleted.
+   * The images that the products had before they were updated.
    */
-  previous_image_ids?: string[]
+  previous_images?: ProductImage[]
 }
 
 /**
@@ -39,50 +47,27 @@ export type ProductImageAssetReferenceChanges = {
    */
   to_create: CreateAssetReferenceDTO[]
   /**
-   * The IDs of the asset references to delete.
+   * The IDs of the images whose asset references are outdated, as the images were removed or their URL changed.
    */
-  to_delete: string[]
-}
-
-// If multiple assets have the same URL, the oldest is used.
-async function getAssetIdsByUrl(
-  service: IFileModuleService,
-  urls: string[]
-): Promise<Map<string, string>> {
-  if (!urls.length) {
-    return new Map()
-  }
-
-  const assets = await service.listAssets(
-    { url: urls },
-    {
-      select: ["id", "url"],
-      order: { created_at: "DESC", id: "DESC" },
-      take: null,
-    }
-  )
-
-  // The last entry of a URL wins, which is the oldest asset.
-  return new Map(assets.map((asset) => [asset.url, asset.id]))
-}
-
-const NO_CHANGES: ProductImageAssetReferenceChanges = {
-  to_create: [],
-  to_delete: [],
+  outdated_image_ids: string[]
 }
 
 export const getProductImageAssetReferenceChangesStepId =
   "get-product-image-asset-reference-changes"
 /**
- * This step retrieves the asset references to create and delete so that each image of the specified products
- * only references the asset that has the same URL. It doesn't make the changes.
+ * This step compares the images that products have with the ones they had, and retrieves the asset references
+ * to create and the images whose references are outdated. Images that keep their ID and URL keep their
+ * reference, and no data is retrieved for them. The step doesn't make the changes.
+ *
+ * A new or changed image references the asset that has the same URL. If multiple assets have it, the oldest
+ * is referenced.
  *
  * @since 2.25.8
  *
  * @example
  * const changes = getProductImageAssetReferenceChangesStep({
- *   product_ids: ["prod_123"],
- *   previous_image_ids: ["img_123"]
+ *   images: [{ id: "img_123", url: "https://example.com/new.png" }],
+ *   previous_images: [{ id: "img_123", url: "https://example.com/old.png" }]
  * })
  */
 export const getProductImageAssetReferenceChangesStep = createStep(
@@ -91,60 +76,57 @@ export const getProductImageAssetReferenceChangesStep = createStep(
     data: GetProductImageAssetReferenceChangesStepInput,
     { container }
   ) => {
-    if (!data.product_ids.length && !data.previous_image_ids?.length) {
-      return new StepResponse(NO_CHANGES)
+    const previousUrls = new Map(
+      (data.previous_images ?? []).map((image) => [image.id, image.url])
+    )
+    const changedImages = data.images.filter(
+      (image) => previousUrls.get(image.id) !== image.url
+    )
+
+    // The removed images, and the ones whose URL changed.
+    const currentIds = new Set(data.images.map((image) => image.id))
+    const changedIds = new Set(changedImages.map((image) => image.id))
+    const outdated_image_ids = [...previousUrls.keys()].filter(
+      (id) => !currentIds.has(id) || changedIds.has(id)
+    )
+
+    if (!changedImages.length) {
+      return new StepResponse<ProductImageAssetReferenceChanges>({
+        to_create: [],
+        outdated_image_ids,
+      })
     }
 
     const service = container.resolve<IFileModuleService>(Modules.FILE)
-    const query = container.resolve(ContainerRegistrationKeys.QUERY)
 
-    const { data: images } = await query.graph({
-      entity: "product_image",
-      fields: ["id", "url"],
-      filters: { product_id: data.product_ids },
-    })
-
-    const imageIds = deduplicate([
-      ...images.map((image) => image.id),
-      ...(data.previous_image_ids ?? []),
-    ])
-
-    if (!imageIds.length) {
-      return new StepResponse(NO_CHANGES)
-    }
-
-    const [assetIdsByUrl, currentReferences] = await promiseAll([
-      getAssetIdsByUrl(service, deduplicate(images.map((image) => image.url))),
-      service.listAssetReferences(
-        { reference: PRODUCT_IMAGE_ASSET_REFERENCE, reference_id: imageIds },
-        { take: null }
-      ),
-    ])
-
-    const assetIdsByImageId = new Map(
-      images.map((image) => [image.id, assetIdsByUrl.get(image.url)])
+    const assets = await service.listAssets(
+      { url: deduplicate(changedImages.map((image) => image.url)) },
+      {
+        select: ["id", "url"],
+        order: { created_at: "DESC", id: "DESC" },
+        take: null,
+      }
     )
-    const isCurrent = (reference: { asset_id: string; reference_id: string }) =>
-      assetIdsByImageId.get(reference.reference_id) === reference.asset_id
+    // The last entry of a URL wins, which is the oldest asset.
+    const assetIdsByUrl = new Map(assets.map((asset) => [asset.url, asset.id]))
 
-    const referencedImageIds = new Set(
-      currentReferences.filter(isCurrent).map((r) => r.reference_id)
-    )
-    const to_create = [...assetIdsByImageId].flatMap(([imageId, asset_id]) =>
-      asset_id && !referencedImageIds.has(imageId)
+    const to_create = changedImages.flatMap((image) => {
+      const asset_id = assetIdsByUrl.get(image.url)
+
+      return asset_id
         ? [
             {
               asset_id,
               reference: PRODUCT_IMAGE_ASSET_REFERENCE,
-              reference_id: imageId,
+              reference_id: image.id,
             },
           ]
         : []
-    )
-    const to_delete = currentReferences
-      .filter((reference) => !isCurrent(reference))
-      .map(({ id }) => id)
+    })
 
-    return new StepResponse({ to_create, to_delete })
+    return new StepResponse<ProductImageAssetReferenceChanges>({
+      to_create,
+      outdated_image_ids,
+    })
   }
 )

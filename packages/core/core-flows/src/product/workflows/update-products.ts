@@ -8,6 +8,7 @@ import {
 } from "@medusajs/framework/types"
 import {
   Modules,
+  PRODUCT_IMAGE_ASSET_REFERENCE,
   ProductWorkflowEvents,
   arrayDifference,
   isDefined,
@@ -25,10 +26,15 @@ import {
   createRemoteLinkStep,
   dismissRemoteLinkStep,
   emitEventStep,
+  useQueryGraphStep,
   useRemoteQueryStep,
 } from "../../common"
+import {
+  createAssetReferencesStep,
+  deleteAssetReferencesStep,
+} from "../../file"
 import { upsertVariantPricesWorkflow } from "./upsert-variant-prices"
-import { syncProductImageAssetReferencesWorkflow } from "./sync-product-image-asset-references"
+import { getProductImageAssetReferenceChangesStep } from "../steps/get-product-image-asset-reference-changes"
 import { createProductVariantsDefaultInventoryStep } from "../steps/create-product-variants-default-inventory"
 import { dismissProductVariantsInventoryStep } from "../steps/dismiss-product-variants-inventory"
 
@@ -141,6 +147,52 @@ function prepareProductsSelector(
   }
 
   return { filters: input.update?.[relation] ? input.selector : { id: [] } }
+}
+
+// The query for the images of the products whose images are being updated. Products are mostly selected by
+// ID, and then their images are retrieved directly, which takes one query instead of two.
+function preparePreviousImagesQuery({
+  input,
+}: {
+  input: UpdateProductWorkflowInput
+}) {
+  const { filters } = prepareProductsSelector(input, "images")
+
+  return Object.keys(filters).every((key) => key === "id")
+    ? {
+        entity: "product_image",
+        fields: ["id", "url"],
+        filters: { product_id: filters.id },
+      }
+    : { entity: "product", fields: ["images.id", "images.url"], filters }
+}
+
+type ProductImage = { id: string; url: string }
+
+// The images of the products whose images were updated, before and after the update.
+function prepareUpdatedImages({
+  input,
+  previousImages,
+  updatedProducts,
+}: {
+  input: UpdateProductWorkflowInput
+  previousImages: (ProductImage | { images: ProductImage[] })[]
+  updatedProducts: ProductTypes.ProductDTO[]
+}) {
+  const productIds =
+    "products" in input
+      ? new Set(input.products.filter((p) => !!p.images).map((p) => p.id))
+      : undefined
+
+  return {
+    images: updatedProducts
+      .filter((product) => !productIds || productIds.has(product.id))
+      .flatMap((product) => product.images ?? [])
+      .map(({ id, url }) => ({ id, url })),
+    previous_images: previousImages
+      .flatMap((row) => ("images" in row ? row.images : [row]))
+      .map(({ id, url }) => ({ id, url })),
+  }
 }
 
 // This helper finds the IDs of products that have associated sales channels.
@@ -458,11 +510,10 @@ export const updateProductsWorkflow = createWorkflow(
       }
     )
 
-    // The references of removed images are deleted, so we get the images before the update.
-    const imagesSelector = transform({ input }, (data) =>
-      prepareProductsSelector(data.input, "images")
-    )
-    const previousProductsWithImages = when(
+    // Images that are created, removed or get another URL change the assets that are referenced,
+    // so we get the images before the update.
+    const previousImagesQuery = transform({ input }, preparePreviousImagesQuery)
+    const previousImages = when(
       "images-are-updated",
       { input },
       ({ input }) =>
@@ -470,33 +521,45 @@ export const updateProductsWorkflow = createWorkflow(
           ? input.products.some((product) => !!product.images)
           : !!input.update?.images
     ).then(() =>
-      useRemoteQueryStep({
-        entry_point: "product",
-        fields: ["id", "images.id"],
-        variables: imagesSelector,
-      }).config({ name: "get-previous-products-images-step" })
+      useQueryGraphStep(previousImagesQuery).config({
+        name: "get-previous-product-images-step",
+      })
     )
 
     const toUpdateInput = transform({ input }, prepareUpdateProductInput)
     const updatedProducts = updateProductsStep(toUpdateInput)
 
-    when(
-      "sync-updated-images",
-      { previousProductsWithImages },
-      (data) => !!data.previousProductsWithImages?.length
+    const imageAssetReferenceChanges = when(
+      "images-were-updated",
+      { previousImages },
+      (data) => !!data.previousImages
     ).then(() => {
-      const imageAssetReferencesSync = transform(
-        { previousProductsWithImages },
-        (data) => ({
-          product_ids: data.previousProductsWithImages.map((p) => p.id),
-          previous_image_ids: data.previousProductsWithImages.flatMap((p) =>
-            p.images.map((image) => image.id)
-          ),
-        })
+      const updatedImages = transform(
+        { input, previousImages: previousImages!.data, updatedProducts },
+        prepareUpdatedImages
       )
-      syncProductImageAssetReferencesWorkflow.runAsStep({
-        input: imageAssetReferencesSync,
+
+      return getProductImageAssetReferenceChangesStep(updatedImages)
+    })
+
+    // The references are deleted first, as an image whose URL changed has both an outdated and a new one.
+    when(
+      "image-asset-references-are-outdated",
+      { imageAssetReferenceChanges },
+      (data) => !!data.imageAssetReferenceChanges?.outdated_image_ids.length
+    ).then(() => {
+      deleteAssetReferencesStep({
+        reference: PRODUCT_IMAGE_ASSET_REFERENCE,
+        reference_id: imageAssetReferenceChanges!.outdated_image_ids,
       })
+    })
+
+    when(
+      "images-reference-new-assets",
+      { imageAssetReferenceChanges },
+      (data) => !!data.imageAssetReferenceChanges?.to_create.length
+    ).then(() => {
+      createAssetReferencesStep(imageAssetReferenceChanges!.to_create)
     })
 
     const { variantsToDismissInventory, variantsToCreateInventory } = transform(
