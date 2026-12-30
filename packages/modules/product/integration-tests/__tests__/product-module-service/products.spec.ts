@@ -1869,6 +1869,71 @@ moduleIntegrationTestRunner<IProductModuleService>({
           ])
         })
 
+        it("should keep the images that are passed again by URL without an ID", async () => {
+          const [product] = await service.createProducts([
+            buildProductAndRelationsData({
+              images: [
+                { url: "image-1", metadata: { alt: "First" } },
+                { url: "image-2" },
+                { url: "image-2" },
+                { url: "image-3" },
+              ],
+            }),
+          ])
+          const [first, second, duplicate, third] = product.images
+
+          const updatedProduct = await service.updateProducts(product.id, {
+            images: [
+              { url: "image-2" },
+              { url: "image-4" },
+              { url: "image-1" },
+              { id: third.id, url: "image-1" },
+              { url: "image-2" },
+              { url: "image-2" },
+            ],
+          })
+
+          expect(
+            updatedProduct.images.map(({ id, url, rank, metadata }) => ({
+              id,
+              url,
+              rank,
+              metadata,
+            }))
+          ).toEqual([
+            { id: second.id, url: "image-2", rank: 0, metadata: null },
+            {
+              id: expect.not.stringMatching(
+                new RegExp(product.images.map((image) => image.id).join("|"))
+              ),
+              url: "image-4",
+              rank: 1,
+              metadata: null,
+            },
+            {
+              id: first.id,
+              url: "image-1",
+              rank: 2,
+              metadata: { alt: "First" },
+            },
+            { id: third.id, url: "image-1", rank: 3, metadata: null },
+            { id: duplicate.id, url: "image-2", rank: 4, metadata: null },
+            {
+              id: expect.not.stringMatching(
+                new RegExp(product.images.map((image) => image.id).join("|"))
+              ),
+              url: "image-2",
+              rank: 5,
+              metadata: null,
+            },
+          ])
+
+          const images = await service.listProductImages({
+            product_id: product.id,
+          })
+          expect(images).toHaveLength(6)
+        })
+
         it("should delete images if empty array is passed on update", async () => {
           const images = [
             { url: "image-1" },

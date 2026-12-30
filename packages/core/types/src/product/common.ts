@@ -1230,8 +1230,9 @@ export interface CreateProductImageDTO {
  */
 export interface UpsertProductImageDTO extends UpdateProductImageDTO {
   /**
-   * The product image's ID. If not provided, the image is created. In
-   * that case, the `url` property is required.
+   * The product image's ID. If not provided, the `url` property is required. When updating a product,
+   * its image with that URL is kept, with its ID, metadata and variants. If the product has no image
+   * with that URL, the image is created.
    */
   id?: string
 }
