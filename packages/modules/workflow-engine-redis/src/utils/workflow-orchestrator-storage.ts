@@ -763,6 +763,12 @@ export class RedisDistributedTransactionStorage
       step.definition.retryInterval ||
       step.definition.retryIntervalAwaiting ||
       0
+    const jobId = this.getJobId(JobType.RETRY, transaction, step, interval)
+
+    if (RedisDistributedTransactionStorage.activeRetries.has(jobId)) {
+      RedisDistributedTransactionStorage.activeRetries.set(jobId, null)
+    }
+
     await this.removeJob(JobType.RETRY, transaction, step, interval)
   }
 
