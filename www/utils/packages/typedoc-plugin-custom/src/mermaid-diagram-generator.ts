@@ -23,8 +23,7 @@ type Relations = Map<
   string,
   {
     target: string
-    left: RelationType
-    right?: RelationType
+    type: RelationType
     name: string
   }[]
 >
@@ -184,8 +183,7 @@ export class MermaidDiagramGenerator {
         }
         relations.get(reflection.name)?.push({
           target: targetReflection.name,
-          left: relationType,
-          right: this.getReverseRelationType(relationType),
+          type: relationType,
           name: child.name,
         })
       })
@@ -261,10 +259,6 @@ export class MermaidDiagramGenerator {
     }
   }
 
-  getReverseRelationType(relationType: RelationType): RelationType {
-    return relationType.split("-").reverse().join("-") as RelationType
-  }
-
   buildMermaidDiagram(relations: Relations): string {
     const linePrefix = `\t`
     const lineSuffix = `\n`
@@ -272,9 +266,9 @@ export class MermaidDiagramGenerator {
     relations.forEach((itemRelations, itemName) => {
       itemRelations.forEach((itemRelation) => {
         diagram += `${linePrefix}${itemName} ${this.getRelationTypeSymbol(
-          itemRelation.left,
+          itemRelation.type,
           "left"
-        )}--${this.getRelationTypeSymbol(itemRelation.right!, "right")} ${
+        )}--${this.getRelationTypeSymbol(itemRelation.type, "right")} ${
           itemRelation.target
         } : ${itemRelation.name}${lineSuffix}`
       })

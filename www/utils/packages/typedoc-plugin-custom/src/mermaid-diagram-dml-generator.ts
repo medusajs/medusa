@@ -17,8 +17,7 @@ type Relations = Map<
   string,
   {
     target: string
-    left: MermaidRelationType
-    right?: MermaidRelationType
+    type: MermaidRelationType
     name: string
   }[]
 >
@@ -124,7 +123,7 @@ export class MermaidDiagramDMLGenerator {
         !(reflection instanceof DeclarationReflection) ||
         !isDmlEntity(reflection)
       ) {
-        return
+        continue
       }
 
       const reflectionProperties = getDmlProperties(
@@ -173,8 +172,7 @@ export class MermaidDiagramDMLGenerator {
 
         relations.get(reflection.name)?.push({
           target: targetReflection.name,
-          left: relationType,
-          right: this.getReverseRelationType(relationType),
+          type: relationType,
           name: property.name,
         })
       })
@@ -208,12 +206,6 @@ export class MermaidDiagramDMLGenerator {
     }
   }
 
-  getReverseRelationType(
-    relationType: MermaidRelationType
-  ): MermaidRelationType {
-    return relationType.split("-").reverse().join("-") as MermaidRelationType
-  }
-
   buildMermaidDiagram(relations: Relations): string {
     const linePrefix = `\t`
     const lineSuffix = `\n`
@@ -221,9 +213,9 @@ export class MermaidDiagramDMLGenerator {
     relations.forEach((itemRelations, itemName) => {
       itemRelations.forEach((itemRelation) => {
         diagram += `${linePrefix}${itemName} ${this.getRelationTypeSymbol(
-          itemRelation.left,
+          itemRelation.type,
           "left"
-        )}--${this.getRelationTypeSymbol(itemRelation.right!, "right")} ${
+        )}--${this.getRelationTypeSymbol(itemRelation.type, "right")} ${
           itemRelation.target
         } : ${itemRelation.name}${lineSuffix}`
       })
