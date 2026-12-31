@@ -9,6 +9,7 @@ import {
   useCreateProduct,
   useDeleteProduct,
   useUpdateProduct,
+  variantsQueryKeys,
 } from "../products"
 
 const { queryClient } = vi.hoisted(() => ({
@@ -74,6 +75,25 @@ describe("product mutations", () => {
 
     await act(() => result.current.mutateAsync({ images: [] }))
     expect(invalidated()).toEqual([true, true, true])
+  })
+
+  it("invalidates the variants when a product's images are updated", async () => {
+    const variantKeys = [
+      variantsQueryKeys.list({ productId: "prod_1" }),
+      variantsQueryKeys.detail("variant_1"),
+    ]
+    variantKeys.forEach((key) => queryClient.current.setQueryData(key, {}))
+    const variantsInvalidated = () =>
+      variantKeys.map(
+        (key) => queryClient.current.getQueryState(key)?.isInvalidated
+      )
+    const { result } = renderHook(() => useUpdateProduct("prod_1"), { wrapper })
+
+    await act(() => result.current.mutateAsync({ title: "Shirt" }))
+    expect(variantsInvalidated()).toEqual([false, false])
+
+    await act(() => result.current.mutateAsync({ images: [] }))
+    expect(variantsInvalidated()).toEqual([true, true])
   })
 
   it("invalidates the assets when a product is deleted", async () => {

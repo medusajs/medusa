@@ -361,6 +361,8 @@ export const useUpdateProduct = (
 
       if (variables.images) {
         queryClient.invalidateQueries({ queryKey: assetsQueryKeys.all })
+        // Removing an image also removes it from the variants' images and thumbnails.
+        queryClient.invalidateQueries({ queryKey: variantsQueryKeys.all })
       }
 
       options?.onSuccess?.(data, variables, onMutateResult, context)
