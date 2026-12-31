@@ -26,10 +26,7 @@ export class FieldParser {
       const customFields = fields
         .split(",")
         .filter(Boolean)
-        .filter((field) => {
-          const segments = this.stripModifier(field).split(".")
-          return !segments.some(isUnsafePathSegment)
-        })
+        .filter((field) => this.isValidPath(this.stripModifier(field)))
       const shouldReplaceDefaultFields =
         this.shouldReplaceDefaults(customFields)
 
@@ -49,6 +46,25 @@ export class FieldParser {
 
   private static stripModifier(field: string): string {
     return field.replace(/^[+ \t-]+/, "").trim()
+  }
+
+  /**
+   * A `:`, an inner `*` or an empty segment hides a relation from the field
+   * filters, while the data layer still resolves and loads it.
+   */
+  private static isValidPath(path: string): boolean {
+    if (path === "*") {
+      return true
+    }
+
+    return path
+      .replace(/^\*/, "")
+      .replace(/\.\*$/, "")
+      .split(".")
+      .every(
+        (segment) =>
+          segment && !/[:*]/.test(segment) && !isUnsafePathSegment(segment)
+      )
   }
 
   /**
