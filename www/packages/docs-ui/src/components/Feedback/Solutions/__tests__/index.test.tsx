@@ -60,7 +60,7 @@ describe("render", () => {
 
   test("renders solutions if feedback is false using document title", async () => {
     document.title = "Test Page"
-    const { container } = render(<Solutions feedback={false} />)
+    const { container, findAllByTestId } = render(<Solutions feedback={false} />)
     expect(container).toBeInTheDocument()
     await waitFor(() => {
       expect(mockSearchGitHub).toHaveBeenCalledWith(
@@ -72,16 +72,14 @@ describe("render", () => {
         }
       )
     })
-    const solutionItems = container.querySelectorAll(
-      "[data-testid='solution-item']"
-    )
+    const solutionItems = await findAllByTestId("solution-item")
     expect(solutionItems).toHaveLength(1)
     expect(solutionItems[0]).toBeInTheDocument()
     expect(solutionItems[0]).toHaveTextContent("Test Issue")
   })
 
   test("renders solutions if feedback is false using message", async () => {
-    const { container } = render(
+    const { container, findAllByTestId } = render(
       <Solutions feedback={false} message="Test Message" />
     )
     expect(container).toBeInTheDocument()
@@ -95,9 +93,7 @@ describe("render", () => {
         }
       )
     })
-    const solutionItems = container.querySelectorAll(
-      "[data-testid='solution-item']"
-    )
+    const solutionItems = await findAllByTestId("solution-item")
     expect(solutionItems).toHaveLength(1)
     expect(solutionItems[0]).toBeInTheDocument()
     expect(solutionItems[0]).toHaveTextContent("Test Issue")
