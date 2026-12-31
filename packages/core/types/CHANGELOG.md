@@ -1,5 +1,13 @@
 # @medusajs/types
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18528](https://github.com/medusajs/medusa/pull/18528) [`511f1a7`](https://github.com/medusajs/medusa/commit/511f1a7d15045d5a929094d26afdf566e65282dc) Thanks [@ghazy2001](https://github.com/ghazy2001)! - fix(core-flows,types): restore only the updated fields and undo metadata changes in update step compensations
+
+- [#18661](https://github.com/medusajs/medusa/pull/18661) [`39893b4`](https://github.com/medusajs/medusa/commit/39893b4ed6570be1cf7d5adc185360cf18d1d4b4) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(cart,customer,order,settings,tax,types): support object and array inputs in the remaining update methods
+
 ## 2.25.8
 
 ### Patch Changes
