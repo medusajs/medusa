@@ -1891,6 +1891,128 @@ moduleIntegrationTestRunner<IProductModuleService>({
           expect(productAfterUpdate.images).toHaveLength(0)
         })
 
+        describe("when an update removes images used as thumbnails", () => {
+          let product
+
+          const retrieveThumbnails = async () => {
+            const { thumbnail, variants } = await service.retrieveProduct(
+              product.id,
+              { relations: ["variants"] }
+            )
+
+            return [
+              thumbnail,
+              ...["one", "two"].map(
+                (title) => variants.find((v) => v.title === title)?.thumbnail
+              ),
+            ]
+          }
+
+          beforeEach(async () => {
+            product = await service.createProducts({
+              title: "thumbnails",
+              thumbnail: "image-1",
+              images: [{ url: "image-1" }, { url: "image-2" }],
+              options: [{ title: "size", values: ["one", "two"] }],
+              variants: [
+                {
+                  title: "one",
+                  thumbnail: "image-1",
+                  options: { size: "one" },
+                },
+                {
+                  title: "two",
+                  thumbnail: "image-2",
+                  options: { size: "two" },
+                },
+              ],
+            })
+          })
+
+          it("should clear only the thumbnails of the removed images", async () => {
+            await service.updateProducts(product.id, {
+              images: [{ url: "image-2" }],
+            })
+
+            expect(await retrieveThumbnails()).toEqual([null, null, "image-2"])
+          })
+
+          it("should not load the variants, since a product can have thousands", async () => {
+            const updated = await service.updateProducts(product.id, {
+              images: [{ url: "image-2" }],
+            })
+
+            expect(updated.variants).toBeUndefined()
+          })
+
+          it("should keep the thumbnails of an image that only another product of the batch removes", async () => {
+            const other = await service.createProducts({
+              title: "other",
+              images: [{ url: "image-1" }, { url: "image-3" }],
+              options: [{ title: "size", values: ["one", "two"] }],
+              variants: [
+                {
+                  title: "one",
+                  thumbnail: "image-1",
+                  options: { size: "one" },
+                },
+                {
+                  title: "two",
+                  thumbnail: "image-3",
+                  options: { size: "two" },
+                },
+              ],
+            })
+
+            await service.upsertProducts([
+              { id: product.id, images: [{ url: "image-1" }] },
+              { id: other.id, images: [{ url: "image-3" }] },
+            ])
+
+            expect(await retrieveThumbnails()).toEqual([
+              "image-1",
+              "image-1",
+              null,
+            ])
+            const { variants } = await service.retrieveProduct(other.id, {
+              relations: ["variants"],
+            })
+            expect(
+              Object.fromEntries(variants.map((v) => [v.title, v.thumbnail]))
+            ).toEqual({ one: null, two: "image-3" })
+          })
+
+          it("should keep the thumbnails of images kept by ID", async () => {
+            const [{ id }] = product.images
+
+            await service.updateProducts(product.id, { images: [{ id }] })
+
+            expect(await retrieveThumbnails()).toEqual([
+              "image-1",
+              "image-1",
+              null,
+            ])
+          })
+
+          it("should keep the thumbnails set in the same update", async () => {
+            const [one, two] = ["one", "two"].map((title) =>
+              product.variants.find((v) => v.title === title)
+            )
+
+            await service.updateProducts(product.id, {
+              thumbnail: "image-1",
+              images: [],
+              variants: [{ id: one.id, thumbnail: "image-1" }, { id: two.id }],
+            })
+
+            expect(await retrieveThumbnails()).toEqual([
+              "image-1",
+              "image-1",
+              null,
+            ])
+          })
+        })
+
         it("should retrieve images in the correct order consistently", async () => {
           const images = Array.from({ length: 1000 }, (_, i) => ({
             url: `image-${i + 1}`,

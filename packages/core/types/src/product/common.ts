@@ -1024,6 +1024,13 @@ export interface FilterableProductVariantProps
   product_id?: string | string[] | OperatorMap<string | string[]>
 
   /**
+   * Filter the product variants by their thumbnails' URLs.
+   *
+   * @since 2.25.8
+   */
+  thumbnail?: string | string[] | OperatorMap<string | string[]>
+
+  /**
    * Filter product variants by their associated options.
    */
   options?: {

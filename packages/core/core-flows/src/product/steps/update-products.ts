@@ -38,9 +38,50 @@ function buildProductRestoreData(
 ) {
   return {
     ...buildRestoreData(product, update),
+    // Updating images can clear the product's thumbnail
+    ...(update.images ? { thumbnail: product.thumbnail } : {}),
     // Always needed to restore the option links
     options: product.options,
   }
+}
+
+// Updating images clears the variants' thumbnails that are removed images. Products can have
+// thousands of variants, so only the ones using those images are retrieved.
+async function getVariantThumbnailsToRestore(
+  service: IProductModuleService,
+  products: ProductTypes.ProductDTO[],
+  getUpdatedImages: (
+    productId: string
+  ) => ProductTypes.UpdateProductDTO["images"]
+) {
+  const productIds: string[] = []
+  const removedUrls: string[] = []
+
+  for (const product of products) {
+    const updatedImages = getUpdatedImages(product.id)
+    const urls = updatedImages
+      ? arrayDifference(
+          product.images.map((image) => image.url),
+          updatedImages.map((image) => image.url!)
+        )
+      : []
+
+    if (urls.length) {
+      productIds.push(product.id)
+      removedUrls.push(...urls)
+    }
+  }
+
+  if (!productIds.length) {
+    return []
+  }
+
+  const variants = await service.listProductVariants(
+    { product_id: productIds, thumbnail: [...new Set(removedUrls)] },
+    { select: ["id", "thumbnail"] }
+  )
+
+  return variants.map(({ id, thumbnail }) => ({ id, thumbnail }))
 }
 
 export const updateProductsStepId = "update-products"
@@ -90,18 +131,40 @@ export const updateProductsStep = createStep(
       if (!data.products.length) {
         return new StepResponse([], {
           prevProducts: [],
+          prevVariantThumbnails: [],
           targetOptionIdsByProductId: {},
         })
       }
 
       // Capture the prior option associations (with their value subsets) and
       // the option_ids the update targets for compensation
-      const prevProducts = await service.listProducts(
+      const currentProducts = await service.listProducts(
         {
           id: data.products.map((p) => p.id) as string[],
         },
         { relations: ["options.values"] }
       )
+
+      // Loaded apart from the products, whose rows are repeated for each image when sorting them.
+      const productIdsWithImages = data.products
+        .filter((p) => p.images)
+        .map((p) => p.id as string)
+      const productsWithImages = productIdsWithImages.length
+        ? await service.listProducts(
+            { id: productIdsWithImages },
+            {
+              select: ["id", "images.id", "images.url", "images.metadata"],
+              relations: ["images"],
+            }
+          )
+        : []
+      const imagesByProductId = new Map(
+        productsWithImages.map((product) => [product.id, product.images])
+      )
+      const prevProducts = currentProducts.map((product) => ({
+        ...product,
+        images: imagesByProductId.get(product.id) ?? [],
+      }))
 
       const targetOptionIdsByProductId: Record<string, string[]> = {}
       for (const product of data.products) {
@@ -114,11 +177,18 @@ export const updateProductsStep = createStep(
         data.products.map((product) => [product.id, product])
       )
 
+      const prevVariantThumbnails = await getVariantThumbnailsToRestore(
+        service,
+        prevProducts,
+        (productId) => updateById.get(productId)?.images
+      )
+
       const products = await service.upsertProducts(data.products)
       return new StepResponse(products, {
         prevProducts: prevProducts.map((product) =>
           buildProductRestoreData(product, updateById.get(product.id) ?? {})
         ),
+        prevVariantThumbnails,
         targetOptionIdsByProductId,
       })
     }
@@ -127,6 +197,10 @@ export const updateProductsStep = createStep(
       [data.update],
       { objectFields: ["metadata"] }
     )
+
+    if (data.update.images) {
+      selects.push("thumbnail")
+    }
 
     const prevProducts = await service.listProducts(data.selector, {
       select: selects,
@@ -140,16 +214,24 @@ export const updateProductsStep = createStep(
       }
     }
 
+    const prevVariantThumbnails = await getVariantThumbnailsToRestore(
+      service,
+      prevProducts,
+      () => data.update.images
+    )
+
     const products = await service.updateProducts(data.selector, data.update)
     return new StepResponse(products, {
       prevProducts: prevProducts.map((product) =>
         buildProductRestoreData(product, data.update)
       ),
+      prevVariantThumbnails,
       targetOptionIdsByProductId,
     })
   },
   async (compensationData, { container }) => {
     const prevProducts = compensationData?.prevProducts ?? []
+    const prevVariantThumbnails = compensationData?.prevVariantThumbnails ?? []
     const targetOptionIdsByProductId =
       compensationData?.targetOptionIdsByProductId ?? {}
 
@@ -167,6 +249,19 @@ export const updateProductsStep = createStep(
         return rest
       })
     )
+
+    if (prevVariantThumbnails.length) {
+      // Variants the update deleted aren't always restored, and updating them throws.
+      const variants = await service.listProductVariants(
+        { id: prevVariantThumbnails.map((variant) => variant.id) },
+        { select: ["id"] }
+      )
+      const variantIds = new Set(variants.map((variant) => variant.id))
+
+      await service.upsertProductVariants(
+        prevVariantThumbnails.filter((variant) => variantIds.has(variant.id))
+      )
+    }
 
     // Reconcile option links by diffing the prior associations against the
     // option_ids the update targeted (captured at invoke).
