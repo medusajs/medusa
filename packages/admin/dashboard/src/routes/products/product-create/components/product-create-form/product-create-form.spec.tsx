@@ -95,10 +95,6 @@ vi.mock("../../constants", () => ({
   ProductCreateSchema: {},
 }))
 
-vi.mock("../../utils", () => ({
-  normalizeProductFormValues: (values: unknown) => values,
-}))
-
 vi.mock("../product-create-details-form", () => ({
   ProductCreateDetailsForm: vi.fn(),
 }))
@@ -123,6 +119,9 @@ const props = {
 
 const values = {
   title: "Shirt",
+  categories: [],
+  options: [],
+  variants: [],
   media: [
     {
       id: "media_1",
@@ -133,14 +132,27 @@ const values = {
   ],
 }
 
-const submit = async () => {
+const thumbnail = values.media[0]
+const otherMedia = ["media_2", "media_3"].map((id) => ({
+  ...thumbnail,
+  id,
+  url: `blob:${id}`,
+  isThumbnail: false,
+  file: new Blob([id], { type: "image/png" }),
+}))
+
+const submit = async (
+  media: (Omit<typeof thumbnail, "file"> & {
+    file: Blob | null
+  })[] = values.media
+) => {
   const element = ProductCreateForm(props) as ReactElement<{
     children: ReactElement<{
-      onSubmit: (v: typeof values) => Promise<void>
+      onSubmit: (v: object) => Promise<void>
     }>
   }>
 
-  await element.props.children.props.onSubmit(values)
+  await element.props.children.props.onSubmit({ ...values, media })
 }
 
 const findLoadingElements = (node: unknown): ReactElement[] => {
@@ -207,12 +219,33 @@ describe("ProductCreateForm", () => {
 
     expect(mocks.setError).not.toHaveBeenCalled()
     expect(mocks.mutateAsync).toHaveBeenCalledTimes(1)
-    expect(mocks.mutateAsync.mock.calls[0][0].media).toEqual([
-      {
-        id: "file_1",
-        url: "https://example.com/uploaded.png",
-        isThumbnail: true,
-      },
-    ])
+    expect(mocks.mutateAsync.mock.calls[0][0]).toMatchObject({
+      thumbnail: "https://example.com/uploaded.png",
+      images: [],
+    })
   })
+
+  it("should upload all files in one request and keep the thumbnail out of the images", async () => {
+    mocks.uploadCreate.mockResolvedValue({
+      files: ["first", "thumbnail", "second"].map((name) => ({
+        id: `${name}.png`,
+        url: `https://example.com/${name}.png`,
+      })),
+    })
+
+    await submit([otherMedia[0], thumbnail, otherMedia[1]])
+
+    expect(mocks.uploadCreate).toHaveBeenCalledTimes(1)
+    expect(mocks.uploadCreate).toHaveBeenCalledWith({
+      files: [otherMedia[0].file, thumbnail.file, otherMedia[1].file],
+    })
+    expect(mocks.mutateAsync.mock.calls[0][0]).toMatchObject({
+      thumbnail: "https://example.com/thumbnail.png",
+      images: [
+        { url: "https://example.com/first.png" },
+        { url: "https://example.com/second.png" },
+      ],
+    })
+  })
+
 })

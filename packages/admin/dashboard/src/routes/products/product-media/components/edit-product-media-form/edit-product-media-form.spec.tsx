@@ -6,6 +6,7 @@ import { EditProductMediaForm } from "./edit-product-media-form"
 
 const mocks = vi.hoisted(() => ({
   uploadCreate: vi.fn(),
+  promptToDeleteUnusedAssets: vi.fn(),
   mutateAsync: vi.fn(),
   setError: vi.fn(),
   isSubmitting: false,
@@ -91,6 +92,14 @@ vi.mock("../../../../../lib/client", () => ({
   },
 }))
 
+vi.mock("../../hooks/use-delete-unused-assets-prompt", () => ({
+  useDeleteUnusedAssetsPrompt: () => mocks.promptToDeleteUnusedAssets,
+}))
+
+vi.mock("../../../common/components/asset-picker", () => ({
+  AssetPicker: vi.fn(),
+}))
+
 vi.mock("../../../common/components/upload-media-form-item", () => ({
   UploadMediaFormItem: vi.fn(),
 }))
@@ -116,14 +125,18 @@ const media = [
   },
 ]
 
-const submit = async () => {
+const submit = async (
+  values: (Omit<(typeof media)[number], "file"> & {
+    file: Blob | null
+  })[] = media
+) => {
   const element = EditProductMediaForm({ product }) as ReactElement<{
     children: ReactElement<{
       onSubmit: (values: { media: typeof media }) => Promise<void>
     }>
   }>
 
-  await element.props.children.props.onSubmit({ media })
+  await element.props.children.props.onSubmit({ media: values })
 }
 
 const findSubmitButton = (node: unknown): ReactElement | undefined => {
@@ -171,9 +184,7 @@ describe("EditProductMediaForm", () => {
   })
 
   it("should not update the product and should show the server's error when the upload fails", async () => {
-    mocks.uploadCreate.mockRejectedValue(
-      new Error("SVG files are not allowed.")
-    )
+    mocks.uploadCreate.mockRejectedValue(new Error("SVG files are not allowed."))
 
     await submit()
 
@@ -185,7 +196,7 @@ describe("EditProductMediaForm", () => {
     expect(mocks.mutateAsync).not.toHaveBeenCalled()
   })
 
-  it("should update the product with the uploaded file's url when the upload succeeds", async () => {
+  it("should upload new files and keep the ids of existing images", async () => {
     mocks.uploadCreate.mockResolvedValue({
       files: [{ id: "file_1", url: "https://example.com/uploaded.png" }],
     })
@@ -193,13 +204,57 @@ describe("EditProductMediaForm", () => {
     await submit()
 
     expect(mocks.setError).not.toHaveBeenCalled()
+    expect(mocks.uploadCreate).toHaveBeenCalledWith({ files: [media[1].file] })
     expect(mocks.mutateAsync).toHaveBeenCalledTimes(1)
     expect(mocks.mutateAsync.mock.calls[0][0]).toEqual({
       images: [
         { id: "img_1", url: "https://example.com/existing.png" },
-        { id: "new_media", url: "https://example.com/uploaded.png" },
+        { url: "https://example.com/uploaded.png" },
       ],
       thumbnail: "https://example.com/existing.png",
     })
+  })
+
+  it("should map uploaded files to their entries and use the file's url as the thumbnail", async () => {
+    mocks.uploadCreate.mockResolvedValue({
+      files: [
+        { id: "file_1", url: "https://example.com/first.png" },
+        { id: "file_2", url: "https://example.com/second.png" },
+      ],
+    })
+
+    await submit([
+      { ...media[1], id: "new_1" },
+      { ...media[0], isThumbnail: false },
+      { ...media[1], id: "new_2", isThumbnail: true },
+    ])
+
+    expect(mocks.mutateAsync.mock.calls[0][0]).toEqual({
+      images: [
+        { url: "https://example.com/first.png" },
+        { id: "img_1", url: "https://example.com/existing.png" },
+        { url: "https://example.com/second.png" },
+      ],
+      thumbnail: "https://example.com/second.png",
+    })
+  })
+
+  it("should offer to delete the files of the removed images after the update", async () => {
+    await submit([])
+
+    expect(mocks.promptToDeleteUnusedAssets).toHaveBeenCalledWith(
+      product.images
+    )
+    expect(mocks.mutateAsync.mock.invocationCallOrder[0]).toBeLessThan(
+      mocks.promptToDeleteUnusedAssets.mock.invocationCallOrder[0]
+    )
+  })
+
+  it("should not offer to delete files when the update fails", async () => {
+    mocks.mutateAsync.mockRejectedValueOnce(new Error("Update failed"))
+
+    await expect(submit([])).rejects.toThrow("Update failed")
+
+    expect(mocks.promptToDeleteUnusedAssets).not.toHaveBeenCalled()
   })
 })
