@@ -190,6 +190,36 @@ moduleIntegrationTestRunner<ILinkModule>({
           },
         })
       })
+
+      test("should throw when an action of the plan fails", async () => {
+        const planner = new MigrationsExecutionPlanner([], {
+          database: dbConfig,
+        })
+
+        await planner.createPlan()
+
+        const error = await planner
+          .executePlan([
+            {
+              action: "create",
+              linkDescriptor: {
+                fromModule: "user",
+                toModule: "car",
+                fromModel: "user",
+                toModel: "car",
+              },
+              tableName: "failing_link_table",
+              sql: 'create table if not exists "failing_link_table" ("id" varchar(255) not null, "status" text not null default pending);',
+            },
+          ])
+          .catch((e) => e)
+
+        expect(error).toBeInstanceOf(Error)
+        expect(error.message).toContain("failing_link_table")
+        expect(error.message).toContain(
+          "cannot use column reference in DEFAULT expression"
+        )
+      })
     })
   },
 })
