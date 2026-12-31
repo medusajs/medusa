@@ -6957,6 +6957,20 @@ export function register() {
 
 Query parameters can hold personal data or secrets, such as search terms, email addresses, or OAuth codes. Only allow query parameters whose values are safe to send to your exporter.
 
+### Traces in Cloud
+
+Exporting traces to Cloud is available since Medusa [v2.25.10](https://github.com/medusajs/medusa/releases/tag/v2.25.10).
+
+When Cloud traces your environment, `registerOtel` also exports your application's spans to Cloud, next to the exporter or span processors you pass to it. Cloud sets the environment variables that enable this on the environment, so you don't need to change your `instrumentation.ts` file or your Medusa configurations.
+
+Your exporter keeps receiving all traces as before. Medusa exports the spans to Cloud separately:
+
+- Medusa applies Cloud's service name and resource attributes to the spans sent to Cloud only. Your exporter still receives the `serviceName` you pass to `registerOtel`.
+- Cloud can sample a ratio of the traces. Medusa keeps or drops all spans of a trace together.
+- Medusa doesn't send your `OTEL_EXPORTER_OTLP_*` environment variables, such as headers or certificates, to Cloud. These variables only configure your own exporter.
+
+If you pass `spanProcessors: undefined` to `registerOtel` so that the OpenTelemetry SDK configures its span processors from `OTEL_*` environment variables, the SDK can't combine those processors with another one. In that case, Medusa only exports spans to Cloud while Cloud traces the environment.
+
 ***
 
 ## Test it Out
@@ -37852,9 +37866,7 @@ For example:
 
 ```ts
 import {
-  ComputeActionAdjustmentLine,
-  ComputeActionItemLine,
-  ComputeActionShippingLine,
+  ComputeActionContext,
   // ...
 } from "@medusajs/framework/types"
 
@@ -37866,49 +37878,18 @@ const cart = await cartModuleService.retrieveCart("cart_123", {
   ],
 })
 
-// retrieve line item adjustments
-const lineItemAdjustments: ComputeActionItemLine[] = []
-cart.items.forEach((item) => {
-  const filteredAdjustments = item.adjustments?.filter(
-    (adjustment) => adjustment.code !== undefined
-  ) as unknown as ComputeActionAdjustmentLine[]
-  if (filteredAdjustments.length) {
-    lineItemAdjustments.push({
-      ...item,
-      adjustments: filteredAdjustments,
-    })
-  }
-})
-
-// retrieve shipping method adjustments
-const shippingMethodAdjustments: ComputeActionShippingLine[] =
-  []
-cart.shipping_methods.forEach((shippingMethod) => {
-  const filteredAdjustments =
-    shippingMethod.adjustments?.filter(
-      (adjustment) => adjustment.code !== undefined
-    ) as unknown as ComputeActionAdjustmentLine[]
-  if (filteredAdjustments.length) {
-    shippingMethodAdjustments.push({
-      ...shippingMethod,
-      adjustments: filteredAdjustments,
-    })
-  }
-})
-
 // compute actions
 const actions = await promotionModuleService.computeActions(
   ["promo_123"],
-  {
-    items: lineItemAdjustments,
-    shipping_methods: shippingMethodAdjustments,
-  }
+  cart as unknown as ComputeActionContext
 )
 ```
 
-The `computeActions` method accepts the existing adjustments of line items and shipping methods to compute the actions accurately.
+The `computeActions` method accepts the existing adjustments of line items and shipping methods to compute the actions accurately. It only considers adjustments that have a `code`, since the `code` links the adjustment to the promotion that created it.
 
-Then, use the returned `addItemAdjustment` and `addShippingMethodAdjustment` actions to set the cart’s line item and the shipping method’s adjustments.
+Then, use the returned `addItemAdjustment` and `addShippingMethodAdjustment` actions to set the cart’s line item and the shipping method’s adjustments:
+
+The `setLineItemAdjustments` and `setShippingMethodAdjustments` methods replace all existing adjustments. They delete every adjustment of the cart that you don't pass in the second parameter, including [custom adjustments](#custom-adjustments). To keep other adjustments, pass them along with the computed ones, or use the `addLineItemAdjustments` and `softDeleteLineItemAdjustments` methods to change only the adjustments of the applied promotions.
 
 ```ts
 import {
@@ -37934,6 +37915,30 @@ await cartModuleService.setShippingMethodAdjustments(
   ) as AddShippingMethodAdjustment[]
 )
 ```
+
+***
+
+## Custom Adjustments
+
+The `code` property of an adjustment holds the code of the promotion that created the adjustment. If you calculate a discount yourself, such as a custom bundle or a loyalty discount that promotions can't express, create the adjustment without a `code`:
+
+```ts
+await cartModuleService.addLineItemAdjustments([
+  {
+    item_id: "litem_123",
+    amount: 10,
+    description: "Bundle discount",
+  },
+])
+```
+
+An adjustment without a `code` behaves as follows:
+
+- The Promotion Module ignores it when computing actions, so it stays on the cart when a customer applies or removes a promotion.
+- The cart's totals include it, so it reduces the item's or shipping method's total like any other adjustment.
+- The Promotion Module doesn't count it toward a promotion's usage limit or a campaign's budget, since no promotion is associated with it.
+
+If you need to track the spending of custom adjustments, store the details you need in the adjustment's `metadata` property and aggregate them in your own logic.
 
 ***
 
