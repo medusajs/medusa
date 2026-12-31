@@ -1076,6 +1076,15 @@ export default class PromotionModuleService
         }
       }
 
+      // The stored usage can already include the order the actions are computed for.
+      if (
+        skipUsageLimitChecks &&
+        (budgetType === CampaignBudgetType.USAGE ||
+          budgetType === CampaignBudgetType.SPEND)
+      ) {
+        campaignBudgetUsagePerAttribute = { used: 0 } as CampaignBudgetUsageDTO
+      }
+
       // Check promotion usage limit
       if (!skipUsageLimitChecks && typeof promotion.limit === "number") {
         if ((promotion.used ?? 0) >= promotion.limit) {
