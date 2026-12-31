@@ -1,4 +1,4 @@
-import { useCallback } from "react"
+import { ReactNode, useCallback } from "react"
 import { UseFormReturn } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { z } from "zod"
@@ -39,12 +39,17 @@ export const UploadMediaFormItem = ({
   form,
   append,
   showHint = true,
+  action,
 }: {
   form:
     | UseFormReturn<ProductCreateSchemaType>
     | UseFormReturn<EditProductMediaSchemaType>
   append: (value: Media) => void
   showHint?: boolean
+  /**
+   * Rendered between the label and the upload area.
+   */
+  action?: ReactNode
 }) => {
   const { t } = useTranslation()
 
@@ -123,6 +128,7 @@ export const UploadMediaFormItem = ({
                   <Form.Hint>{t("products.media.editHint")}</Form.Hint>
                 )}
               </div>
+              {action}
               <Form.Control>
                 <FileUpload
                   label={t("products.media.uploadImagesLabel")}
