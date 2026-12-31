@@ -152,6 +152,37 @@ moduleIntegrationTestRunner<ILockingModule>({
         const release = await service.release(keyToLock)
         expect(release).toBe(true)
       })
+
+      it.each([
+        ["no owner is provided", () => undefined],
+        ["the owner is null", () => null],
+        ["the owners are different", (i: number) => `user_${i}`],
+      ])(
+        "should only let one parallel call acquire a key when %s",
+        async (_, getOwnerId) => {
+          for (let round = 0; round < 10; round++) {
+            const results = await Promise.allSettled(
+              Array.from({ length: 5 }, (_, i) =>
+                service.acquire(`race_${round}`, { ownerId: getOwnerId(i) })
+              )
+            )
+
+            expect(
+              results.filter(({ status }) => status === "fulfilled")
+            ).toHaveLength(1)
+          }
+        }
+      )
+
+      it("should let parallel calls of the same owner acquire a key", async () => {
+        await expect(
+          Promise.all(
+            Array.from({ length: 5 }, () =>
+              service.acquire("same_owner", { ownerId: "user_id_123" })
+            )
+          )
+        ).resolves.toHaveLength(5)
+      })
     })
 
     it("should release lock in case of failure", async () => {
