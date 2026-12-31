@@ -185,6 +185,47 @@ moduleIntegrationTestRunner<ILockingModule>({
       })
     })
 
+    describe("when acquiring several keys and one of them is taken", () => {
+      const other = { ownerId: "someone_else" }
+      const keys = ["a_free_key", "busy_key", "z_free_key"]
+
+      beforeEach(async () => {
+        await service.release([...keys, "owned_key"], { ownerId: "me" })
+        await service.acquire("busy_key", other)
+      })
+
+      it("should not keep the free keys", async () => {
+        await expect(service.acquire(keys)).rejects.toThrow("busy_key")
+
+        await expect(
+          service.acquire(["a_free_key", "z_free_key"], other)
+        ).resolves.toBeUndefined()
+
+        await service.release(keys, other)
+      })
+
+      it("should succeed when retried once the key is released", async () => {
+        await expect(service.acquire(keys)).rejects.toThrow("busy_key")
+        await service.release("busy_key", other)
+
+        await expect(service.acquire(keys)).resolves.toBeUndefined()
+        await expect(service.release(keys)).resolves.toBe(true)
+      })
+
+      it("should keep the keys the owner already had", async () => {
+        const me = { ownerId: "me" }
+        await service.acquire("owned_key", me)
+
+        await expect(
+          service.acquire(["a_free_key", "owned_key", "busy_key"], me)
+        ).rejects.toThrow("busy_key")
+
+        await expect(service.release("a_free_key", me)).resolves.toBe(false)
+        await expect(service.release("owned_key", me)).resolves.toBe(true)
+        await service.release("busy_key", other)
+      })
+    })
+
     it("should release lock in case of failure", async () => {
       const fn_1 = jest.fn(async () => {
         throw new Error("Error")

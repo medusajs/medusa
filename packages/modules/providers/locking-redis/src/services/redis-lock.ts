@@ -95,7 +95,8 @@ export class RedisLockingProvider implements ILockingProvider {
                     table.insert(setArgs, ttl)
                 end
                 redis.call('SET', unpack(setArgs))
-                return 1
+                -- Held before this call, so it isn't given back if the call fails
+                return 2
             else
                 return 0
             end
@@ -340,6 +341,7 @@ export class RedisLockingProvider implements ILockingProvider {
     const timeoutSeconds = Number.isNaN(timeout) ? 1 : timeout
     const ownerId = args?.ownerId ?? "*"
     const awaitQueue = args?.awaitQueue ?? false
+    const acquiredKeys: string[] = []
 
     for (const key of sortedKeys) {
       const errMessage = `Failed to acquire lock for key "${key}"`
@@ -359,10 +361,17 @@ export class RedisLockingProvider implements ILockingProvider {
         )
 
         if (result === 1) {
+          acquiredKeys.push(key)
+          break
+        }
+
+        if (result === 2) {
           break
         }
 
         if (!awaitQueue) {
+          // Hold either all the keys or none, so that a retry isn't blocked by them.
+          await this.release(acquiredKeys, { ownerId })
           throw new MedusaError(MedusaError.Types.CONFLICT, errMessage)
         }
 
