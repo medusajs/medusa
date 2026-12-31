@@ -14,16 +14,18 @@ import { buildRestoreData } from "../../common/utils/build-restore-data"
 /**
  * The data to update stock locations.
  */
-interface StepInput {
-  /**
-   * The filters to select stock locations to update.
-   */
-  selector: FilterableStockLocationProps
-  /**
-   * The data to update stock locations with.
-   */
-  update: UpdateStockLocationInput
-}
+type StepInput =
+  | {
+      /**
+       * The filters to select stock locations to update.
+       */
+      selector: FilterableStockLocationProps
+      /**
+       * The data to update stock locations with.
+       */
+      update: UpdateStockLocationInput
+    }
+  | UpdateStockLocationWithIdInput[]
 
 export const updateStockLocationsStepId = "update-stock-locations-step"
 /**
@@ -51,10 +53,7 @@ export const updateStockLocationsStepId = "update-stock-locations-step"
  */
 export const updateStockLocationsStep = createStep(
   updateStockLocationsStepId,
-  async (
-    input: StepInput | UpdateStockLocationWithIdInput[],
-    { container }
-  ) => {
+  async (input: StepInput, { container }) => {
     const stockLocationService = container.resolve<IStockLocationService>(
       Modules.STOCK_LOCATION
     )
