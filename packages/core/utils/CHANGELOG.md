@@ -1,5 +1,16 @@
 # @medusajs/utils
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18690](https://github.com/medusajs/medusa/pull/18690) [`bcca1e1`](https://github.com/medusajs/medusa/commit/bcca1e18c19dba5e62b9fe267495b35bcc343d4d) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(utils,medusa): keep translation settings of lazily loaded modules active on boot
+
+- [#16826](https://github.com/medusajs/medusa/pull/16826) [`c048af3`](https://github.com/medusajs/medusa/commit/c048af36d321f3190ac8d33c9148290aace7aaf2) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(utils): support enums that start with numbers in DML
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.9
+
 ## 2.25.8
 
 ### Patch Changes

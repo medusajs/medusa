@@ -1,5 +1,15 @@
 # @medusajs/payment
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18713](https://github.com/medusajs/medusa/pull/18713) [`229f974`](https://github.com/medusajs/medusa/commit/229f9748013eb26ebf826e315cddda16ff7fc7cb) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(payment): don't authorize sessions with the caller's data during creation
+
+- Updated dependencies [[`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9), [`087555d`](https://github.com/medusajs/medusa/commit/087555d2b042a8fff1edd8a28303c2251bb4a417)]:
+  - @medusajs/framework@2.25.9
+  - @medusajs/oidc@2.25.9
+
 ## 2.25.8
 
 ### Patch Changes
