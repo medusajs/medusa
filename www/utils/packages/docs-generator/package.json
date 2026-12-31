@@ -28,7 +28,7 @@
     "dotenv": "^16.3.1",
     "eslint": "8.56.0",
     "fdir": "^6.5.0",
-    "glob": "15.0.9",
+    "glob": "15.0.14",
     "minimatch": "^11.0.1",
     "octokit": "^3.1.2",
     "openapi-types": "^12.1.3",
