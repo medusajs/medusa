@@ -2619,6 +2619,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@isaacs/nonrecursive-glob-match@npm:^1.1.14":
+  version: 1.1.14
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.14"
+  checksum: 10c0/34808cc6563d1768c67ee57347c6dc49cbc62c27d7e436282c33b825ea25e13cccf31eb40b655cae99ed821da43d3d9d05bbb4b247ddeae4ecfb10df73d33aa9
+  languageName: node
+  linkType: hard
+
 "@istanbuljs/load-nyc-config@npm:^1.0.0":
   version: 1.1.0
   resolution: "@istanbuljs/load-nyc-config@npm:1.1.0"
@@ -3147,7 +3154,7 @@ __metadata:
     compression: "npm:^1.8.2"
     express: "npm:^5.3.0"
     get-port: "npm:^7.2.0"
-    glob: "npm:15.0.9"
+    glob: "npm:15.0.14"
     outdent: "npm:^0.8.0"
     tailwindcss: "npm:^4.3.5"
     vite: "npm:^8.3.8"
@@ -3391,7 +3398,7 @@ __metadata:
     express: "npm:^5.3.0"
     fs-exists-cached: "npm:^1.0.0"
     fs-extra: "npm:^11.4.1"
-    glob: "npm:15.0.9"
+    glob: "npm:15.0.14"
     inquirer: "npm:^14.2.4"
     is-valid-path: "npm:^0.1.1"
     meant: "npm:^2.0.1"
@@ -3748,7 +3755,7 @@ __metadata:
     cors: "npm:^2.8.5"
     express: "npm:^5.3.0"
     express-session: "npm:^1.19.0"
-    glob: "npm:15.0.9"
+    glob: "npm:15.0.14"
     http-errors: "npm:2.0.1"
     jsonwebtoken: "npm:^9.0.2"
     lodash.memoize: "npm:^4.1.2"
@@ -3792,7 +3799,7 @@ __metadata:
     "@types/node": "npm:^22.20.5"
     "@types/pluralize": "npm:^0.0.33"
     commander: "npm:^15.0.0"
-    glob: "npm:15.0.9"
+    glob: "npm:15.0.14"
     pluralize: "npm:^8.0.0"
     prettier: "npm:^3.9.10"
     typescript: "npm:^6.0.3"
@@ -13937,13 +13944,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:15.0.9":
-  version: 15.0.9
-  resolution: "glob@npm:15.0.9"
+"glob@npm:15.0.14":
+  version: 15.0.14
+  resolution: "glob@npm:15.0.14"
   dependencies:
-    minimatch: "npm:^11.0.19"
-    path-scurry: "npm:^4.1.4"
-  checksum: 10c0/7b00f74a2428daf5b2c15f2166e2534f17772357e98c4fdf50ec35901e79e77823405d70a5d88312f7a6816f516a175f95b02dbeba1ed1a50b4a0806aad43d3d
+    minimatch: "npm:^11.0.26"
+    path-scurry: "npm:^4.1.5"
+  checksum: 10c0/e13db6b4cd736b4cdff7357fc4374a000723c172df8478e05e6916993dccf07899c308fe5bff03e4a35e0e3f100cf1791301c26dddde194973ab5481dcbb8bbf
   languageName: node
   linkType: hard
 
@@ -16785,13 +16792,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^11.0.1, minimatch@npm:^11.0.19, minimatch@npm:^11.0.22, minimatch@npm:^11.0.5, minimatch@npm:^11.0.8":
+"minimatch@npm:^11.0.1, minimatch@npm:^11.0.22, minimatch@npm:^11.0.5, minimatch@npm:^11.0.8":
   version: 11.0.22
   resolution: "minimatch@npm:11.0.22"
   dependencies:
     "@isaacs/nonrecursive-glob-match": "npm:^1.1.10"
     brace-expansion: "npm:^5.1.6"
   checksum: 10c0/e65d3680c1f32a573e72171d57558f6a0e89f0921202a2302bebfd2929d401fd59615f8f6cfba8256e8655c5ef61df1ef1768cb420b333a8b3d20a88cb52ab6e
+  languageName: node
+  linkType: hard
+
+"minimatch@npm:^11.0.26":
+  version: 11.0.31
+  resolution: "minimatch@npm:11.0.31"
+  dependencies:
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.14"
+    brace-expansion: "npm:^5.1.6"
+  checksum: 10c0/9117250396cee1f71bb6e191f76193fe0ed802e955913ca6dfe0f4dc7b0858a340f729abb34ca235043edb805e59126a120830d60d3cbbd5a9dfa7ed34dc4a34
   languageName: node
   linkType: hard
 
@@ -18095,7 +18112,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"path-scurry@npm:^4.1.4, path-scurry@npm:^4.1.5":
+"path-scurry@npm:^4.1.5":
   version: 4.1.5
   resolution: "path-scurry@npm:4.1.5"
   checksum: 10c0/9542def7e309b8422f7eecbf0d531ba714da5ae425859d67ce12ab698dfb431402d247e0f05d9ae28df6dae4dd6db9a0a3712e8e73ea6453eef20630359b1c90
@@ -19782,7 +19799,7 @@ __metadata:
     eslint-plugin-unused-imports: "npm:^4.4.1"
     expect-type: "npm:^1.4.0"
     express: "npm:^5.3.0"
-    glob: "npm:15.0.9"
+    glob: "npm:15.0.14"
     globals: "npm:^14.0.0"
     ioredis: "npm:^6.0.0"
     jest: "npm:^30.5.2"
