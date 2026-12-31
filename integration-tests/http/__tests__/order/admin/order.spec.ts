@@ -3782,6 +3782,97 @@ medusaIntegrationTestRunner({
       })
     })
 
+    describe("fulfillments created before the variant managed inventory", () => {
+      let fulfillment, item
+
+      beforeEach(async () => {
+        const shippingProfileOverride = (
+          await api.post(
+            `/admin/shipping-profiles`,
+            { name: "Unmanaged", type: "default" },
+            adminHeaders
+          )
+        ).data.shipping_profile
+
+        const productOverride = (
+          await api.post(
+            "/admin/products",
+            {
+              title: "Unmanaged product",
+              status: ProductStatus.PUBLISHED,
+              shipping_profile_id: shippingProfileOverride.id,
+              options: [{ title: "size", values: ["large"] }],
+              variants: [
+                {
+                  title: "Unmanaged variant",
+                  sku: "unmanaged-variant",
+                  manage_inventory: false,
+                  prices: [{ currency_code: "usd", amount: 100 }],
+                  options: { size: "large" },
+                },
+              ],
+            },
+            adminHeaders
+          )
+        ).data.product
+
+        seeder = await createOrderSeeder({
+          api,
+          container: getContainer(),
+          productOverride,
+          shippingProfileOverride,
+        })
+        item = seeder.order.items[0]
+
+        fulfillment = (
+          await api.post(
+            `/admin/orders/${seeder.order.id}/fulfillments?fields=*fulfillments,*fulfillments.items`,
+            {
+              location_id: seeder.stockLocation.id,
+              items: [{ id: item.id, quantity: 1 }],
+            },
+            adminHeaders
+          )
+        ).data.order.fulfillments[0]
+
+        expect(fulfillment.items[0].inventory_item_id).toBeNull()
+
+        await api.post(
+          `/admin/products/${item.product_id}/variants/${item.variant_id}`,
+          { manage_inventory: true },
+          adminHeaders
+        )
+      })
+
+      it("should be shipped", async () => {
+        await api.post(
+          `/admin/orders/${seeder.order.id}/fulfillments/${fulfillment.id}/shipments`,
+          { items: [{ id: item.id, quantity: 1 }] },
+          adminHeaders
+        )
+
+        order = (
+          await api.get(`/admin/orders/${seeder.order.id}`, adminHeaders)
+        ).data.order
+
+        expect(order.items[0].detail.shipped_quantity).toEqual(1)
+      })
+
+      it("should be canceled", async () => {
+        await api.post(
+          `/admin/orders/${seeder.order.id}/fulfillments/${fulfillment.id}/cancel`,
+          {},
+          adminHeaders
+        )
+
+        order = (
+          await api.get(`/admin/orders/${seeder.order.id}`, adminHeaders)
+        ).data.order
+
+        expect(order.items[0].detail.fulfilled_quantity).toEqual(0)
+      })
+    })
+
     describe("GET /orders/:id/shipping-options", () => {
       let so1: AdminShippingOption
       let so2: AdminShippingOption
