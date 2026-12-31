@@ -8,6 +8,7 @@ export const DEFAULT_PROPERTIES = [
   "payment_status",
   "fulfillment_status",
   "total",
+  "credit_line_total",
   "currency_code",
 ]
 

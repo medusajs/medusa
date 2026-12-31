@@ -120,7 +120,7 @@ export const useOrderTableColumns = (props: UseOrderTableColumnsProps) => {
         cell: ({ getValue, row }) => {
           const isFullyRefunded = row.original.payment_status === "refunded"
           const total = !isFullyRefunded
-            ? getValue()
+            ? (getValue() ?? 0) + (row.original.credit_line_total ?? 0)
             : (row.original.payment_collections?.reduce(
                 (acc, payCol) => acc + (payCol.refunded_amount ?? 0),
                 0

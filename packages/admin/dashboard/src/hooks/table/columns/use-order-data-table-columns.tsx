@@ -101,7 +101,8 @@ export const useOrderDataTableColumns = (
         columnHelper.accessor("total", {
           header: () => <TotalHeader />,
           cell: ({ getValue, row }) => {
-            const total = getValue()
+            const total =
+              (getValue() ?? 0) + (row.original.credit_line_total ?? 0)
             const currencyCode = row.original.currency_code
             return <TotalCell currencyCode={currencyCode} total={total} />
           },
@@ -195,7 +196,8 @@ export const useOrderDataTableColumns = (
             return columnHelper.accessor("total", {
               header: () => <TotalHeader />,
               cell: ({ getValue, row }) => {
-                const total = getValue()
+                const total =
+                  (getValue() ?? 0) + (row.original.credit_line_total ?? 0)
                 const currencyCode = row.original.currency_code
                 return <TotalCell currencyCode={currencyCode} total={total} />
               },

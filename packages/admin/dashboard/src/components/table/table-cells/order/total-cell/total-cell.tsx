@@ -13,7 +13,7 @@ export const TotalCell = ({
   total,
   className,
 }: TotalCellProps) => {
-  if (!total) {
+  if (total === null || typeof total === "undefined") {
     return <PlaceholderCell />
   }
 
