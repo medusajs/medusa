@@ -11,6 +11,7 @@ import {
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
 import { VisuallyHidden } from "../../../../../components/utilities/visually-hidden"
 import { useCreateCampaign } from "../../../../../hooks/api/campaigns"
+import { castNumber } from "../../../../../lib/cast-number"
 import { CreateCampaignFormFields } from "../../../common/components/create-campaign-form-fields"
 import { DEFAULT_CAMPAIGN_VALUES } from "../../../common/constants"
 
@@ -22,7 +23,13 @@ export const CreateCampaignSchema = zod.object({
   ends_at: zod.date().nullable(),
   budget: zod.object({
     attribute: zod.string().nullish(),
-    limit: zod.number().min(0).nullish(),
+    limit: zod
+      .union([zod.number(), zod.string()])
+      .nullish()
+      .transform((limit) =>
+        typeof limit === "string" ? castNumber(limit) : limit
+      )
+      .pipe(zod.number().min(0).nullish()),
     type: zod.enum([
       "spend",
       "usage",

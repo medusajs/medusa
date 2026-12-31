@@ -9,6 +9,7 @@ import { RouteDrawer, useRouteModal } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
 import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { useUpdateCampaign } from "../../../../../hooks/api/campaigns"
+import { castNumber } from "../../../../../lib/cast-number"
 import { getCurrencySymbol } from "../../../../../lib/data/currencies"
 
 type EditCampaignBudgetFormProps = {
@@ -16,7 +17,14 @@ type EditCampaignBudgetFormProps = {
 }
 
 const EditCampaignSchema = zod.object({
-  limit: zod.number().min(0).optional().nullable(),
+  limit: zod
+    .union([zod.number(), zod.string()])
+    .optional()
+    .nullable()
+    .transform((limit) =>
+      typeof limit === "string" ? castNumber(limit) : limit
+    )
+    .pipe(zod.number().min(0).optional().nullable()),
 })
 
 export const EditCampaignBudgetForm = ({
@@ -80,9 +88,7 @@ export const EditCampaignBudgetForm = ({
                             locale: getCurrencyInputLocale(i18n.language),
                           }}
                           min={0}
-                          onValueChange={(value) =>
-                            onChange(value ? parseInt(value) : null)
-                          }
+                          onValueChange={(value) => onChange(value ?? null)}
                           code={campaign.budget?.currency_code}
                           symbol={
                             campaign.budget?.currency_code
