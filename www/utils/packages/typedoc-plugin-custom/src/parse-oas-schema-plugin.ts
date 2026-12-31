@@ -177,7 +177,7 @@ function addComments(schema: Schema, reflection: Reflection) {
     return
   }
   const children =
-    "type" in reflection
+    "type" in reflection && reflection.type
       ? getTypeChildren({
           reflectionType: reflection.type as SomeType,
           project: reflection.project,

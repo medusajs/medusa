@@ -321,9 +321,10 @@ export default async function () {
 
   // Step 5: Collect tags and schemas from ALL valid OAS files (parallel)
   // This includes files that passed route validation AND files that were skipped (like auth files)
+  const deletedFiles = new Set(filesToDelete)
   await Promise.all(
-    allValidOasFiles.map(async ({ oas, area }) => {
-      if (!oas?.oas) {
+    allValidOasFiles.map(async ({ file, oas, area }) => {
+      if (!oas?.oas || deletedFiles.has(file)) {
         return
       }
 

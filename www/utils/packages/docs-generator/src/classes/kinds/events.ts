@@ -158,27 +158,30 @@ class EventsKindGenerator extends DefaultKindGenerator<ts.VariableDeclaration> {
     )
 
     // find workflows using the extracted workflows
+    const foundWorkflows = new Set(workflows)
     let newWorkflows: string[] = [...workflows]
     while (newWorkflows.length > 0) {
       // loop over the workflows and find new workflows that use the extracted workflows
-      const foundWorkflows: string[] = []
+      const callingWorkflows: string[] = []
       for (const workflowName of newWorkflows) {
-        foundWorkflows.push(
-          ...Object.keys(this.workflows).filter(
-            (workflowKey) =>
-              workflowKey !== workflowName &&
-              this.workflows[workflowKey].match(
-                new RegExp(`${workflowName}[\n\\s]*\\.run`)
-              )
-          )
-        )
+        const runRegex = new RegExp(`${workflowName}[\n\\s]*\\.run`)
+        Object.keys(this.workflows).forEach((workflowKey) => {
+          if (
+            foundWorkflows.has(workflowKey) ||
+            !runRegex.test(this.workflows[workflowKey])
+          ) {
+            return
+          }
+
+          foundWorkflows.add(workflowKey)
+          callingWorkflows.push(workflowKey)
+        })
       }
 
-      workflows.push(...foundWorkflows)
-      newWorkflows = foundWorkflows
+      newWorkflows = callingWorkflows
     }
 
-    return workflows
+    return [...foundWorkflows]
   }
 }
 

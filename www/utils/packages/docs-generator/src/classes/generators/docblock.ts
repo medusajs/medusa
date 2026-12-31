@@ -92,7 +92,7 @@ class DocblockGenerator extends AbstractGenerator {
 
       // if file's text changed, replace it.
       if (newNodeText !== origFileText) {
-        fileContent = fileContent.replace(origFileText, newNodeText)
+        fileContent = fileContent.replace(origFileText, () => newNodeText)
       }
 
       if (!this.options.dryRun) {

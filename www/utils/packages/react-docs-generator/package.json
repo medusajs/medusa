@@ -6,7 +6,9 @@
     "start": "node dist/index.js",
     "generate:ui": "yarn start --src ../../../../packages/design-system/ui/src --output ../../../apps/ui/specs/components --clean",
     "build": "yarn run -T tsc",
-    "watch": "yarn run -T tsc --watch"
+    "watch": "yarn run -T tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "publishConfig": {
     "access": "public"
@@ -29,7 +31,8 @@
   },
   "devDependencies": {
     "@types/node": "^20.12.10",
-    "types": "*"
+    "types": "*",
+    "vitest": "^2.1.8"
   },
   "peerDependencies": {
     "typedoc": "0.28.x"

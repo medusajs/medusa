@@ -1,27 +1,18 @@
-import getMonorepoRoot from "../../utils/get-monorepo-root.js"
-import { ESLint, Linter } from "eslint"
+import type { ESLint } from "eslint"
+import { createRequire } from "module"
 import path from "path"
-import dirname from "../../utils/dirname.js"
-import { minimatch } from "minimatch"
-import { existsSync } from "fs"
-import getRelativePaths from "../../utils/get-relative-paths.js"
 import { formatWithPrettier } from "utils"
+import getMonorepoRoot from "../../utils/get-monorepo-root.js"
 
 /**
  * A class used to apply formatting to files using ESLint and other formatting options.
  */
 class Formatter {
   protected cwd: string
-  protected eslintConfig?: Linter.Config
-  protected generalESLintConfig?: Linter.ConfigOverride<Linter.RulesRecord>
-  protected configForFile: Map<
-    string,
-    Linter.ConfigOverride<Linter.RulesRecord>
-  >
+  protected eslint?: ESLint
 
   constructor() {
     this.cwd = getMonorepoRoot()
-    this.configForFile = new Map()
   }
 
   /**
@@ -37,130 +28,25 @@ class Formatter {
   }
 
   /**
-   * Normalizes an ESLint overrides configuration object. If a file name is specified, the configuration are normalized to
-   * include the `tsconfig` related to the file. If a file name isn't specified, the tsconfig file path names
-   * in the `parserConfig.project` array are normalized to have a full relative path (as that is required by ESLint).
+   * Retrieves the ESLint instance used to format files. The monorepo's own ESLint
+   * is used, since its configuration isn't compatible with this workspace's version.
    *
-   * @param {Linter.ConfigOverride<Linter.RulesRecord>} config - The original configuration object.
-   * @param {string} fileName - The file name that
-   * @returns {Linter.ConfigOverride<Linter.RulesRecord>} The normalized and cloned configuration object.
+   * @returns {ESLint} The ESLint instance.
    */
-  normalizeOverridesConfigObject(
-    config: Linter.ConfigOverride<Linter.RulesRecord>,
-    fileName?: string
-  ): Linter.ConfigOverride<Linter.RulesRecord> {
-    // clone config
-    const newConfig = structuredClone(config)
-    if (!newConfig.parserOptions) {
-      return newConfig
+  getESLint(): ESLint {
+    if (!this.eslint) {
+      const { ESLint: MonorepoESLint } = createRequire(
+        path.join(this.cwd, "package.json")
+      )("eslint") as typeof import("eslint")
+
+      this.eslint = new MonorepoESLint({
+        cwd: this.cwd,
+        fix: true,
+        ignore: false,
+      })
     }
 
-    if (fileName) {
-      const packagePattern = /^(?<packagePath>.*\/packages\/[^/]*).*$/
-      // try to manually set the project of the parser options
-      const matchFilePackage = packagePattern.exec(fileName)
-
-      if (matchFilePackage?.groups?.packagePath) {
-        const tsConfigPath = path.join(
-          matchFilePackage.groups.packagePath,
-          "tsconfig.json"
-        )
-        const tsConfigSpecPath = path.join(
-          matchFilePackage.groups.packagePath,
-          "tsconfig.spec.json"
-        )
-
-        newConfig.parserOptions.project = [
-          existsSync(tsConfigPath)
-            ? tsConfigPath
-            : existsSync(tsConfigSpecPath)
-              ? tsConfigSpecPath
-              : [
-                  ...getRelativePaths(
-                    newConfig.parserOptions.project || [],
-                    this.cwd
-                  ),
-                ],
-        ]
-      }
-    } else if (newConfig.parserOptions.project?.length) {
-      // fix parser projects paths to be relative to this script
-      newConfig.parserOptions.project = getRelativePaths(
-        newConfig.parserOptions.project as string[],
-        this.cwd
-      )
-    }
-
-    return newConfig
-  }
-
-  /**
-   * Retrieves the general ESLint configuration and sets it to the `eslintConfig` class property, if it's not already set.
-   * It also tries to set the `generalESLintConfig` class property to the override configuration in the `eslintConfig`
-   * whose `files` array includes `*.ts`.
-   */
-  async getESLintConfig() {
-    if (this.eslintConfig) {
-      return
-    }
-
-    this.eslintConfig = (
-      await import(
-        path.relative(
-          dirname(import.meta.url),
-          path.join(this.cwd, ".eslintrc.js")
-        )
-      )
-    ).default as Linter.Config
-
-    this.generalESLintConfig = this.eslintConfig!.overrides?.find((item) =>
-      item.files.includes("*.ts")
-    )
-
-    if (this.generalESLintConfig) {
-      this.generalESLintConfig = this.normalizeOverridesConfigObject(
-        this.generalESLintConfig
-      )
-    }
-  }
-
-  /**
-   * Retrieves the normalized ESLint overrides configuration for a specific file.
-   *
-   * @param {string} filePath - The file's path.
-   * @returns {Promise<Linter.ConfigOverride<Linter.RulesRecord> | undefined>} The normalized configuration object or `undefined` if not found.
-   */
-  async getESLintOverridesConfigForFile(
-    filePath: string
-  ): Promise<Linter.ConfigOverride<Linter.RulesRecord> | undefined> {
-    await this.getESLintConfig()
-
-    if (this.configForFile.has(filePath)) {
-      return this.configForFile.get(filePath)!
-    }
-
-    let relevantConfig = this.eslintConfig!.overrides?.find((item) => {
-      if (typeof item.files === "string") {
-        return minimatch(filePath, item.files)
-      }
-
-      return item.files.some((file) => minimatch(filePath, file))
-    })
-
-    if (!relevantConfig && !this.generalESLintConfig) {
-      return undefined
-    }
-
-    relevantConfig = this.normalizeOverridesConfigObject(
-      structuredClone(relevantConfig || this.generalESLintConfig!),
-      filePath
-    )
-
-    relevantConfig!.files = [path.relative(this.cwd, filePath)]
-
-    this.configForFile.set(filePath, relevantConfig)
-
-    return relevantConfig
+    return this.eslint
   }
 
   /**
@@ -175,29 +61,11 @@ class Formatter {
     fileName: string
   ): Promise<string> {
     const prettifiedContent = await formatWithPrettier(content, fileName)
-    const relevantConfig = await this.getESLintOverridesConfigForFile(fileName)
-
-    const eslint = new ESLint({
-      overrideConfig: {
-        ...this.eslintConfig,
-        overrides: relevantConfig ? [relevantConfig] : undefined,
-      },
-      cwd: this.cwd,
-      resolvePluginsRelativeTo: this.cwd,
-      fix: true,
-      ignore: false,
-    })
-
-    let newContent = prettifiedContent
-    const result = await eslint.lintText(prettifiedContent, {
+    const [result] = await this.getESLint().lintText(prettifiedContent, {
       filePath: fileName,
     })
 
-    if (result.length) {
-      newContent = result[0].output || newContent
-    }
-
-    return newContent
+    return result?.output || prettifiedContent
   }
 
   /**

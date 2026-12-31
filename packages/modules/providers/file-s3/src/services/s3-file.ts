@@ -299,7 +299,7 @@ export class S3FileService extends AbstractFileProviderService {
        * Bulk delete files
        */
       if (Array.isArray(files)) {
-        await this.client_.send(
+        const { Errors } = await this.client_.send(
           new DeleteObjectsCommand({
             Bucket: this.config_.bucket,
             Delete: {
@@ -310,6 +310,18 @@ export class S3FileService extends AbstractFileProviderService {
             },
           })
         )
+
+        const failed = (Errors ?? []).filter(
+          (error) => error.Code !== "NoSuchKey"
+        )
+        if (failed.length) {
+          throw new MedusaError(
+            MedusaError.Types.UNEXPECTED_STATE,
+            `Failed to delete files: ${failed
+              .map((error) => `${error.Key} (${error.Code})`)
+              .join(", ")}`
+          )
+        }
       } else {
         await this.client_.send(
           new DeleteObjectCommand({
@@ -319,8 +331,11 @@ export class S3FileService extends AbstractFileProviderService {
         )
       }
     } catch (e) {
-      // TODO: Rethrow depending on the error (eg. a file not found error is fine, but a failed request should be rethrown)
+      if (e.name === "NoSuchKey") {
+        return
+      }
       this.logger_.error(e)
+      throw e
     }
   }
 
