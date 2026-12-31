@@ -39,7 +39,7 @@
   "dependencies": {
     "docs-generator": "*",
     "eslint": "^9.13.0",
-    "glob": "15.0.9",
+    "glob": "15.0.14",
     "minimatch": "^11.0.1",
     "typescript": "^6.0.3",
     "utils": "*",
