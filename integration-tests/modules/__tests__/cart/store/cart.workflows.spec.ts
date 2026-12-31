@@ -8,6 +8,7 @@ import {
   deleteLineItemsWorkflow,
   listShippingOptionsForCartWithPricingWorkflow,
   listShippingOptionsForCartWorkflow,
+  refreshCartShippingMethodsWorkflow,
   refreshPaymentCollectionForCartWorkflow,
   updateCartWorkflow,
   updateLineItemInCartWorkflow,
@@ -50,6 +51,7 @@ import {
 import { seedStorefrontDefaults } from "../../../../helpers/seed-storefront-defaults"
 import { createAuthenticatedCustomer } from "../../../helpers/create-authenticated-customer"
 import { normalizeBigNumbers } from "@medusajs/test-utils"
+import { setTimeout } from "timers/promises"
 
 jest.setTimeout(200000)
 
@@ -102,6 +104,25 @@ medusaIntegrationTestRunner({
           .resolve(Modules.WORKFLOW_ENGINE)
           .registerWorkflows([failingWorkflow])
         return failingWorkflow(appContainer)
+      }
+
+      /**
+       * Starts `run` while another process holds the cart's lock, then applies
+       * `change` to the cart before the lock is released.
+       */
+      const runWhileCartIsLocked = async (
+        cartId: string,
+        run: () => Promise<unknown>,
+        change: () => Promise<unknown>
+      ) => {
+        const locking = appContainer.resolve(Modules.LOCKING)
+
+        await locking.acquire(cartId)
+        const running = run()
+        await setTimeout(1000)
+        await change()
+        await locking.release(cartId)
+        await running
       }
 
       beforeAll(async () => {
@@ -4313,6 +4334,42 @@ medusaIntegrationTestRunner({
           expect(sessionShouldNotExist).toHaveLength(0)
         })
 
+        it("should use the cart's total after waiting for its lock", async () => {
+          const cart = await cartModuleService.createCarts({
+            currency_code: "dkk",
+            region_id: defaultRegion.id,
+            items: [{ quantity: 1, unit_price: 5000, title: "Test item" }],
+          })
+
+          const paymentCollection =
+            await paymentModule.createPaymentCollections({
+              amount: 5000,
+              currency_code: "dkk",
+            })
+
+          await remoteLink.create({
+            [Modules.CART]: { cart_id: cart.id },
+            [Modules.PAYMENT]: { payment_collection_id: paymentCollection.id },
+          })
+
+          await runWhileCartIsLocked(
+            cart.id,
+            () =>
+              refreshPaymentCollectionForCartWorkflow(appContainer).run({
+                input: { cart_id: cart.id },
+              }),
+            () =>
+              cartModuleService.addLineItems(cart.id, [
+                { quantity: 1, unit_price: 3000, title: "Added item" },
+              ])
+          )
+
+          const updatedPaymentCollection =
+            await paymentModule.retrievePaymentCollection(paymentCollection.id)
+
+          expect(updatedPaymentCollection.amount).toEqual(8000)
+        })
+
         describe("compensation", () => {
           it("should revert payment collection amount and create a new payment session", async () => {
             const region = await regionModuleService.createRegions({
@@ -4410,6 +4467,39 @@ medusaIntegrationTestRunner({
               })
             )
           })
+        })
+      })
+
+      describe("refreshCartShippingMethodsWorkflow", () => {
+        it("should refresh the cart's shipping methods after waiting for its lock", async () => {
+          const cart = await cartModuleService.createCarts({
+            currency_code: "dkk",
+            region_id: defaultRegion.id,
+            sales_channel_id: salesChannel.id,
+            items: [{ quantity: 1, unit_price: 5000, title: "Test item" }],
+          })
+
+          await runWhileCartIsLocked(
+            cart.id,
+            () =>
+              refreshCartShippingMethodsWorkflow(appContainer).run({
+                input: { cart_id: cart.id },
+              }),
+            () =>
+              cartModuleService.addShippingMethods(cart.id, [
+                {
+                  name: "Unavailable option",
+                  amount: 1000,
+                  shipping_option_id: "so_unavailable",
+                },
+              ])
+          )
+
+          const shippingMethods = await cartModuleService.listShippingMethods({
+            cart_id: cart.id,
+          })
+
+          expect(shippingMethods).toEqual([])
         })
       })
 
