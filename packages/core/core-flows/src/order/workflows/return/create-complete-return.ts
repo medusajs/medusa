@@ -32,6 +32,7 @@ import {
   useRemoteQueryStep,
 } from "../../../common"
 import { createReturnFulfillmentWorkflow } from "../../../fulfillment"
+import { acquireLockStep, releaseLockStep } from "../../../locking"
 import { createCompleteReturnStep } from "../../steps/return/create-complete-return"
 import { receiveReturnStep } from "../../steps/return/receive-return"
 import {
@@ -430,6 +431,12 @@ export const createAndCompleteReturnOrderWorkflow = createWorkflow(
       OrderWorkflow.CreateOrderReturnWorkflowInput & AdditionalData
     >
   ) {
+    acquireLockStep({
+      key: input.order_id,
+      timeout: 2,
+      ttl: 10,
+    })
+
     const order: OrderDTO = useRemoteQueryStep({
       entry_point: "orders",
       fields: [
@@ -561,6 +568,8 @@ export const createAndCompleteReturnOrderWorkflow = createWorkflow(
         },
       }).config({ name: "emit-return-received-event" })
     )
+
+    releaseLockStep({ key: input.order_id })
 
     return new WorkflowResponse(returnCreated as ReturnDTO, {
       hooks: [setPricingContext] as const,
