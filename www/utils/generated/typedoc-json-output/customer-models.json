@@ -1,6 +1,6 @@
 {
 	"schemaVersion": "2.0",
-	"id": 4518,
+	"id": 4604,
 	"name": "customer-models",
 	"variant": "project",
 	"kind": 1,
@@ -12,14 +12,14 @@
 				"kind": "text"
 			},
 			{
-				"text": "```mermaid\nerDiagram\n\tCustomer }|--|{ CustomerGroup : groups\n\tCustomer ||--|| CustomerAddress : addresses\n\n```",
+				"text": "```mermaid\nerDiagram\n\tCustomer }|--|{ CustomerGroup : groups\n\tCustomer ||--|{ CustomerAddress : addresses\n\n```",
 				"kind": "code"
 			}
 		]
 	},
 	"children": [
 		{
-			"id": 4519,
+			"id": 4605,
 			"name": "CustomerAddress",
 			"variant": "declaration",
 			"kind": 32,
@@ -31,7 +31,7 @@
 					"fileName": "address.ts",
 					"line": 4,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L4"
 				}
 			],
 			"type": {
@@ -53,14 +53,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 4520,
+									"id": 4606,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 4521,
+											"id": 4607,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -78,7 +78,7 @@
 													"fileName": "address.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L6"
 												}
 											],
 											"type": {
@@ -106,7 +106,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4522,
+											"id": 4608,
 											"name": "address_name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -126,7 +126,7 @@
 													"fileName": "address.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L7"
 												}
 											],
 											"type": {
@@ -142,7 +142,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4523,
+											"id": 4609,
 											"name": "is_default_shipping",
 											"variant": "declaration",
 											"kind": 1024,
@@ -160,7 +160,7 @@
 													"fileName": "address.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L8"
 												}
 											],
 											"type": {
@@ -176,7 +176,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4524,
+											"id": 4610,
 											"name": "is_default_billing",
 											"variant": "declaration",
 											"kind": 1024,
@@ -194,7 +194,7 @@
 													"fileName": "address.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L9"
 												}
 											],
 											"type": {
@@ -210,7 +210,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4525,
+											"id": 4611,
 											"name": "company",
 											"variant": "declaration",
 											"kind": 1024,
@@ -230,7 +230,7 @@
 													"fileName": "address.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L10"
 												}
 											],
 											"type": {
@@ -246,7 +246,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4526,
+											"id": 4612,
 											"name": "first_name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -266,7 +266,7 @@
 													"fileName": "address.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L11"
 												}
 											],
 											"type": {
@@ -282,7 +282,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4527,
+											"id": 4613,
 											"name": "last_name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -302,7 +302,7 @@
 													"fileName": "address.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L12"
 												}
 											],
 											"type": {
@@ -318,7 +318,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4528,
+											"id": 4614,
 											"name": "address_1",
 											"variant": "declaration",
 											"kind": 1024,
@@ -338,7 +338,7 @@
 													"fileName": "address.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L13"
 												}
 											],
 											"type": {
@@ -354,7 +354,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4529,
+											"id": 4615,
 											"name": "address_2",
 											"variant": "declaration",
 											"kind": 1024,
@@ -374,7 +374,7 @@
 													"fileName": "address.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L14"
 												}
 											],
 											"type": {
@@ -390,7 +390,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4530,
+											"id": 4616,
 											"name": "city",
 											"variant": "declaration",
 											"kind": 1024,
@@ -410,7 +410,7 @@
 													"fileName": "address.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L15"
 												}
 											],
 											"type": {
@@ -426,7 +426,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4531,
+											"id": 4617,
 											"name": "country_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -446,7 +446,7 @@
 													"fileName": "address.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L16"
 												}
 											],
 											"type": {
@@ -462,7 +462,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4532,
+											"id": 4618,
 											"name": "province",
 											"variant": "declaration",
 											"kind": 1024,
@@ -482,7 +482,7 @@
 													"fileName": "address.ts",
 													"line": 17,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L17"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L17"
 												}
 											],
 											"type": {
@@ -498,7 +498,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4533,
+											"id": 4619,
 											"name": "postal_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -518,7 +518,7 @@
 													"fileName": "address.ts",
 													"line": 18,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L18"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L18"
 												}
 											],
 											"type": {
@@ -534,7 +534,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4534,
+											"id": 4620,
 											"name": "phone",
 											"variant": "declaration",
 											"kind": 1024,
@@ -554,7 +554,7 @@
 													"fileName": "address.ts",
 													"line": 19,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L19"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L19"
 												}
 											],
 											"type": {
@@ -570,7 +570,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4535,
+											"id": 4621,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -590,7 +590,7 @@
 													"fileName": "address.ts",
 													"line": 20,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L20"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L20"
 												}
 											],
 											"type": {
@@ -640,7 +640,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4536,
+											"id": 4622,
 											"name": "customer",
 											"variant": "declaration",
 											"kind": 1024,
@@ -661,7 +661,7 @@
 													"fileName": "address.ts",
 													"line": 21,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/address.ts#L21"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/address.ts#L21"
 												}
 											],
 											"type": {
@@ -674,7 +674,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 4555,
+														"target": 4641,
 														"name": "Customer"
 													}
 												],
@@ -688,22 +688,22 @@
 										{
 											"title": "Properties",
 											"children": [
-												4521,
-												4522,
-												4523,
-												4524,
-												4525,
-												4526,
-												4527,
-												4528,
-												4529,
-												4530,
-												4531,
-												4532,
-												4533,
-												4534,
-												4535,
-												4536
+												4607,
+												4608,
+												4609,
+												4610,
+												4611,
+												4612,
+												4613,
+												4614,
+												4615,
+												4616,
+												4617,
+												4618,
+												4619,
+												4620,
+												4621,
+												4622
 											]
 										}
 									]
@@ -724,7 +724,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 4624,
+			"id": 4710,
 			"name": "CustomerGroupCustomer",
 			"variant": "declaration",
 			"kind": 32,
@@ -736,7 +736,7 @@
 					"fileName": "customer-group-customer.ts",
 					"line": 5,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer-group-customer.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer-group-customer.ts#L5"
 				}
 			],
 			"type": {
@@ -758,14 +758,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 4625,
+									"id": 4711,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 4626,
+											"id": 4712,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -783,7 +783,7 @@
 													"fileName": "customer-group-customer.ts",
 													"line": 6,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer-group-customer.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer-group-customer.ts#L6"
 												}
 											],
 											"type": {
@@ -811,7 +811,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4627,
+											"id": 4713,
 											"name": "created_by",
 											"variant": "declaration",
 											"kind": 1024,
@@ -831,7 +831,7 @@
 													"fileName": "customer-group-customer.ts",
 													"line": 7,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer-group-customer.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer-group-customer.ts#L7"
 												}
 											],
 											"type": {
@@ -847,7 +847,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4628,
+											"id": 4714,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -867,7 +867,7 @@
 													"fileName": "customer-group-customer.ts",
 													"line": 8,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer-group-customer.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer-group-customer.ts#L8"
 												}
 											],
 											"type": {
@@ -917,7 +917,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4629,
+											"id": 4715,
 											"name": "customer",
 											"variant": "declaration",
 											"kind": 1024,
@@ -938,7 +938,7 @@
 													"fileName": "customer-group-customer.ts",
 													"line": 9,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer-group-customer.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer-group-customer.ts#L9"
 												}
 											],
 											"type": {
@@ -951,7 +951,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 4555,
+														"target": 4641,
 														"name": "Customer"
 													}
 												],
@@ -961,7 +961,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4648,
+											"id": 4734,
 											"name": "customer_group",
 											"variant": "declaration",
 											"kind": 1024,
@@ -982,7 +982,7 @@
 													"fileName": "customer-group-customer.ts",
 													"line": 12,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer-group-customer.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer-group-customer.ts#L12"
 												}
 											],
 											"type": {
@@ -995,7 +995,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 4599,
+														"target": 4685,
 														"name": "CustomerGroup"
 													}
 												],
@@ -1009,11 +1009,11 @@
 										{
 											"title": "Properties",
 											"children": [
-												4626,
-												4627,
-												4628,
-												4629,
-												4648
+												4712,
+												4713,
+												4714,
+												4715,
+												4734
 											]
 										}
 									]
@@ -1034,7 +1034,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 4599,
+			"id": 4685,
 			"name": "CustomerGroup",
 			"variant": "declaration",
 			"kind": 32,
@@ -1046,7 +1046,7 @@
 					"fileName": "customer-group.ts",
 					"line": 5,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer-group.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer-group.ts#L5"
 				}
 			],
 			"type": {
@@ -1068,14 +1068,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 4600,
+									"id": 4686,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 4601,
+											"id": 4687,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1093,7 +1093,7 @@
 													"fileName": "customer-group.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer-group.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer-group.ts#L7"
 												}
 											],
 											"type": {
@@ -1121,7 +1121,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4602,
+											"id": 4688,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1139,7 +1139,7 @@
 													"fileName": "customer-group.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer-group.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer-group.ts#L8"
 												}
 											],
 											"type": {
@@ -1155,7 +1155,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4603,
+											"id": 4689,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1175,7 +1175,7 @@
 													"fileName": "customer-group.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer-group.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer-group.ts#L9"
 												}
 											],
 											"type": {
@@ -1225,7 +1225,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4604,
+											"id": 4690,
 											"name": "created_by",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1245,7 +1245,7 @@
 													"fileName": "customer-group.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer-group.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer-group.ts#L10"
 												}
 											],
 											"type": {
@@ -1261,7 +1261,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4605,
+											"id": 4691,
 											"name": "customers",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1282,7 +1282,7 @@
 													"fileName": "customer-group.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer-group.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer-group.ts#L11"
 												}
 											],
 											"type": {
@@ -1295,7 +1295,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 4555,
+														"target": 4641,
 														"name": "Customer"
 													}
 												],
@@ -1309,11 +1309,11 @@
 										{
 											"title": "Properties",
 											"children": [
-												4601,
-												4602,
-												4603,
-												4604,
-												4605
+												4687,
+												4688,
+												4689,
+												4690,
+												4691
 											]
 										}
 									]
@@ -1334,7 +1334,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 4555,
+			"id": 4641,
 			"name": "Customer",
 			"variant": "declaration",
 			"kind": 32,
@@ -1346,7 +1346,7 @@
 					"fileName": "customer.ts",
 					"line": 6,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer.ts#L6"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer.ts#L6"
 				}
 			],
 			"type": {
@@ -1368,14 +1368,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 4556,
+									"id": 4642,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 4557,
+											"id": 4643,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1393,7 +1393,7 @@
 													"fileName": "customer.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer.ts#L8"
 												}
 											],
 											"type": {
@@ -1421,7 +1421,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4558,
+											"id": 4644,
 											"name": "company_name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1441,7 +1441,7 @@
 													"fileName": "customer.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer.ts#L9"
 												}
 											],
 											"type": {
@@ -1457,7 +1457,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4559,
+											"id": 4645,
 											"name": "first_name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1477,7 +1477,7 @@
 													"fileName": "customer.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer.ts#L10"
 												}
 											],
 											"type": {
@@ -1493,7 +1493,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4560,
+											"id": 4646,
 											"name": "last_name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1513,7 +1513,7 @@
 													"fileName": "customer.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer.ts#L11"
 												}
 											],
 											"type": {
@@ -1529,7 +1529,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4561,
+											"id": 4647,
 											"name": "email",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1549,7 +1549,7 @@
 													"fileName": "customer.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer.ts#L12"
 												}
 											],
 											"type": {
@@ -1565,7 +1565,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4562,
+											"id": 4648,
 											"name": "phone",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1585,7 +1585,7 @@
 													"fileName": "customer.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer.ts#L13"
 												}
 											],
 											"type": {
@@ -1601,7 +1601,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4563,
+											"id": 4649,
 											"name": "has_account",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1619,7 +1619,7 @@
 													"fileName": "customer.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer.ts#L14"
 												}
 											],
 											"type": {
@@ -1635,7 +1635,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4564,
+											"id": 4650,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1655,7 +1655,7 @@
 													"fileName": "customer.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer.ts#L15"
 												}
 											],
 											"type": {
@@ -1705,7 +1705,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4565,
+											"id": 4651,
 											"name": "created_by",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1725,7 +1725,7 @@
 													"fileName": "customer.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer.ts#L16"
 												}
 											],
 											"type": {
@@ -1741,7 +1741,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4566,
+											"id": 4652,
 											"name": "groups",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1762,7 +1762,7 @@
 													"fileName": "customer.ts",
 													"line": 17,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer.ts#L17"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer.ts#L17"
 												}
 											],
 											"type": {
@@ -1775,7 +1775,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 4599,
+														"target": 4685,
 														"name": "CustomerGroup"
 													}
 												],
@@ -1785,7 +1785,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 4577,
+											"id": 4663,
 											"name": "addresses",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1806,7 +1806,7 @@
 													"fileName": "customer.ts",
 													"line": 21,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/customer/src/models/customer.ts#L21"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/customer/src/models/customer.ts#L21"
 												}
 											],
 											"type": {
@@ -1819,7 +1819,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 4519,
+														"target": 4605,
 														"name": "CustomerAddress"
 													}
 												],
@@ -1833,17 +1833,17 @@
 										{
 											"title": "Properties",
 											"children": [
-												4557,
-												4558,
-												4559,
-												4560,
-												4561,
-												4562,
-												4563,
-												4564,
-												4565,
-												4566,
-												4577
+												4643,
+												4644,
+												4645,
+												4646,
+												4647,
+												4648,
+												4649,
+												4650,
+												4651,
+												4652,
+												4663
 											]
 										}
 									]
@@ -1868,716 +1868,716 @@
 		{
 			"title": "Variables",
 			"children": [
-				4519,
-				4624,
-				4599,
-				4555
+				4605,
+				4710,
+				4685,
+				4641
 			]
 		}
 	],
 	"packageName": "@medusajs/customer",
 	"symbolIdMap": {
-		"4518": {
+		"4604": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"4519": {
+		"4605": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/address.ts",
 			"qualifiedName": "CustomerAddress"
 		},
-		"4520": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object"
-		},
-		"4521": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.id"
-		},
-		"4522": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.address_name"
-		},
-		"4523": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.is_default_shipping"
-		},
-		"4524": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.is_default_billing"
-		},
-		"4525": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.company"
-		},
-		"4526": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.first_name"
-		},
-		"4527": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.last_name"
-		},
-		"4528": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.address_1"
-		},
-		"4529": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.address_2"
-		},
-		"4530": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.city"
-		},
-		"4531": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.country_code"
-		},
-		"4532": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.province"
-		},
-		"4533": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.postal_code"
-		},
-		"4534": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.phone"
-		},
-		"4535": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"4536": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.customer"
-		},
-		"4537": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__function"
-		},
-		"4538": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__function"
-		},
-		"4539": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object"
-		},
-		"4540": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.id"
-		},
-		"4541": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.company_name"
-		},
-		"4542": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.first_name"
-		},
-		"4543": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.last_name"
-		},
-		"4544": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.email"
-		},
-		"4545": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.phone"
-		},
-		"4546": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.has_account"
-		},
-		"4547": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"4548": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.created_by"
-		},
-		"4549": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.groups"
-		},
-		"4550": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__function"
-		},
-		"4551": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__function"
-		},
-		"4552": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.addresses"
-		},
-		"4553": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__function"
-		},
-		"4554": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__function"
-		},
-		"4555": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "Customer"
-		},
-		"4556": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object"
-		},
-		"4557": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.id"
-		},
-		"4558": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.company_name"
-		},
-		"4559": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.first_name"
-		},
-		"4560": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.last_name"
-		},
-		"4561": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.email"
-		},
-		"4562": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.phone"
-		},
-		"4563": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.has_account"
-		},
-		"4564": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"4565": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.created_by"
-		},
-		"4566": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.groups"
-		},
-		"4567": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__function"
-		},
-		"4568": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__function"
-		},
-		"4569": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object"
-		},
-		"4570": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.id"
-		},
-		"4571": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.name"
-		},
-		"4572": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"4573": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.created_by"
-		},
-		"4574": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.customers"
-		},
-		"4575": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__function"
-		},
-		"4576": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__function"
-		},
-		"4577": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.addresses"
-		},
-		"4578": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__function"
-		},
-		"4579": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__function"
-		},
-		"4580": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object"
-		},
-		"4581": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.id"
-		},
-		"4582": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.address_name"
-		},
-		"4583": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.is_default_shipping"
-		},
-		"4584": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.is_default_billing"
-		},
-		"4585": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.company"
-		},
-		"4586": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.first_name"
-		},
-		"4587": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.last_name"
-		},
-		"4588": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.address_1"
-		},
-		"4589": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.address_2"
-		},
-		"4590": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.city"
-		},
-		"4591": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.country_code"
-		},
-		"4592": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.province"
-		},
-		"4593": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.postal_code"
-		},
-		"4594": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.phone"
-		},
-		"4595": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"4596": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__object.customer"
-		},
-		"4597": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__function"
-		},
-		"4598": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/address.ts",
-			"qualifiedName": "__function"
-		},
-		"4599": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "CustomerGroup"
-		},
-		"4600": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object"
-		},
-		"4601": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.id"
-		},
-		"4602": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.name"
-		},
-		"4603": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"4604": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.created_by"
-		},
-		"4605": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.customers"
-		},
 		"4606": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object"
 		},
 		"4607": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.id"
 		},
 		"4608": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.address_name"
 		},
 		"4609": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.is_default_shipping"
 		},
 		"4610": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.company_name"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.is_default_billing"
 		},
 		"4611": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.first_name"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.company"
 		},
 		"4612": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.last_name"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.first_name"
 		},
 		"4613": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.email"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.last_name"
 		},
 		"4614": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.phone"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.address_1"
 		},
 		"4615": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.has_account"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.address_2"
 		},
 		"4616": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.metadata"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.city"
 		},
 		"4617": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.created_by"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.country_code"
 		},
 		"4618": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.groups"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.province"
 		},
 		"4619": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.postal_code"
 		},
 		"4620": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.phone"
 		},
 		"4621": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.addresses"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.metadata"
 		},
 		"4622": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.customer"
 		},
 		"4623": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
+			"packagePath": "src/models/address.ts",
 			"qualifiedName": "__function"
 		},
 		"4624": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group-customer.ts",
-			"qualifiedName": "CustomerGroupCustomer"
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__function"
 		},
 		"4625": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group-customer.ts",
+			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__object"
 		},
 		"4626": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group-customer.ts",
+			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__object.id"
 		},
 		"4627": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group-customer.ts",
-			"qualifiedName": "__object.created_by"
-		},
-		"4628": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group-customer.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"4629": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group-customer.ts",
-			"qualifiedName": "__object.customer"
-		},
-		"4630": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group-customer.ts",
-			"qualifiedName": "__function"
-		},
-		"4631": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group-customer.ts",
-			"qualifiedName": "__function"
-		},
-		"4632": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object"
-		},
-		"4633": {
-			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__object.id"
-		},
-		"4634": {
-			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__object.company_name"
 		},
-		"4635": {
+		"4628": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__object.first_name"
 		},
-		"4636": {
+		"4629": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__object.last_name"
 		},
-		"4637": {
+		"4630": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__object.email"
 		},
-		"4638": {
+		"4631": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__object.phone"
 		},
-		"4639": {
+		"4632": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__object.has_account"
 		},
-		"4640": {
+		"4633": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"4641": {
+		"4634": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__object.created_by"
 		},
-		"4642": {
+		"4635": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__object.groups"
 		},
-		"4643": {
+		"4636": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__function"
 		},
-		"4644": {
+		"4637": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__function"
 		},
-		"4645": {
+		"4638": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__object.addresses"
 		},
-		"4646": {
+		"4639": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
 			"qualifiedName": "__function"
+		},
+		"4640": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4641": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "Customer"
+		},
+		"4642": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object"
+		},
+		"4643": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.id"
+		},
+		"4644": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.company_name"
+		},
+		"4645": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.first_name"
+		},
+		"4646": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.last_name"
 		},
 		"4647": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer.ts",
-			"qualifiedName": "__function"
+			"qualifiedName": "__object.email"
 		},
 		"4648": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group-customer.ts",
-			"qualifiedName": "__object.customer_group"
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.phone"
 		},
 		"4649": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group-customer.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.has_account"
 		},
 		"4650": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group-customer.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.metadata"
 		},
 		"4651": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.created_by"
 		},
 		"4652": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.groups"
 		},
 		"4653": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__function"
 		},
 		"4654": {
 			"packageName": "@medusajs/customer",
-			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.metadata"
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__function"
 		},
 		"4655": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.created_by"
+			"qualifiedName": "__object"
 		},
 		"4656": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__object.customers"
+			"qualifiedName": "__object.id"
 		},
 		"4657": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer-group.ts",
-			"qualifiedName": "__function"
+			"qualifiedName": "__object.name"
 		},
 		"4658": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"4659": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object.created_by"
+		},
+		"4660": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object.customers"
+		},
+		"4661": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__function"
+		},
+		"4662": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__function"
+		},
+		"4663": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.addresses"
+		},
+		"4664": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4665": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4666": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object"
+		},
+		"4667": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.id"
+		},
+		"4668": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.address_name"
+		},
+		"4669": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.is_default_shipping"
+		},
+		"4670": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.is_default_billing"
+		},
+		"4671": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.company"
+		},
+		"4672": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.first_name"
+		},
+		"4673": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.last_name"
+		},
+		"4674": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.address_1"
+		},
+		"4675": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.address_2"
+		},
+		"4676": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.city"
+		},
+		"4677": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.country_code"
+		},
+		"4678": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.province"
+		},
+		"4679": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.postal_code"
+		},
+		"4680": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.phone"
+		},
+		"4681": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"4682": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__object.customer"
+		},
+		"4683": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__function"
+		},
+		"4684": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/address.ts",
+			"qualifiedName": "__function"
+		},
+		"4685": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "CustomerGroup"
+		},
+		"4686": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object"
+		},
+		"4687": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object.id"
+		},
+		"4688": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object.name"
+		},
+		"4689": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"4690": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object.created_by"
+		},
+		"4691": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object.customers"
+		},
+		"4692": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__function"
+		},
+		"4693": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__function"
+		},
+		"4694": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object"
+		},
+		"4695": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.id"
+		},
+		"4696": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.company_name"
+		},
+		"4697": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.first_name"
+		},
+		"4698": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.last_name"
+		},
+		"4699": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.email"
+		},
+		"4700": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.phone"
+		},
+		"4701": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.has_account"
+		},
+		"4702": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"4703": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.created_by"
+		},
+		"4704": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.groups"
+		},
+		"4705": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4706": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4707": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.addresses"
+		},
+		"4708": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4709": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4710": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group-customer.ts",
+			"qualifiedName": "CustomerGroupCustomer"
+		},
+		"4711": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group-customer.ts",
+			"qualifiedName": "__object"
+		},
+		"4712": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group-customer.ts",
+			"qualifiedName": "__object.id"
+		},
+		"4713": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group-customer.ts",
+			"qualifiedName": "__object.created_by"
+		},
+		"4714": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group-customer.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"4715": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group-customer.ts",
+			"qualifiedName": "__object.customer"
+		},
+		"4716": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group-customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4717": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group-customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4718": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object"
+		},
+		"4719": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.id"
+		},
+		"4720": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.company_name"
+		},
+		"4721": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.first_name"
+		},
+		"4722": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.last_name"
+		},
+		"4723": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.email"
+		},
+		"4724": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.phone"
+		},
+		"4725": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.has_account"
+		},
+		"4726": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"4727": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.created_by"
+		},
+		"4728": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.groups"
+		},
+		"4729": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4730": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4731": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__object.addresses"
+		},
+		"4732": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4733": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4734": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group-customer.ts",
+			"qualifiedName": "__object.customer_group"
+		},
+		"4735": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group-customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4736": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group-customer.ts",
+			"qualifiedName": "__function"
+		},
+		"4737": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object"
+		},
+		"4738": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object.id"
+		},
+		"4739": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object.name"
+		},
+		"4740": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"4741": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object.created_by"
+		},
+		"4742": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__object.customers"
+		},
+		"4743": {
+			"packageName": "@medusajs/customer",
+			"packagePath": "src/models/customer-group.ts",
+			"qualifiedName": "__function"
+		},
+		"4744": {
 			"packageName": "@medusajs/customer",
 			"packagePath": "src/models/customer-group.ts",
 			"qualifiedName": "__function"
@@ -2588,7 +2588,7 @@
 			"1": "../../../../packages/modules/customer/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 4518
+			"1": 4604
 		}
 	}
 }

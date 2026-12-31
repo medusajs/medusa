@@ -24,7 +24,7 @@
         "value": "\"center\"",
         "computed": false
       },
-      "description": "The alignment of the dropdown menu relative to its trigger element.\n\n@defaultValue center",
+      "description": "The alignment of the dropdown menu relative to its trigger element.",
       "required": false
     }
   }

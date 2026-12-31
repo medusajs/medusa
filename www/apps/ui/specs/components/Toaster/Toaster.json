@@ -75,7 +75,7 @@
       "required": false
     },
     "duration": {
-      "description": "The time in milliseconds that a toast is shown before it's\nautomatically dismissed.\n\n",
+      "description": "The time in milliseconds that a toast is shown before it's\nautomatically dismissed.",
       "tsType": {
         "name": "number"
       },

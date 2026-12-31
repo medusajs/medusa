@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 71524,
+	"id": 71998,
 	"name": "caching",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 71525,
+			"id": 71999,
 			"name": "ICachingModuleService",
 			"variant": "declaration",
 			"kind": 256,
@@ -28,7 +28,7 @@
 			},
 			"children": [
 				{
-					"id": 71526,
+					"id": 72000,
 					"name": "get",
 					"variant": "declaration",
 					"kind": 2048,
@@ -38,12 +38,12 @@
 							"fileName": "caching/index.ts",
 							"line": 74,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L74"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L74"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71527,
+							"id": 72001,
 							"name": "get",
 							"variant": "signature",
 							"kind": 4096,
@@ -169,12 +169,12 @@
 									"fileName": "caching/index.ts",
 									"line": 74,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L74"
+									"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L74"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71528,
+									"id": 72002,
 									"name": "param0",
 									"variant": "param",
 									"kind": 32768,
@@ -190,14 +190,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71529,
+											"id": 72003,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71530,
+													"id": 72004,
 													"name": "key",
 													"variant": "declaration",
 													"kind": 1024,
@@ -249,7 +249,7 @@
 															"fileName": "caching/index.ts",
 															"line": 83,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L83"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L83"
 														}
 													],
 													"type": {
@@ -258,7 +258,7 @@
 													}
 												},
 												{
-													"id": 71531,
+													"id": 72005,
 													"name": "tags",
 													"variant": "declaration",
 													"kind": 1024,
@@ -278,7 +278,7 @@
 															"fileName": "caching/index.ts",
 															"line": 88,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L88"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L88"
 														}
 													],
 													"type": {
@@ -290,7 +290,7 @@
 													}
 												},
 												{
-													"id": 71532,
+													"id": 72006,
 													"name": "providers",
 													"variant": "declaration",
 													"kind": 1024,
@@ -310,7 +310,7 @@
 															"fileName": "caching/index.ts",
 															"line": 94,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L94"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L94"
 														}
 													],
 													"type": {
@@ -326,9 +326,9 @@
 												{
 													"title": "Properties",
 													"children": [
-														71530,
-														71531,
-														71532
+														72004,
+														72005,
+														72006
 													]
 												}
 											]
@@ -356,7 +356,7 @@
 					]
 				},
 				{
-					"id": 71533,
+					"id": 72007,
 					"name": "set",
 					"variant": "declaration",
 					"kind": 2048,
@@ -366,12 +366,12 @@
 							"fileName": "caching/index.ts",
 							"line": 166,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L166"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L166"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71534,
+							"id": 72008,
 							"name": "set",
 							"variant": "signature",
 							"kind": 4096,
@@ -481,12 +481,12 @@
 									"fileName": "caching/index.ts",
 									"line": 166,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L166"
+									"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L166"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71535,
+									"id": 72009,
 									"name": "param0",
 									"variant": "param",
 									"kind": 32768,
@@ -502,14 +502,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71536,
+											"id": 72010,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71537,
+													"id": 72011,
 													"name": "key",
 													"variant": "declaration",
 													"kind": 1024,
@@ -527,7 +527,7 @@
 															"fileName": "caching/index.ts",
 															"line": 178,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L178"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L178"
 														}
 													],
 													"type": {
@@ -536,7 +536,7 @@
 													}
 												},
 												{
-													"id": 71538,
+													"id": 72012,
 													"name": "data",
 													"variant": "declaration",
 													"kind": 1024,
@@ -554,7 +554,7 @@
 															"fileName": "caching/index.ts",
 															"line": 182,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L182"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L182"
 														}
 													],
 													"type": {
@@ -563,7 +563,7 @@
 													}
 												},
 												{
-													"id": 71539,
+													"id": 72013,
 													"name": "ttl",
 													"variant": "declaration",
 													"kind": 1024,
@@ -583,7 +583,7 @@
 															"fileName": "caching/index.ts",
 															"line": 187,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L187"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L187"
 														}
 													],
 													"type": {
@@ -592,7 +592,7 @@
 													}
 												},
 												{
-													"id": 71540,
+													"id": 72014,
 													"name": "tags",
 													"variant": "declaration",
 													"kind": 1024,
@@ -628,7 +628,7 @@
 															"fileName": "caching/index.ts",
 															"line": 195,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L195"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L195"
 														}
 													],
 													"type": {
@@ -640,7 +640,7 @@
 													}
 												},
 												{
-													"id": 71541,
+													"id": 72015,
 													"name": "computeAutomaticTags",
 													"variant": "declaration",
 													"kind": 1024,
@@ -720,7 +720,7 @@
 															"fileName": "caching/index.ts",
 															"line": 217,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L217"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L217"
 														}
 													],
 													"type": {
@@ -729,7 +729,7 @@
 													}
 												},
 												{
-													"id": 71542,
+													"id": 72016,
 													"name": "options",
 													"variant": "declaration",
 													"kind": 1024,
@@ -765,20 +765,20 @@
 															"fileName": "caching/index.ts",
 															"line": 222,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L222"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L222"
 														}
 													],
 													"type": {
 														"type": "reflection",
 														"declaration": {
-															"id": 71543,
+															"id": 72017,
 															"name": "__type",
 															"variant": "declaration",
 															"kind": 65536,
 															"flags": {},
 															"children": [
 																{
-																	"id": 71544,
+																	"id": 72018,
 																	"name": "autoInvalidate",
 																	"variant": "declaration",
 																	"kind": 1024,
@@ -809,7 +809,7 @@
 																			"fileName": "caching/index.ts",
 																			"line": 228,
 																			"character": 6,
-																			"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L228"
+																			"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L228"
 																		}
 																	],
 																	"type": {
@@ -822,7 +822,7 @@
 																{
 																	"title": "Properties",
 																	"children": [
-																		71544
+																		72018
 																	]
 																}
 															]
@@ -830,7 +830,7 @@
 													}
 												},
 												{
-													"id": 71545,
+													"id": 72019,
 													"name": "providers",
 													"variant": "declaration",
 													"kind": 1024,
@@ -850,7 +850,7 @@
 															"fileName": "caching/index.ts",
 															"line": 234,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L234"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L234"
 														}
 													],
 													"type": {
@@ -869,13 +869,13 @@
 												{
 													"title": "Properties",
 													"children": [
-														71537,
-														71538,
-														71539,
-														71540,
-														71541,
-														71542,
-														71545
+														72011,
+														72012,
+														72013,
+														72014,
+														72015,
+														72016,
+														72019
 													]
 												}
 											]
@@ -903,7 +903,7 @@
 					]
 				},
 				{
-					"id": 71546,
+					"id": 72020,
 					"name": "clear",
 					"variant": "declaration",
 					"kind": 2048,
@@ -913,12 +913,12 @@
 							"fileName": "caching/index.ts",
 							"line": 300,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L300"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L300"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71547,
+							"id": 72021,
 							"name": "clear",
 							"variant": "signature",
 							"kind": 4096,
@@ -1148,12 +1148,12 @@
 									"fileName": "caching/index.ts",
 									"line": 300,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L300"
+									"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L300"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71548,
+									"id": 72022,
 									"name": "param0",
 									"variant": "param",
 									"kind": 32768,
@@ -1169,14 +1169,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71549,
+											"id": 72023,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71550,
+													"id": 72024,
 													"name": "key",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1196,7 +1196,7 @@
 															"fileName": "caching/index.ts",
 															"line": 309,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L309"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L309"
 														}
 													],
 													"type": {
@@ -1205,7 +1205,7 @@
 													}
 												},
 												{
-													"id": 71551,
+													"id": 72025,
 													"name": "tags",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1225,7 +1225,7 @@
 															"fileName": "caching/index.ts",
 															"line": 314,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L314"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L314"
 														}
 													],
 													"type": {
@@ -1237,7 +1237,7 @@
 													}
 												},
 												{
-													"id": 71552,
+													"id": 72026,
 													"name": "options",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1281,20 +1281,20 @@
 															"fileName": "caching/index.ts",
 															"line": 320,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L320"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L320"
 														}
 													],
 													"type": {
 														"type": "reflection",
 														"declaration": {
-															"id": 71553,
+															"id": 72027,
 															"name": "__type",
 															"variant": "declaration",
 															"kind": 65536,
 															"flags": {},
 															"children": [
 																{
-																	"id": 71554,
+																	"id": 72028,
 																	"name": "autoInvalidate",
 																	"variant": "declaration",
 																	"kind": 1024,
@@ -1314,7 +1314,7 @@
 																			"fileName": "caching/index.ts",
 																			"line": 324,
 																			"character": 6,
-																			"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L324"
+																			"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L324"
 																		}
 																	],
 																	"type": {
@@ -1327,7 +1327,7 @@
 																{
 																	"title": "Properties",
 																	"children": [
-																		71554
+																		72028
 																	]
 																}
 															]
@@ -1335,7 +1335,7 @@
 													}
 												},
 												{
-													"id": 71555,
+													"id": 72029,
 													"name": "providers",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1355,7 +1355,7 @@
 															"fileName": "caching/index.ts",
 															"line": 330,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L330"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L330"
 														}
 													],
 													"type": {
@@ -1371,10 +1371,10 @@
 												{
 													"title": "Properties",
 													"children": [
-														71550,
-														71551,
-														71552,
-														71555
+														72024,
+														72025,
+														72026,
+														72029
 													]
 												}
 											]
@@ -1402,7 +1402,7 @@
 					]
 				},
 				{
-					"id": 71556,
+					"id": 72030,
 					"name": "computeKey",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1412,12 +1412,12 @@
 							"fileName": "caching/index.ts",
 							"line": 346,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L346"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L346"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71557,
+							"id": 72031,
 							"name": "computeKey",
 							"variant": "signature",
 							"kind": 4096,
@@ -1455,12 +1455,12 @@
 									"fileName": "caching/index.ts",
 									"line": 346,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L346"
+									"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L346"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71558,
+									"id": 72032,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -1499,7 +1499,7 @@
 					]
 				},
 				{
-					"id": 71559,
+					"id": 72033,
 					"name": "computeTags",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1509,12 +1509,12 @@
 							"fileName": "caching/index.ts",
 							"line": 363,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L363"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L363"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71560,
+							"id": 72034,
 							"name": "computeTags",
 							"variant": "signature",
 							"kind": 4096,
@@ -1552,12 +1552,12 @@
 									"fileName": "caching/index.ts",
 									"line": 363,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L363"
+									"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L363"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71561,
+									"id": 72035,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -1576,7 +1576,7 @@
 									}
 								},
 								{
-									"id": 71562,
+									"id": 72036,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -1640,11 +1640,11 @@
 				{
 					"title": "Methods",
 					"children": [
-						71526,
-						71533,
-						71546,
-						71556,
-						71559
+						72000,
+						72007,
+						72020,
+						72030,
+						72033
 					]
 				}
 			],
@@ -1653,7 +1653,7 @@
 					"fileName": "caching/index.ts",
 					"line": 18,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L18"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L18"
 				}
 			],
 			"extendedTypes": [
@@ -1670,7 +1670,7 @@
 			]
 		},
 		{
-			"id": 71576,
+			"id": 72050,
 			"name": "ICachingProviderService",
 			"variant": "declaration",
 			"kind": 256,
@@ -1729,7 +1729,7 @@
 			},
 			"children": [
 				{
-					"id": 71577,
+					"id": 72051,
 					"name": "get",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1739,12 +1739,12 @@
 							"fileName": "caching/index.ts",
 							"line": 458,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L458"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L458"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71578,
+							"id": 72052,
 							"name": "get",
 							"variant": "signature",
 							"kind": 4096,
@@ -1862,12 +1862,12 @@
 									"fileName": "caching/index.ts",
 									"line": 458,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L458"
+									"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L458"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71579,
+									"id": 72053,
 									"name": "param0",
 									"variant": "param",
 									"kind": 32768,
@@ -1883,14 +1883,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71580,
+											"id": 72054,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71581,
+													"id": 72055,
 													"name": "key",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1926,7 +1926,7 @@
 															"fileName": "caching/index.ts",
 															"line": 462,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L462"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L462"
 														}
 													],
 													"type": {
@@ -1935,7 +1935,7 @@
 													}
 												},
 												{
-													"id": 71582,
+													"id": 72056,
 													"name": "tags",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1955,7 +1955,7 @@
 															"fileName": "caching/index.ts",
 															"line": 466,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L466"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L466"
 														}
 													],
 													"type": {
@@ -1971,8 +1971,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														71581,
-														71582
+														72055,
+														72056
 													]
 												}
 											]
@@ -2000,7 +2000,7 @@
 					]
 				},
 				{
-					"id": 71583,
+					"id": 72057,
 					"name": "set",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2010,12 +2010,12 @@
 							"fileName": "caching/index.ts",
 							"line": 491,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L491"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L491"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71584,
+							"id": 72058,
 							"name": "set",
 							"variant": "signature",
 							"kind": 4096,
@@ -2061,12 +2061,12 @@
 									"fileName": "caching/index.ts",
 									"line": 491,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L491"
+									"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L491"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71585,
+									"id": 72059,
 									"name": "param0",
 									"variant": "param",
 									"kind": 32768,
@@ -2082,14 +2082,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71586,
+											"id": 72060,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71587,
+													"id": 72061,
 													"name": "key",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2107,7 +2107,7 @@
 															"fileName": "caching/index.ts",
 															"line": 501,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L501"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L501"
 														}
 													],
 													"type": {
@@ -2116,7 +2116,7 @@
 													}
 												},
 												{
-													"id": 71588,
+													"id": 72062,
 													"name": "data",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2134,7 +2134,7 @@
 															"fileName": "caching/index.ts",
 															"line": 505,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L505"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L505"
 														}
 													],
 													"type": {
@@ -2143,7 +2143,7 @@
 													}
 												},
 												{
-													"id": 71589,
+													"id": 72063,
 													"name": "ttl",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2163,7 +2163,7 @@
 															"fileName": "caching/index.ts",
 															"line": 510,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L510"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L510"
 														}
 													],
 													"type": {
@@ -2172,7 +2172,7 @@
 													}
 												},
 												{
-													"id": 71590,
+													"id": 72064,
 													"name": "tags",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2192,7 +2192,7 @@
 															"fileName": "caching/index.ts",
 															"line": 514,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L514"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L514"
 														}
 													],
 													"type": {
@@ -2204,7 +2204,7 @@
 													}
 												},
 												{
-													"id": 71591,
+													"id": 72065,
 													"name": "options",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2240,20 +2240,20 @@
 															"fileName": "caching/index.ts",
 															"line": 519,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L519"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L519"
 														}
 													],
 													"type": {
 														"type": "reflection",
 														"declaration": {
-															"id": 71592,
+															"id": 72066,
 															"name": "__type",
 															"variant": "declaration",
 															"kind": 65536,
 															"flags": {},
 															"children": [
 																{
-																	"id": 71593,
+																	"id": 72067,
 																	"name": "autoInvalidate",
 																	"variant": "declaration",
 																	"kind": 1024,
@@ -2273,7 +2273,7 @@
 																			"fileName": "caching/index.ts",
 																			"line": 523,
 																			"character": 6,
-																			"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L523"
+																			"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L523"
 																		}
 																	],
 																	"type": {
@@ -2286,7 +2286,7 @@
 																{
 																	"title": "Properties",
 																	"children": [
-																		71593
+																		72067
 																	]
 																}
 															]
@@ -2298,11 +2298,11 @@
 												{
 													"title": "Properties",
 													"children": [
-														71587,
-														71588,
-														71589,
-														71590,
-														71591
+														72061,
+														72062,
+														72063,
+														72064,
+														72065
 													]
 												}
 											]
@@ -2330,7 +2330,7 @@
 					]
 				},
 				{
-					"id": 71594,
+					"id": 72068,
 					"name": "clear",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2340,12 +2340,12 @@
 							"fileName": "caching/index.ts",
 							"line": 559,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L559"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L559"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71595,
+							"id": 72069,
 							"name": "clear",
 							"variant": "signature",
 							"kind": 4096,
@@ -2431,12 +2431,12 @@
 									"fileName": "caching/index.ts",
 									"line": 559,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L559"
+									"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L559"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71596,
+									"id": 72070,
 									"name": "param0",
 									"variant": "param",
 									"kind": 32768,
@@ -2452,14 +2452,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71597,
+											"id": 72071,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71598,
+													"id": 72072,
 													"name": "key",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2479,7 +2479,7 @@
 															"fileName": "caching/index.ts",
 															"line": 567,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L567"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L567"
 														}
 													],
 													"type": {
@@ -2488,7 +2488,7 @@
 													}
 												},
 												{
-													"id": 71599,
+													"id": 72073,
 													"name": "tags",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2508,7 +2508,7 @@
 															"fileName": "caching/index.ts",
 															"line": 571,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L571"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L571"
 														}
 													],
 													"type": {
@@ -2520,7 +2520,7 @@
 													}
 												},
 												{
-													"id": 71600,
+													"id": 72074,
 													"name": "options",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2564,20 +2564,20 @@
 															"fileName": "caching/index.ts",
 															"line": 577,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L577"
+															"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L577"
 														}
 													],
 													"type": {
 														"type": "reflection",
 														"declaration": {
-															"id": 71601,
+															"id": 72075,
 															"name": "__type",
 															"variant": "declaration",
 															"kind": 65536,
 															"flags": {},
 															"children": [
 																{
-																	"id": 71602,
+																	"id": 72076,
 																	"name": "autoInvalidate",
 																	"variant": "declaration",
 																	"kind": 1024,
@@ -2597,7 +2597,7 @@
 																			"fileName": "caching/index.ts",
 																			"line": 581,
 																			"character": 6,
-																			"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L581"
+																			"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L581"
 																		}
 																	],
 																	"type": {
@@ -2610,7 +2610,7 @@
 																{
 																	"title": "Properties",
 																	"children": [
-																		71602
+																		72076
 																	]
 																}
 															]
@@ -2622,9 +2622,9 @@
 												{
 													"title": "Properties",
 													"children": [
-														71598,
-														71599,
-														71600
+														72072,
+														72073,
+														72074
 													]
 												}
 											]
@@ -2652,7 +2652,7 @@
 					]
 				},
 				{
-					"id": 71603,
+					"id": 72077,
 					"name": "shutdown",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2664,12 +2664,12 @@
 							"fileName": "caching/index.ts",
 							"line": 598,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L598"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L598"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71604,
+							"id": 72078,
 							"name": "shutdown",
 							"variant": "signature",
 							"kind": 4096,
@@ -2707,7 +2707,7 @@
 									"fileName": "caching/index.ts",
 									"line": 598,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L598"
+									"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L598"
 								}
 							],
 							"type": {
@@ -2734,10 +2734,10 @@
 				{
 					"title": "Methods",
 					"children": [
-						71577,
-						71583,
-						71594,
-						71603
+						72051,
+						72057,
+						72068,
+						72077
 					]
 				}
 			],
@@ -2746,7 +2746,7 @@
 					"fileName": "caching/index.ts",
 					"line": 435,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/core/types/src/caching/index.ts#L435"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/caching/index.ts#L435"
 				}
 			]
 		}
@@ -2755,349 +2755,349 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				71525,
-				71576
+				71999,
+				72050
 			]
 		}
 	],
 	"packageName": "@medusajs/types",
 	"symbolIdMap": {
-		"71524": {
+		"71998": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": ""
 		},
-		"71525": {
+		"71999": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingModuleService"
 		},
-		"71526": {
+		"72000": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingModuleService.get"
 		},
-		"71527": {
+		"72001": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingModuleService.get"
 		},
-		"71528": {
+		"72002": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__0"
 		},
-		"71529": {
+		"72003": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71530": {
+		"72004": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.key"
 		},
-		"71531": {
+		"72005": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.tags"
 		},
-		"71532": {
+		"72006": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.providers"
 		},
-		"71533": {
+		"72007": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingModuleService.set"
 		},
-		"71534": {
+		"72008": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingModuleService.set"
 		},
-		"71535": {
+		"72009": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__0"
 		},
-		"71536": {
+		"72010": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71537": {
+		"72011": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.key"
 		},
-		"71538": {
+		"72012": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.data"
 		},
-		"71539": {
+		"72013": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.ttl"
 		},
-		"71540": {
+		"72014": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.tags"
 		},
-		"71541": {
+		"72015": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.computeAutomaticTags"
 		},
-		"71542": {
+		"72016": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.options"
 		},
-		"71543": {
+		"72017": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71544": {
+		"72018": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.autoInvalidate"
 		},
-		"71545": {
+		"72019": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.providers"
 		},
-		"71546": {
+		"72020": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingModuleService.clear"
 		},
-		"71547": {
+		"72021": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingModuleService.clear"
 		},
-		"71548": {
+		"72022": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__0"
 		},
-		"71549": {
+		"72023": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71550": {
+		"72024": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.key"
 		},
-		"71551": {
+		"72025": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.tags"
 		},
-		"71552": {
+		"72026": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.options"
 		},
-		"71553": {
+		"72027": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71554": {
+		"72028": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.autoInvalidate"
 		},
-		"71555": {
+		"72029": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.providers"
 		},
-		"71556": {
+		"72030": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingModuleService.computeKey"
 		},
-		"71557": {
+		"72031": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingModuleService.computeKey"
 		},
-		"71558": {
+		"72032": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "input"
 		},
-		"71559": {
+		"72033": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingModuleService.computeTags"
 		},
-		"71560": {
+		"72034": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingModuleService.computeTags"
 		},
-		"71561": {
+		"72035": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "input"
 		},
-		"71562": {
+		"72036": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "options"
 		},
-		"71576": {
+		"72050": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingProviderService"
 		},
-		"71577": {
+		"72051": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingProviderService.get"
 		},
-		"71578": {
+		"72052": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingProviderService.get"
 		},
-		"71579": {
+		"72053": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__0"
 		},
-		"71580": {
+		"72054": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71581": {
+		"72055": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.key"
 		},
-		"71582": {
+		"72056": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.tags"
 		},
-		"71583": {
+		"72057": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingProviderService.set"
 		},
-		"71584": {
+		"72058": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingProviderService.set"
 		},
-		"71585": {
+		"72059": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__0"
 		},
-		"71586": {
+		"72060": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71587": {
+		"72061": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.key"
 		},
-		"71588": {
+		"72062": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.data"
 		},
-		"71589": {
+		"72063": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.ttl"
 		},
-		"71590": {
+		"72064": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.tags"
 		},
-		"71591": {
+		"72065": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.options"
 		},
-		"71592": {
+		"72066": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71593": {
+		"72067": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.autoInvalidate"
 		},
-		"71594": {
+		"72068": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingProviderService.clear"
 		},
-		"71595": {
+		"72069": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingProviderService.clear"
 		},
-		"71596": {
+		"72070": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__0"
 		},
-		"71597": {
+		"72071": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71598": {
+		"72072": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.key"
 		},
-		"71599": {
+		"72073": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.tags"
 		},
-		"71600": {
+		"72074": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.options"
 		},
-		"71601": {
+		"72075": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71602": {
+		"72076": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "__type.autoInvalidate"
 		},
-		"71603": {
+		"72077": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingProviderService.shutdown"
 		},
-		"71604": {
+		"72078": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/caching/index.ts",
 			"qualifiedName": "ICachingProviderService.shutdown"
@@ -3108,7 +3108,7 @@
 			"1": "../../../../packages/core/types/src/caching/index.ts"
 		},
 		"reflections": {
-			"1": 71524
+			"1": 71998
 		}
 	}
 }
