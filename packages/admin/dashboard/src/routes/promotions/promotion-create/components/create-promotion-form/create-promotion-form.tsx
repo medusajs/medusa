@@ -105,6 +105,7 @@ export const CreatePromotionForm = () => {
         template_id: _templateId,
         application_method,
         rules,
+        campaign,
         ...promotionData
       } = data
       const {
@@ -156,6 +157,13 @@ export const CreatePromotionForm = () => {
       createPromotion(
         {
           ...promotionData,
+          campaign: campaign && {
+            ...campaign,
+            budget: {
+              ...campaign.budget,
+              limit: castNumber(campaign.budget.limit ?? 0) || null,
+            },
+          },
           rules: buildRulesData(rules),
           application_method: {
             ...applicationMethodData,

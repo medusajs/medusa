@@ -11,20 +11,14 @@ import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { useUpdateCampaign } from "../../../../../hooks/api/campaigns"
 import { castNumber } from "../../../../../lib/cast-number"
 import { getCurrencySymbol } from "../../../../../lib/data/currencies"
+import { optionalFloat } from "../../../../../lib/validation"
 
 type EditCampaignBudgetFormProps = {
   campaign: AdminCampaign
 }
 
 const EditCampaignSchema = zod.object({
-  limit: zod
-    .union([zod.number(), zod.string()])
-    .optional()
-    .nullable()
-    .transform((limit) =>
-      typeof limit === "string" ? castNumber(limit) : limit
-    )
-    .pipe(zod.number().min(0).optional().nullable()),
+  limit: optionalFloat.nullable(),
 })
 
 export const EditCampaignBudgetForm = ({
@@ -46,7 +40,7 @@ export const EditCampaignBudgetForm = ({
     await mutateAsync(
       {
         budget: {
-          limit: data.limit ? data.limit : null,
+          limit: castNumber(data.limit ?? 0) || null,
         },
       },
       {
