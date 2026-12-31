@@ -52,5 +52,5 @@ module.exports = defineConfig({
 - `"s3-iam-role"` passes no credentials, so the AWS SDK default credential chain (env vars, instance/task role) is used.
 - ACL: by default uploads send `public-read` or `private` based on `access`. Buckets with Object Ownership "BucketOwnerEnforced" reject ACL headers; set `acl: false` to omit them. A string `acl` forces that ACL for every server-side upload.
 - `getPresignedUploadUrl` only sets an ACL when `access` is passed, and uses the sanitized filename as the key (no ulid suffix), so same-named uploads overwrite each other. A `size` is signed as `ContentLength`, so S3 rejects an upload whose length differs. A presigned PUT can only enforce an exact length, not a maximum: callers check the size against their limit before asking for the URL.
-- `delete` swallows S3 errors (logged only).
+- `delete` logs and rethrows S3 errors, and throws when a bulk `DeleteObjects` response lists keys in `Errors`. A missing file (`NoSuchKey`) counts as deleted.
 - `file_url` must not end with `/`; it's concatenated with `/` + key.
