@@ -112,7 +112,11 @@ export class PostgresAdvisoryLockProvider
         } catch (err) {
           if (err.toString().includes("locking_pkey")) {
             const owner = await this.loadLock(key)
-            if (ownerId != owner.owner_id) {
+            if (
+              !owner ||
+              owner.owner_id === null ||
+              owner.owner_id !== ownerId
+            ) {
               throw new Error(`"${key}" is already locked.`)
             }
           } else {
