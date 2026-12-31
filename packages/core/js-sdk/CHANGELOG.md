@@ -1,5 +1,7 @@
 # @medusajs/js-sdk
 
+## 2.25.9
+
 ## 2.25.8
 
 ### Patch Changes

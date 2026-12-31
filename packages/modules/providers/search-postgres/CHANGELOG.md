@@ -1,5 +1,14 @@
 # @medusajs/search-postgres
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18696](https://github.com/medusajs/medusa/pull/18696) [`be583b7`](https://github.com/medusajs/medusa/commit/be583b78266debb29d055cf3457ffffd953afbf9) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(search-postgres): count only documents with a value in stats facets
+
+- Updated dependencies [[`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9), [`087555d`](https://github.com/medusajs/medusa/commit/087555d2b042a8fff1edd8a28303c2251bb4a417)]:
+  - @medusajs/framework@2.25.9
+
 ## 2.25.8
 
 ### Patch Changes

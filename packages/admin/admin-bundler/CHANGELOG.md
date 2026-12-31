@@ -1,5 +1,17 @@
 # @medusajs/admin-bundler
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18709](https://github.com/medusajs/medusa/pull/18709) [`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9) Thanks [@dependabot](https://github.com/apps/dependabot)! - chore(admin-bundler,http-types-generator,cli,framework): bump glob to 15.0.14
+
+- Updated dependencies [[`d513aeb`](https://github.com/medusajs/medusa/commit/d513aeb575d81289cfdcbb1f8d72f9b5b3140eb1)]:
+  - @medusajs/dashboard@2.25.9
+  - @medusajs/admin-shared@2.25.9
+  - @medusajs/admin-vite-plugin@2.25.9
+  - @medusajs/ui-preset@2.25.9
+
 ## 2.25.8
 
 ### Patch Changes

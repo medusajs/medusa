@@ -1,5 +1,23 @@
 # @medusajs/framework
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18709](https://github.com/medusajs/medusa/pull/18709) [`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9) Thanks [@dependabot](https://github.com/apps/dependabot)! - chore(admin-bundler,http-types-generator,cli,framework): bump glob to 15.0.14
+
+- [#18667](https://github.com/medusajs/medusa/pull/18667) [`087555d`](https://github.com/medusajs/medusa/commit/087555d2b042a8fff1edd8a28303c2251bb4a417) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework): reject sessions of deleted users and customers
+
+- Updated dependencies [[`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9), [`511f1a7`](https://github.com/medusajs/medusa/commit/511f1a7d15045d5a929094d26afdf566e65282dc), [`bcca1e1`](https://github.com/medusajs/medusa/commit/bcca1e18c19dba5e62b9fe267495b35bcc343d4d), [`c048af3`](https://github.com/medusajs/medusa/commit/c048af36d321f3190ac8d33c9148290aace7aaf2), [`39893b4`](https://github.com/medusajs/medusa/commit/39893b4ed6570be1cf7d5adc185360cf18d1d4b4), [`859bf08`](https://github.com/medusajs/medusa/commit/859bf08512f5c2c0b75f8d4b1d0841d4fedba55e)]:
+  - @medusajs/cli@2.25.9
+  - @medusajs/types@2.25.9
+  - @medusajs/utils@2.25.9
+  - @medusajs/orchestration@2.25.9
+  - @medusajs/modules-sdk@2.25.9
+  - @medusajs/workflows-sdk@2.25.9
+  - @medusajs/deps@2.25.9
+  - @medusajs/telemetry@2.25.9
+
 ## 2.25.8
 
 ### Patch Changes

@@ -1,5 +1,16 @@
 # Change Log
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18709](https://github.com/medusajs/medusa/pull/18709) [`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9) Thanks [@dependabot](https://github.com/apps/dependabot)! - chore(admin-bundler,http-types-generator,cli,framework): bump glob to 15.0.14
+
+- Updated dependencies [[`bcca1e1`](https://github.com/medusajs/medusa/commit/bcca1e18c19dba5e62b9fe267495b35bcc343d4d), [`c048af3`](https://github.com/medusajs/medusa/commit/c048af36d321f3190ac8d33c9148290aace7aaf2)]:
+  - @medusajs/utils@2.25.9
+  - @medusajs/deps@2.25.9
+  - @medusajs/telemetry@2.25.9
+
 ## 2.25.8
 
 ### Patch Changes

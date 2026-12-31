@@ -1,5 +1,17 @@
 # @medusajs/dashboard
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18698](https://github.com/medusajs/medusa/pull/18698) [`d513aeb`](https://github.com/medusajs/medusa/commit/d513aeb575d81289cfdcbb1f8d72f9b5b3140eb1) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(dashboard): validate stock of all items when allocating an order
+
+- Updated dependencies []:
+  - @medusajs/js-sdk@2.25.9
+  - @medusajs/admin-shared@2.25.9
+  - @medusajs/icons@2.25.9
+  - @medusajs/ui@4.3.16
+
 ## 2.25.8
 
 ### Patch Changes
