@@ -16626,6 +16626,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "title": "redeemGiftCardWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/redeemGiftCardWorkflow",
                       "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "voidOrderGiftCardsWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/voidOrderGiftCardsWorkflow",
+                      "children": []
                     }
                   ]
                 },
@@ -16637,6 +16644,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                   "autogenerate_as_ref": true,
                   "sort_sidebar": "alphabetize",
                   "children": [
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "claimAccountStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/claimAccountStep",
+                      "children": []
+                    },
                     {
                       "loaded": true,
                       "type": "ref",
@@ -16656,6 +16670,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "ref",
                       "title": "debitAccountStep",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/debitAccountStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "voidAccountsStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/voidAccountsStep",
                       "children": []
                     }
                   ]

@@ -15329,6 +15329,7 @@ So, when you pass `metadata` to these API routes, methods, workflows, or steps:
 - Medusa merges the top-level properties you pass with the existing `metadata`. Properties you don't pass remain unchanged.
 - Medusa replaces nested objects entirely, as explained in the [Caveat: Updating Nested Objects](#caveat-updating-nested-objects) section. To change a single nested property, retrieve the record first, then pass the entire nested object with your changes.
 - Medusa removes properties whose value is an empty string.
+- Medusa clears the entire `metadata` if you pass `null` instead of an object. API routes only support this if their request body accepts `null` for `metadata`.
 
 For example, to add a property to a product's `metadata` and remove another one using the `updateProductsWorkflow`:
 
@@ -22222,6 +22223,29 @@ const posts = await blogModuleService
 
 ### listAndCountPosts
 
+### listAndCountPosts
+
+This method retrieves a tuple of an array of records and the total count of available records based on the filters and pagination configurations provided.
+
+For example:
+
+```ts
+const [
+  posts, 
+  count
+] = await blogModuleService.listAndCountPosts()
+
+// with filters
+const [
+  posts, 
+  count
+] = await blogModuleService.listAndCountPosts({
+  id: ["123"]
+})
+```
+
+### retrievePost
+
 ### retrievePost
 
 This method retrieves a record by its ID.
@@ -22233,7 +22257,33 @@ const post = await blogModuleService
   .retrievePost("123")
 ```
 
-### retrievePost
+### createPosts
+
+### createPosts
+
+This method creates and retrieves records of the data model.
+
+For example:
+
+```ts
+const post = await blogModuleService
+  .createPosts({
+    title: "test"
+  })
+
+// create multiple
+const posts = await blogModuleService
+  .createPosts([
+    {
+      title: "test"
+    },
+    {
+      title: "test 2"
+    },
+  ])
+```
+
+### updatePosts
 
 ### updatePosts
 
@@ -22275,7 +22325,31 @@ const posts = await blogModuleService
   ])
 ```
 
-### createPosts
+### deletePosts
+
+### deletePosts
+
+This method deletes records by an ID or filter.
+
+For example:
+
+```ts
+await blogModuleService.deletePosts("123")
+
+// delete multiple
+await blogModuleService.deletePosts([
+  "123", "321"
+])
+
+// use filters
+await blogModuleService.deletePosts({
+  selector: {
+    id: ["123", "321"]
+  }
+})
+```
+
+### softDeletePosts
 
 ### softDeletePosts
 
@@ -22297,13 +22371,24 @@ await blogModuleService.softDeletePosts({
 })
 ```
 
-### updatePosts
-
-### deletePosts
-
-### softDeletePosts
+### restorePosts
 
 ### restorePosts
+
+This method restores soft-deleted records using an array of IDs or an object of filters.
+
+For example:
+
+```ts
+await blogModuleService.restorePosts([
+  "123", "321"
+])
+
+// use filters
+await blogModuleService.restorePosts({
+  id: ["123", "321"]
+})
+```
 
 ### Using a Constructor
 
@@ -32681,7 +32766,7 @@ MEDUSA_FF_ANALYTICS=false
 
 In this chapter, you'll learn about updating your Medusa application and packages.
 
-Medusa's current version is v2.25.5. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.5).
+Medusa's current version is v2.25.8. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.8).
 
 ## Medusa Versioning
 
@@ -46197,6 +46282,8 @@ Payment providers may need additional data to process the payment later. For exa
 
 The `PaymentSession` data model has a `data` property used to store that data. It's set by the [payment provider in Medusa](https://docs.medusajs.com/resources/commerce-modules/payment/payment-provider/index.html.md) when the payment is initialized.
 
+When you create a payment session, the Payment Module passes the `data` you provide to the payment provider. The module stores your `data` in the payment session only after the provider initializes the payment, merged with the data that the provider returns. Until then, the payment session's `data` is empty, so no one can authorize the session with the data you passed.
+
 Then, when the payment session is authorized, the `data` property is used by the payment provider in Medusa to process the payment with the third-party provider.
 
 If you're building a custom payment provider, learn more about initializing the payment session and setting the `data` property in the [Create Payment Provider](https://docs.medusajs.com/resources/references/payment/provider/index.html.md) guide.
@@ -47026,6 +47113,43 @@ const price = await pricingModuleService.calculatePrices(
 
 ### Result
 
+The returned price is:
+
+```ts
+const price = {
+  id: "<PRICE_SET_ID>",
+  is_calculated_price_price_list: false,
+  calculated_amount: 5,
+
+  is_original_price_price_list: false,
+  original_amount: 5,
+
+  currency_code: "eur",
+
+  is_calculated_price_tax_inclusive: false,
+  is_original_price_tax_inclusive: false,
+
+  calculated_price: {
+    price_id: "<DEFAULT_PRICE_ID>",
+    price_list_id: null,
+    price_list_type: null,
+    min_quantity: null,
+    max_quantity: null,
+  },
+
+  original_price: {
+    price_id: "<DEFAULT_PRICE_ID>",
+    price_list_id: null,
+    price_list_type: null,
+    min_quantity: null,
+    max_quantity: null,
+  },
+}
+```
+
+- Original price selection: Since there are no provided rules in the context, the original price is the default price of the price set.
+- Calculated price selection: Since there are no associated price lists, the calculated price is set to the original price.
+
 ### Calculate Prices with Exact Match
 
 ### Code
@@ -47045,6 +47169,43 @@ const price = await pricingModuleService.calculatePrices(
 
 ### Result
 
+The returned price is:
+
+```ts
+const price = {
+  id: "<PRICE_SET_ID>",
+  is_calculated_price_price_list: false,
+  calculated_amount: 3.5,
+
+  is_original_price_price_list: false,
+  original_amount: 3.5,
+
+  currency_code: "eur",
+
+  is_calculated_price_tax_inclusive: false,
+  is_original_price_tax_inclusive: false,
+
+  calculated_price: {
+    price_id: "<FOURTH_PRICE_ID>",
+    price_list_id: null,
+    price_list_type: null,
+    min_quantity: null,
+    max_quantity: null,
+  },
+
+  original_price: {
+    price_id: "<FOURTH_PRICE_ID>",
+    price_list_id: null,
+    price_list_type: null,
+    min_quantity: null,
+    max_quantity: null,
+  },
+}
+```
+
+- Original price selection: The fourth price in the price set is selected as the best price because it matches both the `region_id` and `city` rules.
+- Calculated price selection: Since there are no associated price lists, the calculated price is set to the original price.
+
 ### Calculate Prices with Partial Match
 
 ### Code
@@ -47063,6 +47224,44 @@ const price = await pricingModuleService.calculatePrices(
 ```
 
 ### Result
+
+The returned price is:
+
+```ts
+const price = {
+  id: "<PRICE_SET_ID>",
+  is_calculated_price_price_list: false,
+  calculated_amount: 4,
+
+  is_original_price_price_list: false,
+  original_amount: 4,
+
+  currency_code: "eur",
+
+  is_calculated_price_tax_inclusive: false,
+  is_original_price_tax_inclusive: false,
+
+  calculated_price: {
+    price_id: "<SECOND_PRICE_ID>",
+    price_list_id: null,
+    price_list_type: null,
+    min_quantity: null,
+    max_quantity: null,
+  },
+
+  original_price: {
+    price_id: "<SECOND_PRICE_ID>",
+    price_list_id: null,
+    price_list_type: null,
+    min_quantity: null,
+    max_quantity: null,
+  },
+}
+```
+
+- Original price selection: The second price in the price set is selected as the best price because it matches the `region_id` rule.
+  - Although the third price also matches a rule (`city`), the second price is selected because it appears first in the price set.
+- Calculated price selection: Since there are no associated price lists, the calculated price is set to the original price.
 
 ### Tiered Pricing Selection
 
@@ -47091,6 +47290,43 @@ const price = await pricingModuleService.calculatePrices(
 ```
 
 ### Result
+
+The returned price is:
+
+```ts
+const price = {
+  id: "<PRICE_SET_ID>",
+  is_calculated_price_price_list: false,
+  calculated_amount: 2,
+
+  is_original_price_price_list: false,
+  original_amount: 2,
+
+  currency_code: "eur",
+
+  is_calculated_price_tax_inclusive: false,
+  is_original_price_tax_inclusive: false,
+
+  calculated_price: {
+    price_id: "<FIFTH_PRICE_ID>",
+    price_list_id: null,
+    price_list_type: null,
+    min_quantity: 100,
+    max_quantity: null,
+  },
+
+  original_price: {
+    price_id: "<FIFTH_PRICE_ID>",
+    price_list_id: null,
+    price_list_type: null,
+    min_quantity: 100,
+    max_quantity: null,
+  },
+}
+```
+
+- Original price selection: Since the cart's item quantity is `100` or more, the tiered price is selected as the best price.
+- Calculated price selection: Since there are no associated price lists, the calculated price is set to the original price.
 
 ### Price Selection with Price List
 
@@ -47133,6 +47369,44 @@ const price = await pricingModuleService.calculatePrices(
 ```
 
 ### Result
+
+The returned price is:
+
+```ts
+const price = {
+  id: "<PRICE_SET_ID>",
+  is_calculated_price_price_list: true,
+  calculated_amount: 2,
+
+  is_original_price_price_list: false,
+  original_amount: 4,
+
+  currency_code: "eur",
+
+  is_calculated_price_tax_inclusive: false,
+  is_original_price_tax_inclusive: false,
+
+  calculated_price: {
+    price_id: "<PL_PRICE_ID_1>",
+    price_list_id: "<PRICE_LIST_ID>",
+    price_list_type: "sale",
+    min_quantity: null,
+    max_quantity: null,
+  },
+
+  original_price: {
+    price_id: "<SECOND_PRICE_ID>",
+    price_list_id: null,
+    price_list_type: null,
+    min_quantity: null,
+    max_quantity: null,
+  },
+}
+```
+
+- Original price selection: The second price in the price set is selected as the best price because it matches the `region_id` rule.
+  - Although the third price also matches a rule (`city`), the second price is selected because it appears first in the price set.
+- Calculated price selection: The price from the price list is selected as the calculated price because it matches the `region_id` rule of the price list.
 
 
 # Price Tiers and Rules
@@ -53122,6 +53396,26 @@ const viewConfiguration =
     name: "Updated View",
   })
 ```
+
+You can also pass an object with the `id` and the properties to update, or an array of such objects to update multiple view configurations at once:
+
+```ts
+const viewConfiguration =
+  await settingsModuleService.updateViewConfigurations({
+    id: "viewcfg_123",
+    name: "Updated View",
+  })
+
+const viewConfigurations =
+  await settingsModuleService.updateViewConfigurations([
+    { id: "viewcfg_123", name: "Updated View" },
+    { id: "viewcfg_321", name: "Another View" },
+  ])
+```
+
+Each object in the array can instead have a `selector` property with filters and a `data` property with the properties to update in all matching view configurations. Learn more in the [update method reference](https://docs.medusajs.com/resources/service-factory-reference/methods/update/index.html.md).
+
+Passing an object or an array to `updateViewConfigurations` is available since Medusa v2.25.8.
 
 ### Delete a View Configuration
 
@@ -59856,11 +60150,61 @@ To deploy your application with the managed S3 File Module Provider:
 
 ### MinIO
 
+- [Install MinIO](https://min.io/docs/minio/linux/index.html).
+- Change port to `9001` using the [console address](https://min.io/docs/minio/linux/reference/minio-server/minio-server.html#minio.server.-console-address) and [address](https://min.io/docs/minio/linux/reference/minio-server/minio-server.html#minio.server.-address) CLI options.
+- Create MinIO access and secret access key:
+  - Go to User -> Access Keys
+  - Click on the Create Access Keys button.
+  - Click on the Create button.
+  - Copy the keys of the pop-up. Make sure to copy the secret key as it won't be shown again.
+- Create a [MinIO bucket](https://min.io/docs/minio/linux/administration/console/managing-objects.html#creating-buckets) with public access policy. To add the policy:
+  - Go to the bucket's dashboard from Administrator -> Buckets.
+  - Under the Summary section, click on the pencil icon next to Access Policy.
+  - In the pop-up, choose Custom from the dropdown.
+  - In the editor, enter the following:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+    "Action": [
+      "s3:GetObject"
+    ],
+    "Effect": "Allow",
+    "Principal": {
+      "AWS": [
+      "*"
+      ]
+    },
+    "Resource": [
+      "arn:aws:s3:::{bucketname}/*"
+    ]
+    }
+  ]
+}
+```
+
+Make sure to replace `{bucket_name}` with the name of the bucket you created. You can edit the access policy under the Summary section of your bucket's dashboard.
+
+### DigitalOcean Spaces
+
 - Create [DigitalOcean account](https://cloud.digitalocean.com/registrations/new).
 - Create [DigitalOcean Spaces bucket](https://docs.digitalocean.com/products/spaces/how-to/create/).
 - Create [DigitalOcean Spaces access and secret access keys](https://docs.digitalocean.com/products/spaces/how-to/manage-access/#access-keys).
 
-### DigitalOcean Spaces
+### Supabase S3 Storage
+
+- [Supabase account](https://supabase.com/dashboard/sign-in) with a project.
+- Create [New Public S3 bucket](https://supabase.com/docs/guides/storage/buckets/creating-buckets?queryGroups=language\&language=dashboard).
+- Create [New S3 Access Keys](https://supabase.com/docs/guides/storage/s3/authentication?queryGroups=language\&language=javascript#s3-access-keys).
+- Create [Storage Policy](https://supabase.com/docs/guides/storage/security/access-control).
+  1. On your bucket's dashboard, click on Policies under the Configuration sidebar.
+  2. Click on New Policy under "Other policies under storage.objects".
+  3. Click get started quickly, choose "insert access for authenticated users only", and click the "Use this template" button.
+  4. Click ALL for "Allowed Operations", click the "Review" button, then the "Save policy" button.
+
+### Cloudflare R2
 
 1. Create a [Cloudflare account](https://dash.cloudflare.com/sign-up).
 2. Set up your R2 bucket:
@@ -59887,10 +60231,6 @@ To deploy your application with the managed S3 File Module Provider:
      - Copy the jurisdiction-specific endpoint for S3 clients to S3\_ENDPOINT into your environment variables.
      - Copy the Access Key ID and Secret Access Key to the corresponding fields into your environment variables.
      - Copy your custom domain to `S3_FILE_URL` with leading https:// into your environment variables.
-
-### Supabase S3 Storage
-
-### Cloudflare R2
 
 ***
 
@@ -60090,6 +60430,41 @@ This ensures that only one instance of the workflow can modify the order at a ti
 The example doesn't pass an `ownerId`, so the lock has no owner. If the lock expires while the workflow is still running, another execution can acquire it, and the `releaseLockStep` of the first execution releases the other execution's lock. To avoid that, set a `ttl` longer than the time your workflow takes, or pass an `ownerId` that's unique to each execution to both steps. Learn more in the [Locking Operations in Workflows](https://docs.medusajs.com/learn/fundamentals/workflows/locks/index.html.md) chapter.
 
 ### Step
+
+```ts
+import { Modules } from "@medusajs/framework/utils"
+import { 
+  createStep,
+  createWorkflow,
+} from "@medusajs/framework/workflows-sdk"
+
+const step1 = createStep(
+  "step-1",
+  async ({}, { container }) => {
+    const lockingModuleService = container.resolve(
+      Modules.LOCKING
+    )
+    const productModuleService = container.resolve(
+      Modules.PRODUCT
+    )
+
+    await lockingModuleService.execute("prod_123", async () => {
+      await productModuleService.deleteProduct("prod_123")
+    })
+  } 
+)
+
+export const workflow = createWorkflow(
+  "workflow-1",
+  () => {
+    step1()
+  }
+)
+```
+
+In the example above, you create a workflow that has a step. In the step, you resolve the services of the Locking and Product modules from the [Medusa container](https://docs.medusajs.com/learn/fundamentals/medusa-container/index.html.md).
+
+Then, you use the `execute` method of the Locking Module to acquire a lock for the product with the ID `prod_123` and execute an asynchronous function, which deletes the product.
 
 ***
 
@@ -62458,6 +62833,8 @@ Each kind returns a different shape:
   }
 }
 ```
+
+`count` is the number of matched documents that have a value for the field. Documents where the field is empty don't count toward it, so `count` can be lower than the total number of matched documents.
 
 `avg` and `sum` are optional, since not every engine reports them.
 
@@ -78333,7 +78710,7 @@ Instant Checkout in ChatGPT is currently available in select regions and for sel
 
 By following this tutorial, you will learn how to:
 
-- Build a product feed matching the [Agentic Commerce specifications](https://developers.openai.com/commerce/specs/feed).
+- Build and host a product feed matching [OpenAI's product feed specifications](https://developers.openai.com/commerce/specs/feed).
 - Create [Agentic Checkout APIs](https://developers.openai.com/commerce/specs/checkout) that handle checkout requests from AI agents.
 - Send webhook events to AI agents matching the [Agentic Commerce specifications](https://developers.openai.com/commerce/specs/webhooks).
 - Publish the customizations to Cloud.
@@ -78378,7 +78755,7 @@ In this guide, all file paths of backend customizations are relative to the `app
 
 To integrate third-party services into Medusa, you create a custom module. A module is a reusable package with functionalities related to a single feature or domain. Medusa integrates the module into your application without implications or side effects on your setup.
 
-In this step, you'll create a module that integrates with an AI agent through the Agentic Commerce Protocol. This module is useful to send the product feed and webhook events to the AI agent.
+In this step, you'll create a module that integrates with an AI agent through the Agentic Commerce Protocol. This module is useful to verify requests from the AI agent and send webhook events to it.
 
 Refer to the [Modules documentation](https://docs.medusajs.com/learn/fundamentals/modules/index.html.md) to learn more.
 
@@ -78415,28 +78792,6 @@ The service's constructor receives two parameters:
 - The module's options that you'll later pass when registering the module in the Medusa application. You can add more options based on your integration.
 
 If you're connecting to AI agents through an SDK or API client, you can initialize it in the constructor.
-
-#### sendProductFeed Method
-
-Next, you'll add the `sendProductFeed` method to the service. This method sends the [product feed](https://developers.openai.com/commerce/specs/feed) to AI agents, allowing them to search and display your products.
-
-Add the following method to the `AgenticCommerceService` class:
-
-```ts title="src/modules/agentic-commerce/service.ts"
-export default class AgenticCommerceService {
-  // ...
-  async sendProductFeed(productFeed: string) {
-    // TODO send product feed
-    console.log(`Synced product feed ${productFeed}`)
-  }
-}
-```
-
-OpenAI hasn't publicly published the endpoint for sending product feeds. So, in this method, you'll just log the product feed URL to the console.
-
-When you apply for [Instant Checkout](https://chatgpt.com/merchants), you'll get access to the endpoint and can implement the logic to send the product feed in this method.
-
-You'll implement the logic to create product feeds later.
 
 #### verifySignature Method
 
@@ -78634,477 +78989,426 @@ Your module is now ready for use. You'll build workflows around it in the follow
 
 ***
 
-## Step 3: Send Product Feed
+## Step 3: Create Product Feed
 
-In this step, you'll create logic to generate and send product feeds matching [Agentic Commerce specifications](https://developers.openai.com/commerce/specs/feed). These feeds provide AI agents with product information, allowing them to search and display products to customers. Customers can then purchase products through AI agents.
+In this step, you'll create a product feed matching [OpenAI's product feed specifications](https://developers.openai.com/commerce/specs/feed). The feed provides ChatGPT with product information, allowing it to search and display products to customers. Customers can then purchase products through ChatGPT.
+
+OpenAI accepts full snapshots of your catalog through a manual upload, a hosted URL, or SFTP. In this tutorial, you'll use a hosted URL, where OpenAI retrieves the feed from an API route in your Medusa application.
 
 You'll implement:
 
-- A [workflow](https://docs.medusajs.com/learn/fundamentals/workflows/index.html.md) that generates and sends the product feed.
-- A [scheduled job](https://docs.medusajs.com/learn/fundamentals/scheduled-jobs/index.html.md) that executes the workflow every fifteen minutes. This is the maximum frequency OpenAI allows for product feed updates.
+- A [workflow](https://docs.medusajs.com/learn/fundamentals/workflows/index.html.md) that generates the product feed in the [JSONL](https://jsonlines.org/) format, where each line is a JSON object.
+- An [API route](https://docs.medusajs.com/learn/fundamentals/api-routes/index.html.md) that executes the workflow and returns the product feed.
 
-### a. Send Product Feed Workflow
+The product feed targets customers in the US, which is the market that OpenAI's standard product feeds support. Your Medusa application must have a [region](https://docs.medusajs.com/user-guide/settings/regions/index.html.md) that includes the US.
+
+### a. Generate Product Feed Workflow
 
 A workflow is a series of actions called steps that complete a task. You construct workflows like functions, but they're special functions that allow you to track execution progress, define rollback logic, and configure advanced features.
 
 Learn more about workflows in the [Workflows documentation](https://docs.medusajs.com/learn/fundamentals/workflows/index.html.md).
 
-The workflow for sending product feeds will have the following steps:
+The workflow that generates the product feed will have the following steps:
 
-- [getProductFeedItemsStep](#getProductFeedItemsStep): Get items to include in the product feed
-- [buildProductFeedXmlStep](#buildProductFeedXmlStep): Generate product feed XML
-- [sendProductFeedStep](#sendProductFeedStep): Send product feed to AI agent
+- [useQueryGraphStep](https://docs.medusajs.com/resources/references/helper-steps/useQueryGraphStep/index.html.md): Retrieve the US region
+- [getOpenaiFeedItemsStep](#getOpenaiFeedItemsStep): Get items to include in the product feed
 
-#### getProductFeedItemsStep
+Medusa provides the `useQueryGraphStep` step out-of-the-box, so you only need to create the `getOpenaiFeedItemsStep` step.
 
-The `getProductFeedItemsStep` step retrieves product variants to include in the product feed.
+#### getOpenaiFeedItemsStep
 
-To create the step, create the file `src/workflows/steps/get-product-feed-items.ts` with the following content:
+The `getOpenaiFeedItemsStep` step retrieves product variants to include in the product feed.
 
-```ts title="src/workflows/steps/get-product-feed-items.ts"
+To create the step, create the file `src/workflows/steps/get-openai-feed-items.ts` with the following content:
+
+```ts title="src/workflows/steps/get-openai-feed-items.ts"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import { getVariantAvailability, QueryContext } from "@medusajs/framework/utils"
-import { CalculatedPriceSet, ShippingOptionDTO } from "@medusajs/framework/types"
+import {
+  ContainerRegistrationKeys,
+  getVariantAvailability,
+  MedusaError,
+  QueryContext,
+} from "@medusajs/framework/utils"
+import { CalculatedPriceSet } from "@medusajs/framework/types"
+
+const COUNTRY_CODE = "us"
 
 export type FeedItem = {
-  id: string
+  item_id: string
   title: string
   description: string
-  link: string
-  image_link?: string
-  additional_image_link?: string
-  availability: string
-  inventory_quantity: number
+  url: string
+  brand: string
+  image_url: string
+  additional_image_urls?: string[]
+  availability: "in_stock" | "out_of_stock" | "backorder"
   price: string
   sale_price?: string
-  item_group_id: string
-  item_group_title: string
+  target_countries: string[]
+  group_id?: string
+  listing_has_variations?: boolean
+  variant_dict?: Record<string, string>
   gtin?: string
-  condition?: string
-  brand?: string
+  condition: "new" | "refurbished" | "used"
   product_category?: string
   material?: string
-  weight?: string
   color?: string
   size?: string
+  weight?: string
+  item_weight_unit?: "g" | "kg" | "oz" | "lb"
   seller_name: string
   seller_url: string
   seller_privacy_policy: string
   seller_tos: string
   return_policy: string
-  return_window?: number
+  is_eligible_search: boolean
+  is_eligible_checkout: boolean
 }
 
 type StepInput = {
-  currency_code: string
-  country_code: string
+  region?: {
+    id: string
+    currency_code: string
+  }
 }
 
-const formatPrice = (price: number, currency_code: string) => {
-  return `${new Intl.NumberFormat("en-US", {
-    currency: currency_code,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(price)} ${currency_code.toUpperCase()}`
+const formatPrice = (price: number, currencyCode: string) => {
+  const currency = currencyCode.toUpperCase()
+  const { maximumFractionDigits } = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+  }).resolvedOptions()
+
+  return `${price.toFixed(maximumFractionDigits)} ${currency}`
 }
 
-export const getProductFeedItemsStep = createStep(
-  "get-product-feed-items", 
-  async (input: StepInput, { container }) => {
+export const getOpenaiFeedItemsStep = createStep(
+  "get-openai-feed-items",
+  async ({ region }: StepInput, { container }) => {
     // TODO implement step
   }
 )
 ```
 
-You define the `FeedItem` type that matches the structure of an item in the product feed. You also define the `StepInput` type that includes the input parameters for the step, which are the currency and country codes.
+You define the `FeedItem` type that matches the structure of an item in the product feed. You also define the `StepInput` type for the step's input, which is the US region's details.
 
-Then, you define the `formatPrice` utility function that formats a price in a given currency. This is the format required by the Agentic Commerce specifications.
+Then, you define the `formatPrice` utility function that formats a price in the format that OpenAI requires, such as `1299.00 USD`. The price can't have thousands separators.
 
 Finally, you create a step with `createStep` from the Workflows SDK. It accepts two parameters:
 
-1. The step's unique name, which is `get-product-feed-items`.
+1. The step's unique name, which is `get-openai-feed-items`.
 2. An async function that receives two parameters:
    - The step's input.
    - An object that has properties including the [Medusa container](https://docs.medusajs.com/learn/fundamentals/medusa-container/index.html.md), which is a registry of Framework and commerce tools that you can access in the step.
 
 Next, you'll implement the step's logic. Replace the step implementation with the following:
 
-```ts title="src/workflows/steps/get-product-feed-items.ts"
-export const getProductFeedItemsStep = createStep(
-  "get-product-feed-items", 
-  async (input: StepInput, { container }) => {
-  const feedItems: FeedItem[] = []
-  const query = container.resolve(
-    ContainerRegistrationKeys.QUERY
-  )
-  const configModule = container.resolve(
-    ContainerRegistrationKeys.CONFIG_MODULE
-  )
-  const storefrontUrl = configModule.admin.storefrontUrl || 
-    process.env.STOREFRONT_URL
+```ts title="src/workflows/steps/get-openai-feed-items.ts"
+export const getOpenaiFeedItemsStep = createStep(
+  "get-openai-feed-items",
+  async ({ region }: StepInput, { container }) => {
+    const query = container.resolve(ContainerRegistrationKeys.QUERY)
+    const configModule = container.resolve(
+      ContainerRegistrationKeys.CONFIG_MODULE
+    )
+    const storefrontUrl = configModule.admin.storefrontUrl ||
+      process.env.STOREFRONT_URL
 
-  const limit = 100
-  let offset = 0
-  let count = 0
-  const countryCode = input.country_code.toLowerCase()
-  const currencyCode = input.currency_code.toLowerCase()
+    if (!region) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_FOUND,
+        "The product feed requires a region that includes the US"
+      )
+    }
 
-  do {
-    const {
-      data: products,
-      metadata,
-    } = await query.graph({
-      entity: "product",
-      fields: [
-        "id",
-        "title",
-        "description",
-        "handle",
-        "thumbnail",
-        "images.*",
-        "status",
-        "variants.*",
-        "variants.calculated_price.*",
-        "sales_channels.*",
-        "sales_channels.stock_locations.*",
-        "sales_channels.stock_locations.address.*",
-        "categories.*",
-      ],
-      filters: {
-        status: "published",
-      },
-      context: {
-        variants: {
-          calculated_price: QueryContext({
-            currency_code: currencyCode,
-          }),
-        },
-      },
-      pagination: {
-        take: limit,
-        skip: offset,
-      },
+    if (!storefrontUrl) {
+      throw new MedusaError(
+        MedusaError.Types.INVALID_DATA,
+        "The product feed requires the storefront's URL"
+      )
+    }
+
+    const { data: [store] } = await query.graph({
+      entity: "store",
+      fields: ["name"],
     })
-    
-    count = metadata?.count ?? 0
-    offset += limit
 
-    for (const product of products) {
-      if (!product.variants.length) {continue}
-      const salesChannel = product.sales_channels?.find((channel) => {
-        return channel?.stock_locations?.some((location) => {
-          return location?.address?.country_code.toLowerCase() === countryCode
-        })
+    const baseUrl = `${storefrontUrl}/${COUNTRY_CODE}`
+    const feedItems: FeedItem[] = []
+    const limit = 100
+    let offset = 0
+    let count = 0
+
+    do {
+      const { data: products, metadata } = await query.graph({
+        entity: "product",
+        fields: [
+          "id",
+          "title",
+          "description",
+          "handle",
+          "thumbnail",
+          "material",
+          "images.*",
+          "variants.*",
+          "variants.options.*",
+          "variants.options.option.*",
+          "variants.calculated_price.*",
+          "sales_channels.*",
+          "sales_channels.stock_locations.*",
+          "sales_channels.stock_locations.address.*",
+          "categories.*",
+        ],
+        filters: {
+          status: "published",
+        },
+        context: {
+          variants: {
+            calculated_price: QueryContext({
+              region_id: region.id,
+              currency_code: region.currency_code,
+            }),
+          },
+        },
+        pagination: {
+          take: limit,
+          skip: offset,
+          order: { id: "ASC" },
+        },
       })
 
-      const availability = salesChannel?.id ? await getVariantAvailability(query, {
-        variant_ids: product.variants.map((variant) => variant.id),
-        sales_channel_id: salesChannel?.id,
-      }) : undefined
+      count = metadata?.count ?? 0
+      offset += limit
 
-      const categories = product.categories?.map((cat) => cat?.name)
-      .filter((name): name is string => !!name).join(">")
+      for (const product of products) {
+        const imageUrl = product.thumbnail || product.images?.[0]?.url
 
-      for (const variant of product.variants) {
-        // @ts-ignore
-        const calculatedPrice = variant.calculated_price as CalculatedPriceSet
-        const hasOriginalPrice = 
-          calculatedPrice?.original_amount !== calculatedPrice?.calculated_amount
-        const originalPrice = hasOriginalPrice ? 
-          calculatedPrice.original_amount : calculatedPrice.calculated_amount
-        const salePrice = hasOriginalPrice ? 
-          calculatedPrice.calculated_amount : undefined
-        const stockStatus = !variant.manage_inventory ? "in stock" : 
-          !availability?.[variant.id]?.availability ? "out of stock" : "in stock"
-        const inventoryQuantity = !variant.manage_inventory ? 
-          100000 : availability?.[variant.id]?.availability || 0
-        const color = variant.options?.find(
-          (o) => o.option?.title.toLowerCase() === "color"
-        )?.value
-        const size = variant.options?.find(
-          (o) => o.option?.title.toLowerCase() === "size"
-        )?.value
+        // OpenAI rejects items that don't have an image
+        if (!product.variants.length || !imageUrl) {
+          continue
+        }
 
-        feedItems.push({
-          id: variant.id,
-          title: product.title,
-          description: product.description ?? "",
-          link: `${storefrontUrl || ""}/${input.country_code}/${product.handle}`,
-          image_link: product.thumbnail ?? "",
-          additional_image_link: product.images?.map(
-            (image) => image.url
-          )?.join(","),
-          availability: stockStatus,
-          inventory_quantity: inventoryQuantity,
-          price: formatPrice(originalPrice as number, currencyCode),
-          sale_price: salePrice ? 
-            formatPrice(salePrice as number, currencyCode) : undefined,
-          item_group_id: product.id,
-          item_group_title: product.title,
-          gtin: variant.upc || undefined,
-          condition: "new", // TODO add condition if supported
-          product_category: categories,
-          material: variant.material || undefined,
-          weight: `${variant.weight || 0} kg`,
-          brand: "", // TODO add brands if supported
-          color: color || undefined,
-          size: size || undefined,
-          seller_name: "Medusa", // TODO add seller name if supported
-          seller_url: storefrontUrl || "",
-          seller_privacy_policy: `${storefrontUrl}/privacy-policy`, // TODO update
-          seller_tos: `${storefrontUrl}/terms-of-service`, // TODO update
-          return_policy: `${storefrontUrl}/return-policy`, // TODO update
-          return_window: 0, // TODO update
+        const salesChannel = product.sales_channels?.find((channel) => {
+          return channel?.stock_locations?.some((location) => {
+            return location?.address?.country_code
+              ?.toLowerCase() === COUNTRY_CODE
+          })
         })
-      }
-    }
-  } while (count > offset)
 
-  return new StepResponse({ items: feedItems })
-})
+        const availability = salesChannel ?
+          await getVariantAvailability(query, {
+            variant_ids: product.variants.map((variant) => variant.id),
+            sales_channel_id: salesChannel.id,
+          }) : undefined
+
+        const hasVariations = product.variants.length > 1
+
+        for (const variant of product.variants) {
+          const calculatedPrice = (variant as {
+            calculated_price?: CalculatedPriceSet
+          }).calculated_price
+
+          if (typeof calculatedPrice?.calculated_amount !== "number") {
+            continue
+          }
+
+          const salePrice = calculatedPrice.calculated_amount
+          const originalPrice = Number(
+            calculatedPrice.original_amount ?? salePrice
+          )
+          const isOnSale = salePrice > 0 && salePrice < originalPrice
+
+          let stockStatus: FeedItem["availability"] = "in_stock"
+          if (
+            variant.manage_inventory && 
+            !availability?.[variant.id]?.availability
+          ) {
+            stockStatus = variant.allow_backorder ? 
+              "backorder" : "out_of_stock"
+          }
+
+          const options: Record<string, string> = {}
+          for (const optionValue of variant.options ?? []) {
+            const title = optionValue?.option?.title?.toLowerCase()
+            if (title && optionValue?.value) {
+              options[title] = optionValue.value
+            }
+          }
+
+          feedItems.push({
+            item_id: variant.id,
+            title: product.title,
+            description: product.description || product.title,
+            url: `${baseUrl}/products/${product.handle}`,
+            brand: store.name, // TODO change if you sell other brands
+            image_url: imageUrl,
+            additional_image_urls: product.images
+              ?.map((image) => image.url)
+              .filter((url) => url !== imageUrl),
+            availability: stockStatus,
+            price: formatPrice(
+              isOnSale ? originalPrice : salePrice, 
+              region.currency_code
+            ),
+            sale_price: isOnSale ? 
+              formatPrice(salePrice, region.currency_code) : undefined,
+            target_countries: [COUNTRY_CODE.toUpperCase()],
+            group_id: hasVariations ? product.id : undefined,
+            listing_has_variations: hasVariations || undefined,
+            variant_dict: hasVariations ? options : undefined,
+            gtin: variant.upc || variant.ean || undefined,
+            condition: "new", // TODO change if you sell used products
+            product_category: product.categories?.[0]?.name,
+            material: variant.material || product.material || undefined,
+            color: options.color,
+            size: options.size,
+            weight: variant.weight ? `${variant.weight}` : undefined,
+            // TODO change to the unit you use for weights
+            item_weight_unit: variant.weight ? "g" : undefined,
+            seller_name: store.name,
+            seller_url: storefrontUrl,
+            // TODO change to the paths of your storefront's policy pages
+            seller_privacy_policy: `${baseUrl}/privacy`,
+            seller_tos: `${baseUrl}/terms`,
+            return_policy: `${baseUrl}/returns`,
+            is_eligible_search: true,
+            is_eligible_checkout: true,
+          })
+        }
+      }
+    } while (count > offset)
+
+    return new StepResponse(feedItems)
+  }
+)
 ```
 
 In the step, you:
 
-1. Retrieve products with pagination using [Query](https://docs.medusajs.com/learn/fundamentals/query/index.html.md). Query allows you to retrieve data across modules. You retrieve the fields necessary for the product field.
-2. For each product, you loop over its variants to add them to the product feed. You add information related to pricing, availability, and other attributes.
-   - Some of the fields are hardcoded or left empty. You can update them based on your setup.
-   - For more information on the fields, refer to the [Product Feed specifications](https://developers.openai.com/commerce/specs/feed).
+1. Throw an error if there's no US region or if the storefront's URL isn't configured, since product feed items require prices and absolute URLs.
+2. Retrieve the store's name to use as the seller and brand name.
+3. Retrieve products with pagination using [Query](https://docs.medusajs.com/learn/fundamentals/query/index.html.md). Query allows you to retrieve data across modules. You retrieve the fields necessary for the product feed.
+4. For each product, you loop over its variants to add them to the product feed. You add information related to pricing, availability, and other attributes.
+   - You skip products without images and variants without prices, since OpenAI requires these fields.
+   - You set `item_id` to the variant's ID, as the checkout APIs you'll create later expect variant IDs.
+   - You group variants of the same product using the `group_id`, `listing_has_variations`, and `variant_dict` fields.
+   - Some of the fields are hardcoded, such as the condition and the paths of the policy pages. You can update them based on your setup.
+
+For more information on the fields, refer to the [product feed specifications](https://developers.openai.com/commerce/specs/feed).
 
 Finally, a step function must return a `StepResponse` instance. You return the list of feed items in the response.
 
-#### buildProductFeedXmlStep
-
-Next, you'll create the step that generates the product feed XML from the feed items.
-
-To create the step, create the file `src/workflows/steps/build-product-feed-xml.ts` with the following content:
-
-```ts title="src/workflows/steps/build-product-feed-xml.ts"
-import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import { FeedItem } from "./get-product-feed-items"
-
-type StepInput = {
-  items: FeedItem[]
-}
-
-export const buildProductFeedXmlStep = createStep(
-  "build-product-feed-xml",
-  async (input: StepInput) => {
-    const escape = (str: string) =>
-      str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/\"/g, "&quot;")
-        .replace(/'/g, "&apos;")
-
-    const itemsXml = input.items.map((item) => {
-      return (
-        `<item>` +
-          // Flags 
-          `<enable_search>true</enable_search>` +
-          `<enable_checkout>true</enable_checkout>` +
-          // Product Variant Fields
-          `<id>${escape(item.id)}</id>` +
-          `<title>${escape(item.title)}</title>` +
-          `<description>${escape(item.description)}</description>` +
-          `<link>${escape(item.link)}</link>` +
-          `<gtin>${escape(item.gtin || "")}</gtin>` +
-          (item.image_link ? `<image_link>${escape(item.image_link)}</image_link>` : "") +
-          (item.additional_image_link ? `<additional_image_link>${escape(item.additional_image_link)}</additional_image_link>` : "") +
-          `<availability>${escape(item.availability)}</availability>` +
-          `<inventory_quantity>${item.inventory_quantity}</inventory_quantity>` +
-          `<price>${escape(item.price)}</price>` +
-          (item.sale_price ? `<sale_price>${escape(item.sale_price)}</sale_price>` : "") +
-          `<condition>${escape(item.condition || "new")}</condition>` +
-          `<product_category>${escape(item.product_category || "")}</product_category>` +
-          `<brand>${escape(item.brand || "Medusa")}</brand>` +
-          `<material>${escape(item.material || "")}</material>` +
-          `<weight>${escape(item.weight || "")}</weight>` +
-          `<item_group_id>${escape(item.item_group_id)}</item_group_id>` +
-          `<item_group_title>${escape(item.item_group_title)}</item_group_title>` +
-          `<size>${escape(item.size || "")}</size>` +
-          `<color>${escape(item.color || "")}</color>` +
-          `<seller_name>${escape(item.seller_name)}</seller_name>` +
-          `<seller_url>${escape(item.seller_url)}</seller_url>` +
-          `<seller_privacy_policy>${escape(item.seller_privacy_policy)}</seller_privacy_policy>` +
-          `<seller_tos>${escape(item.seller_tos)}</seller_tos>` +
-          `<return_policy>${escape(item.return_policy)}</return_policy>` +
-          `<return_window>${item.return_window}</return_window>` +
-        `</item>`
-      )
-    }).join("")
-
-    const xml =
-      `<?xml version="1.0" encoding="UTF-8"?>` +
-      `<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">` +
-        `<channel>` +
-          `<title>Product Feed</title>` +
-          `<description>Product Feed for Agentic Commerce</description>` +
-          itemsXml +
-        `</channel>` +
-      `</rss>`
-
-    return new StepResponse(xml)
-  }
-)
-```
-
-This step receives the list of feed items as input.
-
-In the step, you loop over the feed items and generate an XML string matching the [Agentic Commerce specifications](https://developers.openai.com/commerce/specs/feed). You escape special characters in the fields to ensure the XML is valid.
-
-Finally, you return the XML string in a `StepResponse` instance.
-
-#### sendProductFeedStep
-
-The final step is `sendProductFeedStep`, which sends product feed XML to AI agents.
-
-Create the file `src/workflows/steps/send-product-feed.ts` with the following content:
-
-If you get a type error on resolving the Agentic Commerce Module, run the Medusa application once with the `npm run dev` or `yarn dev` command to generate the necessary type definitions, as explained in the [Automatically Generated Types guide](https://docs.medusajs.com/learn/fundamentals/generated-types/index.html.md).
-
-```ts title="src/workflows/steps/send-product-feed.ts"
-import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import { AGENTIC_COMMERCE_MODULE } from "../../modules/agentic-commerce"
-
-type StepInput = {
-  productFeed: string
-}
-
-export const sendProductFeedStep = createStep(
-  "send-product-feed",
-  async (input: StepInput, { container }) => {
-    const agenticCommerceModuleService = container.resolve(
-      AGENTIC_COMMERCE_MODULE
-    )
-
-    await agenticCommerceModuleService.sendProductFeed(input.productFeed)
-
-    return new StepResponse(void 0)
-  }
-)
-```
-
-This step receives the product feed XML as input.
-
-In the step, you resolve the Agentic Commerce Module's service from the Medusa container and call its `sendProductFeed` method to send the product feed to the AI agent.
-
 #### Create Workflow
 
-You can now create the workflow that uses the steps you created.
+You can now create the workflow that generates the product feed.
 
-Create the file `src/workflows/send-product-feed.ts` with the following content:
+Create the file `src/workflows/generate-openai-feed.ts` with the following content:
 
-```ts title="src/workflows/send-product-feed.ts"
-import { createWorkflow, WorkflowResponse } from "@medusajs/framework/workflows-sdk"
-import { getProductFeedItemsStep } from "./steps/get-product-feed-items"
-import { buildProductFeedXmlStep } from "./steps/build-product-feed-xml"
-import { sendProductFeedStep } from "./steps/send-product-feed"
+```ts title="src/workflows/generate-openai-feed.ts"
+import {
+  createWorkflow,
+  transform,
+  WorkflowResponse,
+} from "@medusajs/framework/workflows-sdk"
+import { useQueryGraphStep } from "@medusajs/medusa/core-flows"
+import { getOpenaiFeedItemsStep } from "./steps/get-openai-feed-items"
 
-type GenerateProductFeedWorkflowInput = {
-  currency_code: string
-  country_code: string
-}
-
-export const sendProductFeedWorkflow = createWorkflow(
-  "send-product-feed",
-  (input: GenerateProductFeedWorkflowInput) => {
-    const { items: feedItems } = getProductFeedItemsStep(input)
-
-    const xml = buildProductFeedXmlStep({ 
-      items: feedItems,
+export const generateOpenaiFeedWorkflow = createWorkflow(
+  "generate-openai-feed",
+  () => {
+    const { data: regions } = useQueryGraphStep({
+      entity: "region",
+      fields: ["id", "currency_code"],
+      filters: {
+        countries: {
+          iso_2: "us",
+        },
+      },
     })
 
-    sendProductFeedStep({
-      productFeed: xml,
+    const feedItems = getOpenaiFeedItemsStep({ region: regions[0] })
+
+    const feed = transform({ feedItems }, ({ feedItems }) => {
+      return feedItems.map((item) => JSON.stringify(item)).join("\n")
     })
 
-    return new WorkflowResponse({ xml })
+    return new WorkflowResponse({ feed })
   }
 )
-
-export default sendProductFeedWorkflow
 ```
 
-You create a workflow using `createWorkflow` from the Workflows SDK. It accepts the workflow's unique name as a first parameter.
-
-It accepts as a second parameter a constructor function, which is the workflow's implementation. The function can accept input, which in this case is the currency and country codes.
+You create a workflow using `createWorkflow` from the Workflows SDK. It accepts the workflow's unique name as a first parameter, and a constructor function as a second parameter, which is the workflow's implementation.
 
 In the workflow, you:
 
-1. Retrieve feed items using `getProductFeedItemsStep`.
-2. Generate product feed XML using `buildProductFeedXmlStep`.
-3. Send product feed to AI agents using `sendProductFeedStep`.
+1. Retrieve the US region using `useQueryGraphStep`.
+2. Retrieve feed items using `getOpenaiFeedItemsStep`.
+3. Convert the feed items to JSONL. You use `transform` because a workflow's constructor function can't manipulate data directly. Learn more in the [Data Manipulation](https://docs.medusajs.com/learn/fundamentals/workflows/variable-manipulation/index.html.md) documentation.
 
-Finally, a workflow function must return a `WorkflowResponse` instance. You return the product feed XML in the response.
+Finally, a workflow function must return a `WorkflowResponse` instance. You return the product feed in the response.
 
-### b. Schedule Job to Send Product Feed
+### b. Create Product Feed API Route
 
-Next, you'll create a [scheduled job](https://docs.medusajs.com/learn/fundamentals/scheduled-jobs/index.html.md) that executes the `sendProductFeedWorkflow` every fifteen minutes. A scheduled job is an asynchronous function that the Medusa application runs at the interval you specify during the Medusa application's runtime.
+Next, you'll create an [API route](https://docs.medusajs.com/learn/fundamentals/api-routes/index.html.md) at `GET /openai-feed` that returns the product feed.
 
-Create the file `src/jobs/sync-product-feed.ts` with the following content:
+Create the file `src/api/openai-feed/route.ts` with the following content:
 
-```ts title="src/jobs/sync-product-feed.ts"
-import {
-  MedusaContainer,
-} from "@medusajs/framework/types"
-import sendProductFeedWorkflow from "../workflows/send-product-feed"
-import {
-  ContainerRegistrationKeys,
-} from "@medusajs/framework/utils"
+```ts title="src/api/openai-feed/route.ts"
+import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
+import { generateOpenaiFeedWorkflow } from "../../workflows/generate-openai-feed"
 
-export default async function syncProductFeed(container: MedusaContainer) {
-  const logger = container.resolve(
-    ContainerRegistrationKeys.LOGGER
-  )
-  const query = container.resolve(
-    ContainerRegistrationKeys.QUERY
-  )
+export const GET = async (
+  req: MedusaRequest,
+  res: MedusaResponse
+) => {
+  const { result } = await generateOpenaiFeedWorkflow(req.scope).run()
 
-  const { data: regions } = await query.graph({
-    entity: "region",
-    fields: ["id", "currency_code", "countries.*"],
-  })
-
-  for (const region of regions) {
-    for (const country of region.countries) {
-      await sendProductFeedWorkflow(container).run({
-        input: {
-          currency_code: region.currency_code,
-          country_code: country!.iso_2,
-        },
-      })
-    }
-  }
-
-  logger.info("Product feed synced for all regions and countries")
-}
-
-export const config = {
-  name: "sync-product-feed",
-  schedule: "*/15 * * * *", // Every 15 minutes
+  res.setHeader("Content-Type", "application/jsonl; charset=utf-8")
+  res.status(200).send(result.feed)
 }
 ```
 
-In a scheduled job file, you must export:
+By exporting a `GET` route handler function, you expose a `GET` API route at the `/openai-feed` path. In the route handler, you execute the workflow and return the product feed.
 
-1. An asynchronous function that holds the job's logic. The function receives the [Medusa container](https://docs.medusajs.com/learn/fundamentals/medusa-container/index.html.md) as a parameter.
-2. A `config` object that specifies the job name and schedule. The schedule is a [cron expression](https://crontab.guru/) that defines the interval at which the job runs.
+The API route generates the feed on every request, so OpenAI always receives your latest prices and availability.
 
-In the scheduled job function, you use Query to retrieve regions in your Medusa application, including their countries and currency codes.
+The API route is public, as it only returns product information that's also available in your storefront.
 
-Then, for each country in each region, you execute `sendProductFeedWorkflow`, passing the region's currency code and the country's ISO 2 code as input.
+### Test the Product Feed Locally
 
-### Use the Scheduled Job
+To test the product feed, set the `STOREFRONT_URL` environment variable in `.env` to your storefront's URL. You can skip this if you set the [admin.storefrontUrl](https://docs.medusajs.com/learn/configurations/medusa-config/index.html.md#storefronturl) configuration instead:
 
-To use the scheduled job, start the Medusa application with the following command:
+```bash title=".env"
+STOREFRONT_URL=http://localhost:8000
+```
+
+Then, start the Medusa application with the following command:
 
 ```bash
 npm run dev
 ```
 
-This job runs every fifteen minutes. The current implementation only logs product feeds to the console. Once you apply for [Instant Checkout](https://chatgpt.com/merchants), you can implement logic to send product feeds in the `sendProductFeed` method of the Agentic Commerce Module's service.
+Finally, send a request to the API route:
+
+```bash
+curl http://localhost:9000/openai-feed
+```
+
+You'll receive a response where each line is a variant, similar to the following:
+
+```json
+{"item_id":"variant_123","title":"Medusa T-Shirt","description":"A comfortable cotton t-shirt.","url":"http://localhost:8000/us/products/t-shirt","brand":"Medusa Store","image_url":"https://example.com/t-shirt.png","additional_image_urls":[],"availability":"in_stock","price":"15.00 USD","target_countries":["US"],"group_id":"prod_123","listing_has_variations":true,"variant_dict":{"size":"S","color":"Black"},"condition":"new","color":"Black","size":"S","seller_name":"Medusa Store","seller_url":"http://localhost:8000","seller_privacy_policy":"http://localhost:8000/us/privacy","seller_tos":"http://localhost:8000/us/terms","return_policy":"http://localhost:8000/us/returns","is_eligible_search":true,"is_eligible_checkout":true}
+```
+
+### Use the Product Feed in ChatGPT
+
+After you [publish your changes to Cloud](#step-10-publish-to-cloud), submit the product feed to OpenAI:
+
+1. Go to the [Business Hub](https://chatgpt.com/business-hub/), then claim your business and verify your identity.
+2. Choose the hosted URL delivery method, and enter the URL of the API route in your deployed environment. For example, `{your_backend_url}/openai-feed`.
+3. Review the upload and fix any errors that OpenAI reports.
+
+Refer to OpenAI's [Submit Product Feeds](https://developers.openai.com/commerce/guides/submit-product-feeds) guide for more details and the other delivery methods.
 
 ***
 
@@ -155257,6 +155561,7 @@ Download this reference as an OpenApi YAML file. You can import this file to too
 - [GET /admin/products//variants/](https://docs.medusajs.com/api/admin#products_getproductsidvariantsvariant_id)
 - [POST /admin/products//variants/](https://docs.medusajs.com/api/admin#products_postproductsidvariantsvariant_id)
 - [DELETE /admin/products//variants/](https://docs.medusajs.com/api/admin#products_deleteproductsidvariantsvariant_id)
+- [GET /admin/products//variants//images](https://docs.medusajs.com/api/admin#products_getproductsidvariantsvariant_idimages)
 - [POST /admin/products//variants//images/batch](https://docs.medusajs.com/api/admin#products_postproductsidvariantsvariant_idimagesbatch)
 - [POST /admin/products//variants//inventory-items](https://docs.medusajs.com/api/admin#products_postproductsidvariantsvariant_idinventoryitems)
 - [POST /admin/products//variants//inventory-items/](https://docs.medusajs.com/api/admin#products_postproductsidvariantsvariant_idinventoryitemsinventory_item_id)
@@ -159662,12 +159967,11 @@ import { DropdownMenu, IconButton, toast, Toaster } from "@medusajs/ui"
 import { Keyboard } from "@medusajs/icons"
 
 function getOsShortcut() {
-  const isMacOs =
-    typeof navigator !== "undefined"
-      ? navigator.userAgent.toLowerCase().indexOf("mac") !== 0
-      : true
+  const usesCtrl =
+    typeof navigator !== "undefined" &&
+    /windows|linux|x11/i.test(navigator.userAgent)
 
-  return isMacOs ? "⌘" : "Ctrl"
+  return usesCtrl ? "Ctrl" : "⌘"
 }
 
 export default function DropdownMenuWithShortcuts() {
@@ -159686,11 +159990,14 @@ export default function DropdownMenuWithShortcuts() {
 
   useEffect(() => {
     function handleKeydown(e: KeyboardEvent) {
-      if (e.metaKey && e.key.toLowerCase() === "e") {
+      if (!e.metaKey && !e.ctrlKey) {
+        return
+      }
+      if (e.key.toLowerCase() === "e") {
         e.preventDefault()
         handleEdit()
       }
-      if (e.metaKey && e.key.toLowerCase() === "d") {
+      if (e.key.toLowerCase() === "d") {
         e.preventDefault()
         handleDelete()
       }
