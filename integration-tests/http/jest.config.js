@@ -1,7 +1,9 @@
 process.chdir(__dirname)
 const defineJestConfig = require("../../define_jest_config")
 module.exports = defineJestConfig({
-  testEnvironment: `node`,
+  testEnvironment: process.env.HTTP_BUNDLE
+    ? "./bundle/http-environment.js"
+    : "node",
   testPathIgnorePatterns: [
     `/examples/`,
     `/www/`,
@@ -13,5 +15,8 @@ module.exports = defineJestConfig({
     `.cache`,
     "__fixtures__",
   ],
-  setupFiles: ["../setup-env.js"],
+  setupFiles: [
+    ...(process.env.HTTP_BUNDLE ? ["./bundle/http-setup.js"] : []),
+    "../setup-env.js",
+  ],
 })
