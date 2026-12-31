@@ -90,7 +90,7 @@ export async function createShippingOptionSeeder({
 
   const shippingOption = (
     await api.post(
-      `/admin/shipping-options?fields=+service_zone.fulfillment_set.*,service_zone.geo_zones.*,service_zone.fulfillment_set.location*`,
+      `/admin/shipping-options?fields=+service_zone.fulfillment_set.*,service_zone.geo_zones.*,service_zone.fulfillment_set.location.*`,
       {
         name: `Test shipping option ${fulfillmentSet.id}`,
         service_zone_id: fulfillmentSet.service_zones[0].id,
