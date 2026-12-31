@@ -1,13 +1,25 @@
 {
 	"schemaVersion": "2.0",
-	"id": 7917,
+	"id": 8003,
 	"name": "inventory-next-models",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
+	"comment": {
+		"summary": [
+			{
+				"text": "## Relations Overview\n\n",
+				"kind": "text"
+			},
+			{
+				"text": "```mermaid\nerDiagram\n\tInventoryItem ||--|{ InventoryLevel : location_levels\n\tInventoryItem ||--|{ ReservationItem : reservation_items\n\n```",
+				"kind": "code"
+			}
+		]
+	},
 	"children": [
 		{
-			"id": 7918,
+			"id": 8004,
 			"name": "InventoryItem",
 			"variant": "declaration",
 			"kind": 32,
@@ -19,7 +31,7 @@
 					"fileName": "inventory-item.ts",
 					"line": 5,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L5"
 				}
 			],
 			"type": {
@@ -41,14 +53,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 7919,
+									"id": 8005,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 7920,
+											"id": 8006,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -66,7 +78,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L7"
 												}
 											],
 											"type": {
@@ -94,7 +106,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7921,
+											"id": 8007,
 											"name": "sku",
 											"variant": "declaration",
 											"kind": 1024,
@@ -114,7 +126,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L8"
 												}
 											],
 											"type": {
@@ -130,7 +142,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7922,
+											"id": 8008,
 											"name": "origin_country",
 											"variant": "declaration",
 											"kind": 1024,
@@ -150,7 +162,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L9"
 												}
 											],
 											"type": {
@@ -166,7 +178,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7923,
+											"id": 8009,
 											"name": "hs_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -186,7 +198,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L10"
 												}
 											],
 											"type": {
@@ -202,7 +214,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7924,
+											"id": 8010,
 											"name": "mid_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -222,7 +234,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L11"
 												}
 											],
 											"type": {
@@ -238,7 +250,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7925,
+											"id": 8011,
 											"name": "material",
 											"variant": "declaration",
 											"kind": 1024,
@@ -258,7 +270,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L12"
 												}
 											],
 											"type": {
@@ -274,7 +286,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7926,
+											"id": 8012,
 											"name": "unit_of_measure",
 											"variant": "declaration",
 											"kind": 1024,
@@ -294,7 +306,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L13"
 												}
 											],
 											"type": {
@@ -310,7 +322,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7927,
+											"id": 8013,
 											"name": "weight",
 											"variant": "declaration",
 											"kind": 1024,
@@ -330,7 +342,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L14"
 												}
 											],
 											"type": {
@@ -346,7 +358,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7928,
+											"id": 8014,
 											"name": "length",
 											"variant": "declaration",
 											"kind": 1024,
@@ -366,7 +378,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L15"
 												}
 											],
 											"type": {
@@ -382,7 +394,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7929,
+											"id": 8015,
 											"name": "height",
 											"variant": "declaration",
 											"kind": 1024,
@@ -402,7 +414,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L16"
 												}
 											],
 											"type": {
@@ -418,7 +430,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7930,
+											"id": 8016,
 											"name": "width",
 											"variant": "declaration",
 											"kind": 1024,
@@ -438,7 +450,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 17,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L17"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L17"
 												}
 											],
 											"type": {
@@ -454,7 +466,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7931,
+											"id": 8017,
 											"name": "requires_shipping",
 											"variant": "declaration",
 											"kind": 1024,
@@ -472,7 +484,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 18,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L18"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L18"
 												}
 											],
 											"type": {
@@ -488,7 +500,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7932,
+											"id": 8018,
 											"name": "description",
 											"variant": "declaration",
 											"kind": 1024,
@@ -508,7 +520,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 19,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L19"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L19"
 												}
 											],
 											"type": {
@@ -524,7 +536,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7933,
+											"id": 8019,
 											"name": "title",
 											"variant": "declaration",
 											"kind": 1024,
@@ -544,7 +556,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 20,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L20"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L20"
 												}
 											],
 											"type": {
@@ -560,7 +572,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7934,
+											"id": 8020,
 											"name": "thumbnail",
 											"variant": "declaration",
 											"kind": 1024,
@@ -580,7 +592,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 21,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L21"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L21"
 												}
 											],
 											"type": {
@@ -596,7 +608,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7935,
+											"id": 8021,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -616,7 +628,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 22,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L22"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L22"
 												}
 											],
 											"type": {
@@ -666,7 +678,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7936,
+											"id": 8022,
 											"name": "location_levels",
 											"variant": "declaration",
 											"kind": 1024,
@@ -687,7 +699,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 23,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L23"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L23"
 												}
 											],
 											"type": {
@@ -700,7 +712,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 7969,
+														"target": 8055,
 														"name": "InventoryLevel"
 													}
 												],
@@ -710,7 +722,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7950,
+											"id": 8036,
 											"name": "reservation_items",
 											"variant": "declaration",
 											"kind": 1024,
@@ -731,7 +743,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 26,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L26"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L26"
 												}
 											],
 											"type": {
@@ -744,7 +756,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 8006,
+														"target": 8092,
 														"name": "ReservationItem"
 													}
 												],
@@ -754,7 +766,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7967,
+											"id": 8053,
 											"name": "reserved_quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -772,7 +784,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 29,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L29"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L29"
 												}
 											],
 											"type": {
@@ -813,7 +825,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7968,
+											"id": 8054,
 											"name": "stocked_quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -831,7 +843,7 @@
 													"fileName": "inventory-item.ts",
 													"line": 30,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-item.ts#L30"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-item.ts#L30"
 												}
 											],
 											"type": {
@@ -876,26 +888,26 @@
 										{
 											"title": "Properties",
 											"children": [
-												7920,
-												7921,
-												7922,
-												7923,
-												7924,
-												7925,
-												7926,
-												7927,
-												7928,
-												7929,
-												7930,
-												7931,
-												7932,
-												7933,
-												7934,
-												7935,
-												7936,
-												7950,
-												7967,
-												7968
+												8006,
+												8007,
+												8008,
+												8009,
+												8010,
+												8011,
+												8012,
+												8013,
+												8014,
+												8015,
+												8016,
+												8017,
+												8018,
+												8019,
+												8020,
+												8021,
+												8022,
+												8036,
+												8053,
+												8054
 											]
 										}
 									]
@@ -916,7 +928,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 7969,
+			"id": 8055,
 			"name": "InventoryLevel",
 			"variant": "declaration",
 			"kind": 32,
@@ -928,7 +940,7 @@
 					"fileName": "inventory-level.ts",
 					"line": 4,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-level.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-level.ts#L4"
 				}
 			],
 			"type": {
@@ -950,14 +962,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 7970,
+									"id": 8056,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 7971,
+											"id": 8057,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -975,7 +987,7 @@
 													"fileName": "inventory-level.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-level.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-level.ts#L6"
 												}
 											],
 											"type": {
@@ -1003,7 +1015,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7972,
+											"id": 8058,
 											"name": "location_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1021,7 +1033,7 @@
 													"fileName": "inventory-level.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-level.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-level.ts#L7"
 												}
 											],
 											"type": {
@@ -1037,7 +1049,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7973,
+											"id": 8059,
 											"name": "stocked_quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1055,7 +1067,7 @@
 													"fileName": "inventory-level.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-level.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-level.ts#L8"
 												}
 											],
 											"type": {
@@ -1071,7 +1083,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7974,
+											"id": 8060,
 											"name": "reserved_quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1089,7 +1101,7 @@
 													"fileName": "inventory-level.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-level.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-level.ts#L9"
 												}
 											],
 											"type": {
@@ -1105,7 +1117,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7975,
+											"id": 8061,
 											"name": "incoming_quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1123,7 +1135,7 @@
 													"fileName": "inventory-level.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-level.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-level.ts#L10"
 												}
 											],
 											"type": {
@@ -1139,7 +1151,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7976,
+											"id": 8062,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1159,7 +1171,7 @@
 													"fileName": "inventory-level.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-level.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-level.ts#L11"
 												}
 											],
 											"type": {
@@ -1209,7 +1221,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 7977,
+											"id": 8063,
 											"name": "inventory_item",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1230,7 +1242,7 @@
 													"fileName": "inventory-level.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-level.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-level.ts#L12"
 												}
 											],
 											"type": {
@@ -1243,7 +1255,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 7918,
+														"target": 8004,
 														"name": "InventoryItem"
 													}
 												],
@@ -1253,7 +1265,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 8005,
+											"id": 8091,
 											"name": "available_quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1271,7 +1283,7 @@
 													"fileName": "inventory-level.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/inventory-level.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/inventory-level.ts#L15"
 												}
 											],
 											"type": {
@@ -1316,14 +1328,14 @@
 										{
 											"title": "Properties",
 											"children": [
-												7971,
-												7972,
-												7973,
-												7974,
-												7975,
-												7976,
-												7977,
-												8005
+												8057,
+												8058,
+												8059,
+												8060,
+												8061,
+												8062,
+												8063,
+												8091
 											]
 										}
 									]
@@ -1344,7 +1356,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 8006,
+			"id": 8092,
 			"name": "ReservationItem",
 			"variant": "declaration",
 			"kind": 32,
@@ -1356,7 +1368,7 @@
 					"fileName": "reservation-item.ts",
 					"line": 4,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/reservation-item.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/reservation-item.ts#L4"
 				}
 			],
 			"type": {
@@ -1378,14 +1390,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 8007,
+									"id": 8093,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 8008,
+											"id": 8094,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1403,7 +1415,7 @@
 													"fileName": "reservation-item.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/reservation-item.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/reservation-item.ts#L6"
 												}
 											],
 											"type": {
@@ -1431,7 +1443,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 8009,
+											"id": 8095,
 											"name": "line_item_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1451,7 +1463,7 @@
 													"fileName": "reservation-item.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/reservation-item.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/reservation-item.ts#L7"
 												}
 											],
 											"type": {
@@ -1467,7 +1479,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 8010,
+											"id": 8096,
 											"name": "allow_backorder",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1485,7 +1497,7 @@
 													"fileName": "reservation-item.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/reservation-item.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/reservation-item.ts#L8"
 												}
 											],
 											"type": {
@@ -1501,7 +1513,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 8011,
+											"id": 8097,
 											"name": "location_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1519,7 +1531,7 @@
 													"fileName": "reservation-item.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/reservation-item.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/reservation-item.ts#L9"
 												}
 											],
 											"type": {
@@ -1535,7 +1547,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 8012,
+											"id": 8098,
 											"name": "quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1553,7 +1565,7 @@
 													"fileName": "reservation-item.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/reservation-item.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/reservation-item.ts#L10"
 												}
 											],
 											"type": {
@@ -1569,7 +1581,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 8013,
+											"id": 8099,
 											"name": "raw_quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1587,7 +1599,7 @@
 													"fileName": "reservation-item.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/reservation-item.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/reservation-item.ts#L11"
 												}
 											],
 											"type": {
@@ -1637,7 +1649,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 8014,
+											"id": 8100,
 											"name": "external_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1657,7 +1669,7 @@
 													"fileName": "reservation-item.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/reservation-item.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/reservation-item.ts#L12"
 												}
 											],
 											"type": {
@@ -1673,7 +1685,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 8015,
+											"id": 8101,
 											"name": "description",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1693,7 +1705,7 @@
 													"fileName": "reservation-item.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/reservation-item.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/reservation-item.ts#L13"
 												}
 											],
 											"type": {
@@ -1709,7 +1721,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 8016,
+											"id": 8102,
 											"name": "created_by",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1729,7 +1741,7 @@
 													"fileName": "reservation-item.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/reservation-item.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/reservation-item.ts#L14"
 												}
 											],
 											"type": {
@@ -1745,7 +1757,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 8017,
+											"id": 8103,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1765,7 +1777,7 @@
 													"fileName": "reservation-item.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/reservation-item.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/reservation-item.ts#L15"
 												}
 											],
 											"type": {
@@ -1815,7 +1827,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 8018,
+											"id": 8104,
 											"name": "inventory_item",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1836,7 +1848,7 @@
 													"fileName": "reservation-item.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/inventory/src/models/reservation-item.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/inventory/src/models/reservation-item.ts#L16"
 												}
 											],
 											"type": {
@@ -1849,7 +1861,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 7918,
+														"target": 8004,
 														"name": "InventoryItem"
 													}
 												],
@@ -1863,17 +1875,17 @@
 										{
 											"title": "Properties",
 											"children": [
-												8008,
-												8009,
-												8010,
-												8011,
-												8012,
-												8013,
-												8014,
-												8015,
-												8016,
-												8017,
-												8018
+												8094,
+												8095,
+												8096,
+												8097,
+												8098,
+												8099,
+												8100,
+												8101,
+												8102,
+												8103,
+												8104
 											]
 										}
 									]
@@ -1898,655 +1910,655 @@
 		{
 			"title": "Variables",
 			"children": [
-				7918,
-				7969,
-				8006
+				8004,
+				8055,
+				8092
 			]
 		}
 	],
 	"packageName": "@medusajs/inventory",
 	"symbolIdMap": {
-		"7917": {
+		"8003": {
 			"packageName": "@medusajs/inventory",
 			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"7918": {
+		"8004": {
 			"packageName": "@medusajs/inventory",
 			"packagePath": "src/models/inventory-item.ts",
 			"qualifiedName": "InventoryItem"
 		},
-		"7919": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object"
-		},
-		"7920": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.id"
-		},
-		"7921": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.sku"
-		},
-		"7922": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.origin_country"
-		},
-		"7923": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.hs_code"
-		},
-		"7924": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.mid_code"
-		},
-		"7925": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.material"
-		},
-		"7926": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.unit_of_measure"
-		},
-		"7927": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.weight"
-		},
-		"7928": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.length"
-		},
-		"7929": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.height"
-		},
-		"7930": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.width"
-		},
-		"7931": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.requires_shipping"
-		},
-		"7932": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.description"
-		},
-		"7933": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.title"
-		},
-		"7934": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.thumbnail"
-		},
-		"7935": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"7936": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.location_levels"
-		},
-		"7937": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__function"
-		},
-		"7938": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__function"
-		},
-		"7939": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object"
-		},
-		"7940": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.id"
-		},
-		"7941": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.location_id"
-		},
-		"7942": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.stocked_quantity"
-		},
-		"7943": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.reserved_quantity"
-		},
-		"7944": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.incoming_quantity"
-		},
-		"7945": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"7946": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.inventory_item"
-		},
-		"7947": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__function"
-		},
-		"7948": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__function"
-		},
-		"7949": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.available_quantity"
-		},
-		"7950": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.reservation_items"
-		},
-		"7951": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__function"
-		},
-		"7952": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__function"
-		},
-		"7953": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object"
-		},
-		"7954": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.id"
-		},
-		"7955": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.line_item_id"
-		},
-		"7956": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.allow_backorder"
-		},
-		"7957": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.location_id"
-		},
-		"7958": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.quantity"
-		},
-		"7959": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.raw_quantity"
-		},
-		"7960": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.external_id"
-		},
-		"7961": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.description"
-		},
-		"7962": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.created_by"
-		},
-		"7963": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"7964": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.inventory_item"
-		},
-		"7965": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__function"
-		},
-		"7966": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__function"
-		},
-		"7967": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.reserved_quantity"
-		},
-		"7968": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.stocked_quantity"
-		},
-		"7969": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "InventoryLevel"
-		},
-		"7970": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object"
-		},
-		"7971": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.id"
-		},
-		"7972": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.location_id"
-		},
-		"7973": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.stocked_quantity"
-		},
-		"7974": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.reserved_quantity"
-		},
-		"7975": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.incoming_quantity"
-		},
-		"7976": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"7977": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.inventory_item"
-		},
-		"7978": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__function"
-		},
-		"7979": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__function"
-		},
-		"7980": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object"
-		},
-		"7981": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.id"
-		},
-		"7982": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.sku"
-		},
-		"7983": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.origin_country"
-		},
-		"7984": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.hs_code"
-		},
-		"7985": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.mid_code"
-		},
-		"7986": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.material"
-		},
-		"7987": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.unit_of_measure"
-		},
-		"7988": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.weight"
-		},
-		"7989": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.length"
-		},
-		"7990": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.height"
-		},
-		"7991": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.width"
-		},
-		"7992": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.requires_shipping"
-		},
-		"7993": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.description"
-		},
-		"7994": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.title"
-		},
-		"7995": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.thumbnail"
-		},
-		"7996": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"7997": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.location_levels"
-		},
-		"7998": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__function"
-		},
-		"7999": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__function"
-		},
-		"8000": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.reservation_items"
-		},
-		"8001": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__function"
-		},
-		"8002": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__function"
-		},
-		"8003": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.reserved_quantity"
-		},
-		"8004": {
-			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.stocked_quantity"
-		},
 		"8005": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-level.ts",
-			"qualifiedName": "__object.available_quantity"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object"
 		},
 		"8006": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "ReservationItem"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.id"
 		},
 		"8007": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.sku"
 		},
 		"8008": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.origin_country"
 		},
 		"8009": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.line_item_id"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.hs_code"
 		},
 		"8010": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.allow_backorder"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.mid_code"
 		},
 		"8011": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.location_id"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.material"
 		},
 		"8012": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.quantity"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.unit_of_measure"
 		},
 		"8013": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.raw_quantity"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.weight"
 		},
 		"8014": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.external_id"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.length"
 		},
 		"8015": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.description"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.height"
 		},
 		"8016": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.created_by"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.width"
 		},
 		"8017": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.metadata"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.requires_shipping"
 		},
 		"8018": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__object.inventory_item"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.description"
 		},
 		"8019": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.title"
 		},
 		"8020": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/reservation-item.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.thumbnail"
 		},
 		"8021": {
 			"packageName": "@medusajs/inventory",
 			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.metadata"
 		},
 		"8022": {
 			"packageName": "@medusajs/inventory",
 			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.id"
+			"qualifiedName": "__object.location_levels"
 		},
 		"8023": {
 			"packageName": "@medusajs/inventory",
 			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.sku"
+			"qualifiedName": "__function"
 		},
 		"8024": {
 			"packageName": "@medusajs/inventory",
 			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.origin_country"
+			"qualifiedName": "__function"
 		},
 		"8025": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.hs_code"
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object"
 		},
 		"8026": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.mid_code"
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.id"
 		},
 		"8027": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.material"
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.location_id"
 		},
 		"8028": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.unit_of_measure"
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.stocked_quantity"
 		},
 		"8029": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.weight"
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.reserved_quantity"
 		},
 		"8030": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.length"
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.incoming_quantity"
 		},
 		"8031": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.height"
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.metadata"
 		},
 		"8032": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.width"
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.inventory_item"
 		},
 		"8033": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.requires_shipping"
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__function"
 		},
 		"8034": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.description"
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__function"
 		},
 		"8035": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.title"
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.available_quantity"
 		},
 		"8036": {
 			"packageName": "@medusajs/inventory",
 			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.thumbnail"
+			"qualifiedName": "__object.reservation_items"
 		},
 		"8037": {
 			"packageName": "@medusajs/inventory",
 			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.metadata"
+			"qualifiedName": "__function"
 		},
 		"8038": {
 			"packageName": "@medusajs/inventory",
 			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.location_levels"
+			"qualifiedName": "__function"
 		},
 		"8039": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object"
 		},
 		"8040": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.id"
 		},
 		"8041": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__object.reservation_items"
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.line_item_id"
 		},
 		"8042": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.allow_backorder"
 		},
 		"8043": {
 			"packageName": "@medusajs/inventory",
-			"packagePath": "src/models/inventory-item.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.location_id"
 		},
 		"8044": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.quantity"
+		},
+		"8045": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.raw_quantity"
+		},
+		"8046": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.external_id"
+		},
+		"8047": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.description"
+		},
+		"8048": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.created_by"
+		},
+		"8049": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"8050": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.inventory_item"
+		},
+		"8051": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__function"
+		},
+		"8052": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__function"
+		},
+		"8053": {
 			"packageName": "@medusajs/inventory",
 			"packagePath": "src/models/inventory-item.ts",
 			"qualifiedName": "__object.reserved_quantity"
 		},
-		"8045": {
+		"8054": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.stocked_quantity"
+		},
+		"8055": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "InventoryLevel"
+		},
+		"8056": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object"
+		},
+		"8057": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.id"
+		},
+		"8058": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.location_id"
+		},
+		"8059": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.stocked_quantity"
+		},
+		"8060": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.reserved_quantity"
+		},
+		"8061": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.incoming_quantity"
+		},
+		"8062": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"8063": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.inventory_item"
+		},
+		"8064": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__function"
+		},
+		"8065": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__function"
+		},
+		"8066": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object"
+		},
+		"8067": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.id"
+		},
+		"8068": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.sku"
+		},
+		"8069": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.origin_country"
+		},
+		"8070": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.hs_code"
+		},
+		"8071": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.mid_code"
+		},
+		"8072": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.material"
+		},
+		"8073": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.unit_of_measure"
+		},
+		"8074": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.weight"
+		},
+		"8075": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.length"
+		},
+		"8076": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.height"
+		},
+		"8077": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.width"
+		},
+		"8078": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.requires_shipping"
+		},
+		"8079": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.description"
+		},
+		"8080": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.title"
+		},
+		"8081": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.thumbnail"
+		},
+		"8082": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"8083": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.location_levels"
+		},
+		"8084": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__function"
+		},
+		"8085": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__function"
+		},
+		"8086": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.reservation_items"
+		},
+		"8087": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__function"
+		},
+		"8088": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__function"
+		},
+		"8089": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.reserved_quantity"
+		},
+		"8090": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.stocked_quantity"
+		},
+		"8091": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-level.ts",
+			"qualifiedName": "__object.available_quantity"
+		},
+		"8092": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "ReservationItem"
+		},
+		"8093": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object"
+		},
+		"8094": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.id"
+		},
+		"8095": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.line_item_id"
+		},
+		"8096": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.allow_backorder"
+		},
+		"8097": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.location_id"
+		},
+		"8098": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.quantity"
+		},
+		"8099": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.raw_quantity"
+		},
+		"8100": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.external_id"
+		},
+		"8101": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.description"
+		},
+		"8102": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.created_by"
+		},
+		"8103": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"8104": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__object.inventory_item"
+		},
+		"8105": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__function"
+		},
+		"8106": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/reservation-item.ts",
+			"qualifiedName": "__function"
+		},
+		"8107": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object"
+		},
+		"8108": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.id"
+		},
+		"8109": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.sku"
+		},
+		"8110": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.origin_country"
+		},
+		"8111": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.hs_code"
+		},
+		"8112": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.mid_code"
+		},
+		"8113": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.material"
+		},
+		"8114": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.unit_of_measure"
+		},
+		"8115": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.weight"
+		},
+		"8116": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.length"
+		},
+		"8117": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.height"
+		},
+		"8118": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.width"
+		},
+		"8119": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.requires_shipping"
+		},
+		"8120": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.description"
+		},
+		"8121": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.title"
+		},
+		"8122": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.thumbnail"
+		},
+		"8123": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"8124": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.location_levels"
+		},
+		"8125": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__function"
+		},
+		"8126": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__function"
+		},
+		"8127": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.reservation_items"
+		},
+		"8128": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__function"
+		},
+		"8129": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__function"
+		},
+		"8130": {
+			"packageName": "@medusajs/inventory",
+			"packagePath": "src/models/inventory-item.ts",
+			"qualifiedName": "__object.reserved_quantity"
+		},
+		"8131": {
 			"packageName": "@medusajs/inventory",
 			"packagePath": "src/models/inventory-item.ts",
 			"qualifiedName": "__object.stocked_quantity"
@@ -2557,7 +2569,7 @@
 			"1": "../../../../packages/modules/inventory/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 7917
+			"1": 8003
 		}
 	}
 }

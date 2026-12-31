@@ -1,6 +1,6 @@
 {
 	"schemaVersion": "2.0",
-	"id": 16194,
+	"id": 16345,
 	"name": "promotion-models",
 	"variant": "project",
 	"kind": 1,
@@ -12,14 +12,14 @@
 				"kind": "text"
 			},
 			{
-				"text": "```mermaid\nerDiagram\n\tApplicationMethod }|--|{ PromotionRule : target_rules\n\tCampaign ||--|| CampaignBudget : budget\n\tCampaign ||--|| Promotion : promotions\n\tCampaignBudget ||--|| CampaignBudgetUsage : usages\n\tPromotion ||--|| ApplicationMethod : application_method\n\tPromotion }|--|{ PromotionRule : rules\n\tPromotionRule ||--|| PromotionRuleValue : values\n\n```",
+				"text": "```mermaid\nerDiagram\n\tApplicationMethod }|--|{ PromotionRule : target_rules\n\tCampaign ||--|| CampaignBudget : budget\n\tCampaign ||--|{ Promotion : promotions\n\tCampaignBudget ||--|{ CampaignBudgetUsage : usages\n\tPromotion ||--|| ApplicationMethod : application_method\n\tPromotion }|--|{ PromotionRule : rules\n\tPromotionRule ||--|{ PromotionRuleValue : values\n\n```",
 				"kind": "code"
 			}
 		]
 	},
 	"children": [
 		{
-			"id": 16195,
+			"id": 16346,
 			"name": "ApplicationMethod",
 			"variant": "declaration",
 			"kind": 32,
@@ -31,7 +31,7 @@
 					"fileName": "application-method.ts",
 					"line": 5,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L5"
 				}
 			],
 			"type": {
@@ -53,14 +53,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 16196,
+									"id": 16347,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 16197,
+											"id": 16348,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -78,7 +78,7 @@
 													"fileName": "application-method.ts",
 													"line": 9,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L9"
 												}
 											],
 											"type": {
@@ -106,7 +106,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16198,
+											"id": 16349,
 											"name": "value",
 											"variant": "declaration",
 											"kind": 1024,
@@ -126,7 +126,7 @@
 													"fileName": "application-method.ts",
 													"line": 10,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L10"
 												}
 											],
 											"type": {
@@ -142,7 +142,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16199,
+											"id": 16350,
 											"name": "currency_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -162,7 +162,7 @@
 													"fileName": "application-method.ts",
 													"line": 11,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L11"
 												}
 											],
 											"type": {
@@ -178,7 +178,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16200,
+											"id": 16351,
 											"name": "max_quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -198,7 +198,7 @@
 													"fileName": "application-method.ts",
 													"line": 12,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L12"
 												}
 											],
 											"type": {
@@ -214,7 +214,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16201,
+											"id": 16352,
 											"name": "line_item_min_quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -234,7 +234,7 @@
 													"fileName": "application-method.ts",
 													"line": 13,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L13"
 												}
 											],
 											"type": {
@@ -250,7 +250,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16202,
+											"id": 16353,
 											"name": "apply_to_quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -270,7 +270,7 @@
 													"fileName": "application-method.ts",
 													"line": 14,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L14"
 												}
 											],
 											"type": {
@@ -286,7 +286,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16203,
+											"id": 16354,
 											"name": "buy_rules_min_quantity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -306,7 +306,7 @@
 													"fileName": "application-method.ts",
 													"line": 15,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L15"
 												}
 											],
 											"type": {
@@ -322,7 +322,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16204,
+											"id": 16355,
 											"name": "type",
 											"variant": "declaration",
 											"kind": 1024,
@@ -340,7 +340,7 @@
 													"fileName": "application-method.ts",
 													"line": 16,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L16"
 												}
 											],
 											"type": {
@@ -372,7 +372,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16205,
+											"id": 16356,
 											"name": "target_type",
 											"variant": "declaration",
 											"kind": 1024,
@@ -390,7 +390,7 @@
 													"fileName": "application-method.ts",
 													"line": 19,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L19"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L19"
 												}
 											],
 											"type": {
@@ -422,7 +422,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16206,
+											"id": 16357,
 											"name": "allocation",
 											"variant": "declaration",
 											"kind": 1024,
@@ -442,7 +442,7 @@
 													"fileName": "application-method.ts",
 													"line": 22,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L22"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L22"
 												}
 											],
 											"type": {
@@ -474,7 +474,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16207,
+											"id": 16358,
 											"name": "target_selection_strategy",
 											"variant": "declaration",
 											"kind": 1024,
@@ -492,7 +492,7 @@
 													"fileName": "application-method.ts",
 													"line": 26,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L26"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L26"
 												}
 											],
 											"type": {
@@ -524,7 +524,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16208,
+											"id": 16359,
 											"name": "promotion",
 											"variant": "declaration",
 											"kind": 1024,
@@ -545,7 +545,7 @@
 													"fileName": "application-method.ts",
 													"line": 32,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L32"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L32"
 												}
 											],
 											"type": {
@@ -558,7 +558,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16402,
+														"target": 16553,
 														"name": "Promotion"
 													}
 												],
@@ -568,7 +568,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16234,
+											"id": 16385,
 											"name": "target_rules",
 											"variant": "declaration",
 											"kind": 1024,
@@ -589,7 +589,7 @@
 													"fileName": "application-method.ts",
 													"line": 35,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L35"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L35"
 												}
 											],
 											"type": {
@@ -602,7 +602,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16528,
+														"target": 16679,
 														"name": "PromotionRule"
 													}
 												],
@@ -612,7 +612,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16257,
+											"id": 16408,
 											"name": "buy_rules",
 											"variant": "declaration",
 											"kind": 1024,
@@ -633,7 +633,7 @@
 													"fileName": "application-method.ts",
 													"line": 39,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L39"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L39"
 												}
 											],
 											"type": {
@@ -646,7 +646,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16528,
+														"target": 16679,
 														"name": "PromotionRule"
 													}
 												],
@@ -660,20 +660,20 @@
 										{
 											"title": "Properties",
 											"children": [
-												16197,
-												16198,
-												16199,
-												16200,
-												16201,
-												16202,
-												16203,
-												16204,
-												16205,
-												16206,
-												16207,
-												16208,
-												16234,
-												16257
+												16348,
+												16349,
+												16350,
+												16351,
+												16352,
+												16353,
+												16354,
+												16355,
+												16356,
+												16357,
+												16358,
+												16359,
+												16385,
+												16408
 											]
 										}
 									]
@@ -686,14 +686,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 16280,
+							"id": 16431,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 16281,
+									"id": 16432,
 									"name": "name",
 									"variant": "declaration",
 									"kind": 1024,
@@ -705,7 +705,7 @@
 											"fileName": "application-method.ts",
 											"line": 7,
 											"character": 6,
-											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L7"
+											"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L7"
 										}
 									],
 									"type": {
@@ -715,7 +715,7 @@
 									"defaultValue": "\"ApplicationMethod\""
 								},
 								{
-									"id": 16282,
+									"id": 16433,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -727,7 +727,7 @@
 											"fileName": "application-method.ts",
 											"line": 7,
 											"character": 33,
-											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/application-method.ts#L7"
+											"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/application-method.ts#L7"
 										}
 									],
 									"type": {
@@ -741,8 +741,8 @@
 								{
 									"title": "Properties",
 									"children": [
-										16281,
-										16282
+										16432,
+										16433
 									]
 								}
 							]
@@ -755,7 +755,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 16659,
+			"id": 16810,
 			"name": "CampaignBudgetUsage",
 			"variant": "declaration",
 			"kind": 32,
@@ -781,7 +781,7 @@
 					"fileName": "campaign-budget-usage.ts",
 					"line": 7,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget-usage.ts#L7"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget-usage.ts#L7"
 				}
 			],
 			"type": {
@@ -803,14 +803,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 16660,
+									"id": 16811,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 16661,
+											"id": 16812,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -828,7 +828,7 @@
 													"fileName": "campaign-budget-usage.ts",
 													"line": 14,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget-usage.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget-usage.ts#L14"
 												}
 											],
 											"type": {
@@ -856,7 +856,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16662,
+											"id": 16813,
 											"name": "attribute_value",
 											"variant": "declaration",
 											"kind": 1024,
@@ -874,7 +874,7 @@
 													"fileName": "campaign-budget-usage.ts",
 													"line": 15,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget-usage.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget-usage.ts#L15"
 												}
 											],
 											"type": {
@@ -890,7 +890,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16663,
+											"id": 16814,
 											"name": "used",
 											"variant": "declaration",
 											"kind": 1024,
@@ -908,7 +908,7 @@
 													"fileName": "campaign-budget-usage.ts",
 													"line": 16,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget-usage.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget-usage.ts#L16"
 												}
 											],
 											"type": {
@@ -924,7 +924,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16664,
+											"id": 16815,
 											"name": "budget",
 											"variant": "declaration",
 											"kind": 1024,
@@ -945,7 +945,7 @@
 													"fileName": "campaign-budget-usage.ts",
 													"line": 17,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget-usage.ts#L17"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget-usage.ts#L17"
 												}
 											],
 											"type": {
@@ -958,7 +958,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16357,
+														"target": 16508,
 														"name": "CampaignBudget"
 													}
 												],
@@ -972,10 +972,10 @@
 										{
 											"title": "Properties",
 											"children": [
-												16661,
-												16662,
-												16663,
-												16664
+												16812,
+												16813,
+												16814,
+												16815
 											]
 										}
 									]
@@ -988,14 +988,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 16683,
+							"id": 16834,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 16684,
+									"id": 16835,
 									"name": "name",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1007,7 +1007,7 @@
 											"fileName": "campaign-budget-usage.ts",
 											"line": 10,
 											"character": 6,
-											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget-usage.ts#L10"
+											"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget-usage.ts#L10"
 										}
 									],
 									"type": {
@@ -1017,7 +1017,7 @@
 									"defaultValue": "\"CampaignBudgetUsage\""
 								},
 								{
-									"id": 16685,
+									"id": 16836,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1029,7 +1029,7 @@
 											"fileName": "campaign-budget-usage.ts",
 											"line": 11,
 											"character": 6,
-											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget-usage.ts#L11"
+											"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget-usage.ts#L11"
 										}
 									],
 									"type": {
@@ -1043,8 +1043,8 @@
 								{
 									"title": "Properties",
 									"children": [
-										16684,
-										16685
+										16835,
+										16836
 									]
 								}
 							]
@@ -1057,7 +1057,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 16357,
+			"id": 16508,
 			"name": "CampaignBudget",
 			"variant": "declaration",
 			"kind": 32,
@@ -1069,7 +1069,7 @@
 					"fileName": "campaign-budget.ts",
 					"line": 5,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget.ts#L5"
 				}
 			],
 			"type": {
@@ -1091,14 +1091,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 16358,
+									"id": 16509,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 16359,
+											"id": 16510,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1116,7 +1116,7 @@
 													"fileName": "campaign-budget.ts",
 													"line": 9,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget.ts#L9"
 												}
 											],
 											"type": {
@@ -1144,7 +1144,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16360,
+											"id": 16511,
 											"name": "type",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1162,7 +1162,7 @@
 													"fileName": "campaign-budget.ts",
 													"line": 10,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget.ts#L10"
 												}
 											],
 											"type": {
@@ -1194,7 +1194,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16361,
+											"id": 16512,
 											"name": "currency_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1214,7 +1214,7 @@
 													"fileName": "campaign-budget.ts",
 													"line": 13,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget.ts#L13"
 												}
 											],
 											"type": {
@@ -1230,7 +1230,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16362,
+											"id": 16513,
 											"name": "limit",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1250,7 +1250,7 @@
 													"fileName": "campaign-budget.ts",
 													"line": 14,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget.ts#L14"
 												}
 											],
 											"type": {
@@ -1266,7 +1266,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16363,
+											"id": 16514,
 											"name": "used",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1284,7 +1284,7 @@
 													"fileName": "campaign-budget.ts",
 													"line": 15,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget.ts#L15"
 												}
 											],
 											"type": {
@@ -1300,7 +1300,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16364,
+											"id": 16515,
 											"name": "campaign",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1321,7 +1321,7 @@
 													"fileName": "campaign-budget.ts",
 													"line": 16,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget.ts#L16"
 												}
 											],
 											"type": {
@@ -1334,7 +1334,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16283,
+														"target": 16434,
 														"name": "Campaign"
 													}
 												],
@@ -1344,7 +1344,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16385,
+											"id": 16536,
 											"name": "attribute",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1375,7 +1375,7 @@
 													"fileName": "campaign-budget.ts",
 													"line": 23,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget.ts#L23"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget.ts#L23"
 												}
 											],
 											"type": {
@@ -1391,7 +1391,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16386,
+											"id": 16537,
 											"name": "usages",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1423,7 +1423,7 @@
 													"fileName": "campaign-budget.ts",
 													"line": 29,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget.ts#L29"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget.ts#L29"
 												}
 											],
 											"type": {
@@ -1436,7 +1436,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16659,
+														"target": 16810,
 														"name": "CampaignBudgetUsage"
 													}
 												],
@@ -1450,14 +1450,14 @@
 										{
 											"title": "Properties",
 											"children": [
-												16359,
-												16360,
-												16361,
-												16362,
-												16363,
-												16364,
-												16385,
-												16386
+												16510,
+												16511,
+												16512,
+												16513,
+												16514,
+												16515,
+												16536,
+												16537
 											]
 										}
 									]
@@ -1470,14 +1470,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 16399,
+							"id": 16550,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 16400,
+									"id": 16551,
 									"name": "name",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1489,7 +1489,7 @@
 											"fileName": "campaign-budget.ts",
 											"line": 7,
 											"character": 6,
-											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget.ts#L7"
+											"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget.ts#L7"
 										}
 									],
 									"type": {
@@ -1499,7 +1499,7 @@
 									"defaultValue": "\"CampaignBudget\""
 								},
 								{
-									"id": 16401,
+									"id": 16552,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1511,7 +1511,7 @@
 											"fileName": "campaign-budget.ts",
 											"line": 7,
 											"character": 30,
-											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign-budget.ts#L7"
+											"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign-budget.ts#L7"
 										}
 									],
 									"type": {
@@ -1525,8 +1525,8 @@
 								{
 									"title": "Properties",
 									"children": [
-										16400,
-										16401
+										16551,
+										16552
 									]
 								}
 							]
@@ -1539,7 +1539,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 16283,
+			"id": 16434,
 			"name": "Campaign",
 			"variant": "declaration",
 			"kind": 32,
@@ -1551,7 +1551,7 @@
 					"fileName": "campaign.ts",
 					"line": 5,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign.ts#L5"
 				}
 			],
 			"type": {
@@ -1573,14 +1573,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 16284,
+									"id": 16435,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 16285,
+											"id": 16436,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1598,7 +1598,7 @@
 													"fileName": "campaign.ts",
 													"line": 9,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign.ts#L9"
 												}
 											],
 											"type": {
@@ -1626,7 +1626,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16286,
+											"id": 16437,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1644,7 +1644,7 @@
 													"fileName": "campaign.ts",
 													"line": 10,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign.ts#L10"
 												}
 											],
 											"type": {
@@ -1660,7 +1660,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16287,
+											"id": 16438,
 											"name": "description",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1680,7 +1680,7 @@
 													"fileName": "campaign.ts",
 													"line": 11,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign.ts#L11"
 												}
 											],
 											"type": {
@@ -1696,7 +1696,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16288,
+											"id": 16439,
 											"name": "campaign_identifier",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1714,7 +1714,7 @@
 													"fileName": "campaign.ts",
 													"line": 12,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign.ts#L12"
 												}
 											],
 											"type": {
@@ -1730,7 +1730,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16289,
+											"id": 16440,
 											"name": "starts_at",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1750,7 +1750,7 @@
 													"fileName": "campaign.ts",
 													"line": 13,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign.ts#L13"
 												}
 											],
 											"type": {
@@ -1766,7 +1766,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16290,
+											"id": 16441,
 											"name": "ends_at",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1786,7 +1786,7 @@
 													"fileName": "campaign.ts",
 													"line": 14,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign.ts#L14"
 												}
 											],
 											"type": {
@@ -1802,7 +1802,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16291,
+											"id": 16442,
 											"name": "budget",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1825,7 +1825,7 @@
 													"fileName": "campaign.ts",
 													"line": 15,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign.ts#L15"
 												}
 											],
 											"type": {
@@ -1838,7 +1838,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16357,
+														"target": 16508,
 														"name": "CampaignBudget"
 													}
 												],
@@ -1848,7 +1848,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16328,
+											"id": 16479,
 											"name": "promotions",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1869,7 +1869,7 @@
 													"fileName": "campaign.ts",
 													"line": 20,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign.ts#L20"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign.ts#L20"
 												}
 											],
 											"type": {
@@ -1882,7 +1882,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16402,
+														"target": 16553,
 														"name": "Promotion"
 													}
 												],
@@ -1896,14 +1896,14 @@
 										{
 											"title": "Properties",
 											"children": [
-												16285,
-												16286,
-												16287,
-												16288,
-												16289,
-												16290,
-												16291,
-												16328
+												16436,
+												16437,
+												16438,
+												16439,
+												16440,
+												16441,
+												16442,
+												16479
 											]
 										}
 									]
@@ -1916,14 +1916,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 16354,
+							"id": 16505,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 16355,
+									"id": 16506,
 									"name": "name",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1935,7 +1935,7 @@
 											"fileName": "campaign.ts",
 											"line": 7,
 											"character": 6,
-											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign.ts#L7"
+											"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign.ts#L7"
 										}
 									],
 									"type": {
@@ -1945,7 +1945,7 @@
 									"defaultValue": "\"Campaign\""
 								},
 								{
-									"id": 16356,
+									"id": 16507,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1957,7 +1957,7 @@
 											"fileName": "campaign.ts",
 											"line": 7,
 											"character": 24,
-											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/campaign.ts#L7"
+											"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/campaign.ts#L7"
 										}
 									],
 									"type": {
@@ -1971,8 +1971,8 @@
 								{
 									"title": "Properties",
 									"children": [
-										16355,
-										16356
+										16506,
+										16507
 									]
 								}
 							]
@@ -1985,7 +1985,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 16629,
+			"id": 16780,
 			"name": "PromotionRuleValue",
 			"variant": "declaration",
 			"kind": 32,
@@ -1997,7 +1997,7 @@
 					"fileName": "promotion-rule-value.ts",
 					"line": 4,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule-value.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule-value.ts#L4"
 				}
 			],
 			"type": {
@@ -2019,14 +2019,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 16630,
+									"id": 16781,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 16631,
+											"id": 16782,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2044,7 +2044,7 @@
 													"fileName": "promotion-rule-value.ts",
 													"line": 8,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule-value.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule-value.ts#L8"
 												}
 											],
 											"type": {
@@ -2072,7 +2072,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16632,
+											"id": 16783,
 											"name": "value",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2090,7 +2090,7 @@
 													"fileName": "promotion-rule-value.ts",
 													"line": 9,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule-value.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule-value.ts#L9"
 												}
 											],
 											"type": {
@@ -2106,7 +2106,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16633,
+											"id": 16784,
 											"name": "promotion_rule",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2127,7 +2127,7 @@
 													"fileName": "promotion-rule-value.ts",
 													"line": 10,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule-value.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule-value.ts#L10"
 												}
 											],
 											"type": {
@@ -2140,7 +2140,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16528,
+														"target": 16679,
 														"name": "PromotionRule"
 													}
 												],
@@ -2154,9 +2154,9 @@
 										{
 											"title": "Properties",
 											"children": [
-												16631,
-												16632,
-												16633
+												16782,
+												16783,
+												16784
 											]
 										}
 									]
@@ -2169,14 +2169,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 16656,
+							"id": 16807,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 16657,
+									"id": 16808,
 									"name": "name",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2188,7 +2188,7 @@
 											"fileName": "promotion-rule-value.ts",
 											"line": 6,
 											"character": 6,
-											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule-value.ts#L6"
+											"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule-value.ts#L6"
 										}
 									],
 									"type": {
@@ -2198,7 +2198,7 @@
 									"defaultValue": "\"PromotionRuleValue\""
 								},
 								{
-									"id": 16658,
+									"id": 16809,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2210,7 +2210,7 @@
 											"fileName": "promotion-rule-value.ts",
 											"line": 6,
 											"character": 34,
-											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule-value.ts#L6"
+											"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule-value.ts#L6"
 										}
 									],
 									"type": {
@@ -2224,8 +2224,8 @@
 								{
 									"title": "Properties",
 									"children": [
-										16657,
-										16658
+										16808,
+										16809
 									]
 								}
 							]
@@ -2238,7 +2238,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 16528,
+			"id": 16679,
 			"name": "PromotionRule",
 			"variant": "declaration",
 			"kind": 32,
@@ -2250,7 +2250,7 @@
 					"fileName": "promotion-rule.ts",
 					"line": 6,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule.ts#L6"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule.ts#L6"
 				}
 			],
 			"type": {
@@ -2272,14 +2272,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 16529,
+									"id": 16680,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 16530,
+											"id": 16681,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2297,7 +2297,7 @@
 													"fileName": "promotion-rule.ts",
 													"line": 13,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule.ts#L13"
 												}
 											],
 											"type": {
@@ -2325,7 +2325,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16531,
+											"id": 16682,
 											"name": "description",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2345,7 +2345,7 @@
 													"fileName": "promotion-rule.ts",
 													"line": 14,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule.ts#L14"
 												}
 											],
 											"type": {
@@ -2361,7 +2361,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16532,
+											"id": 16683,
 											"name": "attribute",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2379,7 +2379,7 @@
 													"fileName": "promotion-rule.ts",
 													"line": 15,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule.ts#L15"
 												}
 											],
 											"type": {
@@ -2395,7 +2395,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16533,
+											"id": 16684,
 											"name": "operator",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2413,7 +2413,7 @@
 													"fileName": "promotion-rule.ts",
 													"line": 16,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule.ts#L16"
 												}
 											],
 											"type": {
@@ -2445,7 +2445,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16534,
+											"id": 16685,
 											"name": "values",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2466,7 +2466,7 @@
 													"fileName": "promotion-rule.ts",
 													"line": 19,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule.ts#L19"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule.ts#L19"
 												}
 											],
 											"type": {
@@ -2479,7 +2479,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16629,
+														"target": 16780,
 														"name": "PromotionRuleValue"
 													}
 												],
@@ -2489,7 +2489,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16546,
+											"id": 16697,
 											"name": "promotions",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2510,7 +2510,7 @@
 													"fileName": "promotion-rule.ts",
 													"line": 22,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule.ts#L22"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule.ts#L22"
 												}
 											],
 											"type": {
@@ -2523,7 +2523,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16402,
+														"target": 16553,
 														"name": "Promotion"
 													}
 												],
@@ -2533,7 +2533,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16572,
+											"id": 16723,
 											"name": "method_target_rules",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2554,7 +2554,7 @@
 													"fileName": "promotion-rule.ts",
 													"line": 25,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule.ts#L25"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule.ts#L25"
 												}
 											],
 											"type": {
@@ -2567,7 +2567,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16195,
+														"target": 16346,
 														"name": "ApplicationMethod"
 													}
 												],
@@ -2577,7 +2577,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16599,
+											"id": 16750,
 											"name": "method_buy_rules",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2598,7 +2598,7 @@
 													"fileName": "promotion-rule.ts",
 													"line": 28,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule.ts#L28"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule.ts#L28"
 												}
 											],
 											"type": {
@@ -2611,7 +2611,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16195,
+														"target": 16346,
 														"name": "ApplicationMethod"
 													}
 												],
@@ -2625,14 +2625,14 @@
 										{
 											"title": "Properties",
 											"children": [
-												16530,
-												16531,
-												16532,
-												16533,
-												16534,
-												16546,
-												16572,
-												16599
+												16681,
+												16682,
+												16683,
+												16684,
+												16685,
+												16697,
+												16723,
+												16750
 											]
 										}
 									]
@@ -2645,14 +2645,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 16626,
+							"id": 16777,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 16627,
+									"id": 16778,
 									"name": "name",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2664,7 +2664,7 @@
 											"fileName": "promotion-rule.ts",
 											"line": 9,
 											"character": 6,
-											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule.ts#L9"
+											"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule.ts#L9"
 										}
 									],
 									"type": {
@@ -2674,7 +2674,7 @@
 									"defaultValue": "\"PromotionRule\""
 								},
 								{
-									"id": 16628,
+									"id": 16779,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2686,7 +2686,7 @@
 											"fileName": "promotion-rule.ts",
 											"line": 10,
 											"character": 6,
-											"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion-rule.ts#L10"
+											"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion-rule.ts#L10"
 										}
 									],
 									"type": {
@@ -2700,8 +2700,8 @@
 								{
 									"title": "Properties",
 									"children": [
-										16627,
-										16628
+										16778,
+										16779
 									]
 								}
 							]
@@ -2714,7 +2714,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 16402,
+			"id": 16553,
 			"name": "Promotion",
 			"variant": "declaration",
 			"kind": 32,
@@ -2726,7 +2726,7 @@
 					"fileName": "promotion.ts",
 					"line": 6,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion.ts#L6"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion.ts#L6"
 				}
 			],
 			"type": {
@@ -2748,14 +2748,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 16403,
+									"id": 16554,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 16404,
+											"id": 16555,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2773,7 +2773,7 @@
 													"fileName": "promotion.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion.ts#L8"
 												}
 											],
 											"type": {
@@ -2801,7 +2801,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16405,
+											"id": 16556,
 											"name": "code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2819,7 +2819,7 @@
 													"fileName": "promotion.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion.ts#L9"
 												}
 											],
 											"type": {
@@ -2835,7 +2835,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16406,
+											"id": 16557,
 											"name": "is_automatic",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2853,7 +2853,7 @@
 													"fileName": "promotion.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion.ts#L10"
 												}
 											],
 											"type": {
@@ -2869,7 +2869,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16407,
+											"id": 16558,
 											"name": "is_tax_inclusive",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2887,7 +2887,7 @@
 													"fileName": "promotion.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion.ts#L11"
 												}
 											],
 											"type": {
@@ -2903,7 +2903,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16408,
+											"id": 16559,
 											"name": "limit",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2934,7 +2934,7 @@
 													"fileName": "promotion.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion.ts#L15"
 												}
 											],
 											"type": {
@@ -2950,7 +2950,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16409,
+											"id": 16560,
 											"name": "used",
 											"variant": "declaration",
 											"kind": 1024,
@@ -2979,7 +2979,7 @@
 													"fileName": "promotion.ts",
 													"line": 19,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion.ts#L19"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion.ts#L19"
 												}
 											],
 											"type": {
@@ -2995,7 +2995,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16410,
+											"id": 16561,
 											"name": "type",
 											"variant": "declaration",
 											"kind": 1024,
@@ -3013,7 +3013,7 @@
 													"fileName": "promotion.ts",
 													"line": 20,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion.ts#L20"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion.ts#L20"
 												}
 											],
 											"type": {
@@ -3045,7 +3045,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16411,
+											"id": 16562,
 											"name": "status",
 											"variant": "declaration",
 											"kind": 1024,
@@ -3063,7 +3063,7 @@
 													"fileName": "promotion.ts",
 													"line": 21,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion.ts#L21"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion.ts#L21"
 												}
 											],
 											"type": {
@@ -3095,7 +3095,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16412,
+											"id": 16563,
 											"name": "campaign",
 											"variant": "declaration",
 											"kind": 1024,
@@ -3118,7 +3118,7 @@
 													"fileName": "promotion.ts",
 													"line": 25,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion.ts#L25"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion.ts#L25"
 												}
 											],
 											"type": {
@@ -3131,7 +3131,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16283,
+														"target": 16434,
 														"name": "Campaign"
 													}
 												],
@@ -3141,7 +3141,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16451,
+											"id": 16602,
 											"name": "application_method",
 											"variant": "declaration",
 											"kind": 1024,
@@ -3164,7 +3164,7 @@
 													"fileName": "promotion.ts",
 													"line": 30,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion.ts#L30"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion.ts#L30"
 												}
 											],
 											"type": {
@@ -3177,7 +3177,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16195,
+														"target": 16346,
 														"name": "ApplicationMethod"
 													}
 												],
@@ -3187,7 +3187,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16504,
+											"id": 16655,
 											"name": "rules",
 											"variant": "declaration",
 											"kind": 1024,
@@ -3208,7 +3208,7 @@
 													"fileName": "promotion.ts",
 													"line": 35,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion.ts#L35"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion.ts#L35"
 												}
 											],
 											"type": {
@@ -3221,7 +3221,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 16528,
+														"target": 16679,
 														"name": "PromotionRule"
 													}
 												],
@@ -3231,7 +3231,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 16527,
+											"id": 16678,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -3262,7 +3262,7 @@
 													"fileName": "promotion.ts",
 													"line": 42,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/be7fb56afff2300629a194094a60dad66997aa7f/packages/modules/promotion/src/models/promotion.ts#L42"
+													"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/modules/promotion/src/models/promotion.ts#L42"
 												}
 											],
 											"type": {
@@ -3316,18 +3316,18 @@
 										{
 											"title": "Properties",
 											"children": [
-												16404,
-												16405,
-												16406,
-												16407,
-												16408,
-												16409,
-												16410,
-												16411,
-												16412,
-												16451,
-												16504,
-												16527
+												16555,
+												16556,
+												16557,
+												16558,
+												16559,
+												16560,
+												16561,
+												16562,
+												16563,
+												16602,
+												16655,
+												16678
 											]
 										}
 									]
@@ -3352,1222 +3352,467 @@
 		{
 			"title": "Variables",
 			"children": [
-				16195,
-				16659,
-				16357,
-				16283,
-				16629,
-				16528,
-				16402
+				16346,
+				16810,
+				16508,
+				16434,
+				16780,
+				16679,
+				16553
 			]
 		}
 	],
 	"packageName": "@medusajs/promotion",
 	"symbolIdMap": {
-		"16194": {
+		"16345": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"16195": {
+		"16346": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "ApplicationMethod"
 		},
-		"16196": {
+		"16347": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object"
 		},
-		"16197": {
+		"16348": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.id"
 		},
-		"16198": {
+		"16349": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.value"
 		},
-		"16199": {
+		"16350": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.currency_code"
 		},
-		"16200": {
+		"16351": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.max_quantity"
 		},
-		"16201": {
+		"16352": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.line_item_min_quantity"
 		},
-		"16202": {
+		"16353": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.apply_to_quantity"
 		},
-		"16203": {
+		"16354": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.buy_rules_min_quantity"
 		},
-		"16204": {
+		"16355": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.type"
 		},
-		"16205": {
+		"16356": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.target_type"
 		},
-		"16206": {
+		"16357": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.allocation"
 		},
-		"16207": {
+		"16358": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.target_selection_strategy"
 		},
-		"16208": {
+		"16359": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.promotion"
 		},
-		"16209": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
-		},
-		"16210": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
-		},
-		"16211": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object"
-		},
-		"16212": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.id"
-		},
-		"16213": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.code"
-		},
-		"16214": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.is_automatic"
-		},
-		"16215": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.is_tax_inclusive"
-		},
-		"16216": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.limit"
-		},
-		"16217": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.used"
-		},
-		"16218": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.type"
-		},
-		"16219": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.status"
-		},
-		"16220": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.campaign"
-		},
-		"16221": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__function"
-		},
-		"16222": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__function"
-		},
-		"16223": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__function"
-		},
-		"16224": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__function"
-		},
-		"16225": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.application_method"
-		},
-		"16226": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16227": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16228": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16229": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16230": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.rules"
-		},
-		"16231": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16232": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16233": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"16234": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.target_rules"
-		},
-		"16235": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
-		},
-		"16236": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
-		},
-		"16237": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object"
-		},
-		"16238": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.id"
-		},
-		"16239": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.description"
-		},
-		"16240": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.attribute"
-		},
-		"16241": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.operator"
-		},
-		"16242": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.values"
-		},
-		"16243": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16244": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16245": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.promotions"
-		},
-		"16246": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16247": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16248": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.method_target_rules"
-		},
-		"16249": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16250": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16251": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.method_buy_rules"
-		},
-		"16252": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16253": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16254": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object"
-		},
-		"16255": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.name"
-		},
-		"16256": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.tableName"
-		},
-		"16257": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.buy_rules"
-		},
-		"16258": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
-		},
-		"16259": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
-		},
-		"16260": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object"
-		},
-		"16261": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.id"
-		},
-		"16262": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.description"
-		},
-		"16263": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.attribute"
-		},
-		"16264": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.operator"
-		},
-		"16265": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.values"
-		},
-		"16266": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16267": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16268": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.promotions"
-		},
-		"16269": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16270": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16271": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.method_target_rules"
-		},
-		"16272": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16273": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16274": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.method_buy_rules"
-		},
-		"16275": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16276": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16277": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object"
-		},
-		"16278": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.name"
-		},
-		"16279": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.tableName"
-		},
-		"16280": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object"
-		},
-		"16281": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.name"
-		},
-		"16282": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.tableName"
-		},
-		"16283": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "Campaign"
-		},
-		"16284": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object"
-		},
-		"16285": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.id"
-		},
-		"16286": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.name"
-		},
-		"16287": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.description"
-		},
-		"16288": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.campaign_identifier"
-		},
-		"16289": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.starts_at"
-		},
-		"16290": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.ends_at"
-		},
-		"16291": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.budget"
-		},
-		"16292": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__type"
-		},
-		"16293": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__type"
-		},
-		"16294": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object"
-		},
-		"16295": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.id"
-		},
-		"16296": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.type"
-		},
-		"16297": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.currency_code"
-		},
-		"16298": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.limit"
-		},
-		"16299": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.used"
-		},
-		"16300": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.campaign"
-		},
-		"16301": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
-		},
-		"16302": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
-		},
-		"16303": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.attribute"
-		},
-		"16304": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.usages"
-		},
-		"16305": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
-		},
-		"16306": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
-		},
-		"16307": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object"
-		},
-		"16308": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.name"
-		},
-		"16309": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.tableName"
-		},
-		"16310": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__type"
-		},
-		"16311": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__type"
-		},
-		"16312": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object"
-		},
-		"16313": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.id"
-		},
-		"16314": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.type"
-		},
-		"16315": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.currency_code"
-		},
-		"16316": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.limit"
-		},
-		"16317": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.used"
-		},
-		"16318": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.campaign"
-		},
-		"16319": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
-		},
-		"16320": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
-		},
-		"16321": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.attribute"
-		},
-		"16322": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.usages"
-		},
-		"16323": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
-		},
-		"16324": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
-		},
-		"16325": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object"
-		},
-		"16326": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.name"
-		},
-		"16327": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.tableName"
-		},
-		"16328": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.promotions"
-		},
-		"16329": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__function"
-		},
-		"16330": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__function"
-		},
-		"16331": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object"
-		},
-		"16332": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.id"
-		},
-		"16333": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.code"
-		},
-		"16334": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.is_automatic"
-		},
-		"16335": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.is_tax_inclusive"
-		},
-		"16336": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.limit"
-		},
-		"16337": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.used"
-		},
-		"16338": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.type"
-		},
-		"16339": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.status"
-		},
-		"16340": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.campaign"
-		},
-		"16341": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__function"
-		},
-		"16342": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__function"
-		},
-		"16343": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__function"
-		},
-		"16344": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__function"
-		},
-		"16345": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.application_method"
-		},
-		"16346": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16347": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16348": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16349": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16350": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.rules"
-		},
-		"16351": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16352": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16353": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"16354": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object"
-		},
-		"16355": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.name"
-		},
-		"16356": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.tableName"
-		},
-		"16357": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "CampaignBudget"
-		},
-		"16358": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object"
-		},
-		"16359": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.id"
-		},
 		"16360": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.type"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
 		},
 		"16361": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.currency_code"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
 		},
 		"16362": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.limit"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object"
 		},
 		"16363": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.used"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.id"
 		},
 		"16364": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.campaign"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.code"
 		},
 		"16365": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.is_automatic"
 		},
 		"16366": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.is_tax_inclusive"
 		},
 		"16367": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.limit"
 		},
 		"16368": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.used"
 		},
 		"16369": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.type"
 		},
 		"16370": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.description"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.status"
 		},
 		"16371": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.campaign_identifier"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.campaign"
 		},
 		"16372": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.starts_at"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__function"
 		},
 		"16373": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.ends_at"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__function"
 		},
 		"16374": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.budget"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__function"
 		},
 		"16375": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__function"
 		},
 		"16376": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.application_method"
 		},
 		"16377": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
+			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__type"
 		},
 		"16378": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
+			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__type"
 		},
 		"16379": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.promotions"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
 		},
 		"16380": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
 		},
 		"16381": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.rules"
 		},
 		"16382": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
 		},
 		"16383": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
 		},
 		"16384": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.tableName"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.metadata"
 		},
 		"16385": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.attribute"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.target_rules"
 		},
 		"16386": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.usages"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
 		},
 		"16387": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
+			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__function"
 		},
 		"16388": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object"
 		},
 		"16389": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.id"
 		},
 		"16390": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.description"
 		},
 		"16391": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__object.attribute_value"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.attribute"
 		},
 		"16392": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__object.used"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.operator"
 		},
 		"16393": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__object.budget"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.values"
 		},
 		"16394": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
+			"packagePath": "src/models/promotion-rule.ts",
 			"qualifiedName": "__function"
 		},
 		"16395": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
+			"packagePath": "src/models/promotion-rule.ts",
 			"qualifiedName": "__function"
 		},
 		"16396": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.promotions"
 		},
 		"16397": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16398": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__object.tableName"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16399": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.method_target_rules"
 		},
 		"16400": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16401": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.tableName"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16402": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "Promotion"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.method_buy_rules"
 		},
 		"16403": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16404": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16405": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.code"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object"
 		},
 		"16406": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.is_automatic"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.name"
 		},
 		"16407": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.is_tax_inclusive"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.tableName"
 		},
 		"16408": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.limit"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.buy_rules"
 		},
 		"16409": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.used"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
 		},
 		"16410": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.type"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
 		},
 		"16411": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.status"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object"
 		},
 		"16412": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.campaign"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.id"
 		},
 		"16413": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.description"
 		},
 		"16414": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.attribute"
 		},
 		"16415": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.operator"
 		},
 		"16416": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.values"
 		},
 		"16417": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16418": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.description"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16419": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.campaign_identifier"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.promotions"
 		},
 		"16420": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.starts_at"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16421": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.ends_at"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16422": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.budget"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.method_target_rules"
 		},
 		"16423": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16424": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16425": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.method_buy_rules"
 		},
 		"16426": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16427": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.promotions"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16428": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object"
 		},
 		"16429": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.name"
 		},
 		"16430": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.tableName"
 		},
 		"16431": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object"
 		},
 		"16432": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.tableName"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.name"
 		},
 		"16433": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.tableName"
 		},
 		"16434": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "Campaign"
 		},
 		"16435": {
 			"packageName": "@medusajs/promotion",
@@ -4621,868 +3866,868 @@
 		},
 		"16445": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.promotions"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object"
 		},
 		"16446": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.id"
 		},
 		"16447": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.type"
 		},
 		"16448": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.currency_code"
 		},
 		"16449": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.limit"
 		},
 		"16450": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign.ts",
-			"qualifiedName": "__object.tableName"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.used"
 		},
 		"16451": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.application_method"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.campaign"
 		},
 		"16452": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__function"
 		},
 		"16453": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__function"
 		},
 		"16454": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.attribute"
 		},
 		"16455": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.usages"
 		},
 		"16456": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.value"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__function"
 		},
 		"16457": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.currency_code"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__function"
 		},
 		"16458": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.max_quantity"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object"
 		},
 		"16459": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.line_item_min_quantity"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.name"
 		},
 		"16460": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.apply_to_quantity"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.tableName"
 		},
 		"16461": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.buy_rules_min_quantity"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__type"
 		},
 		"16462": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.type"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__type"
 		},
 		"16463": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.target_type"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object"
 		},
 		"16464": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.allocation"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.id"
 		},
 		"16465": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.target_selection_strategy"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.type"
 		},
 		"16466": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.promotion"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.currency_code"
 		},
 		"16467": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.limit"
 		},
 		"16468": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.used"
 		},
 		"16469": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.target_rules"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.campaign"
 		},
 		"16470": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
+			"packagePath": "src/models/campaign-budget.ts",
 			"qualifiedName": "__function"
 		},
 		"16471": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
+			"packagePath": "src/models/campaign-budget.ts",
 			"qualifiedName": "__function"
 		},
 		"16472": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.buy_rules"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.attribute"
 		},
 		"16473": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.usages"
 		},
 		"16474": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
+			"packagePath": "src/models/campaign-budget.ts",
 			"qualifiedName": "__function"
 		},
 		"16475": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__function"
 		},
 		"16476": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object"
 		},
 		"16477": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.tableName"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.name"
 		},
 		"16478": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.tableName"
 		},
 		"16479": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.promotions"
 		},
 		"16480": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__function"
 		},
 		"16481": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__function"
 		},
 		"16482": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.value"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object"
 		},
 		"16483": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.currency_code"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.id"
 		},
 		"16484": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.max_quantity"
-		},
-		"16485": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.line_item_min_quantity"
-		},
-		"16486": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.apply_to_quantity"
-		},
-		"16487": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.buy_rules_min_quantity"
-		},
-		"16488": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.type"
-		},
-		"16489": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.target_type"
-		},
-		"16490": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.allocation"
-		},
-		"16491": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.target_selection_strategy"
-		},
-		"16492": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.promotion"
-		},
-		"16493": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
-		},
-		"16494": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
-		},
-		"16495": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.target_rules"
-		},
-		"16496": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
-		},
-		"16497": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
-		},
-		"16498": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.buy_rules"
-		},
-		"16499": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
-		},
-		"16500": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
-		},
-		"16501": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object"
-		},
-		"16502": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.name"
-		},
-		"16503": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.tableName"
-		},
-		"16504": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.rules"
-		},
-		"16505": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16506": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__type"
-		},
-		"16507": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object"
-		},
-		"16508": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.id"
-		},
-		"16509": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.description"
-		},
-		"16510": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.attribute"
-		},
-		"16511": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.operator"
-		},
-		"16512": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.values"
-		},
-		"16513": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16514": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16515": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.promotions"
-		},
-		"16516": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16517": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16518": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.method_target_rules"
-		},
-		"16519": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16520": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16521": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.method_buy_rules"
-		},
-		"16522": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16523": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16524": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object"
-		},
-		"16525": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.name"
-		},
-		"16526": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.tableName"
-		},
-		"16527": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"16528": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "PromotionRule"
-		},
-		"16529": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object"
-		},
-		"16530": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.id"
-		},
-		"16531": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.description"
-		},
-		"16532": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.attribute"
-		},
-		"16533": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.operator"
-		},
-		"16534": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.values"
-		},
-		"16535": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16536": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16537": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object"
-		},
-		"16538": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object.id"
-		},
-		"16539": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object.value"
-		},
-		"16540": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object.promotion_rule"
-		},
-		"16541": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__function"
-		},
-		"16542": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__function"
-		},
-		"16543": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object"
-		},
-		"16544": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object.name"
-		},
-		"16545": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object.tableName"
-		},
-		"16546": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.promotions"
-		},
-		"16547": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16548": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
-		},
-		"16549": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object"
-		},
-		"16550": {
-			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion.ts",
-			"qualifiedName": "__object.id"
-		},
-		"16551": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__object.code"
 		},
-		"16552": {
+		"16485": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__object.is_automatic"
 		},
-		"16553": {
+		"16486": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__object.is_tax_inclusive"
 		},
-		"16554": {
+		"16487": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__object.limit"
 		},
-		"16555": {
+		"16488": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__object.used"
 		},
-		"16556": {
+		"16489": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__object.type"
 		},
-		"16557": {
+		"16490": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__object.status"
 		},
-		"16558": {
+		"16491": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__object.campaign"
 		},
-		"16559": {
+		"16492": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__function"
 		},
-		"16560": {
+		"16493": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__function"
 		},
-		"16561": {
+		"16494": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__function"
 		},
-		"16562": {
+		"16495": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__function"
 		},
-		"16563": {
+		"16496": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__object.application_method"
 		},
-		"16564": {
+		"16497": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__type"
 		},
-		"16565": {
+		"16498": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__type"
 		},
-		"16566": {
+		"16499": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__type"
 		},
-		"16567": {
+		"16500": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__type"
 		},
-		"16568": {
+		"16501": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__object.rules"
 		},
-		"16569": {
+		"16502": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__type"
 		},
-		"16570": {
+		"16503": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__type"
 		},
-		"16571": {
+		"16504": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/promotion.ts",
 			"qualifiedName": "__object.metadata"
 		},
+		"16505": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object"
+		},
+		"16506": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.name"
+		},
+		"16507": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.tableName"
+		},
+		"16508": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "CampaignBudget"
+		},
+		"16509": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object"
+		},
+		"16510": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.id"
+		},
+		"16511": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.type"
+		},
+		"16512": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.currency_code"
+		},
+		"16513": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.limit"
+		},
+		"16514": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.used"
+		},
+		"16515": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.campaign"
+		},
+		"16516": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__function"
+		},
+		"16517": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__function"
+		},
+		"16518": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object"
+		},
+		"16519": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.id"
+		},
+		"16520": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.name"
+		},
+		"16521": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.description"
+		},
+		"16522": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.campaign_identifier"
+		},
+		"16523": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.starts_at"
+		},
+		"16524": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.ends_at"
+		},
+		"16525": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.budget"
+		},
+		"16526": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__type"
+		},
+		"16527": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__type"
+		},
+		"16528": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__type"
+		},
+		"16529": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__type"
+		},
+		"16530": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.promotions"
+		},
+		"16531": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__function"
+		},
+		"16532": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__function"
+		},
+		"16533": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object"
+		},
+		"16534": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.name"
+		},
+		"16535": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.tableName"
+		},
+		"16536": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.attribute"
+		},
+		"16537": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.usages"
+		},
+		"16538": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__function"
+		},
+		"16539": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__function"
+		},
+		"16540": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__object"
+		},
+		"16541": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__object.id"
+		},
+		"16542": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__object.attribute_value"
+		},
+		"16543": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__object.used"
+		},
+		"16544": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__object.budget"
+		},
+		"16545": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__function"
+		},
+		"16546": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__function"
+		},
+		"16547": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__object"
+		},
+		"16548": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__object.name"
+		},
+		"16549": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__object.tableName"
+		},
+		"16550": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object"
+		},
+		"16551": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.name"
+		},
+		"16552": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.tableName"
+		},
+		"16553": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "Promotion"
+		},
+		"16554": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object"
+		},
+		"16555": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.id"
+		},
+		"16556": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.code"
+		},
+		"16557": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.is_automatic"
+		},
+		"16558": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.is_tax_inclusive"
+		},
+		"16559": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.limit"
+		},
+		"16560": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.used"
+		},
+		"16561": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.type"
+		},
+		"16562": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.status"
+		},
+		"16563": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.campaign"
+		},
+		"16564": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__function"
+		},
+		"16565": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__function"
+		},
+		"16566": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object"
+		},
+		"16567": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.id"
+		},
+		"16568": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.name"
+		},
+		"16569": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.description"
+		},
+		"16570": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.campaign_identifier"
+		},
+		"16571": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.starts_at"
+		},
 		"16572": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.method_target_rules"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.ends_at"
 		},
 		"16573": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.budget"
 		},
 		"16574": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__type"
 		},
 		"16575": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__type"
 		},
 		"16576": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__type"
 		},
 		"16577": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.value"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__type"
 		},
 		"16578": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.currency_code"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.promotions"
 		},
 		"16579": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.max_quantity"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__function"
 		},
 		"16580": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.line_item_min_quantity"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__function"
 		},
 		"16581": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.apply_to_quantity"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object"
 		},
 		"16582": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.buy_rules_min_quantity"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.name"
 		},
 		"16583": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.type"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.tableName"
 		},
 		"16584": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.target_type"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__function"
 		},
 		"16585": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.allocation"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__function"
 		},
 		"16586": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.target_selection_strategy"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object"
 		},
 		"16587": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.promotion"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.id"
 		},
 		"16588": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.name"
 		},
 		"16589": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.description"
 		},
 		"16590": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.target_rules"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.campaign_identifier"
 		},
 		"16591": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.starts_at"
 		},
 		"16592": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.ends_at"
 		},
 		"16593": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.buy_rules"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.budget"
 		},
 		"16594": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__type"
 		},
 		"16595": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__type"
 		},
 		"16596": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.promotions"
 		},
 		"16597": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__function"
 		},
 		"16598": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.tableName"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__function"
 		},
 		"16599": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.method_buy_rules"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object"
 		},
 		"16600": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.name"
 		},
 		"16601": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/campaign.ts",
+			"qualifiedName": "__object.tableName"
 		},
 		"16602": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.application_method"
 		},
 		"16603": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
 		},
 		"16604": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.value"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
 		},
 		"16605": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.currency_code"
+			"qualifiedName": "__object"
 		},
 		"16606": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.max_quantity"
+			"qualifiedName": "__object.id"
 		},
 		"16607": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.line_item_min_quantity"
+			"qualifiedName": "__object.value"
 		},
 		"16608": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.apply_to_quantity"
+			"qualifiedName": "__object.currency_code"
 		},
 		"16609": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.buy_rules_min_quantity"
+			"qualifiedName": "__object.max_quantity"
 		},
 		"16610": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.type"
+			"qualifiedName": "__object.line_item_min_quantity"
 		},
 		"16611": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.target_type"
+			"qualifiedName": "__object.apply_to_quantity"
 		},
 		"16612": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.allocation"
+			"qualifiedName": "__object.buy_rules_min_quantity"
 		},
 		"16613": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.target_selection_strategy"
+			"qualifiedName": "__object.type"
 		},
 		"16614": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.promotion"
+			"qualifiedName": "__object.target_type"
 		},
 		"16615": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
+			"qualifiedName": "__object.allocation"
 		},
 		"16616": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__function"
+			"qualifiedName": "__object.target_selection_strategy"
 		},
 		"16617": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.target_rules"
+			"qualifiedName": "__object.promotion"
 		},
 		"16618": {
 			"packageName": "@medusajs/promotion",
@@ -5497,7 +4742,7 @@
 		"16620": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.buy_rules"
+			"qualifiedName": "__object.target_rules"
 		},
 		"16621": {
 			"packageName": "@medusajs/promotion",
@@ -5512,314 +4757,1069 @@
 		"16623": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.buy_rules"
 		},
 		"16624": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.name"
+			"qualifiedName": "__function"
 		},
 		"16625": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/application-method.ts",
-			"qualifiedName": "__object.tableName"
+			"qualifiedName": "__function"
 		},
 		"16626": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
+			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object"
 		},
 		"16627": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
+			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.name"
 		},
 		"16628": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
+			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__object.tableName"
 		},
 		"16629": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "PromotionRuleValue"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
 		},
 		"16630": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
 		},
 		"16631": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object"
 		},
 		"16632": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object.value"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.id"
 		},
 		"16633": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object.promotion_rule"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.value"
 		},
 		"16634": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.currency_code"
 		},
 		"16635": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.max_quantity"
 		},
 		"16636": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.line_item_min_quantity"
 		},
 		"16637": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.apply_to_quantity"
 		},
 		"16638": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.description"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.buy_rules_min_quantity"
 		},
 		"16639": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.attribute"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.type"
 		},
 		"16640": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.operator"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.target_type"
 		},
 		"16641": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.values"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.allocation"
 		},
 		"16642": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.target_selection_strategy"
 		},
 		"16643": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.promotion"
 		},
 		"16644": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.promotions"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
 		},
 		"16645": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
+			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__function"
 		},
 		"16646": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.target_rules"
 		},
 		"16647": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.method_target_rules"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
 		},
 		"16648": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
+			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__function"
 		},
 		"16649": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.buy_rules"
 		},
 		"16650": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.method_buy_rules"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
 		},
 		"16651": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
+			"packagePath": "src/models/application-method.ts",
 			"qualifiedName": "__function"
 		},
 		"16652": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object"
 		},
 		"16653": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.name"
 		},
 		"16654": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.tableName"
 		},
 		"16655": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule.ts",
-			"qualifiedName": "__object.tableName"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.rules"
 		},
 		"16656": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
 		},
 		"16657": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
 		},
 		"16658": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/promotion-rule-value.ts",
-			"qualifiedName": "__object.tableName"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object"
 		},
 		"16659": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "CampaignBudgetUsage"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.id"
 		},
 		"16660": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.description"
 		},
 		"16661": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.attribute"
 		},
 		"16662": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__object.attribute_value"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.operator"
 		},
 		"16663": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__object.used"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.values"
 		},
 		"16664": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__object.budget"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16665": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
+			"packagePath": "src/models/promotion-rule.ts",
 			"qualifiedName": "__function"
 		},
 		"16666": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget-usage.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.promotions"
 		},
 		"16667": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16668": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16669": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.type"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.method_target_rules"
 		},
 		"16670": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.currency_code"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16671": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.limit"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16672": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.used"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.method_buy_rules"
 		},
 		"16673": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.campaign"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
 		},
 		"16674": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
+			"packagePath": "src/models/promotion-rule.ts",
 			"qualifiedName": "__function"
 		},
 		"16675": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object"
 		},
 		"16676": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.attribute"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.name"
 		},
 		"16677": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.usages"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.tableName"
 		},
 		"16678": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.metadata"
 		},
 		"16679": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "PromotionRule"
 		},
 		"16680": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
+			"packagePath": "src/models/promotion-rule.ts",
 			"qualifiedName": "__object"
 		},
 		"16681": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.id"
 		},
 		"16682": {
 			"packageName": "@medusajs/promotion",
-			"packagePath": "src/models/campaign-budget.ts",
-			"qualifiedName": "__object.tableName"
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.description"
 		},
 		"16683": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.attribute"
+		},
+		"16684": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.operator"
+		},
+		"16685": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.values"
+		},
+		"16686": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16687": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16688": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object"
+		},
+		"16689": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object.id"
+		},
+		"16690": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object.value"
+		},
+		"16691": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object.promotion_rule"
+		},
+		"16692": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__function"
+		},
+		"16693": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__function"
+		},
+		"16694": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object"
+		},
+		"16695": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object.name"
+		},
+		"16696": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object.tableName"
+		},
+		"16697": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.promotions"
+		},
+		"16698": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16699": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16700": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object"
+		},
+		"16701": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.id"
+		},
+		"16702": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.code"
+		},
+		"16703": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.is_automatic"
+		},
+		"16704": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.is_tax_inclusive"
+		},
+		"16705": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.limit"
+		},
+		"16706": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.used"
+		},
+		"16707": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.type"
+		},
+		"16708": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.status"
+		},
+		"16709": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.campaign"
+		},
+		"16710": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__function"
+		},
+		"16711": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__function"
+		},
+		"16712": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__function"
+		},
+		"16713": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__function"
+		},
+		"16714": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.application_method"
+		},
+		"16715": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
+		},
+		"16716": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
+		},
+		"16717": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
+		},
+		"16718": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
+		},
+		"16719": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.rules"
+		},
+		"16720": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
+		},
+		"16721": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__type"
+		},
+		"16722": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"16723": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.method_target_rules"
+		},
+		"16724": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16725": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16726": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object"
+		},
+		"16727": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.id"
+		},
+		"16728": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.value"
+		},
+		"16729": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.currency_code"
+		},
+		"16730": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.max_quantity"
+		},
+		"16731": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.line_item_min_quantity"
+		},
+		"16732": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.apply_to_quantity"
+		},
+		"16733": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.buy_rules_min_quantity"
+		},
+		"16734": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.type"
+		},
+		"16735": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.target_type"
+		},
+		"16736": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.allocation"
+		},
+		"16737": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.target_selection_strategy"
+		},
+		"16738": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.promotion"
+		},
+		"16739": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
+		},
+		"16740": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
+		},
+		"16741": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.target_rules"
+		},
+		"16742": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
+		},
+		"16743": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
+		},
+		"16744": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.buy_rules"
+		},
+		"16745": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
+		},
+		"16746": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
+		},
+		"16747": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object"
+		},
+		"16748": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.name"
+		},
+		"16749": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.tableName"
+		},
+		"16750": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.method_buy_rules"
+		},
+		"16751": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16752": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16753": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object"
+		},
+		"16754": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.id"
+		},
+		"16755": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.value"
+		},
+		"16756": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.currency_code"
+		},
+		"16757": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.max_quantity"
+		},
+		"16758": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.line_item_min_quantity"
+		},
+		"16759": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.apply_to_quantity"
+		},
+		"16760": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.buy_rules_min_quantity"
+		},
+		"16761": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.type"
+		},
+		"16762": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.target_type"
+		},
+		"16763": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.allocation"
+		},
+		"16764": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.target_selection_strategy"
+		},
+		"16765": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.promotion"
+		},
+		"16766": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
+		},
+		"16767": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
+		},
+		"16768": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.target_rules"
+		},
+		"16769": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
+		},
+		"16770": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
+		},
+		"16771": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.buy_rules"
+		},
+		"16772": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
+		},
+		"16773": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__function"
+		},
+		"16774": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object"
+		},
+		"16775": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.name"
+		},
+		"16776": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/application-method.ts",
+			"qualifiedName": "__object.tableName"
+		},
+		"16777": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object"
+		},
+		"16778": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.name"
+		},
+		"16779": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.tableName"
+		},
+		"16780": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "PromotionRuleValue"
+		},
+		"16781": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object"
+		},
+		"16782": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object.id"
+		},
+		"16783": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object.value"
+		},
+		"16784": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object.promotion_rule"
+		},
+		"16785": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__function"
+		},
+		"16786": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__function"
+		},
+		"16787": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object"
+		},
+		"16788": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.id"
+		},
+		"16789": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.description"
+		},
+		"16790": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.attribute"
+		},
+		"16791": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.operator"
+		},
+		"16792": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.values"
+		},
+		"16793": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16794": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16795": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.promotions"
+		},
+		"16796": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16797": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16798": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.method_target_rules"
+		},
+		"16799": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16800": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16801": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.method_buy_rules"
+		},
+		"16802": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16803": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__function"
+		},
+		"16804": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object"
+		},
+		"16805": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.name"
+		},
+		"16806": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule.ts",
+			"qualifiedName": "__object.tableName"
+		},
+		"16807": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object"
+		},
+		"16808": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object.name"
+		},
+		"16809": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/promotion-rule-value.ts",
+			"qualifiedName": "__object.tableName"
+		},
+		"16810": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "CampaignBudgetUsage"
+		},
+		"16811": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/campaign-budget-usage.ts",
 			"qualifiedName": "__object"
 		},
-		"16684": {
+		"16812": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__object.id"
+		},
+		"16813": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__object.attribute_value"
+		},
+		"16814": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__object.used"
+		},
+		"16815": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__object.budget"
+		},
+		"16816": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__function"
+		},
+		"16817": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__function"
+		},
+		"16818": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object"
+		},
+		"16819": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.id"
+		},
+		"16820": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.type"
+		},
+		"16821": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.currency_code"
+		},
+		"16822": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.limit"
+		},
+		"16823": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.used"
+		},
+		"16824": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.campaign"
+		},
+		"16825": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__function"
+		},
+		"16826": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__function"
+		},
+		"16827": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.attribute"
+		},
+		"16828": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.usages"
+		},
+		"16829": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__function"
+		},
+		"16830": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__function"
+		},
+		"16831": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object"
+		},
+		"16832": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.name"
+		},
+		"16833": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget.ts",
+			"qualifiedName": "__object.tableName"
+		},
+		"16834": {
+			"packageName": "@medusajs/promotion",
+			"packagePath": "src/models/campaign-budget-usage.ts",
+			"qualifiedName": "__object"
+		},
+		"16835": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/campaign-budget-usage.ts",
 			"qualifiedName": "__object.name"
 		},
-		"16685": {
+		"16836": {
 			"packageName": "@medusajs/promotion",
 			"packagePath": "src/models/campaign-budget-usage.ts",
 			"qualifiedName": "__object.tableName"
@@ -5830,7 +5830,7 @@
 			"1": "../../../../packages/modules/promotion/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 16194
+			"1": 16345
 		}
 	}
 }

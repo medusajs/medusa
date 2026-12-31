@@ -3692,6 +3692,10 @@ export const filesMap = [
     "pathname": "/references/cart/interfaces/cart.UpdateCartDataDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/cart/interfaces/cart.UpdateCartWithSelectorDTO/page.json",
+    "pathname": "/references/cart/interfaces/cart.UpdateCartWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/cart/interfaces/cart.UpdateLineItemDTO/page.json",
     "pathname": "/references/cart/interfaces/cart.UpdateLineItemDTO"
   },
@@ -7450,6 +7454,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Order/core_flows.Order.Workflows_Order/page.json",
     "pathname": "/references/core_flows/Order/core_flows.Order.Workflows_Order"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Order/functions/core_flows.Order.getLastFulfillmentStatus/page.json",
+    "pathname": "/references/core_flows/Order/functions/core_flows.Order.getLastFulfillmentStatus"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Order/functions/core_flows.Order.getLastPaymentStatus/page.json",
+    "pathname": "/references/core_flows/Order/functions/core_flows.Order.getLastPaymentStatus"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Payment/Steps_Payment/functions/core_flows.Payment.Steps_Payment.authorizePaymentSessionStep/page.json",
@@ -12936,10 +12948,6 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_flows.User"
   },
   {
-    "filePath": "/www/apps/resources/references/core_flows/core_flows.__tests__/page.json",
-    "pathname": "/references/core_flows/core_flows.__tests__"
-  },
-  {
     "filePath": "/www/apps/resources/references/core_flows/modules/core_flows.core_core_flows_src/page.json",
     "pathname": "/references/core_flows/modules/core_flows.core_core_flows_src"
   },
@@ -13502,6 +13510,30 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/customer/interfaces/customer.UpdateCustomerAddressDTO/page.json",
     "pathname": "/references/customer/interfaces/customer.UpdateCustomerAddressDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/customer/interfaces/customer.UpdateCustomerAddressWithIdDTO/page.json",
+    "pathname": "/references/customer/interfaces/customer.UpdateCustomerAddressWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/customer/interfaces/customer.UpdateCustomerAddressWithSelectorDTO/page.json",
+    "pathname": "/references/customer/interfaces/customer.UpdateCustomerAddressWithSelectorDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/customer/interfaces/customer.UpdateCustomerGroupWithIdDTO/page.json",
+    "pathname": "/references/customer/interfaces/customer.UpdateCustomerGroupWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/customer/interfaces/customer.UpdateCustomerGroupWithSelectorDTO/page.json",
+    "pathname": "/references/customer/interfaces/customer.UpdateCustomerGroupWithSelectorDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/customer/interfaces/customer.UpdateCustomerWithIdDTO/page.json",
+    "pathname": "/references/customer/interfaces/customer.UpdateCustomerWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/customer/interfaces/customer.UpdateCustomerWithSelectorDTO/page.json",
+    "pathname": "/references/customer/interfaces/customer.UpdateCustomerWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/customer/types/customer.Constructor/page.json",
@@ -20092,6 +20124,10 @@ export const filesMap = [
     "pathname": "/references/order/interfaces/order.UpdateOrderLineItemTaxLineDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/order/interfaces/order.UpdateOrderLineItemWithIdDTO/page.json",
+    "pathname": "/references/order/interfaces/order.UpdateOrderLineItemWithIdDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/order/interfaces/order.UpdateOrderLineItemWithSelectorDTO/page.json",
     "pathname": "/references/order/interfaces/order.UpdateOrderLineItemWithSelectorDTO"
   },
@@ -20126,6 +20162,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/order/interfaces/order.UpdateOrderTaxLineDTO/page.json",
     "pathname": "/references/order/interfaces/order.UpdateOrderTaxLineDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/order/interfaces/order.UpdateOrderWithIdDTO/page.json",
+    "pathname": "/references/order/interfaces/order.UpdateOrderWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/order/interfaces/order.UpdateOrderWithSelectorDTO/page.json",
+    "pathname": "/references/order/interfaces/order.UpdateOrderWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/order/interfaces/order.UpdateReturnDTO/page.json",
@@ -24064,6 +24108,14 @@ export const filesMap = [
     "pathname": "/references/settings/interfaces/settings.UpdateViewConfigurationDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/settings/interfaces/settings.UpdateViewConfigurationWithIdDTO/page.json",
+    "pathname": "/references/settings/interfaces/settings.UpdateViewConfigurationWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/settings/interfaces/settings.UpdateViewConfigurationWithSelectorDTO/page.json",
+    "pathname": "/references/settings/interfaces/settings.UpdateViewConfigurationWithSelectorDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/settings/interfaces/settings.UpsertPropertyLabelDTO/page.json",
     "pathname": "/references/settings/interfaces/settings.UpsertPropertyLabelDTO"
   },
@@ -25338,6 +25390,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/tax/interfaces/tax.UpdateTaxRateDTO/page.json",
     "pathname": "/references/tax/interfaces/tax.UpdateTaxRateDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/tax/interfaces/tax.UpdateTaxRateWithIdDTO/page.json",
+    "pathname": "/references/tax/interfaces/tax.UpdateTaxRateWithIdDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/tax/interfaces/tax.UpdateTaxRateWithSelectorDTO/page.json",
+    "pathname": "/references/tax/interfaces/tax.UpdateTaxRateWithSelectorDTO"
   },
   {
     "filePath": "/www/apps/resources/references/tax/interfaces/tax.UpdateTaxRegionDTO/page.json",
