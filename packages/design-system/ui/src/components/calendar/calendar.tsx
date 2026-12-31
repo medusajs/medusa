@@ -72,7 +72,15 @@ const Calendar = (props: CalendarProps) => {
     createCalendar,
   })
 
+  // Starts undefined so an uncontrolled calendar keeps its defaultValue on mount
+  const syncedValue = React.useRef<Date | null | undefined>(undefined)
+
   React.useEffect(() => {
+    if (props.value === syncedValue.current) {
+      return
+    }
+
+    syncedValue.current = props.value
     setValue(props.value ? updateCalendarDate(value, props.value) : null)
   }, [props.value])
 
