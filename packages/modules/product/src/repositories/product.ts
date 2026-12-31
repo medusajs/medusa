@@ -1,4 +1,4 @@
-import { Product, ProductOption } from "@models"
+import { Product, ProductOption, ProductVariant } from "@models"
 
 import { Context, DAL, InferEntityType } from "@medusajs/framework/types"
 import {
@@ -55,6 +55,73 @@ export class ProductRepository extends DALUtils.mikroOrmBaseRepositoryFactory(
     return Array.from(relationsToLoad)
   }
 
+  /**
+   * Clears the thumbnails of the products and their variants that are images the updates remove.
+   * It must run before the updates are assigned, so that thumbnails set in the updates are kept.
+   *
+   * Products can have thousands of variants, so it only loads the ones to clear.
+   */
+  static async #clearRemovedImageThumbnails(
+    productsToUpdate: {
+      id: string
+      images?: { id?: string; url?: string }[]
+    }[],
+    productsMap: Map<string, InferEntityType<typeof Product>>,
+    manager: SqlEntityManager
+  ) {
+    const removedUrlsByProductId = new Map<string, string[]>()
+
+    for (const { id: productId, images } of productsToUpdate) {
+      if (!images) {
+        continue
+      }
+
+      const product = productsMap.get(productId)!
+      const urlsById = new Map(product.images.map(({ id, url }) => [id, url]))
+      // Existing images can be kept by passing only their ID
+      const keptUrls = new Set(
+        images.map(({ id, url }) => url ?? urlsById.get(id!))
+      )
+      const removedUrls = [...urlsById.values()].filter(
+        (url) => !keptUrls.has(url)
+      )
+
+      if (!removedUrls.length) {
+        continue
+      }
+
+      removedUrlsByProductId.set(productId, removedUrls)
+
+      if (removedUrls.includes(product.thumbnail!)) {
+        product.thumbnail = null
+      }
+    }
+
+    if (!removedUrlsByProductId.size) {
+      return
+    }
+
+    const variants = await manager.find<InferEntityType<typeof ProductVariant>>(
+      ProductVariant.name,
+      {
+        product_id: [...removedUrlsByProductId.keys()],
+        thumbnail: [...new Set([...removedUrlsByProductId.values()].flat())],
+      },
+      { fields: ["id", "product_id", "thumbnail"] } as any
+    )
+
+    for (const variant of variants) {
+      // The query matches the removed images of all products
+      if (
+        removedUrlsByProductId
+          .get(variant.product_id!)!
+          .includes(variant.thumbnail!)
+      ) {
+        variant.thumbnail = null
+      }
+    }
+  }
+
   async deepUpdate(
     productsToUpdate: ({ id: string } & any)[],
     validateVariantOptions: (
@@ -96,6 +163,12 @@ export class ProductRepository extends DALUtils.mikroOrmBaseRepositoryFactory(
         `Unable to update the products with ids: ${productsNotFound.join(", ")}`
       )
     }
+
+    await ProductRepository.#clearRemovedImageThumbnails(
+      productsToUpdate_,
+      productsMap,
+      super.getActiveManager<SqlEntityManager>(context)
+    )
 
     for (const productToUpdate of productsToUpdate_) {
       const product = productsMap.get(productToUpdate.id)!

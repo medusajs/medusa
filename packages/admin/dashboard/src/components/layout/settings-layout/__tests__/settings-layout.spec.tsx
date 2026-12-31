@@ -149,3 +149,35 @@ describe("SettingsLayout events item", () => {
     expect(renderSettingsNav()).toContain("/settings/events")
   })
 })
+
+describe("SettingsLayout files item", () => {
+  afterEach(() => {
+    mocks.installedModules = []
+    mocks.permissions = []
+  })
+
+  it("is shown after translations when the user can read files", () => {
+    const nav = renderSettingsNav()
+
+    expect(nav.indexOf("/settings/files")).toBe(
+      nav.indexOf("/settings/translations") + 1
+    )
+  })
+
+  it("is shown with file:read", () => {
+    mocks.installedModules = ["rbac"]
+    mocks.permissions = ["file:read"]
+
+    expect(renderSettingsNav()).toContain("/settings/files")
+  })
+
+  it("is hidden when the user can't read files", () => {
+    mocks.installedModules = ["rbac"]
+    mocks.permissions = ["product_tag:read"]
+
+    const nav = renderSettingsNav()
+
+    expect(nav).toContain("/settings/product-tags")
+    expect(nav).not.toContain("/settings/files")
+  })
+})

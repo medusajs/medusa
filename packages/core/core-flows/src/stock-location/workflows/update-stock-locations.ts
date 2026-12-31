@@ -83,17 +83,17 @@ export const updateStockLocationsWorkflow = createWorkflow(
                 id: stockLocation.address?.id!,
                 ...address,
               })
-            } else {
-              addressesInput.push(address)
             }
           }
         }
 
         return {
-          stockLocationInput: {
-            selector: input.selector,
-            update: stockLocationInput,
-          },
+          stockLocationsInput: stockLocations.map((stockLocation) => ({
+            ...stockLocationInput,
+            // Creates and links an address to locations that don't have one
+            ...(address && !stockLocation.address?.id ? { address } : {}),
+            id: stockLocation.id,
+          })),
           addressesInput,
         }
       }
@@ -102,7 +102,7 @@ export const updateStockLocationsWorkflow = createWorkflow(
     upsertStockLocationAddressesStep(normalizedData.addressesInput)
 
     return new WorkflowResponse(
-      updateStockLocationsStep(normalizedData.stockLocationInput)
+      updateStockLocationsStep(normalizedData.stockLocationsInput)
     )
   }
 )

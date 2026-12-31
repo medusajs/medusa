@@ -18,11 +18,14 @@ import {
   createWorkflow,
   transform,
   createStep,
+  when,
 } from "@medusajs/framework/workflows-sdk"
 import { createRemoteLinkStep, emitEventStep } from "../../common"
 import { associateProductsWithSalesChannelsStep } from "../../sales-channel"
 import { createProductsStep } from "../steps/create-products"
 import { createProductVariantsWorkflow } from "./create-product-variants"
+import { createAssetReferencesStep } from "../../file"
+import { getProductImageAssetReferenceChangesStep } from "../steps/get-product-image-asset-reference-changes"
 
 /**
  * The product's data to validate.
@@ -183,6 +186,24 @@ export const createProductsWorkflow = createWorkflow(
     validateProductInputStep({ products: input.products })
 
     const createdProducts = createProductsStep(productWithoutExternalRelations)
+
+    const createdImages = transform({ createdProducts }, (data) =>
+      data.createdProducts.flatMap((product) =>
+        (product.images ?? []).map(({ id, url }) => ({ id, url }))
+      )
+    )
+
+    when(
+      "products-have-images",
+      { createdImages },
+      (data) => data.createdImages.length > 0
+    ).then(() => {
+      const { to_create } = getProductImageAssetReferenceChangesStep({
+        images: createdImages,
+      })
+
+      createAssetReferencesStep(to_create)
+    })
 
     const salesChannelLinks = transform({ input, createdProducts }, (data) => {
       return data.createdProducts
