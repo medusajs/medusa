@@ -130,11 +130,17 @@ export const processPaymentWorkflow = createWorkflow(
       ({ orderResult }) => orderResult?.data
     )
 
-    when("lock-cart-when-available", { cartId }, ({ cartId }) => {
-      return !!cartId
+    const lockKey = transform(
+      { cartId, paymentCollectionId, input },
+      ({ cartId, paymentCollectionId, input }) =>
+        input.data?.session_id ? cartId ?? paymentCollectionId : undefined
+    )
+
+    when("lock-cart-when-available", { lockKey }, ({ lockKey }) => {
+      return !!lockKey
     }).then(() => {
       acquireLockStep({
-        key: cartId,
+        key: lockKey,
         timeout: THIRTY_SECONDS,
         ttl: TWO_MINUTES,
       })
@@ -247,11 +253,11 @@ export const processPaymentWorkflow = createWorkflow(
     })
 
     // We release before the completion to prevent dead locks
-    when("release-lock-cart-when-available", { cartId }, ({ cartId }) => {
-      return !!cartId
+    when("release-lock-cart-when-available", { lockKey }, ({ lockKey }) => {
+      return !!lockKey
     }).then(() => {
       releaseLockStep({
-        key: cartId,
+        key: lockKey,
       })
     })
 

@@ -93,12 +93,12 @@ export const createPaymentSessionsWorkflow = createWorkflow(
     // Cart workflows that change the cart's total refresh the payment collection's amount
     // and delete its sessions while holding the cart's lock. Holding the same lock while
     // reading the amount and creating the session keeps a session from being created
-    // with an amount that a concurrent cart update made stale. Noop for order's payment
-    // collections
+    // with an amount that a concurrent cart update made stale. Payment collections without
+    // a cart, such as an order's, are locked by their ID
     const lock = transform(
-      { cartPaymentCollections },
-      ({ cartPaymentCollections }) => ({
-        key: cartPaymentCollections[0]?.cart_id,
+      { cartPaymentCollections, input },
+      ({ cartPaymentCollections, input }) => ({
+        key: cartPaymentCollections[0]?.cart_id ?? input.payment_collection_id,
         ownerId: `create-payment-sessions:${randomUUID()}`,
       })
     )

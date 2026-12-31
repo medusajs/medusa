@@ -1,3 +1,4 @@
+import { randomUUID } from "crypto"
 import type { PaymentCollectionDTO } from "@medusajs/framework/types"
 import { MedusaError } from "@medusajs/framework/utils"
 import {
@@ -8,6 +9,7 @@ import {
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
 import { useQueryGraphStep } from "../../common"
+import { acquireLockStep, releaseLockStep } from "../../locking"
 import {
   authorizePaymentSessionStep,
   capturePaymentWorkflow,
@@ -107,6 +109,27 @@ export const markPaymentCollectionAsPaidId = "mark-payment-collection-as-paid"
 export const markPaymentCollectionAsPaid = createWorkflow(
   markPaymentCollectionAsPaidId,
   (input: WorkflowData<MarkPaymentCollectionAsPaidInput>) => {
+    const { data: cartPaymentCollections } = useQueryGraphStep({
+      entity: "cart_payment_collection",
+      fields: ["cart_id"],
+      filters: { payment_collection_id: input.payment_collection_id },
+    }).config({ name: "get-cart-payment-collection" })
+
+    const lock = transform(
+      { cartPaymentCollections, input },
+      ({ cartPaymentCollections, input }) => ({
+        key: cartPaymentCollections[0]?.cart_id ?? input.payment_collection_id,
+        ownerId: `mark-payment-collection-as-paid:${randomUUID()}`,
+      })
+    )
+
+    acquireLockStep({
+      key: lock.key,
+      ownerId: lock.ownerId,
+      timeout: 5,
+      ttl: 30,
+    })
+
     const { data: paymentCollection } = useQueryGraphStep({
       entity: "payment_collection",
       filters: { id: input.payment_collection_id },
@@ -140,6 +163,11 @@ export const markPaymentCollectionAsPaid = createWorkflow(
         captured_by: input.captured_by,
         amount: paymentCollection.amount,
       },
+    })
+
+    releaseLockStep({
+      key: lock.key,
+      ownerId: lock.ownerId,
     })
 
     return new WorkflowResponse(payment)
