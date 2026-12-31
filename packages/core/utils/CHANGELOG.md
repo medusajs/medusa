@@ -1,5 +1,18 @@
 # @medusajs/utils
 
+## 2.25.10
+
+### Patch Changes
+
+- [#18410](https://github.com/medusajs/medusa/pull/18410) [`c47a09a`](https://github.com/medusajs/medusa/commit/c47a09ab83e4ad3346882f008cb3e3b70e8c7651) Thanks [@peterlgh7](https://github.com/peterlgh7)! - feat(medusa,framework,deps,types,utils): registerOtel also exports spans to Medusa Cloud while Medusa Cloud traces the environment
+
+- [#18490](https://github.com/medusajs/medusa/pull/18490) [`efcf785`](https://github.com/medusajs/medusa/commit/efcf78599b1368c591282c6c5bc95650e3105096) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(core-flows,utils): add workflows and steps to update assets and manage their references
+
+- [#18493](https://github.com/medusajs/medusa/pull/18493) [`db35263`](https://github.com/medusajs/medusa/commit/db35263d0b6f67cbdd4e56262441e09d0872256f) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(core-flows,link-modules,types,utils,medusa): reference assets from the product images that use them
+
+- Updated dependencies [[`c47a09a`](https://github.com/medusajs/medusa/commit/c47a09ab83e4ad3346882f008cb3e3b70e8c7651)]:
+  - @medusajs/deps@2.25.10
+
 ## 2.25.9
 
 ### Patch Changes

@@ -1,5 +1,19 @@
 # @medusajs/dashboard
 
+## 2.25.10
+
+### Patch Changes
+
+- [#18496](https://github.com/medusajs/medusa/pull/18496) [`15f04e7`](https://github.com/medusajs/medusa/commit/15f04e74b17149bd7dd6eaaa5918def52d85d74b) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(dashboard): add a Files page for stored assets and pick existing ones as product images
+
+- [#18495](https://github.com/medusajs/medusa/pull/18495) [`2a38897`](https://github.com/medusajs/medusa/commit/2a38897b068095d76dce25d82a8a13606711f06e) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(dashboard): offer to delete files left unused after removing product images
+
+- Updated dependencies [[`7c1390a`](https://github.com/medusajs/medusa/commit/7c1390a78004b5ef92bd86bbceac41692bd2d809), [`d39de74`](https://github.com/medusajs/medusa/commit/d39de749fccb602e51cef4d650af139c3bbd6c48)]:
+  - @medusajs/js-sdk@2.25.10
+  - @medusajs/ui@4.3.17
+  - @medusajs/admin-shared@2.25.10
+  - @medusajs/icons@2.25.10
+
 ## 2.25.9
 
 ### Patch Changes

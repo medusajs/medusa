@@ -1,5 +1,14 @@
 # @medusajs/file-local
 
+## 2.25.10
+
+### Patch Changes
+
+- [#18489](https://github.com/medusajs/medusa/pull/18489) [`2adeb78`](https://github.com/medusajs/medusa/commit/2adeb784d4788817961e9abd810dcaf27f789152) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(file-local): make file keys unique for same-named files uploaded together
+
+- Updated dependencies [[`c47a09a`](https://github.com/medusajs/medusa/commit/c47a09ab83e4ad3346882f008cb3e3b70e8c7651), [`89f1f63`](https://github.com/medusajs/medusa/commit/89f1f6352f7e131e6bd82ae6c59a75a9227c8125)]:
+  - @medusajs/framework@2.25.10
+
 ## 2.25.9
 
 ### Patch Changes

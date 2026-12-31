@@ -1,5 +1,11 @@
 # @medusajs/js-sdk
 
+## 2.25.10
+
+### Patch Changes
+
+- [#18491](https://github.com/medusajs/medusa/pull/18491) [`7c1390a`](https://github.com/medusajs/medusa/commit/7c1390a78004b5ef92bd86bbceac41692bd2d809) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(medusa,types,js-sdk): add admin asset API routes and return the asset of uploaded files
+
 ## 2.25.9
 
 ## 2.25.8

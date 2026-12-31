@@ -1,5 +1,14 @@
 # Change Log
 
+## 2.25.10
+
+### Patch Changes
+
+- Updated dependencies [[`7c1390a`](https://github.com/medusajs/medusa/commit/7c1390a78004b5ef92bd86bbceac41692bd2d809), [`6fae3a9`](https://github.com/medusajs/medusa/commit/6fae3a92d292fc5d9d73be36c099c7e693265ec3), [`aca5b5e`](https://github.com/medusajs/medusa/commit/aca5b5e8c8e595940e8fecbab6823e029edbf554), [`3b443cb`](https://github.com/medusajs/medusa/commit/3b443cbf22298ca6358aa90ab63de36c13e5cd12), [`9e86f6d`](https://github.com/medusajs/medusa/commit/9e86f6d9bb1b3e0509a34af5ef3e0204549a1941), [`2807929`](https://github.com/medusajs/medusa/commit/28079293e2903f1704b30c8083d68db480895b07), [`40dcb30`](https://github.com/medusajs/medusa/commit/40dcb30a11ebd0d306245e36449f8d8a6d9dbd0b), [`c47a09a`](https://github.com/medusajs/medusa/commit/c47a09ab83e4ad3346882f008cb3e3b70e8c7651), [`7d63c5e`](https://github.com/medusajs/medusa/commit/7d63c5edcf81ba237944e7a61aa7136fae446383), [`89f1f63`](https://github.com/medusajs/medusa/commit/89f1f6352f7e131e6bd82ae6c59a75a9227c8125), [`be3c406`](https://github.com/medusajs/medusa/commit/be3c406e400732430e4ddc58f81976ff9cc63cb8), [`efcf785`](https://github.com/medusajs/medusa/commit/efcf78599b1368c591282c6c5bc95650e3105096), [`db35263`](https://github.com/medusajs/medusa/commit/db35263d0b6f67cbdd4e56262441e09d0872256f)]:
+  - @medusajs/medusa@2.25.10
+  - @medusajs/core-flows@2.25.10
+  - @medusajs/framework@2.25.10
+
 ## 2.25.9
 
 ### Patch Changes
