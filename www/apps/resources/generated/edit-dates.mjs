@@ -488,7 +488,7 @@ export const generatedEditDates = {
   "app/admin-components/guides/table/page.mdx": "2026-09-11T07:48:47.870Z",
   "app/admin-components/layouts/layout-composer/page.mdx": "2026-09-10T14:50:27.323Z",
   "app/infrastructure-modules/caching/providers/page.mdx": "2026-09-11T07:40:12.306Z",
-  "app/infrastructure-modules/search/index-definitions/modifiers/page.mdx": "2026-09-22T11:09:25.271Z",
+  "app/infrastructure-modules/search/index-definitions/modifiers/page.mdx": "2026-12-31T07:50:36.831Z",
   "app/infrastructure-modules/search/index-definitions/page.mdx": "2026-12-28T14:09:10.259Z",
   "app/infrastructure-modules/search/page.mdx": "2026-12-02T12:57:04.154Z",
   "app/infrastructure-modules/search/providers/postgres/page.mdx": "2026-09-18T07:42:43.196Z",

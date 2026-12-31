@@ -248,6 +248,8 @@ Each kind returns a different shape:
 }
 ```
 
+`count` is the number of matched documents that have a value for the field. Documents where the field is empty don't count toward it, so `count` can be lower than the total number of matched documents.
+
 `avg` and `sum` are optional, since not every engine reports them.
 
 <Note>
