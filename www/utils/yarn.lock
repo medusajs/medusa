@@ -2587,10 +2587,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@isaacs/nonrecursive-glob-match@npm:^1.1.8":
-  version: 1.1.9
-  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.9"
-  checksum: 10c0/4a1db545c06f23d07cfaf329c267cea1818f039096b869e5f85de978df7ebbc9eb59a268773586693f0b3c67330a3467e167277ccd7a178dabdcb3d4de5a54ba
+"@isaacs/nonrecursive-glob-match@npm:^1.1.13":
+  version: 1.1.13
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.13"
+  checksum: 10c0/624c1af528535551a41afb877e677a2068e492fb65ed1209479d03bca11141ab7dc7a19fd567d9dc25332cdc142a8ef80dca9dec61c5c6bf8565667c2e758227
   languageName: node
   linkType: hard
 
@@ -6925,6 +6925,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"brace-expansion@npm:^5.1.6":
+  version: 5.1.6
+  resolution: "brace-expansion@npm:5.1.6"
+  dependencies:
+    balanced-match: "npm:^4.0.2"
+  checksum: 10c0/853d067337ae8a971ef55c0883d7145b3eba1582fb673de8933ba6215868dfb1ba299081549a98e4d80a84efdb81bc5dfd4d6657c26892ffc59f3da8d6969314
+  languageName: node
+  linkType: hard
+
 "braces@npm:^3.0.3":
   version: 3.0.3
   resolution: "braces@npm:3.0.3"
@@ -8353,7 +8362,7 @@ __metadata:
     dotenv: "npm:^16.3.1"
     eslint: "npm:8.56.0"
     fdir: "npm:^6.5.0"
-    glob: "npm:15.0.9"
+    glob: "npm:15.0.14"
     minimatch: "npm:^11.0.1"
     octokit: "npm:^3.1.2"
     openapi-types: "npm:^12.1.3"
@@ -9981,13 +9990,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:15.0.9":
-  version: 15.0.9
-  resolution: "glob@npm:15.0.9"
+"glob@npm:15.0.14":
+  version: 15.0.14
+  resolution: "glob@npm:15.0.14"
   dependencies:
-    minimatch: "npm:^11.0.19"
-    path-scurry: "npm:^4.1.4"
-  checksum: 10c0/7b00f74a2428daf5b2c15f2166e2534f17772357e98c4fdf50ec35901e79e77823405d70a5d88312f7a6816f516a175f95b02dbeba1ed1a50b4a0806aad43d3d
+    minimatch: "npm:^11.0.26"
+    path-scurry: "npm:^4.1.5"
+  checksum: 10c0/e13db6b4cd736b4cdff7357fc4374a000723c172df8478e05e6916993dccf07899c308fe5bff03e4a35e0e3f100cf1791301c26dddde194973ab5481dcbb8bbf
   languageName: node
   linkType: hard
 
@@ -11936,13 +11945,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^11.0.19":
-  version: 11.0.20
-  resolution: "minimatch@npm:11.0.20"
+"minimatch@npm:^11.0.26":
+  version: 11.0.26
+  resolution: "minimatch@npm:11.0.26"
   dependencies:
-    "@isaacs/nonrecursive-glob-match": "npm:^1.1.8"
-    brace-expansion: "npm:^5.0.12"
-  checksum: 10c0/5dd7207895d94ba36e14f704d8e4429cdaebaccb6f924172d1eb0c0d4e6593cae7215a012070b1feb716b2983bdc7de93fcb016918cac1b420e532146ab9ba2f
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.13"
+    brace-expansion: "npm:^5.1.6"
+  checksum: 10c0/86b28e1816af859ec1bbef02111eb23b05df36719ddfb8938cd488fe24a66b5be4fc2f92e4ef80430961971a25eca6ed48fbf82bb53c05b5ad9577cc9bbfd211
   languageName: node
   linkType: hard
 
@@ -12761,10 +12770,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"path-scurry@npm:^4.1.4":
-  version: 4.1.4
-  resolution: "path-scurry@npm:4.1.4"
-  checksum: 10c0/1b2d384af74caf9ea0d4c0ab97a5c81333648b87b86f94cf6ab9b0d01392218ea6a35854ef4f734a0745d6ed7ae61ca86270dcf62bf491cd8c79b42ee23d37b9
+"path-scurry@npm:^4.1.5":
+  version: 4.1.5
+  resolution: "path-scurry@npm:4.1.5"
+  checksum: 10c0/9542def7e309b8422f7eecbf0d531ba714da5ae425859d67ce12ab698dfb431402d247e0f05d9ae28df6dae4dd6db9a0a3712e8e73ea6453eef20630359b1c90
   languageName: node
   linkType: hard
 
@@ -13581,7 +13590,7 @@ __metadata:
     "@types/node": "npm:^20.12.10"
     chalk: "npm:^5.3.0"
     commander: "npm:^11.1.0"
-    glob: "npm:15.0.9"
+    glob: "npm:15.0.14"
     react-docgen: "npm:^7.0.1"
     resolve: "npm:^1.22.8"
     ts-node: "npm:^10.9.1"
@@ -14076,7 +14085,7 @@ __metadata:
     "@types/node": "npm:^20.12.10"
     "@types/randomcolor": "npm:^0.5.8"
     chalk: "npm:^5.3.0"
-    glob: "npm:15.0.9"
+    glob: "npm:15.0.14"
     randomcolor: "npm:^0.6.2"
     ts-node: "npm:^10.9.1"
     typescript: "npm:^6.0.3"
@@ -15136,7 +15145,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "typedoc-config@workspace:packages/typedoc-config"
   dependencies:
-    glob: "npm:15.0.9"
+    glob: "npm:15.0.14"
     typedoc: "npm:^0.28.20"
     types: "npm:*"
     typescript: "npm:^6.0.3"
@@ -15185,7 +15194,7 @@ __metadata:
     "@types/node": "npm:^20.12.10"
     docs-generator: "npm:*"
     eslint: "npm:^9.13.0"
-    glob: "npm:15.0.9"
+    glob: "npm:15.0.14"
     minimatch: "npm:^11.0.1"
     types: "npm:*"
     typescript: "npm:^6.0.3"
@@ -15238,7 +15247,7 @@ __metadata:
     "@types/eslint": "npm:^8.56.6"
     "@types/node": "npm:^20.12.10"
     eslint: "npm:^8.53.0"
-    glob: "npm:15.0.9"
+    glob: "npm:15.0.14"
     typedoc-plugin-custom: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
