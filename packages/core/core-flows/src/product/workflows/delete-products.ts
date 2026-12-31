@@ -1,4 +1,8 @@
-import { Modules, ProductWorkflowEvents } from "@medusajs/framework/utils"
+import {
+  Modules,
+  PRODUCT_IMAGE_ASSET_REFERENCE,
+  ProductWorkflowEvents,
+} from "@medusajs/framework/utils"
 import {
   WorkflowData,
   WorkflowResponse,
@@ -6,12 +10,14 @@ import {
   createWorkflow,
   parallelize,
   transform,
+  when,
 } from "@medusajs/framework/workflows-sdk"
 import {
   emitEventStep,
   removeRemoteLinkStep,
   useQueryGraphStep,
 } from "../../common"
+import { deleteAssetReferencesStep } from "../../file"
 import { deleteInventoryItemWorkflow } from "../../inventory"
 import { deleteProductsStep } from "../steps/delete-products"
 import { deleteProductOptionsWorkflow } from "./delete-product-options"
@@ -63,6 +69,7 @@ export const deleteProductsWorkflow = createWorkflow(
         "variants.inventory.variants.id",
         "options.id",
         "options.is_exclusive",
+        "images.id",
       ],
       filters: {
         id: input.ids,
@@ -118,7 +125,10 @@ export const deleteProductsWorkflow = createWorkflow(
           if (variant.manage_inventory) {
             variant.inventory.forEach((inventoryItem) => {
               // only if every variant that is linked to the inventory item is being deleted, we can remove the item
-              if (!!inventoryItem && inventoryItem.variants.every((v) => variantsMap.has(v.id))) {
+              if (
+                !!inventoryItem &&
+                inventoryItem.variants.every((v) => variantsMap.has(v.id))
+              ) {
                 toDeleteIds.add(inventoryItem.id)
               }
             })
@@ -133,6 +143,12 @@ export const deleteProductsWorkflow = createWorkflow(
       input: toDeleteInventoryItemIds,
     })
 
+    const imageIds = transform({ productsToDelete }, (data) =>
+      data.productsToDelete.flatMap((product) =>
+        (product.images ?? []).map((image) => image.id)
+      )
+    )
+
     const [, deletedProduct] = parallelize(
       removeRemoteLinkStep({
         [Modules.PRODUCT]: {
@@ -141,7 +157,17 @@ export const deleteProductsWorkflow = createWorkflow(
           product_id: input.ids,
         },
       }).config({ name: "remove-product-variant-link-step" }),
-      deleteProductsStep(input.ids)
+      deleteProductsStep(input.ids),
+      when(
+        "products-have-images",
+        { imageIds },
+        (data) => data.imageIds.length > 0
+      ).then(() =>
+        deleteAssetReferencesStep({
+          reference: PRODUCT_IMAGE_ASSET_REFERENCE,
+          reference_id: imageIds,
+        })
+      )
     )
 
     deleteProductOptionsWorkflow.runAsStep({
