@@ -60,6 +60,7 @@ yarn migration:create          # after any change in src/models
 - Tags must exist before being associated with a product (`Tag with id ... not found`).
 - Deleting a category with children throws `NOT_ALLOWED`.
 - `variants.images` is computed after loading (`assignImagesToVariants`): each variant gets the product's general images (not assigned to any variant) plus its own assigned ones; the raw m:n relation only holds explicit assignments.
+- `updateProducts` / `upsertProducts` replace a product's `images` with the passed list. An entry without an `id` keeps the product's image that has the same `url` (ID, metadata and variant links), so only URLs the product doesn't have create images.
 - `softDeleteProductVariants` and `restoreProductVariants` also soft-delete and restore the variants' image links (`ProductVariantProductImage`), never the images. Variants deleted another way (deleting the product, or leaving them out of `variants` in `updateProducts`) keep their links.
 - Updating a product's `images` sets its thumbnail and its variants' thumbnails to `null` when they point at a removed image, unless the same update sets them.
 - `options.values` on a product is filtered to the values that product links through `ProductProductOption`, not every value of a shared option (`filterAndSortOptions`).

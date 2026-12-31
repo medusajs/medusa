@@ -229,11 +229,28 @@ export class ProductRepository extends DALUtils.mikroOrmBaseRepositoryFactory(
         )
       }
       if (productToUpdate.images) {
+        // An image passed without an ID is the product's image with that URL, unless that one is passed by
+        // its ID. Otherwise, saving the same URLs would create the images again without their metadata
+        // and variants.
+        const passedIds = new Set(
+          productToUpdate.images.map((image: any) => image.id)
+        )
+        const existingIdsByUrl = new Map<string, string[]>()
+        for (const image of product.images) {
+          if (!passedIds.has(image.id)) {
+            existingIdsByUrl.set(image.url, [
+              ...(existingIdsByUrl.get(image.url) ?? []),
+              image.id,
+            ])
+          }
+        }
+
         productToUpdate.images = productToUpdate.images.map(
-          (image: any, index: number) => ({
-            ...image,
-            rank: index,
-          })
+          (image: any, index: number) => {
+            const id = image.id ?? existingIdsByUrl.get(image.url)?.shift()
+
+            return { ...image, ...(id ? { id } : {}), rank: index }
+          }
         )
       }
 
