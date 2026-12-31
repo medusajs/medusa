@@ -6957,6 +6957,20 @@ export function register() {
 
 Query parameters can hold personal data or secrets, such as search terms, email addresses, or OAuth codes. Only allow query parameters whose values are safe to send to your exporter.
 
+### Traces in Cloud
+
+Exporting traces to Cloud is available since Medusa [v2.25.10](https://github.com/medusajs/medusa/releases/tag/v2.25.10).
+
+When Cloud traces your environment, `registerOtel` also exports your application's spans to Cloud, next to the exporter or span processors you pass to it. Cloud sets the environment variables that enable this on the environment, so you don't need to change your `instrumentation.ts` file or your Medusa configurations.
+
+Your exporter keeps receiving all traces as before. Medusa exports the spans to Cloud separately:
+
+- Medusa applies Cloud's service name and resource attributes to the spans sent to Cloud only. Your exporter still receives the `serviceName` you pass to `registerOtel`.
+- Cloud can sample a ratio of the traces. Medusa keeps or drops all spans of a trace together.
+- Medusa doesn't send your `OTEL_EXPORTER_OTLP_*` environment variables, such as headers or certificates, to Cloud. These variables only configure your own exporter.
+
+If you pass `spanProcessors: undefined` to `registerOtel` so that the OpenTelemetry SDK configures its span processors from `OTEL_*` environment variables, the SDK can't combine those processors with another one. In that case, Medusa only exports spans to Cloud while Cloud traces the environment.
+
 ***
 
 ## Test it Out
@@ -28905,7 +28919,20 @@ In the example above, the `customCompleteCartWorkflow` acquires a lock on the ca
 
 Make sure you're acquiring the same lock key as the nested workflow.
 
-Other Medusa workflows also acquire a lock on the cart's ID. For example, [createPaymentSessionsWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/createPaymentSessionsWorkflow/index.html.md) acquires a lock on the ID of the cart that the payment collection belongs to. So, if you execute it as a nested workflow for a cart's payment collection, acquire and release a lock on the cart's ID around its execution.
+Other Medusa workflows also acquire a lock on the cart's ID. For example, the following workflows acquire a lock on the ID of the cart that the payment collection belongs to. If the payment collection doesn't belong to a cart, such as an order's payment collection, they acquire a lock on the payment collection's ID instead:
+
+- [createPaymentSessionsWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/createPaymentSessionsWorkflow/index.html.md)
+- [markPaymentCollectionAsPaid](https://docs.medusajs.com/resources/references/medusa-workflows/markPaymentCollectionAsPaid/index.html.md)
+
+So, if you execute either of these workflows as a nested workflow, acquire and release a lock on the cart's ID around its execution, or on the payment collection's ID if the payment collection doesn't belong to a cart.
+
+The following cart workflows also acquire a lock on the cart's ID. They acquire the lock before retrieving the cart, so concurrent executions on the same cart don't use outdated cart details:
+
+- [refreshCartShippingMethodsWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/refreshCartShippingMethodsWorkflow/index.html.md)
+- [refreshPaymentCollectionForCartWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/refreshPaymentCollectionForCartWorkflow/index.html.md)
+- [updateTaxLinesWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/updateTaxLinesWorkflow/index.html.md)
+
+If you execute any of these workflows as a nested workflow, acquire and release a lock on the cart's ID around its execution.
 
 Similarly, the following order fulfillment workflows acquire a lock on the order's ID to prevent concurrent fulfillment operations on the same order:
 
@@ -32766,7 +32793,7 @@ MEDUSA_FF_ANALYTICS=false
 
 In this chapter, you'll learn about updating your Medusa application and packages.
 
-Medusa's current version is v2.25.8. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.8).
+Medusa's current version is v2.25.9. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.9).
 
 ## Medusa Versioning
 
@@ -37847,9 +37874,7 @@ For example:
 
 ```ts
 import {
-  ComputeActionAdjustmentLine,
-  ComputeActionItemLine,
-  ComputeActionShippingLine,
+  ComputeActionContext,
   // ...
 } from "@medusajs/framework/types"
 
@@ -37861,49 +37886,18 @@ const cart = await cartModuleService.retrieveCart("cart_123", {
   ],
 })
 
-// retrieve line item adjustments
-const lineItemAdjustments: ComputeActionItemLine[] = []
-cart.items.forEach((item) => {
-  const filteredAdjustments = item.adjustments?.filter(
-    (adjustment) => adjustment.code !== undefined
-  ) as unknown as ComputeActionAdjustmentLine[]
-  if (filteredAdjustments.length) {
-    lineItemAdjustments.push({
-      ...item,
-      adjustments: filteredAdjustments,
-    })
-  }
-})
-
-// retrieve shipping method adjustments
-const shippingMethodAdjustments: ComputeActionShippingLine[] =
-  []
-cart.shipping_methods.forEach((shippingMethod) => {
-  const filteredAdjustments =
-    shippingMethod.adjustments?.filter(
-      (adjustment) => adjustment.code !== undefined
-    ) as unknown as ComputeActionAdjustmentLine[]
-  if (filteredAdjustments.length) {
-    shippingMethodAdjustments.push({
-      ...shippingMethod,
-      adjustments: filteredAdjustments,
-    })
-  }
-})
-
 // compute actions
 const actions = await promotionModuleService.computeActions(
   ["promo_123"],
-  {
-    items: lineItemAdjustments,
-    shipping_methods: shippingMethodAdjustments,
-  }
+  cart as unknown as ComputeActionContext
 )
 ```
 
-The `computeActions` method accepts the existing adjustments of line items and shipping methods to compute the actions accurately.
+The `computeActions` method accepts the existing adjustments of line items and shipping methods to compute the actions accurately. It only considers adjustments that have a `code`, since the `code` links the adjustment to the promotion that created it.
 
-Then, use the returned `addItemAdjustment` and `addShippingMethodAdjustment` actions to set the cart’s line item and the shipping method’s adjustments.
+Then, use the returned `addItemAdjustment` and `addShippingMethodAdjustment` actions to set the cart’s line item and the shipping method’s adjustments:
+
+The `setLineItemAdjustments` and `setShippingMethodAdjustments` methods replace all existing adjustments. They delete every adjustment of the cart that you don't pass in the second parameter, including [custom adjustments](#custom-adjustments). To keep other adjustments, pass them along with the computed ones, or use the `addLineItemAdjustments` and `softDeleteLineItemAdjustments` methods to change only the adjustments of the applied promotions.
 
 ```ts
 import {
@@ -37929,6 +37923,30 @@ await cartModuleService.setShippingMethodAdjustments(
   ) as AddShippingMethodAdjustment[]
 )
 ```
+
+***
+
+## Custom Adjustments
+
+The `code` property of an adjustment holds the code of the promotion that created the adjustment. If you calculate a discount yourself, such as a custom bundle or a loyalty discount that promotions can't express, create the adjustment without a `code`:
+
+```ts
+await cartModuleService.addLineItemAdjustments([
+  {
+    item_id: "litem_123",
+    amount: 10,
+    description: "Bundle discount",
+  },
+])
+```
+
+An adjustment without a `code` behaves as follows:
+
+- The Promotion Module ignores it when computing actions, so it stays on the cart when a customer applies or removes a promotion.
+- The cart's totals include it, so it reduces the item's or shipping method's total like any other adjustment.
+- The Promotion Module doesn't count it toward a promotion's usage limit or a campaign's budget, since no promotion is associated with it.
+
+If you need to track the spending of custom adjustments, store the details you need in the adjustment's `metadata` property and aggregate them in your own logic.
 
 ***
 
@@ -45392,7 +45410,9 @@ Medusa doesn't support split payments, so `createPaymentSessionsWorkflow` delete
 
 This prevents the workflow from detaching an active payment from its payment collection. To change the payment provider in this case, cancel or fully refund the existing payment first.
 
-If the payment collection belongs to a cart, `createPaymentSessionsWorkflow` acquires a lock on the cart's ID while it reads the payment collection's amount and creates the payment session. Cart workflows that change the cart's total hold the same lock, so this prevents the workflow from creating a payment session with a stale amount. The workflow doesn't acquire a lock for payment collections of orders.
+If the payment collection belongs to a cart, `createPaymentSessionsWorkflow` acquires a lock on the cart's ID while it reads the payment collection's amount and creates the payment session. Cart workflows that change the cart's total hold the same lock, so this prevents the workflow from creating a payment session with a stale amount. If the payment collection doesn't belong to a cart, such as an order's payment collection, the workflow acquires a lock on the payment collection's ID instead.
+
+The `markPaymentCollectionAsPaid` workflow acquires the same lock, so the two workflows don't run at the same time for the same payment collection.
 
 If you execute `createPaymentSessionsWorkflow` as a nested workflow, the parent workflow must handle this lock. Learn more in the [Locks in Nested Workflows](https://docs.medusajs.com/learn/fundamentals/workflows/locks/index.html.md#locks-in-nested-workflows) documentation.
 
@@ -46510,7 +46530,7 @@ View the full flow of the webhook event processing in the [processPaymentWorkflo
 
 Payment providers may send the same webhook event more than once. The `processPaymentWorkflow` handles duplicate deliveries without performing the same action twice:
 
-- The workflow acquires a lock on the cart, so concurrent deliveries for the same cart don't process it at the same time.
+- When the webhook data includes a payment session ID, the workflow acquires a lock on the ID of the payment session's cart. If the payment collection doesn't belong to a cart, such as an order's payment collection, the workflow acquires a lock on the payment collection's ID instead. So, concurrent deliveries for the same cart or payment collection don't process it at the same time.
 - Authorizing a payment session that's already authorized returns the existing payment.
 - Capturing a payment that's already fully captured doesn't capture it again.
 - The workflow only completes the cart if it doesn't have an order yet.
@@ -157169,10 +157189,7 @@ This component is based on the input element and supports all of its props
 - symbol: (string) The symbol to show in the input.
 - code: (string) The currency code to show in the input.
 - size: (union) The input's size. Default: "base"
-- disabled: (boolean) Whether the input is disabled.
-
-
-  &#x20;Default: false
+- disabled: (boolean) Whether the input is disabled. Default: false
 - onInvalid: (undefined) A function that is triggered when the input is invalid.
 
 ***
@@ -159800,9 +159817,7 @@ This component is based on the \[Radix UI Dropdown Menu Content]\(https://www.ra
 
 - sideOffset: (undefined) The space in pixels between the dropdown menu and its trigger element. Default: 8
 - collisionPadding: (undefined) The distance in pixels from the boundary edges where collision detection should occur. Default: 8
-- align: (undefined) The alignment of the dropdown menu relative to its trigger element.
-
-  @defaultValue center Default: "center"
+- align: (undefined) The alignment of the dropdown menu relative to its trigger element. Default: "center"
 
 ### DropdownMenu.Item Props
 
@@ -163533,9 +163548,7 @@ This component is based on the \[Toaster component of the Sonner library]\(https
 - gap: (number) The gap between the toast components. Default: 12
 - offset: (union) The space from the edges of the screen. Default: 24
 - duration: (number) The time in milliseconds that a toast is shown before it's
-  automatically dismissed.
-
-  &#x20;Default: 4000
+  automatically dismissed. Default: 4000
 
 ***
 
@@ -163708,9 +163721,7 @@ This component is based on the \[Radix UI Tooltip]\(https://www.radix-ui.com/pri
 
 - content: (ReactReactNode) The content to display in the tooltip.
 - onClick: (ReactMouseEventHandler) A function that is triggered when the tooltip is clicked.
-- side: (union) The side to position the tooltip.
-
-  &#x20;Default: top
+- side: (union) The side to position the tooltip. Default: top
 - maxWidth: (number) The maximum width of the tooltip. Default: 220
 - sideOffset: (number) The distance in pixels between the tooltip and its trigger. Default: 8
 - children: (undefined) The element to trigger the tooltip.

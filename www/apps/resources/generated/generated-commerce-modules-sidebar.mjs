@@ -5241,6 +5241,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                     {
                       "loaded": true,
                       "type": "ref",
+                      "title": "batchProductsWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/batchProductsWorkflow",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
                       "title": "batchProductVariantsWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/batchProductVariantsWorkflow",
                       "children": []
@@ -5418,6 +5425,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "ref",
                       "title": "deleteReservationsWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/deleteReservationsWorkflow",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "importProductsWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/importProductsWorkflow",
                       "children": []
                     },
                     {
@@ -7134,6 +7148,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                     {
                       "loaded": true,
                       "type": "ref",
+                      "title": "processPaymentWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/processPaymentWorkflow",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
                       "title": "receiveItemReturnRequestWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/receiveItemReturnRequestWorkflow",
                       "children": []
@@ -7543,6 +7564,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                     {
                       "loaded": true,
                       "type": "ref",
+                      "title": "convertDraftOrderStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/convertDraftOrderStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
                       "title": "createCompleteReturnStep",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/createCompleteReturnStep",
                       "children": []
@@ -7664,6 +7692,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "ref",
                       "title": "deleteReturnsStep",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/deleteReturnsStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "listOrderChangeActionsByTypeStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/listOrderChangeActionsByTypeStep",
                       "children": []
                     },
                     {
@@ -9616,6 +9651,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                     {
                       "loaded": true,
                       "type": "ref",
+                      "title": "processPaymentWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/processPaymentWorkflow",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
                       "title": "refreshCartItemsWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/refreshCartItemsWorkflow",
                       "children": []
@@ -9761,6 +9803,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "ref",
                       "title": "createPaymentCollectionsStep",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/createPaymentCollectionsStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "createPaymentSessionStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/createPaymentSessionStep",
                       "children": []
                     },
                     {
@@ -10561,6 +10610,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                     {
                       "loaded": true,
                       "type": "ref",
+                      "title": "batchProductsWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/batchProductsWorkflow",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
                       "title": "batchProductVariantsWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/batchProductVariantsWorkflow",
                       "children": []
@@ -10633,6 +10689,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "ref",
                       "title": "deletePricePreferencesWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/deletePricePreferencesWorkflow",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "importProductsWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/importProductsWorkflow",
                       "children": []
                     },
                     {
@@ -16560,6 +16623,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                     {
                       "loaded": true,
                       "type": "ref",
+                      "title": "addGiftCardToCartWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/addGiftCardToCartWorkflow",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
                       "title": "claimGiftCardWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/claimGiftCardWorkflow",
                       "children": []
@@ -16623,8 +16693,22 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                     {
                       "loaded": true,
                       "type": "ref",
+                      "title": "deleteGiftCardWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/deleteGiftCardWorkflow",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
                       "title": "redeemGiftCardWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/redeemGiftCardWorkflow",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "refreshCartGiftCardsWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/refreshCartGiftCardsWorkflow",
                       "children": []
                     },
                     {
@@ -16670,6 +16754,27 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "ref",
                       "title": "debitAccountStep",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/debitAccountStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "deleteGiftCardsStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/deleteGiftCardsStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "retrieveGiftCardBalanceStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/retrieveGiftCardBalanceStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "retrieveGiftCardsBalanceStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/retrieveGiftCardsBalanceStep",
                       "children": []
                     },
                     {
@@ -17376,6 +17481,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "ref",
                       "title": "listTaxRateRuleIdsStep",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/listTaxRateRuleIdsStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "maybeListTaxRateRuleIdsStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/maybeListTaxRateRuleIdsStep",
                       "children": []
                     },
                     {

@@ -138,7 +138,7 @@ View the full flow of the webhook event processing in the [processPaymentWorkflo
 
 Payment providers may send the same webhook event more than once. The `processPaymentWorkflow` handles duplicate deliveries without performing the same action twice:
 
-- The workflow acquires a lock on the cart, so concurrent deliveries for the same cart don't process it at the same time.
+- When the webhook data includes a payment session ID, the workflow acquires a lock on the ID of the payment session's cart. If the payment collection doesn't belong to a cart, such as an order's payment collection, the workflow acquires a lock on the payment collection's ID instead. So, concurrent deliveries for the same cart or payment collection don't process it at the same time.
 - Authorizing a payment session that's already authorized returns the existing payment.
 - Capturing a payment that's already fully captured doesn't capture it again.
 - The workflow only completes the cart if it doesn't have an order yet.

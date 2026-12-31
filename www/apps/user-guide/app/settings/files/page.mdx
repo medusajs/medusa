@@ -1,0 +1,171 @@
+---
+sidebar_label: "Manage Files"
+tags:
+    - user guide
+    - file
+    - product
+products:
+    - product
+---
+
+import { EllipsisHorizontal, ArrowUpRightOnBox, EllipsisVertical } from "@medusajs/icons"
+
+export const metadata = {
+  title: `Manage Files in Medusa Admin`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn how to manage the files stored for your store in the Medusa Admin.
+
+<Note>
+
+The Files page is available from [Medusa v2.25.10](https://github.com/medusajs/medusa/releases/tag/v2.25.10). If you don't see Settings → Files, request your technical team to [upgrade your Medusa application](!docs!/learn/update).
+
+</Note>
+
+## View Files
+
+<PermissionsBadge permissions={["file:read"]} />
+
+Files are the images, documents, and other files stored for your store, such as the images of your products.
+
+To view files, go to Settings → Files. Here, you can see a list of all the files stored for your store. For each file, the list shows:
+
+- Filename: the file's name, with a preview if the file is an image.
+- Type: the file's type, such as `image/png`.
+- Size: the file's size.
+- References: what uses the file, such as "2 product images". It's empty if nothing uses the file.
+- Created At: the date the file was uploaded.
+
+You can also search the files and sort them by their filename or creation date.
+
+<!-- TODO: add screenshot -->
+
+### Files in Old Storage
+
+If a file has an "Old storage" badge, it's stored by a storage service that your store no longer uses. You can still view the file and copy its URL, but you can't edit or delete it. To edit or delete such files, ask your technical team to enable the old storage service again.
+
+---
+
+## Upload Files
+
+<PermissionsBadge permissions={["file:create"]} />
+
+To upload files:
+
+1. Go to Settings → Files.
+2. Click the Upload button in the main section's header.
+3. In the form that opens, drag and drop files into the "Upload files" box, or click the box to choose files. You can upload images, documents, or any other file type.
+    - The files you choose appear in a gallery as a preview.
+    - To remove files before uploading them, hover over the files and click their checkbox. Then, press <Kbd>R</Kbd> or click the "Remove" button at the bottom of the page.
+4. Once you're done, click the Upload button.
+
+The uploaded files appear in the list. You can then use uploaded images as [product images](../../products/edit/page.mdx#add-images).
+
+---
+
+## View File Details
+
+<PermissionsBadge permissions={["file:read"]} />
+
+To view the details of a file:
+
+1. Go to Settings → Files.
+2. Click on a file from the list.
+
+This opens the file's details page. The page shows:
+
+- A preview of the file if it's a public image.
+- A References section that lists what uses the file, such as the products whose images use it. Click a product to go to its details page.
+- A Details section with the file's alt text, type, size, access (public or private), storage provider, URL, and creation date.
+
+<!-- TODO: add screenshot -->
+
+---
+
+## Copy File URL
+
+<PermissionsBadge permissions={["file:read"]} />
+
+To copy a file's URL:
+
+1. Go to Settings → Files.
+2. Click the <InlineIcon Icon={EllipsisHorizontal} alt="three-dots" /> icon in the file's row. Alternatively, go to the file's details page and click the <InlineIcon Icon={EllipsisHorizontal} alt="three-dots" /> icon in the first section's header.
+3. Choose "Copy URL" from the dropdown.
+
+You can also copy the URL from the URL field in the Details section of the file's details page.
+
+---
+
+## Edit File
+
+<PermissionsBadge permissions={["file:update"]} />
+
+You can edit a file's filename and alt text. The alt text describes the file's content, for example, for visitors using screen readers.
+
+To edit a file:
+
+1. Go to Settings → Files.
+2. Click the <InlineIcon Icon={EllipsisHorizontal} alt="three-dots" /> icon in the file's row. Alternatively, go to the file's details page and click the <InlineIcon Icon={EllipsisHorizontal} alt="three-dots" /> icon in the first section's header.
+3. Choose Edit from the dropdown.
+4. In the side window that opens, edit the file's filename and alt text.
+5. Once you're done, click the Save button.
+
+---
+
+## Unlink File from Products
+
+<PermissionsBadge permissions={["file:update"]} />
+
+If a product image uses a file, you can unlink the file from the product. This removes the image that uses the file from the product, but the file stays in storage.
+
+To unlink a file from a product:
+
+1. Go to the file's details page.
+2. In the References section, click the <InlineIcon Icon={EllipsisHorizontal} alt="three-dots" /> icon next to the product.
+3. Choose Unlink from the dropdown.
+4. Confirm unlinking the file by clicking the Unlink button in the pop-up.
+
+---
+
+## Manage File Metadata
+
+<PermissionsBadge permissions={["file:update"]} />
+
+Metadata is custom data that can be associated with the file in key-value pairs. This is usually used by developers for custom integrations or to store additional information about the file.
+
+To edit the file's metadata:
+
+1. Go to the file's details page.
+2. Click the <InlineIcon Icon={ArrowUpRightOnBox} alt="arrow" /> icon in the "Metadata" section.
+3. In the side window that opens:
+    - Manage the key-value pairs in the table.
+    - To add a new row of key-value pairs before or after a row:
+        - Hover over the row and click the <InlineIcon Icon={EllipsisVertical} alt="three-dots" /> icon at its end.
+        - Choose "Insert row above" or "Insert row below" from the dropdown.
+    - To delete a row of key-value pairs:
+        - Hover over the row and click the <InlineIcon Icon={EllipsisVertical} alt="three-dots" /> icon at its end.
+        - Choose "Delete row" from the dropdown.
+4. Once you're done, click the Save button.
+
+---
+
+## Delete File
+
+<PermissionsBadge permissions={["file:delete"]} />
+
+<Note type="warning">
+
+Deleting a file removes it from storage. This action is irreversible.
+
+</Note>
+
+You can't delete a file that's still in use, such as a file used by a product image. To delete it, first [unlink it from the products](#unlink-file-from-products) that use it.
+
+To delete a file:
+
+1. Go to Settings → Files.
+2. Click the <InlineIcon Icon={EllipsisHorizontal} alt="three-dots" /> icon in the file's row. Alternatively, go to the file's details page and click the <InlineIcon Icon={EllipsisHorizontal} alt="three-dots" /> icon in the first section's header.
+3. Choose Delete from the dropdown.
+4. Confirm the deletion by clicking the Delete button in the pop-up.

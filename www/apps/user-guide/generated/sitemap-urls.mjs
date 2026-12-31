@@ -51,6 +51,7 @@ export const sitemapUrls = [
   "/settings/developer/publishable-api-keys",
   "/settings/developer/secret-api-keys",
   "/settings/developer/workflows",
+  "/settings/files",
   "/settings/locations-and-shipping/locations",
   "/settings/locations-and-shipping",
   "/settings/locations-and-shipping/shipping-option-types",

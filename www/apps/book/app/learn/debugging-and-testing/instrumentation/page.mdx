@@ -232,6 +232,24 @@ Query parameters can hold personal data or secrets, such as search terms, email 
 
 </Note>
 
+### Traces in Cloud
+
+<Note>
+
+Exporting traces to Cloud is available since Medusa [v2.25.10](https://github.com/medusajs/medusa/releases/tag/v2.25.10).
+
+</Note>
+
+When Cloud traces your environment, `registerOtel` also exports your application's spans to Cloud, next to the exporter or span processors you pass to it. Cloud sets the environment variables that enable this on the environment, so you don't need to change your `instrumentation.ts` file or your Medusa configurations.
+
+Your exporter keeps receiving all traces as before. Medusa exports the spans to Cloud separately:
+
+- Medusa applies Cloud's service name and resource attributes to the spans sent to Cloud only. Your exporter still receives the `serviceName` you pass to `registerOtel`.
+- Cloud can sample a ratio of the traces. Medusa keeps or drops all spans of a trace together.
+- Medusa doesn't send your `OTEL_EXPORTER_OTLP_*` environment variables, such as headers or certificates, to Cloud. These variables only configure your own exporter.
+
+If you pass `spanProcessors: undefined` to `registerOtel` so that the OpenTelemetry SDK configures its span processors from `OTEL_*` environment variables, the SDK can't combine those processors with another one. In that case, Medusa only exports spans to Cloud while Cloud traces the environment.
+
 ---
 
 ## Test it Out
