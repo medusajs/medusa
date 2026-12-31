@@ -521,7 +521,7 @@ export class MigrationsExecutionPlanner implements ILinkMigrationsPlanner {
 
     try {
       const concurrency = parseInt(process.env.DB_MIGRATION_CONCURRENCY ?? "1")
-      await executeWithConcurrency(
+      const results = await executeWithConcurrency(
         actionPlan.map((action) => {
           return async () => {
             const lockKey = `db-link-migration:${action.tableName}`
@@ -555,6 +555,24 @@ export class MigrationsExecutionPlanner implements ILinkMigrationsPlanner {
         }),
         concurrency
       )
+
+      const failures = results
+        .map((result, index) =>
+          result.status === "rejected"
+            ? `${actionPlan[index].tableName}: ${
+                result.reason?.message ?? result.reason
+              }`
+            : null
+        )
+        .filter(Boolean)
+
+      if (failures.length) {
+        throw new Error(
+          `Failed to execute the link migrations for the following tables: ${failures.join(
+            ", "
+          )}`
+        )
+      }
     } finally {
       await orm.close(true)
       await lockOrm.close(true)

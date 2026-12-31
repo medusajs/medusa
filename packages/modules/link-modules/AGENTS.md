@@ -60,6 +60,8 @@ yarn test:integration        # needs Postgres
 
 - A definition that is not exported from `src/definitions/index.ts` is never loaded. `order-claim-payment-collection.ts` and `order-exchange-payment-collection.ts` currently exist but are not exported.
 - Any SQL diff containing `alter column` or `drop column` becomes a `notify` action and is never applied automatically; `executePlan` skips `noop` and `notify` unless the action is changed to `update` (`db:sync-links --execute-all` does that).
+- `executePlan` runs every action, then throws an error listing the tables whose action failed, so `db:migrate` / `db:sync-links` exit with code 1.
+- `extraColumns.defaultValue` is emitted as raw SQL (`defaultRaw`): a text default must be a quoted literal, e.g. `"'pending'"`.
 - Removing a link definition plans a `delete` (DROP TABLE) for its tracked table: `db:sync-links` prompts for it, `--execute-all` drops it, `--execute-safe` skips it.
 - `initialize()` errors are caught in `MedusaApp` and only logged as "Error initializing link modules."; `remoteLink` is then undefined.
 - Duplicate service keys throw "Link module ... already defined."
