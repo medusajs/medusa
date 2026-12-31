@@ -1,5 +1,16 @@
 # @medusajs/product
 
+## 2.25.10
+
+### Patch Changes
+
+- [#18488](https://github.com/medusajs/medusa/pull/18488) [`6fae3a9`](https://github.com/medusajs/medusa/commit/6fae3a92d292fc5d9d73be36c099c7e693265ec3) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(file,types,core-flows): record uploaded files as assets in the File module
+
+- [#18494](https://github.com/medusajs/medusa/pull/18494) [`be3c406`](https://github.com/medusajs/medusa/commit/be3c406e400732430e4ddc58f81976ff9cc63cb8) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(file,types,core-flows): add a workflow to relocate assets
+
+- Updated dependencies [[`c47a09a`](https://github.com/medusajs/medusa/commit/c47a09ab83e4ad3346882f008cb3e3b70e8c7651), [`89f1f63`](https://github.com/medusajs/medusa/commit/89f1f6352f7e131e6bd82ae6c59a75a9227c8125)]:
+  - @medusajs/framework@2.25.10
+
 ## 2.25.9
 
 ### Patch Changes

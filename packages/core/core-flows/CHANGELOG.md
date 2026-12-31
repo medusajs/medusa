@@ -1,5 +1,32 @@
 # @medusajs/core-flows
 
+## 2.25.10
+
+### Patch Changes
+
+- [#18488](https://github.com/medusajs/medusa/pull/18488) [`6fae3a9`](https://github.com/medusajs/medusa/commit/6fae3a92d292fc5d9d73be36c099c7e693265ec3) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(file,types,core-flows): record uploaded files as assets in the File module
+
+- [#18492](https://github.com/medusajs/medusa/pull/18492) [`aca5b5e`](https://github.com/medusajs/medusa/commit/aca5b5e8c8e595940e8fecbab6823e029edbf554) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(product,core-flows,types): clear product and variant thumbnails when their image is removed from the product
+
+  Updating a product's `images` without setting `thumbnail` now sets the product's and its variants' thumbnails to `null` when they point at a removed image, instead of keeping the stale URL. If the update is rolled back, the images and thumbnails are restored, including in batch updates. `FilterableProductVariantProps` now accepts `thumbnail`.
+
+- [#18693](https://github.com/medusajs/medusa/pull/18693) [`3b443cb`](https://github.com/medusajs/medusa/commit/3b443cbf22298ca6358aa90ab63de36c13e5cd12) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(core-flows): ship and cancel fulfillments without an inventory item
+
+- [#18694](https://github.com/medusajs/medusa/pull/18694) [`9e86f6d`](https://github.com/medusajs/medusa/commit/9e86f6d9bb1b3e0509a34af5ef3e0204549a1941) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(core-flows): link addresses created when updating stock locations
+
+- [#18723](https://github.com/medusajs/medusa/pull/18723) [`2807929`](https://github.com/medusajs/medusa/commit/28079293e2903f1704b30c8083d68db480895b07) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): lock the cart before fetching it when refreshing its details
+
+- [#18714](https://github.com/medusajs/medusa/pull/18714) [`40dcb30`](https://github.com/medusajs/medusa/commit/40dcb30a11ebd0d306245e36449f8d8a6d9dbd0b) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): lock payment collections that have no cart
+
+- [#18494](https://github.com/medusajs/medusa/pull/18494) [`be3c406`](https://github.com/medusajs/medusa/commit/be3c406e400732430e4ddc58f81976ff9cc63cb8) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(file,types,core-flows): add a workflow to relocate assets
+
+- [#18490](https://github.com/medusajs/medusa/pull/18490) [`efcf785`](https://github.com/medusajs/medusa/commit/efcf78599b1368c591282c6c5bc95650e3105096) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(core-flows,utils): add workflows and steps to update assets and manage their references
+
+- [#18493](https://github.com/medusajs/medusa/pull/18493) [`db35263`](https://github.com/medusajs/medusa/commit/db35263d0b6f67cbdd4e56262441e09d0872256f) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(core-flows,link-modules,types,utils,medusa): reference assets from the product images that use them
+
+- Updated dependencies [[`c47a09a`](https://github.com/medusajs/medusa/commit/c47a09ab83e4ad3346882f008cb3e3b70e8c7651), [`89f1f63`](https://github.com/medusajs/medusa/commit/89f1f6352f7e131e6bd82ae6c59a75a9227c8125)]:
+  - @medusajs/framework@2.25.10
+
 ## 2.25.9
 
 ### Patch Changes

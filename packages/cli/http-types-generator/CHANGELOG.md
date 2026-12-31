@@ -1,5 +1,7 @@
 # @medusajs/http-types-generator
 
+## 2.25.10
+
 ## 2.25.9
 
 ### Patch Changes

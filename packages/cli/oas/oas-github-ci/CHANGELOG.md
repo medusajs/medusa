@@ -1,5 +1,12 @@
 # @medusajs/oas-github-ci
 
+## 2.25.10
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/medusa-oas-cli@2.25.10
+
 ## 2.25.9
 
 ### Patch Changes

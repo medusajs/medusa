@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/payment-adyen",
-  "version": "2.25.9",
+  "version": "2.25.10",
   "description": "Adyen payment provider for Medusa",
   "main": "dist/index.js",
   "repository": {
@@ -32,10 +32,10 @@
     "watch": "yarn run -T tsc --watch"
   },
   "devDependencies": {
-    "@medusajs/framework": "2.25.9"
+    "@medusajs/framework": "2.25.10"
   },
   "peerDependencies": {
-    "@medusajs/framework": "2.25.9"
+    "@medusajs/framework": "2.25.10"
   },
   "dependencies": {
     "@adyen/api-library": "^32.2.0"

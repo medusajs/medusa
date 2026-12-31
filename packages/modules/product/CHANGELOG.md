@@ -1,5 +1,18 @@
 # @medusajs/product
 
+## 2.25.10
+
+### Patch Changes
+
+- [#18492](https://github.com/medusajs/medusa/pull/18492) [`aca5b5e`](https://github.com/medusajs/medusa/commit/aca5b5e8c8e595940e8fecbab6823e029edbf554) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(product,core-flows,types): clear product and variant thumbnails when their image is removed from the product
+
+  Updating a product's `images` without setting `thumbnail` now sets the product's and its variants' thumbnails to `null` when they point at a removed image, instead of keeping the stale URL. If the update is rolled back, the images and thumbnails are restored, including in batch updates. `FilterableProductVariantProps` now accepts `thumbnail`.
+
+- [#18493](https://github.com/medusajs/medusa/pull/18493) [`db35263`](https://github.com/medusajs/medusa/commit/db35263d0b6f67cbdd4e56262441e09d0872256f) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(core-flows,link-modules,types,utils,medusa): reference assets from the product images that use them
+
+- Updated dependencies [[`c47a09a`](https://github.com/medusajs/medusa/commit/c47a09ab83e4ad3346882f008cb3e3b70e8c7651), [`89f1f63`](https://github.com/medusajs/medusa/commit/89f1f6352f7e131e6bd82ae6c59a75a9227c8125)]:
+  - @medusajs/framework@2.25.10
+
 ## 2.25.9
 
 ### Patch Changes

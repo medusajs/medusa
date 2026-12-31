@@ -1,5 +1,11 @@
 # Change Log
 
+## 2.25.10
+
+### Patch Changes
+
+- [#18410](https://github.com/medusajs/medusa/pull/18410) [`c47a09a`](https://github.com/medusajs/medusa/commit/c47a09ab83e4ad3346882f008cb3e3b70e8c7651) Thanks [@peterlgh7](https://github.com/peterlgh7)! - feat(medusa,framework,deps,types,utils): registerOtel also exports spans to Medusa Cloud while Medusa Cloud traces the environment
+
 ## 2.25.9
 
 ## 2.25.8

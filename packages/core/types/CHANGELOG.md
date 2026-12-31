@@ -1,5 +1,29 @@
 # @medusajs/types
 
+## 2.25.10
+
+### Patch Changes
+
+- [#18491](https://github.com/medusajs/medusa/pull/18491) [`7c1390a`](https://github.com/medusajs/medusa/commit/7c1390a78004b5ef92bd86bbceac41692bd2d809) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(medusa,types,js-sdk): add admin asset API routes and return the asset of uploaded files
+
+- [#18488](https://github.com/medusajs/medusa/pull/18488) [`6fae3a9`](https://github.com/medusajs/medusa/commit/6fae3a92d292fc5d9d73be36c099c7e693265ec3) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(file,types,core-flows): record uploaded files as assets in the File module
+
+- [#16686](https://github.com/medusajs/medusa/pull/16686) [`e34422e`](https://github.com/medusajs/medusa/commit/e34422eb628a12401fa6013ad5dd9aadc0dcaf0d) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(types): make `code` optional and nullable on cart and order adjustment DTOs
+
+- [#18492](https://github.com/medusajs/medusa/pull/18492) [`aca5b5e`](https://github.com/medusajs/medusa/commit/aca5b5e8c8e595940e8fecbab6823e029edbf554) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(product,core-flows,types): clear product and variant thumbnails when their image is removed from the product
+
+  Updating a product's `images` without setting `thumbnail` now sets the product's and its variants' thumbnails to `null` when they point at a removed image, instead of keeping the stale URL. If the update is rolled back, the images and thumbnails are restored, including in batch updates. `FilterableProductVariantProps` now accepts `thumbnail`.
+
+- [#18495](https://github.com/medusajs/medusa/pull/18495) [`2a38897`](https://github.com/medusajs/medusa/commit/2a38897b068095d76dce25d82a8a13606711f06e) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(dashboard): offer to delete files left unused after removing product images
+
+- [#18410](https://github.com/medusajs/medusa/pull/18410) [`c47a09a`](https://github.com/medusajs/medusa/commit/c47a09ab83e4ad3346882f008cb3e3b70e8c7651) Thanks [@peterlgh7](https://github.com/peterlgh7)! - feat(medusa,framework,deps,types,utils): registerOtel also exports spans to Medusa Cloud while Medusa Cloud traces the environment
+
+- [#16856](https://github.com/medusajs/medusa/pull/16856) [`7d63c5e`](https://github.com/medusajs/medusa/commit/7d63c5edcf81ba237944e7a61aa7136fae446383) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(types, medusa): remove default billing and shipping address fields that aren't stored anywhere
+
+- [#18494](https://github.com/medusajs/medusa/pull/18494) [`be3c406`](https://github.com/medusajs/medusa/commit/be3c406e400732430e4ddc58f81976ff9cc63cb8) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(file,types,core-flows): add a workflow to relocate assets
+
+- [#18493](https://github.com/medusajs/medusa/pull/18493) [`db35263`](https://github.com/medusajs/medusa/commit/db35263d0b6f67cbdd4e56262441e09d0872256f) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(core-flows,link-modules,types,utils,medusa): reference assets from the product images that use them
+
 ## 2.25.9
 
 ### Patch Changes

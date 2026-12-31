@@ -1,5 +1,14 @@
 # @medusajs/ui
 
+## 4.3.17
+
+### Patch Changes
+
+- [#18683](https://github.com/medusajs/medusa/pull/18683) [`d39de74`](https://github.com/medusajs/medusa/commit/d39de749fccb602e51cef4d650af139c3bbd6c48) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(ui): keep the Calendar and DatePicker defaultValue on mount
+
+- Updated dependencies []:
+  - @medusajs/icons@2.25.10
+
 ## 4.3.16
 
 ### Patch Changes

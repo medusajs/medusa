@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/deps",
-  "version": "2.25.9",
+  "version": "2.25.10",
   "description": "Dependencies for Medusa",
   "main": "dist/index.js",
   "repository": {

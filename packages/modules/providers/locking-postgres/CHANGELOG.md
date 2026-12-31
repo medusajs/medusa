@@ -1,5 +1,14 @@
 # @medusajs/locking-postgres
 
+## 2.25.10
+
+### Patch Changes
+
+- [#18722](https://github.com/medusajs/medusa/pull/18722) [`b535a96`](https://github.com/medusajs/medusa/commit/b535a960a21b5cc365f3361ee6724d2e0ed99d76) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(locking-postgres): only let one of several parallel callers acquire a lock
+
+- Updated dependencies [[`c47a09a`](https://github.com/medusajs/medusa/commit/c47a09ab83e4ad3346882f008cb3e3b70e8c7651), [`89f1f63`](https://github.com/medusajs/medusa/commit/89f1f6352f7e131e6bd82ae6c59a75a9227c8125)]:
+  - @medusajs/framework@2.25.10
+
 ## 2.25.9
 
 ### Patch Changes

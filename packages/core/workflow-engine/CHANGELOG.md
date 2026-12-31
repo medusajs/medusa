@@ -1,5 +1,12 @@
 # @medusajs/workflow-engine
 
+## 2.25.10
+
+### Patch Changes
+
+- Updated dependencies [[`c47a09a`](https://github.com/medusajs/medusa/commit/c47a09ab83e4ad3346882f008cb3e3b70e8c7651), [`efcf785`](https://github.com/medusajs/medusa/commit/efcf78599b1368c591282c6c5bc95650e3105096), [`db35263`](https://github.com/medusajs/medusa/commit/db35263d0b6f67cbdd4e56262441e09d0872256f)]:
+  - @medusajs/utils@2.25.10
+
 ## 2.25.9
 
 ### Patch Changes

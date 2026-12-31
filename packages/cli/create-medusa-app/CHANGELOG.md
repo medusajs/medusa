@@ -1,5 +1,13 @@
 # Change Log
 
+## 2.25.10
+
+### Patch Changes
+
+- Updated dependencies [[`c47a09a`](https://github.com/medusajs/medusa/commit/c47a09ab83e4ad3346882f008cb3e3b70e8c7651)]:
+  - @medusajs/deps@2.25.10
+  - @medusajs/telemetry@2.25.10
+
 ## 2.25.9
 
 ### Patch Changes
