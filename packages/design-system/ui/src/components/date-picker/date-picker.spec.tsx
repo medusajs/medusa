@@ -4,6 +4,63 @@ import * as React from "react"
 import { DatePicker } from "./date-picker"
 
 describe("DatePicker", () => {
+  it.each([
+    ["day", ["2", "3", "2027"]],
+    ["minute", ["2", "3", "2027", "2", "15", "PM"]],
+  ] as const)(
+    "should display the new value when the value prop changes with %s granularity",
+    (granularity, expected) => {
+      const { rerender } = render(
+        <DatePicker
+          aria-label="Date"
+          granularity={granularity}
+          value={new Date(2026, 9, 1, 9, 10)}
+        />
+      )
+
+      rerender(
+        <DatePicker
+          aria-label="Date"
+          granularity={granularity}
+          value={new Date(2027, 1, 3, 14, 15)}
+        />
+      )
+
+      expect(
+        screen.getAllByRole("spinbutton").map((s) => s.textContent)
+      ).toEqual(expected)
+    }
+  )
+
+  it("should call onChange once when the parent stores the changed value", () => {
+    const onChange = vi.fn()
+
+    const Controlled = () => {
+      const [value, setValue] = React.useState<Date | null>(
+        new Date(2026, 9, 1)
+      )
+
+      return (
+        <DatePicker
+          aria-label="Date"
+          value={value}
+          onChange={(date) => {
+            onChange(date)
+            setValue(date)
+          }}
+        />
+      )
+    }
+
+    render(<Controlled />)
+
+    const day = screen.getAllByRole("spinbutton")[1]
+    fireEvent.keyDown(day, { key: "ArrowUp" })
+
+    expect(day.textContent).toEqual("2")
+    expect(onChange).toHaveBeenCalledTimes(1)
+  })
+
   it("should not call onChange when the value prop changes", () => {
     const onChange = vi.fn()
 
