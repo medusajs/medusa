@@ -1,3 +1,4 @@
+import { processPaymentWorkflow } from "@medusajs/core-flows"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { Modules } from "@medusajs/utils"
 import {
@@ -348,6 +349,104 @@ medusaIntegrationTestRunner({
         )
 
         expect(updated.status).toEqual(200)
+      })
+    })
+
+    describe("POST /store/payment-collections/:id/payment-sessions (payment collection without a cart)", () => {
+      let paymentModule
+      let paymentCollection
+      let paymentSession
+
+      const processAuthorizedWebhook = () =>
+        processPaymentWorkflow(getContainer()).run({
+          input: {
+            action: "authorized",
+            data: { session_id: paymentSession.id, amount: 150 },
+          },
+          throwOnError: false,
+        })
+
+      beforeEach(async () => {
+        paymentModule = getContainer().resolve(Modules.PAYMENT)
+
+        paymentCollection = await paymentModule.createPaymentCollections({
+          currency_code: "usd",
+          amount: 150,
+        })
+        ;({
+          payment_sessions: [paymentSession],
+        } = await initPaymentSession(paymentCollection.id))
+      })
+
+      afterEach(() => {
+        jest.restoreAllMocks()
+      })
+
+      it("doesn't authorize a session while it's being replaced", async () => {
+        const deletePaymentSession =
+          paymentModule.deletePaymentSession.bind(paymentModule)
+        let webhook
+
+        jest
+          .spyOn(paymentModule, "deletePaymentSession")
+          .mockImplementationOnce(async (...args) => {
+            webhook = processAuthorizedWebhook()
+            await new Promise((resolve) => setTimeout(resolve, 1000))
+            return await deletePaymentSession(...args)
+          })
+
+        const { payment_sessions } = await initPaymentSession(
+          paymentCollection.id
+        )
+        await webhook
+
+        expect(payment_sessions).toEqual([
+          expect.objectContaining({
+            id: expect.not.stringMatching(paymentSession.id),
+          }),
+        ])
+
+        const updated = await paymentModule.retrievePaymentCollection(
+          paymentCollection.id,
+          { relations: ["payments"] }
+        )
+        expect(updated.payments).toEqual([])
+        expect(updated.status).toEqual("not_paid")
+      })
+
+      it("rejects replacing a session while it's being authorized", async () => {
+        const authorizePaymentSession =
+          paymentModule.authorizePaymentSession.bind(paymentModule)
+        let replacement
+
+        jest
+          .spyOn(paymentModule, "authorizePaymentSession")
+          .mockImplementationOnce(async (...args) => {
+            replacement = initPaymentSession(paymentCollection.id).catch(
+              (e) => e
+            )
+            await new Promise((resolve) => setTimeout(resolve, 1000))
+            return await authorizePaymentSession(...args)
+          })
+
+        const { errors } = await processAuthorizedWebhook()
+        const error = await replacement
+
+        expect(errors).toEqual([])
+        expect(error.response?.status).toEqual(400)
+        expect(error.response.data.message).toEqual(
+          `Payment session with id: ${paymentSession.id} can't be replaced because it has an authorized or captured payment`
+        )
+
+        const sessions = await paymentModule.listPaymentSessions({
+          payment_collection_id: paymentCollection.id,
+        })
+        expect(sessions).toEqual([
+          expect.objectContaining({
+            id: paymentSession.id,
+            status: "authorized",
+          }),
+        ])
       })
     })
   },
