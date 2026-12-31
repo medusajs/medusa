@@ -9,14 +9,16 @@ import { RouteDrawer, useRouteModal } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
 import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { useUpdateCampaign } from "../../../../../hooks/api/campaigns"
+import { castNumber } from "../../../../../lib/cast-number"
 import { getCurrencySymbol } from "../../../../../lib/data/currencies"
+import { optionalFloat } from "../../../../../lib/validation"
 
 type EditCampaignBudgetFormProps = {
   campaign: AdminCampaign
 }
 
 const EditCampaignSchema = zod.object({
-  limit: zod.number().min(0).optional().nullable(),
+  limit: optionalFloat.nullable(),
 })
 
 export const EditCampaignBudgetForm = ({
@@ -38,7 +40,7 @@ export const EditCampaignBudgetForm = ({
     await mutateAsync(
       {
         budget: {
-          limit: data.limit ? data.limit : null,
+          limit: castNumber(data.limit ?? 0) || null,
         },
       },
       {
@@ -80,9 +82,7 @@ export const EditCampaignBudgetForm = ({
                             locale: getCurrencyInputLocale(i18n.language),
                           }}
                           min={0}
-                          onValueChange={(value) =>
-                            onChange(value ? parseInt(value) : null)
-                          }
+                          onValueChange={(value) => onChange(value ?? null)}
                           code={campaign.budget?.currency_code}
                           symbol={
                             campaign.budget?.currency_code

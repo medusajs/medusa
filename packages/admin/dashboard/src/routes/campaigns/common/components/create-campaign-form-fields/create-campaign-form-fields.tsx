@@ -322,9 +322,7 @@ export const CreateCampaignFormFields = ({
                         locale: getCurrencyInputLocale(i18n.language),
                       }}
                       min={0}
-                      onValueChange={(value) =>
-                        onChange(value ? parseInt(value) : "")
-                      }
+                      onValueChange={(value) => onChange(value ?? null)}
                       code={currencyValue}
                       symbol={
                         currencyValue ? getCurrencySymbol(currencyValue) : ""
