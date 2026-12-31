@@ -1,48 +1,29 @@
 import { HttpTypes } from "@medusajs/types"
 import { Container, Copy, Heading } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
-import { useNavigate } from "react-router-dom"
 
 import { SectionRow } from "../../../../../components/common/section"
 import { useDate } from "../../../../../hooks/use-date"
 import { formatFileSize } from "../../../../../lib/format-file-size"
-import { AssetActionMenu } from "../../../common/components/asset-action-menu"
 import { AssetProviderBadge } from "../../../common/components/asset-provider-badge"
-import { isPublicImage } from "../../../common/utils"
 
-type AssetGeneralSectionProps = {
+type AssetDetailsSectionProps = {
   asset: HttpTypes.AdminAsset
   activeProviderId: string
 }
 
-export const AssetGeneralSection = ({
+export const AssetDetailsSection = ({
   asset,
   activeProviderId,
-}: AssetGeneralSectionProps) => {
+}: AssetDetailsSectionProps) => {
   const { t } = useTranslation()
   const { getFullDate } = useDate()
-  const navigate = useNavigate()
 
   return (
     <Container className="divide-y p-0">
-      <div className="flex items-center justify-between gap-x-4 px-6 py-4">
-        <Heading className="truncate">{asset.filename}</Heading>
-        <AssetActionMenu
-          asset={asset}
-          activeProviderId={activeProviderId}
-          editTo="edit"
-          onDeleted={() => navigate("/settings/files", { replace: true })}
-        />
+      <div className="px-6 py-4">
+        <Heading level="h2">{t("general.details")}</Heading>
       </div>
-      {isPublicImage(asset) && (
-        <div className="bg-ui-bg-subtle flex justify-center px-6 py-4">
-          <img
-            src={asset.url}
-            alt={asset.alt_text ?? ""}
-            className="max-h-80 max-w-full rounded-md object-contain"
-          />
-        </div>
-      )}
       <SectionRow title={t("assets.fields.altText")} value={asset.alt_text} />
       <SectionRow title={t("fields.type")} value={asset.mime_type} />
       <SectionRow

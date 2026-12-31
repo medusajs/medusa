@@ -1,13 +1,14 @@
 import { CORE_LAYOUT_IDS } from "@medusajs/admin-shared"
 import { useLoaderData, useParams } from "react-router-dom"
 
-import { SingleColumnPageSkeleton } from "../../../components/common/skeleton"
+import { TwoColumnPageSkeleton } from "../../../components/common/skeleton"
 import {
   LayoutComposer,
   detailPageDefaultEntries,
 } from "../../../components/layout-composer"
 import { useAsset } from "../../../hooks/api/assets"
-import { AssetGeneralSection } from "./components/asset-general-section"
+import { AssetDetailsSection } from "./components/asset-details-section"
+import { AssetFileSection } from "./components/asset-file-section"
 import { AssetUsageSection } from "./components/asset-usage-section"
 import { assetLoader } from "./loader"
 
@@ -29,19 +30,26 @@ export const AssetDetail = () => {
   }
 
   if (!asset || !active_provider_id) {
-    return <SingleColumnPageSkeleton showJSON showMetadata sections={2} />
+    return (
+      <TwoColumnPageSkeleton
+        mainSections={2}
+        sidebarSections={1}
+        showJSON
+        showMetadata
+      />
+    )
   }
 
   return (
     <LayoutComposer
       widgetsZonePrefix="asset.details"
-      preferredLayoutId={CORE_LAYOUT_IDS.SINGLE_COLUMN}
+      preferredLayoutId={CORE_LAYOUT_IDS.TWO_COLUMN}
       data={asset}
       sections={{
         main: (
           <>
-            <LayoutComposer.Entry id="AssetGeneralSection">
-              <AssetGeneralSection
+            <LayoutComposer.Entry id="AssetFileSection">
+              <AssetFileSection
                 asset={asset}
                 activeProviderId={active_provider_id}
               />
@@ -51,6 +59,14 @@ export const AssetDetail = () => {
             </LayoutComposer.Entry>
             {detailPageDefaultEntries(asset)}
           </>
+        ),
+        side: (
+          <LayoutComposer.Entry id="AssetDetailsSection">
+            <AssetDetailsSection
+              asset={asset}
+              activeProviderId={active_provider_id}
+            />
+          </LayoutComposer.Entry>
         ),
       }}
     />
