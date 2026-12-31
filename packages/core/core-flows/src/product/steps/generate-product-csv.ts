@@ -124,6 +124,7 @@ export const generateProductCsvStep = createStep(
       filename,
       mimeType: "text/csv",
       content: csvContent,
+      track: false,
     })
 
     return new StepResponse(
