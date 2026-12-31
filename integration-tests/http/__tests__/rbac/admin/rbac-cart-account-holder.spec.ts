@@ -104,6 +104,42 @@ medusaIntegrationTestRunner({
         expect(restricted.shipping_methods[0].shipping_option).toBeUndefined()
       })
 
+      it("removes payment sessions requested through malformed field paths", async () => {
+        const restrictedHeaders = await loginWithPolicies([
+          "payment:read",
+          "payment_collection:read",
+        ])
+        const getPayment = async (fields: string, headers) =>
+          (
+            await api.get(
+              `/admin/payments?fields=${encodeURIComponent(fields)}`,
+              headers
+            )
+          ).data.payments[0]
+
+        const full = await getPayment(
+          "id,*payment_collection.payment_sessions",
+          adminHeaders
+        )
+        expect(full.payment_collection.payment_sessions).toHaveLength(1)
+
+        for (const field of [
+          "payment_collection.payment_sessions:.id",
+          "*payment_collection.payment_sessions:",
+          "*.payment_collection.payment_sessions",
+          ".payment_collection.payment_sessions.id",
+        ]) {
+          const restricted = await getPayment(
+            `id,*payment_collection,${field}`,
+            restrictedHeaders
+          )
+          expect(restricted.payment_collection.id).toEqual(
+            full.payment_collection.id
+          )
+          expect(restricted.payment_collection.payment_sessions).toBeUndefined()
+        }
+      })
+
       it("removes payment account holders from customers", async () => {
         const container = getContainer()
         const customer = (

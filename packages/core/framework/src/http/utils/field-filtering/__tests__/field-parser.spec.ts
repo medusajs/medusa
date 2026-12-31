@@ -35,4 +35,44 @@ describe("FieldParser", () => {
     expect(Object.prototype["polluted"]).toBeUndefined()
     expect(Object.prototype.toString).toBe(protoFn)
   })
+
+  it.each([
+    "variants:.sku",
+    "variants:ref.sku",
+    "options.product.variants:.sku",
+    "*variants:",
+    "variants:.*",
+    "*.variants",
+    "+*.variants",
+    "*.variants.sku",
+    ".variants.sku",
+    "options..variants.sku",
+    "options.*.variants",
+    "options.*variants.sku",
+    "**variants",
+  ])("drops the malformed field path %s", (field) => {
+    const { fields, starFields } = FieldParser.parse(`handle,${field}`, [
+      "title",
+    ])
+
+    expect(Array.from(fields)).toEqual(["handle", "id"])
+    expect(Array.from(starFields)).toEqual([])
+  })
+
+  it.each(["*variants.options", "variants.options.*", "+*variants.options"])(
+    "keeps the relation selected in full by %s",
+    (field) => {
+      const { fields, starFields } = FieldParser.parse(field, ["title"])
+
+      expect(Array.from(fields)).toEqual(["title", "id"])
+      expect(Array.from(starFields)).toEqual(["variants.options"])
+    }
+  )
+
+  it("keeps a lone star", () => {
+    const { fields, starFields } = FieldParser.parse("*", ["title"])
+
+    expect(Array.from(fields)).toEqual(["title", "id"])
+    expect(Array.from(starFields)).toEqual([""])
+  })
 })
