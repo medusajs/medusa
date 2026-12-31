@@ -1,7 +1,10 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
+import { Modules } from "@medusajs/utils"
 import {
   adminHeaders,
   createAdminUser,
+  generatePublishableKey,
+  generateStoreHeaders,
 } from "../../../../helpers/create-admin-user"
 import { createOrderSeeder } from "../../fixtures/order"
 
@@ -110,6 +113,46 @@ medusaIntegrationTestRunner({
         expect(data.payment.captures).toEqual([
           expect.objectContaining({ created_by: adminUser.id }),
         ])
+      })
+
+      it("rejects replacing the payment session while the collection is being marked as paid", async () => {
+        const container = getContainer()
+        const publishableKey = await generatePublishableKey(container)
+        const storeHeaders = generateStoreHeaders({ publishableKey })
+        const collection = await createCollection()
+
+        const paymentModule = container.resolve(Modules.PAYMENT)
+        const authorizePaymentSession =
+          paymentModule.authorizePaymentSession.bind(paymentModule)
+        let replacement
+
+        const authorizeSpy = jest
+          .spyOn(paymentModule, "authorizePaymentSession")
+          .mockImplementationOnce(async (...args) => {
+            replacement = api
+              .post(
+                `/store/payment-collections/${collection.id}/payment-sessions`,
+                { provider_id: "pp_system_default" },
+                storeHeaders
+              )
+              .catch((e) => e)
+            await new Promise((resolve) => setTimeout(resolve, 1000))
+            return await authorizePaymentSession(...args)
+          })
+
+        const response = await api
+          .post(
+            `/admin/payment-collections/${collection.id}/mark-as-paid`,
+            { order_id: order.id },
+            adminHeaders
+          )
+          .catch((e) => e.response)
+        const error = await replacement
+        authorizeSpy.mockRestore()
+
+        expect(response.status).toEqual(200)
+        expect(response.data.payment_collection.status).toEqual("completed")
+        expect(error.response?.status).toEqual(400)
       })
     })
   },
