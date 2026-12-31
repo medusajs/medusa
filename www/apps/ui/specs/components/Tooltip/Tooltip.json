@@ -48,7 +48,7 @@
           }
         ]
       },
-      "description": "The side to position the tooltip.\n\n",
+      "description": "The side to position the tooltip.",
       "defaultValue": {
         "value": "top",
         "computed": false

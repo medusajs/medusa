@@ -40,7 +40,7 @@
       "required": false
     },
     "disabled": {
-      "description": "Whether the input is disabled.\n\n\n",
+      "description": "Whether the input is disabled.",
       "tsType": {
         "name": "boolean"
       },
