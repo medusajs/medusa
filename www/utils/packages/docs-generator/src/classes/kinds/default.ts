@@ -370,10 +370,11 @@ class DefaultKindGenerator<T extends ts.Node = ts.Node> {
 
       const hasPrivateOrProtected = (
         declaration.modifiers as ts.NodeArray<ts.Modifier>
-      ).find((modifier) => {
-        modifier.kind === ts.SyntaxKind.PrivateKeyword ||
+      ).some(
+        (modifier) =>
+          modifier.kind === ts.SyntaxKind.PrivateKeyword ||
           modifier.kind === ts.SyntaxKind.ProtectedKeyword
-      })
+      )
 
       if (!hasPrivateOrProtected) {
         return false

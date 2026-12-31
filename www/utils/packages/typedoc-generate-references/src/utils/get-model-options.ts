@@ -11,16 +11,17 @@ export default function getModelOptions({
   typedocOptions = {},
 }: Options): Partial<TypeDocOptions> {
   const entryPath = `packages/modules/${moduleName}/src/models/index.ts`
+  const diagramPath = typedocOptions.entryPoints?.[0] || entryPath
 
   return getOptions({
     entryPointPath: entryPath,
     name: `${moduleName}-models`,
     tsConfigName: `${moduleName}.json`,
     generateModelsDiagram: true,
-    diagramAddToFile: entryPath,
+    diagramAddToFile: diagramPath,
     resolveDmlRelations: true,
     generateDMLsDiagram: true,
-    diagramDMLAddToFile: entryPath,
+    diagramDMLAddToFile: diagramPath,
     normalizeDmlTypes: true,
     ...typedocOptions,
   })

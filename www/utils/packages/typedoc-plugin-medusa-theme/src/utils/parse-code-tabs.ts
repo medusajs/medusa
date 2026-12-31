@@ -6,6 +6,7 @@ import type {
 } from "types"
 
 const CODE_TAB_RE = /<CodeTab\s+([^>]*?)>([\s\S]*?)<\/CodeTab>/g
+const FENCED_BLOCK_RE = /^[ \t]*```[^\n]*\n[\s\S]*?^[ \t]*```[ \t]*$/gm
 const FENCE_RE = /```(\w+)?([^\n]*)\n([\s\S]*?)```/
 
 function getAttr(attrs: string, name: string): string | undefined {
@@ -255,6 +256,18 @@ function buildConstructs(): Construct[] {
   ]
 }
 
+/** The start and end indexes of the closed fenced code blocks. */
+function getFencedRanges(content: string): [number, number][] {
+  return [...content.matchAll(FENCED_BLOCK_RE)].map((match) => [
+    match.index,
+    match.index + match[0].length,
+  ])
+}
+
+function isFenced(ranges: [number, number][], index: number): boolean {
+  return ranges.some(([start, end]) => index >= start && index < end)
+}
+
 /** Finds the end index (just past `>`) of a self-closing/opening JSX tag. */
 function findTagEnd(content: string, idx: number): number {
   let inStr = false
@@ -270,6 +283,12 @@ function findTagEnd(content: string, idx: number): number {
     if (c === '"' || c === "'") {
       inStr = true
       quote = c
+    } else if (c === "{") {
+      const expression = extractBraceExpression(content, i)
+      if (!expression) {
+        return -1
+      }
+      i = expression.end - 1
     } else if (c === ">") {
       return i + 1
     }
@@ -286,6 +305,8 @@ function proseToBlocks(content: string): DocBlock[] {
 
   const blocks: DocBlock[] = []
   const lines = trimmed.split("\n")
+  const fencedRanges = getFencedRanges(trimmed)
+  let lineStart = 0
   let buffer: string[] = []
 
   const flush = () => {
@@ -297,7 +318,10 @@ function proseToBlocks(content: string): DocBlock[] {
   }
 
   for (const line of lines) {
-    const heading = /^(#{1,6})\s+(.*)$/.exec(line)
+    const heading = isFenced(fencedRanges, lineStart)
+      ? null
+      : /^(#{1,6})\s+(.*)$/.exec(line)
+    lineStart += line.length + 1
     if (heading) {
       flush()
       const text = heading[2].trim()
@@ -339,6 +363,7 @@ export function splitContentBlocks(content: string): DocBlock[] {
   }
 
   const constructs = buildConstructs()
+  const fencedRanges = getFencedRanges(trimmed)
   const blocks: DocBlock[] = []
   let cursor = 0
 
@@ -347,7 +372,10 @@ export function splitContentBlocks(content: string): DocBlock[] {
     let best: { construct: Construct; index: number } | null = null
     for (const construct of constructs) {
       construct.re.lastIndex = cursor
-      const match = construct.re.exec(trimmed)
+      let match = construct.re.exec(trimmed)
+      while (match && isFenced(fencedRanges, match.index)) {
+        match = construct.re.exec(trimmed)
+      }
       if (match && (!best || match.index < best.index)) {
         best = { construct, index: match.index }
       }

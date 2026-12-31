@@ -56,6 +56,41 @@ jobs:
           # TODO change once we have actual URLs
           NEXT_PUBLIC_USER_GUIDE_URL: "http://example.com"
 
+  utils-test:
+    timeout-minutes: 20
+    if: ${{ startsWith(github.head_ref, 'docs/') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cancel Previous Runs
+        uses: styfle/cancel-workflow-action@0.11.0
+        with:
+          access_token: ${{ github.token }}
+
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          check-latest: true
+
+      - name: Install Workspace dependencies
+        working-directory: www
+        run: yarn install
+
+      - name: Build packages
+        working-directory: www
+        run: yarn build:packages
+
+      - name: Install Utils dependencies
+        working-directory: www/utils
+        run: ./ci-install.sh
+
+      - name: Run Tests
+        working-directory: www/utils
+        run: yarn test
+
   vale-book:
     # reviewdog errors when a PR changes more than 300 files.
     if: >-

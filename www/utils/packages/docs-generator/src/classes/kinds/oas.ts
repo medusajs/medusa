@@ -650,7 +650,7 @@ class OasKindGenerator extends FunctionKindGenerator {
     // update request schema
     const existingRequestBodySchema = (
       oas.requestBody as OpenAPIV3.RequestBodyObject
-    )?.content?.["application/json"].schema as OpenApiSchema
+    )?.content?.["application/json"]?.schema as OpenApiSchema
     const updatedRequestSchema = this.updateSchema({
       oldSchema: existingRequestBodySchema,
       newSchema: requestSchema,
@@ -1780,7 +1780,11 @@ class OasKindGenerator extends FunctionKindGenerator {
           })
         } else {
           // the item itself is the enum member so add it to the array
-          enumMembers.push(itemType.symbol.getName())
+          enumMembers.push(
+            itemType.isLiteral()
+              ? itemType.value.toString()
+              : itemType.symbol.getName()
+          )
         }
         return {
           type: "string",
@@ -1877,7 +1881,11 @@ class OasKindGenerator extends FunctionKindGenerator {
 
         if (allLiteral) {
           return {
-            type: "string",
+            type: cleanedUpTypes.every((unionType) =>
+              unionType.isNumberLiteral()
+            )
+              ? "number"
+              : "string",
             description,
             deprecated: isDeprecated,
             enum: cleanedUpTypes.map(
@@ -2175,10 +2183,14 @@ class OasKindGenerator extends FunctionKindGenerator {
           })
         }
 
+        const required =
+          requiredProperties.length > 0 ? requiredProperties : undefined
+
         if (Object.values(properties).length) {
           if (isAdditionalProperties) {
             objSchema.additionalProperties = {
               type: "object",
+              required,
               properties,
             }
           } else {
@@ -2186,8 +2198,7 @@ class OasKindGenerator extends FunctionKindGenerator {
           }
         }
 
-        objSchema.required =
-          requiredProperties.length > 0 ? requiredProperties : undefined
+        objSchema.required = isAdditionalProperties ? undefined : required
 
         if (saveSchema && objSchema["x-schemaName"]) {
           // add object to schemas to be created

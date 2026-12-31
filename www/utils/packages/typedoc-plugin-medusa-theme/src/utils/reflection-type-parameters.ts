@@ -209,7 +209,8 @@ export function getReflectionTypeParameters({
       })
       if (
         reflectionType.elementType.type === "reference" &&
-        elementTypeItem.length === 1
+        elementTypeItem.length === 1 &&
+        elementTypeItem[0].name === reflectionType.elementType.name
       ) {
         componentItem[parentKey - 1].children?.push(
           ...(elementTypeItem[0].children || [])

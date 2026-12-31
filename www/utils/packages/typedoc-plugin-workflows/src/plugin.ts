@@ -10,9 +10,13 @@ import {
   ParameterType,
   ReflectionKind,
   SignatureReflection,
+  SomeType,
 } from "typedoc"
 import ts, { SyntaxKind, VariableStatement } from "typescript"
-import { WorkflowManager, WorkflowDefinition } from "@medusajs/framework/orchestration"
+import {
+  WorkflowManager,
+  WorkflowDefinition,
+} from "@medusajs/framework/orchestration"
 import Helper, { WORKFLOW_AS_STEP_SUFFIX } from "./utils/helper.js"
 import {
   findReflectionInNamespaces,
@@ -20,6 +24,7 @@ import {
   isWorkflowStep,
   addTagsToReflection,
   getResolvedResourcesOfStep,
+  getTypeChildren,
   getUniqueStrArray,
   getWorkflowInputType,
 } from "utils"
@@ -192,47 +197,50 @@ class WorkflowsPlugin {
         return
       }
 
-      const initializerName = this.helper.normalizeName(
-        initializer.expression.getText()
-      )
+      let hasSteps = false
 
-      if (initializerName === "when") {
-        const { resources: whenResources } = this.parseWhenStep({
-          initializer,
-          parentReflection,
-          context,
-          workflow,
-          stepDepth,
-          workflowReflection,
-          constructorFn,
-        })
-        resources.push(...whenResources)
-      } else {
-        const steps = this.parseSteps({
-          initializer,
+      this.getParallelInitializers(initializer).forEach((stepInitializer) => {
+        const initializerName = this.helper.normalizeName(
+          stepInitializer.expression.getText()
+        )
+
+        if (initializerName === "when") {
+          const { resources: whenResources } = this.parseWhenStep({
+            initializer: stepInitializer,
+            parentReflection,
+            context,
+            workflow,
+            stepDepth,
+            workflowReflection,
+            constructorFn,
+          })
+          resources.push(...whenResources)
+          hasSteps = true
+          return
+        }
+
+        this.parseSteps({
+          initializer: stepInitializer,
           context,
           workflow,
           workflowVarName: parentReflection.name,
           workflowReflection,
           workflowComments: parentReflection.comment?.blockTags,
           constructorFn,
-        })
-
-        if (!steps.length) {
-          return
-        }
-
-        steps.forEach((step) => {
+        }).forEach((step) => {
           this.createStepDocumentReflection({
             ...step,
             depth: stepDepth,
             parentReflection,
           })
           resources.push(...step.resources)
+          hasSteps = true
         })
-      }
+      })
 
-      stepDepth++
+      if (hasSteps) {
+        stepDepth++
+      }
     })
 
     const uniqueResources = addTagsToReflection(parentReflection, [
@@ -277,18 +285,10 @@ class WorkflowsPlugin {
     )
 
     if (initializerName === "parallelize") {
-      if (!initializer.arguments.length) {
-        return steps
-      }
-
-      initializer.arguments.forEach((argument) => {
-        if (!ts.isCallExpression(argument)) {
-          return
-        }
-
+      this.getParallelInitializers(initializer).forEach((stepInitializer) => {
         steps.push(
           ...this.parseSteps({
-            initializer: argument,
+            initializer: stepInitializer,
             context,
             workflow,
             workflowVarName,
@@ -329,6 +329,7 @@ class WorkflowsPlugin {
               stepId,
               context,
               inputSymbol: hookArgumetSymbol,
+              inputNode: initializer.arguments[1],
               workflowName: workflowVarName,
               workflowComments,
               workflowReflection: workflowReflection.parent,
@@ -379,14 +380,17 @@ class WorkflowsPlugin {
         stepId &&
         stepType &&
         stepReflection &&
-        workflow?.handlers_.get(stepId)
+        workflow &&
+        [stepId, this.helper.getConfiguredName(initializer)].some(
+          (id) => id && workflow.handlers_.has(id)
+        )
       ) {
         steps.push({
           stepReflection,
           stepType,
           resources,
         })
-        if (stepId?.endsWith(WORKFLOW_AS_STEP_SUFFIX)) {
+        if (stepId.endsWith(WORKFLOW_AS_STEP_SUFFIX)) {
           this.updateAddTagsAfterParsingMap(workflowReflection, {
             id: workflow.id,
             workflowId: stepId,
@@ -475,10 +479,20 @@ class WorkflowsPlugin {
       ])
     )
 
-    // Handles then with a single return statment rather than a block
-    if (ts.isCallExpression(thenInitializer.arguments[0].body)) {
+    const thenBody = thenInitializer.arguments[0].body
+    const thenInitializers = ts.isBlock(thenBody)
+      ? thenBody.statements.map((statement) =>
+          this.getInitializerOfNode(statement)
+        )
+      : [this.getInitializerOfExpression(thenBody)]
+
+    thenInitializers.forEach((initializer) => {
+      if (!initializer) {
+        return
+      }
+
       this.parseSteps({
-        initializer: thenInitializer.arguments[0].body,
+        initializer,
         context,
         workflow,
         workflowVarName: parentReflection.name,
@@ -493,35 +507,7 @@ class WorkflowsPlugin {
 
         resources.push(...step.resources)
       })
-    } else {
-      const thenStatements = (thenInitializer.arguments[0].body as ts.Block)
-        .statements
-
-      thenStatements.forEach((statement) => {
-        const initializer = this.getInitializerOfNode(statement)
-
-        if (!initializer) {
-          return
-        }
-
-        this.parseSteps({
-          initializer,
-          context,
-          workflow,
-          workflowVarName: parentReflection.name,
-          workflowReflection,
-          ...rest,
-        }).forEach((step) => {
-          this.createStepDocumentReflection({
-            ...step,
-            depth: stepDepth,
-            parentReflection: documentReflection,
-          })
-
-          resources.push(...step.resources)
-        })
-      })
-    }
+    })
 
     if (documentReflection.children?.length) {
       parentReflection.documents?.push(documentReflection)
@@ -542,6 +528,7 @@ class WorkflowsPlugin {
     stepId,
     context,
     inputSymbol,
+    inputNode,
     workflowName,
     workflowComments,
     workflowReflection,
@@ -549,6 +536,7 @@ class WorkflowsPlugin {
     stepId: string
     context: Context
     inputSymbol: ts.Symbol
+    inputNode: ts.Expression
     workflowName: string
     workflowComments?: CommentTag[]
     workflowReflection: DeclarationReflection
@@ -611,38 +599,39 @@ class WorkflowsPlugin {
         context.createSymbolReference(inputSymbol, context)
       : context.createSymbolReference(inputSymbol, context)
 
+    let inputNames: string[] | undefined
+    if (parameter.type.type === "reference" && !parameter.type.reflection) {
+      const convertedInput = this.convertHookInput({ inputNode, context })
+      parameter.type = convertedInput.type
+      inputNames = convertedInput.propertyNames
+      this.addHookInputComment(parameter)
+    }
+
     if (parameter.type.type === "reference") {
       if (parameter.type.name === "__object") {
         parameter.type.name = "object"
         parameter.type.qualifiedName = "object"
 
-        if (!parameter.comment?.summary) {
-          parameter.comment = new Comment()
-          parameter.comment.summary = [
-            {
-              kind: "text",
-              text: "The input data for the hook.",
-            },
-          ]
-        }
+        this.addHookInputComment(parameter)
       }
+    }
 
-      if (parameter.type.reflection instanceof DeclarationReflection) {
-        const additionalDataChild = parameter.type.reflection.children?.find(
-          (child) => child.name === "additional_data"
-        )
+    const inputChildren = getTypeChildren({
+      reflectionType: parameter.type,
+      project: context.project,
+    })
+    const additionalDataChild = inputChildren.find(
+      (child) => child.name === "additional_data"
+    )
 
-        if (additionalDataChild) {
-          additionalDataChild.comment =
-            additionalDataChild.comment || new Comment()
-          additionalDataChild.comment.summary = [
-            {
-              kind: "text",
-              text: "Additional data that can be passed through the `additional_data` property in HTTP requests.\nLearn more in [this documentation](https://docs.medusajs.com/learn/fundamentals/api-routes/additional-data).",
-            },
-          ]
-        }
-      }
+    if (additionalDataChild) {
+      additionalDataChild.comment = additionalDataChild.comment || new Comment()
+      additionalDataChild.comment.summary = [
+        {
+          kind: "text",
+          text: "Additional data that can be passed through the `additional_data` property in HTTP requests.\nLearn more in [this documentation](https://docs.medusajs.com/learn/fundamentals/api-routes/additional-data).",
+        },
+      ]
     }
 
     signatureReflection.parameters = []
@@ -660,7 +649,8 @@ class WorkflowsPlugin {
           text: this.examplesHelper.generateHookExample({
             hookName: stepId,
             workflowName,
-            parameter,
+            packageName: this.helper.getWorkflowPackageName(workflowReflection),
+            inputNames: inputNames || inputChildren.map((child) => child.name),
           }),
         },
       ])
@@ -674,6 +664,56 @@ class WorkflowsPlugin {
     }
 
     return declarationReflection
+  }
+
+  /**
+   * Converts a hook's input when the project doesn't have a reflection for it.
+   * For example, if the workflow doesn't return the hook or it's explicitly typed.
+   *
+   * @param param0 - The input's details.
+   * @returns The input's type and the names of its properties.
+   */
+  convertHookInput({
+    inputNode,
+    context,
+  }: {
+    inputNode: ts.Expression
+    context: Context
+  }): { type: SomeType; propertyNames: string[] } {
+    const sourceFile = inputNode.getSourceFile()
+    const program = context.programs.find(
+      (program) => program.getSourceFile(sourceFile.fileName) === sourceFile
+    )
+
+    context.setActiveProgram(program)
+    try {
+      const type = context.checker.getTypeAtLocation(inputNode)
+      const workflowDataType =
+        type.aliasSymbol?.name === "WorkflowData"
+          ? type.aliasTypeArguments?.[0]
+          : undefined
+      const inputType = workflowDataType || type
+
+      return {
+        type: context.converter.convertType(context, inputType),
+        propertyNames: inputType.getProperties().map(({ name }) => name),
+      }
+    } finally {
+      context.setActiveProgram(undefined)
+    }
+  }
+
+  addHookInputComment(parameter: ParameterReflection) {
+    if (parameter.comment?.summary) {
+      return
+    }
+
+    parameter.comment = new Comment([
+      {
+        kind: "text",
+        text: "The input data for the hook.",
+      },
+    ])
   }
 
   /**
@@ -733,7 +773,7 @@ class WorkflowsPlugin {
       case SyntaxKind.CallExpression:
         initializer = node as ts.CallExpression
         break
-      case SyntaxKind.VariableStatement:
+      case SyntaxKind.VariableStatement: {
         const variableInitializer = (node as VariableStatement).declarationList
           .declarations[0].initializer
 
@@ -743,12 +783,19 @@ class WorkflowsPlugin {
 
         initializer = this.findCallExpression(variableInitializer)
         break
-      case SyntaxKind.ExpressionStatement:
-        const statementInitializer = (node as ts.ExpressionStatement).expression
+      }
+      case SyntaxKind.ExpressionStatement: {
+        const statementExpression = (node as ts.ExpressionStatement).expression
+        const statementInitializer =
+          ts.isBinaryExpression(statementExpression) &&
+          statementExpression.operatorToken.kind === SyntaxKind.EqualsToken
+            ? statementExpression.right
+            : statementExpression
 
         initializer = this.findCallExpression(statementInitializer)
         break
-      case SyntaxKind.ReturnStatement:
+      }
+      case SyntaxKind.ReturnStatement: {
         let returnInitializer = (node as ts.ReturnStatement).expression
 
         if (
@@ -769,9 +816,43 @@ class WorkflowsPlugin {
         initializer = this.findCallExpression(returnInitializer)
 
         break
+      }
     }
 
     return initializer ? this.cleanUpInitializer(initializer) : undefined
+  }
+
+  /**
+   * Gets the initializer in an expression, if available.
+   *
+   * @param expression - The expression to search in.
+   * @returns The initializer, if found.
+   */
+  getInitializerOfExpression(
+    expression: ts.Expression
+  ): ts.CallExpression | undefined {
+    const initializer = this.findCallExpression(expression)
+
+    return initializer ? this.cleanUpInitializer(initializer) : undefined
+  }
+
+  /**
+   * Gets the initializers that `parallelize` runs together. Any other initializer is returned as-is.
+   *
+   * @param initializer - The initializer to get the parallel initializers of.
+   * @returns The initializers.
+   */
+  getParallelInitializers(initializer: ts.CallExpression): ts.CallExpression[] {
+    if (
+      this.helper.normalizeName(initializer.expression.getText()) !==
+      "parallelize"
+    ) {
+      return [initializer]
+    }
+
+    return initializer.arguments
+      .map((argument) => this.getInitializerOfExpression(argument))
+      .filter((argument) => argument !== undefined)
   }
 
   /**
@@ -881,9 +962,9 @@ class WorkflowsPlugin {
       keys = Object.keys(this.addTagsAfterParsing)
     }
 
-    do {
+    while (keys.length > 0) {
       handleForWorkflow(keys[0], this.addTagsAfterParsing[keys[0]])
-    } while (keys.length > 0)
+    }
   }
 
   getHookArgumentSymbol({
