@@ -5089,7 +5089,7 @@ medusaIntegrationTestRunner({
             )
           })
 
-          it("should complete a cart that spans two shipping profiles when each profile has a shipping method", async () => {
+          it("should reserve items at the stock locations of their selected shipping profiles", async () => {
             // --- Profile A setup ---
             const stockLocationA = (
               await api.post(
@@ -5159,6 +5159,14 @@ medusaIntegrationTestRunner({
               )
             ).data.shipping_option
 
+            const inventoryItemA = (
+              await api.post(
+                `/admin/inventory-items`,
+                { sku: "inventory-profile-a" },
+                adminHeaders
+              )
+            ).data.inventory_item
+
             const productA = (
               await api.post(
                 `/admin/products`,
@@ -5171,7 +5179,13 @@ medusaIntegrationTestRunner({
                       title: "One",
                       sku: "product-a-sku",
                       options: { Size: "One" },
-                      manage_inventory: false,
+                      manage_inventory: true,
+                      inventory_items: [
+                        {
+                          inventory_item_id: inventoryItemA.id,
+                          required_quantity: 1,
+                        },
+                      ],
                       prices: [{ amount: 1000, currency_code: "usd" }],
                     },
                   ],
@@ -5250,6 +5264,14 @@ medusaIntegrationTestRunner({
               )
             ).data.shipping_option
 
+            const inventoryItemB = (
+              await api.post(
+                `/admin/inventory-items`,
+                { sku: "inventory-profile-b" },
+                adminHeaders
+              )
+            ).data.inventory_item
+
             const productB = (
               await api.post(
                 `/admin/products`,
@@ -5262,7 +5284,13 @@ medusaIntegrationTestRunner({
                       title: "One",
                       sku: "product-b-sku",
                       options: { Size: "One" },
-                      manage_inventory: false,
+                      manage_inventory: true,
+                      inventory_items: [
+                        {
+                          inventory_item_id: inventoryItemB.id,
+                          required_quantity: 1,
+                        },
+                      ],
                       prices: [{ amount: 2000, currency_code: "usd" }],
                     },
                   ],
@@ -5271,6 +5299,18 @@ medusaIntegrationTestRunner({
                 adminHeaders
               )
             ).data.product
+
+            // Both warehouses can fulfill either item, so availability alone
+            // cannot distinguish the intended reservation location.
+            for (const inventoryItem of [inventoryItemA, inventoryItemB]) {
+              for (const stockLocation of [stockLocationA, stockLocationB]) {
+                await api.post(
+                  `/admin/inventory-items/${inventoryItem.id}/location-levels`,
+                  { location_id: stockLocation.id, stocked_quantity: 10 },
+                  adminHeaders
+                )
+              }
+            }
 
             // --- Cart with items from both profiles ---
             const cart = (
@@ -5342,6 +5382,25 @@ medusaIntegrationTestRunner({
                 id: expect.any(String),
                 shipping_total: 1500,
               })
+            )
+
+            const reservations = (
+              await api.get(`/admin/reservations`, adminHeaders)
+            ).data.reservations
+
+            expect(reservations).toEqual(
+              expect.arrayContaining([
+                expect.objectContaining({
+                  inventory_item_id: inventoryItemA.id,
+                  location_id: stockLocationA.id,
+                  quantity: 1,
+                }),
+                expect.objectContaining({
+                  inventory_item_id: inventoryItemB.id,
+                  location_id: stockLocationB.id,
+                  quantity: 1,
+                }),
+              ])
             )
           })
 

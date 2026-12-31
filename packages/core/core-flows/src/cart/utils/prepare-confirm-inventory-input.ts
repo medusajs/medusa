@@ -56,6 +56,80 @@ export const requiredVariantFieldsForInventoryConfirmation = [
   "inventory_items.inventory.location_levels.stock_locations.sales_channels.name",
 ]
 
+interface PreferredLocationsInput {
+  cart: {
+    shipping_methods?: { shipping_option_id?: string | null }[] | null
+    items?:
+      | {
+          requires_shipping?: boolean | null
+          variant_id?: string | null
+          variant?: {
+            product?: {
+              shipping_profile?: { id: string } | null
+            } | null
+          } | null
+        }[]
+      | null
+  }
+  shippingOptions?:
+    | {
+        id: string
+        shipping_profile_id?: string | null
+        service_zone?: {
+          fulfillment_set?: { location?: { id: string } | null } | null
+        } | null
+      }[]
+    | null
+}
+
+/**
+ * Match the locations of the cart's selected shipping options to each
+ * variant's shipping profile. Items that don't require shipping keep the
+ * default sales-channel location order.
+ */
+export const getPreferredLocationIdsByVariant = ({
+  cart,
+  shippingOptions,
+}: PreferredLocationsInput): Record<string, string[]> => {
+  const optionsById = new Map(
+    (shippingOptions ?? []).map((option) => [option.id, option] as const)
+  )
+  const locationsByProfile = new Map<string, string[]>()
+
+  for (const method of cart.shipping_methods ?? []) {
+    const option = method.shipping_option_id
+      ? optionsById.get(method.shipping_option_id)
+      : undefined
+    const profileId = option?.shipping_profile_id
+    const locationId = option?.service_zone?.fulfillment_set?.location?.id
+
+    if (!profileId || !locationId) {
+      continue
+    }
+
+    const locations = locationsByProfile.get(profileId) ?? []
+    if (!locations.includes(locationId)) {
+      locations.push(locationId)
+    }
+    locationsByProfile.set(profileId, locations)
+  }
+
+  const preferredLocations: Record<string, string[]> = {}
+  for (const item of cart.items ?? []) {
+    const profileId = item.variant?.product?.shipping_profile?.id
+    if (!item.requires_shipping || !item.variant_id || !profileId) {
+      continue
+    }
+
+    const locations = locationsByProfile.get(profileId)
+    if (locations?.length) {
+      preferredLocations[item.variant_id] = locations
+    }
+  }
+
+  return preferredLocations
+}
+
 interface ConfirmInventoryPreparationInput {
   product_variant_inventory_items: {
     variant_id: string
@@ -74,6 +148,7 @@ interface ConfirmInventoryPreparationInput {
     allow_backorder?: boolean
   }[]
   location_ids: string[]
+  preferred_location_ids_by_variant?: Record<string, string[]>
   stockAvailability: Map<string, Map<string, BigNumberInput>>
 }
 
@@ -98,7 +173,14 @@ interface ConfirmInventoryItem {
  * A list of inventory items to confirm. Only inventory items for variants with managed inventory are included.
  */
 export const prepareConfirmInventoryInput = (data: {
-  input: ConfirmVariantInventoryWorkflowInputDTO
+  input: ConfirmVariantInventoryWorkflowInputDTO & {
+    /**
+     * The stock locations to prefer when reserving inventory for each variant,
+     * e.g. the locations matching its shipping profile. Other sales-channel
+     * locations remain available as fallbacks.
+     */
+    preferred_location_ids_by_variant?: Record<string, string[]>
+  }
 }) => {
   const productVariantInventoryItems = new Map<string, any>()
   const stockLocationIds = new Set<string>()
@@ -236,6 +318,8 @@ export const prepareConfirmInventoryInput = (data: {
       productVariantInventoryItems.values()
     ),
     location_ids: Array.from(stockLocationIds),
+    preferred_location_ids_by_variant:
+      data.input.preferred_location_ids_by_variant,
     stockAvailability: mapLocationAvailability,
     items: data.input.items,
     variants: Array.from(allVariants.values()),
@@ -247,6 +331,7 @@ export const prepareConfirmInventoryInput = (data: {
 const formatInventoryInput = ({
   product_variant_inventory_items,
   location_ids,
+  preferred_location_ids_by_variant,
   items,
   stockAvailability,
   variants,
@@ -280,8 +365,16 @@ const formatInventoryInput = ({
       )
     }
 
+    const preferredLocationIds = Array.from(
+      new Set(preferred_location_ids_by_variant?.[variant.id] ?? [])
+    ).filter((id) => location_ids.includes(id))
+    const orderedLocationIds = [
+      ...preferredLocationIds,
+      ...location_ids.filter((id) => !preferredLocationIds.includes(id)),
+    ]
+
     variantInventoryItems.forEach((variantInventoryItem) => {
-      const locationsWithAvailability = location_ids.filter((locId) =>
+      const locationsWithAvailability = orderedLocationIds.filter((locId) =>
         MathBN.gte(
           stockAvailability
             .get(locId)
@@ -290,7 +383,7 @@ const formatInventoryInput = ({
         )
       )
 
-      const locationsWithLevel = location_ids.filter((locId) =>
+      const locationsWithLevel = orderedLocationIds.filter((locId) =>
         stockAvailability
           .get(locId)
           ?.has(variantInventoryItem.inventory_item_id)
@@ -306,7 +399,7 @@ const formatInventoryInput = ({
           ? locationsWithAvailability
           : locationsWithLevel.length
             ? locationsWithLevel
-            : location_ids,
+            : orderedLocationIds,
       })
     })
   })

@@ -44,7 +44,10 @@ import {
 import { compensatePaymentIfNeededStep } from "../steps/compensate-payment-if-needed"
 import { reserveInventoryStep } from "../steps/reserve-inventory"
 import { completeCartFields } from "../utils/fields"
-import { prepareConfirmInventoryInput } from "../utils/prepare-confirm-inventory-input"
+import {
+  getPreferredLocationIdsByVariant,
+  prepareConfirmInventoryInput,
+} from "../utils/prepare-confirm-inventory-input"
 import {
   prepareAdjustmentsData,
   prepareLineItemData,
@@ -417,7 +420,11 @@ export const completeCartWorkflow = createWorkflow(
 
       const shippingOptionsData = useQueryGraphStep({
         entity: "shipping_option",
-        fields: ["id", "shipping_profile_id"],
+        fields: [
+          "id",
+          "shipping_profile_id",
+          "service_zone.fulfillment_set.location.id",
+        ],
         filters: { id: cartOptionIds },
         options: {
           cache: {
@@ -427,6 +434,11 @@ export const completeCartWorkflow = createWorkflow(
       }).config({
         name: "shipping-options-query",
       })
+
+      const preferredLocationIdsByVariant = transform(
+        { cart: cartData.data, shippingOptions: shippingOptionsData.data },
+        getPreferredLocationIdsByVariant
+      )
 
       validateShippingStep({
         cart: cartData.data,
@@ -567,6 +579,7 @@ export const completeCartWorkflow = createWorkflow(
             sales_channel_id,
             variants,
             items: reservationItemsData,
+            preferred_location_ids_by_variant: preferredLocationIdsByVariant,
           },
         },
         prepareConfirmInventoryInput
