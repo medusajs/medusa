@@ -47,66 +47,33 @@ jobs:
           GH_TOKEN: ${{ secrets.DEPENDABOT_TRIAGE_TOKEN }}
 
   # After triage has dismissed the irrelevant alerts, whatever remains open is a
-  # real vulnerability reaching a published package. This job asks Claude to
-  # diagnose each remaining alert with the diagnosing-dependabot-alerts skill and
-  # apply the least-invasive fix, then opens a PR with the changes. It short-
-  # circuits when no open alerts remain.
-  fix:
-    name: Fix remaining alerts
+  # real vulnerability reaching a published package. This job fetches those alerts
+  # for the fix job, so the model job never holds the App token.
+  fetch:
+    name: Fetch remaining alerts
     needs: triage
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      id-token: write
-      pull-requests: write
+    permissions: {}
+    outputs:
+      has_alerts: ${{ steps.alerts.outputs.has_alerts }}
     steps:
-      - name: Sandbox prerequisites
-        uses: medusajs/medusa/.github/actions/sandbox-prereqs@bda444afbb88df9d55b8f909bd2fb5d27150cc5c
-
-      # Bot App token, used for checkout/push/PR and for reading Dependabot
-      # alerts. NOTE: the Medusa App installation must grant "Dependabot alerts:
-      # read" for the alert queries below to succeed. As an App (not the built-in
-      # GITHUB_TOKEN), pushes from it also trigger downstream workflows (CI).
+      # The built-in GITHUB_TOKEN cannot read Dependabot alerts. The Medusa App
+      # installation must grant "Dependabot alerts: read".
       - name: Generate GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
         with:
           app-id: ${{ secrets.MEDUSA_APP_ID }}
           private-key: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
+          permission-vulnerability-alerts: read
 
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          token: ${{ steps.app-token.outputs.token }}
-
-      - name: Configure git
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          check-latest: true
-          cache: yarn
-
-      # Working manifests + lockfile must be present so Claude can trace the
-      # dependency chain and refresh the lockfile. Skip build scripts.
-      - name: Install dependencies
-        run: yarn install --immutable --mode=skip-build
-
-      # Query the alerts that survived triage and pre-fetch their details into a
-      # file for Claude to read. The built-in GITHUB_TOKEN cannot read Dependabot
-      # alerts, so use the Bot App token (needs alerts:read). Doing the fetch here
-      # means Claude never needs the GitHub API (or the App token) itself.
       - name: Check for remaining open alerts
         id: alerts
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           REPO: ${{ github.repository }}
         run: |
+          set -euo pipefail
           mkdir -p /tmp/dependabot-fix
           # --paginate merges the array pages into one JSON array.
           gh api --paginate \
@@ -135,20 +102,61 @@ jobs:
             echo "Remaining open alerts: $(jq -r '[.[].number] | join(", ")' /tmp/dependabot-fix/alerts.json)"
           fi
 
-      - name: Create fix branch
+      - name: Upload alerts
         if: steps.alerts.outputs.has_alerts == 'true'
-        id: branch
-        run: |
-          BRANCH="chore/dependabot-security-fixes-$(date -u +%Y%m%d%H%M%S)"
-          git checkout -B "$BRANCH" origin/develop
-          echo "name=$BRANCH" >> "$GITHUB_OUTPUT"
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dependabot-alerts
+          path: /tmp/dependabot-fix/alerts.json
+          if-no-files-found: error
+          retention-days: 7
+
+  # Runs the model with a read-only token and no push access. Its only outputs are
+  # the PR title, the PR body, and a patch, which the open-pr job validates.
+  fix:
+    name: Fix remaining alerts
+    needs: fetch
+    if: needs.fetch.outputs.has_alerts == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      has_changes: ${{ steps.changes.outputs.has_changes }}
+    steps:
+      - name: Sandbox prerequisites
+        uses: medusajs/medusa/.github/actions/sandbox-prereqs@bda444afbb88df9d55b8f909bd2fb5d27150cc5c
+
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: develop
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          check-latest: true
+          cache: yarn
+
+      # Working manifests + lockfile must be present so Claude can trace the
+      # dependency chain and refresh the lockfile. Skip build scripts.
+      - name: Install dependencies
+        run: yarn install --immutable --mode=skip-build
+
+      - name: Download alerts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: dependabot-alerts
+          path: /tmp/dependabot-fix
 
       # Fails the job instead of running the model without the subprocess env scrub.
       - name: Check sandbox
         run: bwrap --unshare-user --unshare-pid --dev-bind / / true
 
       - name: Run Claude Code to fix alerts
-        if: steps.alerts.outputs.has_alerts == 'true'
         uses: anthropics/claude-code-base-action@132be24009ca6f292db66a3d1d5a17249cf68a5d # main, installs Claude Code 2.1.282
         env:
           CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
@@ -196,84 +204,141 @@ jobs:
               - `/tmp/dependabot-fix/pr-body.md` — a markdown PR description covering, per fixed alert: the advisory/GHSA id and package, the affected workspace package, the exact remediation applied and why it is the least-invasive option, and any alerts you SKIPPED with the reason. Do NOT commit; just write these files.
             - If you applied NO fixes at all (every alert was unfixable without a breaking change), make no file edits and do NOT create the /tmp/dependabot-fix files.
 
-      - name: Detect changes
-        if: steps.alerts.outputs.has_alerts == 'true'
+      - name: Package result
         id: changes
         run: |
+          set -euo pipefail
           # Dependency fixes only modify already-tracked files (package.json, yarn.lock).
           git add -u
-          if git diff --staged --quiet; then
+          if git diff --cached --quiet; then
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
             echo "Claude applied no fixes (all remaining alerts were unfixable without a breaking change)."
           else
+            git diff --cached --binary --no-renames > /tmp/dependabot-fix/fix.patch
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
-            git diff --staged --stat
+            git diff --cached --stat
           fi
 
-      - name: Read PR metadata from Claude output
+      - name: Upload result
         if: steps.changes.outputs.has_changes == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dependabot-fix
+          path: |
+            /tmp/dependabot-fix/fix.patch
+            /tmp/dependabot-fix/pr-title.txt
+            /tmp/dependabot-fix/pr-body.md
+          if-no-files-found: error
+          retention-days: 7
+
+  open-pr:
+    name: Open pull request
+    needs: fix
+    if: needs.fix.outputs.has_changes == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: develop
+          persist-credentials: false
+
+      - name: Download result
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: dependabot-fix
+          path: /tmp/dependabot-fix
+
+      - name: Prepare PR metadata
         id: pr-meta
         run: |
-          TITLE_FILE=/tmp/dependabot-fix/pr-title.txt
-          BODY_FILE=/tmp/dependabot-fix/pr-body.md
-
-          if [ -s "$TITLE_FILE" ]; then
-            TITLE=$(head -n 1 "$TITLE_FILE")
-          else
+          set -euo pipefail
+          cd /tmp/dependabot-fix
+          TITLE=""
+          if [[ -s pr-title.txt ]]; then
+            TITLE=$(head -n 1 pr-title.txt | tr -d '\r')
+          fi
+          if [[ ${#TITLE} -gt 200 || ! "$TITLE" =~ ^chore\(deps\):\ [[:print:]]+$ ]]; then
+            echo "::warning::Missing or invalid PR title, using the default."
             TITLE="chore(deps): apply Dependabot security fixes"
           fi
           echo "title=$TITLE" >> "$GITHUB_OUTPUT"
 
-          # Assemble the body: Claude's description (or a fallback) plus a caveat.
-          OUT=/tmp/pr-body-final.md
-          if [ -s "$BODY_FILE" ]; then
-            cp "$BODY_FILE" "$OUT"
+          if [[ -s pr-body.md ]]; then
+            python3 "$GITHUB_WORKSPACE/scripts/sanitize_pr_body.py" none < pr-body.md > pr-body.clean.md
           else
-            echo "Automated Dependabot security fixes applied by Claude following the diagnosing-dependabot-alerts skill." > "$OUT"
+            echo "Automated Dependabot security fixes applied by Claude following the diagnosing-dependabot-alerts skill." > pr-body.clean.md
           fi
           {
             echo ""
             echo "---"
             echo "> Generated by Claude via the \`diagnosing-dependabot-alerts\` skill. Review carefully before merging — Claude may have missed context."
-          } >> "$OUT"
-          echo "body_file=$OUT" >> "$GITHUB_OUTPUT"
+          } >> pr-body.clean.md
 
-      - name: Commit and push
-        if: steps.changes.outputs.has_changes == 'true'
+      - name: Apply and check patch
         run: |
-          git commit -m "${{ steps.pr-meta.outputs.title }}"
-          # Unique timestamped branch each run, so a plain push suffices.
-          git push origin "${{ steps.branch.outputs.name }}"
+          set -euo pipefail
+          git apply --index /tmp/dependabot-fix/fix.patch
 
-      - name: Create or update Pull Request
-        if: steps.changes.outputs.has_changes == 'true'
+          UNEXPECTED=$(git diff --cached --no-renames --name-status \
+            | grep -vE $'^M\t([^\t]+/)?(package\\.json|yarn\\.lock)$' || true)
+          if [[ -n "$UNEXPECTED" ]]; then
+            echo "::error::The patch changes more than existing package.json and yarn.lock files." >&2
+            echo "$UNEXPECTED" >&2
+            exit 1
+          fi
+
+          STRIP='del(.dependencies, .devDependencies, .optionalDependencies, .peerDependencies, .resolutions)'
+          while IFS= read -r file; do
+            BEFORE=$(git show "HEAD:$file" | jq -S "$STRIP")
+            AFTER=$(git show ":$file" | jq -S "$STRIP")
+            if [[ "$BEFORE" != "$AFTER" ]]; then
+              echo "::error::$file changes fields other than dependencies and resolutions." >&2
+              exit 1
+            fi
+          done < <(git diff --cached --name-only -- 'package.json' '**/package.json')
+
+          SOURCES=$(git diff --cached -U0 -- 'yarn.lock' '**/yarn.lock' \
+            | grep -E '^\+ +resolution:' \
+            | grep -vE '^\+  resolution: "(@[^@/"]+/)?[^@/"]+@(npm:[^:"]+|workspace:[^"]+|patch:[^"]+)"$' || true)
+          if [[ -n "$SOURCES" ]]; then
+            echo "::error::The lockfile resolves packages from outside the npm registry." >&2
+            echo "$SOURCES" >&2
+            exit 1
+          fi
+
+      # As an App (not the built-in GITHUB_TOKEN), pushes from it also trigger
+      # downstream workflows (CI).
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
+        with:
+          app-id: ${{ secrets.MEDUSA_APP_ID }}
+          private-key: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+
+      - name: Commit, push, and open pull request
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          REPO: ${{ github.repository }}
-          BRANCH: ${{ steps.branch.outputs.name }}
           TITLE: ${{ steps.pr-meta.outputs.title }}
-          BODY_FILE: ${{ steps.pr-meta.outputs.body_file }}
         run: |
-          REPO_OWNER="${REPO%%/*}"
-          PR_NUMBER=$(gh api "repos/$REPO/pulls?head=${REPO_OWNER}:${BRANCH}&state=open" \
-            --jq '.[0].number' 2>/dev/null || echo "")
-
-          if [ -n "$PR_NUMBER" ] && [ "$PR_NUMBER" != "null" ]; then
-            gh api "repos/$REPO/pulls/$PR_NUMBER" \
-              --method PATCH \
-              --field title="$TITLE" \
-              --field body="$(cat "$BODY_FILE")"
-            echo "Updated PR #$PR_NUMBER"
-          else
-            PR_NUMBER=$(gh api "repos/$REPO/pulls" \
-              --method POST \
-              --field title="$TITLE" \
-              --field body="$(cat "$BODY_FILE")" \
-              --field base="develop" \
-              --field head="$BRANCH" \
-              --jq '.number')
-            gh api "repos/$REPO/issues/$PR_NUMBER/labels" \
-              --method POST \
-              --field 'labels[]=dependencies' >/dev/null || true
-            echo "Created PR #$PR_NUMBER"
-          fi
+          set -euo pipefail
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          BRANCH="chore/dependabot-security-fixes-$(date -u +%Y%m%d%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git commit -m "$TITLE"
+          git -c "http.extraheader=$AUTH" push "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$BRANCH"
+          gh pr create \
+            --repo "$GITHUB_REPOSITORY" \
+            --base develop \
+            --head "$BRANCH" \
+            --title "$TITLE" \
+            --label dependencies \
+            --body-file /tmp/dependabot-fix/pr-body.clean.md
