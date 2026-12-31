@@ -611,13 +611,6 @@ sdk.store.cart.updateLineItem(
 
 To remove a property from the `metadata`, pass the property in the request body with an empty string value. This will remove the property from the `metadata` without affecting other properties.
 
-<Feedback
-  extraData={{
-    section: "metadata"
-  }}
-  question="Was this section helpful?"
-/>
-
 </DividedMarkdownContent>
 
 <DividedMarkdownCode>
@@ -653,6 +646,62 @@ sdk.store.cart.updateLineItem(
       }
     }
   ]
+}
+```
+
+</CodeTab>
+
+</CodeTabs>
+
+</DividedMarkdownCode>
+
+</DividedMarkdownLayout>
+
+<DividedMarkdownLayout addYSpacing>
+
+<DividedMarkdownContent>
+
+### Remove All Metadata
+
+To remove all properties from the `metadata`, pass `null` as the value of `metadata` in the request body. Medusa doesn't merge `null` with the existing metadata. Instead, it sets the entire `metadata` field to `null`.
+
+If an API route doesn't accept `null` for the `metadata` request body parameter, it returns a `400` error.
+
+<Note>
+
+Passing `null` as the value of a property in `metadata` doesn't remove the property. Medusa stores `null` as the property's value.
+
+</Note>
+
+<Feedback
+  extraData={{
+    section: "metadata"
+  }}
+  question="Was this section helpful?"
+/>
+
+</DividedMarkdownContent>
+
+<DividedMarkdownCode>
+
+<CodeTabs group="request-with-result">
+
+<CodeTab label="JS SDK" value="js-sdk">
+
+```js title="Remove all metadata"
+sdk.store.cart.update("cart_123", {
+  metadata: null
+})
+```
+
+</CodeTab>
+
+<CodeTab label="Result" value="result">
+
+```json title="Result"
+{
+  "id": "cart_123",
+  "metadata": null
 }
 ```
 
