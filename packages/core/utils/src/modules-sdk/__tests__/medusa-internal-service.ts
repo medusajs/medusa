@@ -153,6 +153,28 @@ describe("Internal Module Service Factory", () => {
       )
     })
 
+    it.each([
+      [{ created_at: "DESC" }, { created_at: "DESC", id: "ASC" }],
+      [{ id: "DESC" }, { id: "DESC" }],
+      [
+        { id: "DESC", name: "ASC" },
+        { id: "DESC", name: "ASC" },
+      ],
+    ])(
+      "should use the primary key as the last sort key when ordering by %j",
+      async (order, orderBy) => {
+        const givenOrder = { ...order }
+        containerMock[modelRepositoryName].find.mockResolvedValueOnce([])
+
+        await instance.list({}, { order: givenOrder })
+
+        const [{ options }] =
+          containerMock[modelRepositoryName].find.mock.calls[0]
+        expect(Object.entries(options.orderBy)).toEqual(Object.entries(orderBy))
+        expect(givenOrder).toEqual(order)
+      }
+    )
+
     it("should list and count entities successfully", async () => {
       const entities = [
         { id: "1", name: "Item" },

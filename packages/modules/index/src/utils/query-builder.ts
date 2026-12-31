@@ -980,9 +980,10 @@ export class QueryBuilder {
 
     if (orderByClauses.length > 0) {
       innerQueryBuilder.orderByRaw(orderByClauses.join(", "))
-    } else {
-      innerQueryBuilder.orderBy(`${rootAlias}.id`, "ASC")
+      outerQueryBuilder.orderBy(`${rootAlias}.id`, "ASC")
     }
+    // Keeps rows with equal sort values on the same page across queries
+    innerQueryBuilder.orderBy(`${rootAlias}.id`, "ASC")
 
     // Count query to estimate the number of results in parallel
     let countQuery: Knex.Raw | undefined

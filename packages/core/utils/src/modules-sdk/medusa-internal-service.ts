@@ -141,16 +141,14 @@ export function MedusaInternalService<
      * @param config
      */
     static applyDefaultOrdering(config: FindConfig<any>) {
-      if (isPresent(config.order)) {
-        return
-      }
-
-      config.order = {}
+      const order = { ...config.order }
 
       const primaryKeys = AbstractService_.retrievePrimaryKeys(model)
       primaryKeys.forEach((primaryKey) => {
-        config.order![primaryKey] = "ASC"
+        order[primaryKey] ??= "ASC"
       })
+
+      config.order = order
     }
 
     @InjectManager(propertyRepositoryName)

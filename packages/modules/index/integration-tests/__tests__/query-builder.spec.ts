@@ -741,6 +741,42 @@ describe("IndexModuleService query", function () {
     ])
   })
 
+  it("should return every product once when paginating by a field with equal values", async () => {
+    const manager = testBed.forkManager()
+    const repository = manager.getRepository(toMikroORMEntity(IndexData))
+    const ids = Array.from(
+      { length: 12 },
+      (_, i) => `tie_${String((i * 7) % 12).padStart(2, "0")}`
+    )
+    await manager.persistAndFlush(
+      ids.map((id) =>
+        repository.create({
+          id,
+          name: "Product",
+          data: { id, title: "Same title" },
+        })
+      )
+    )
+
+    for (const direction of ["ASC", "DESC"] as const) {
+      const seen: string[] = []
+      for (let skip = 0; skip < ids.length; skip += 5) {
+        const { data } = await module.query({
+          fields: ["product.id", "product.title"],
+          filters: { product: { title: "Same title" } },
+          pagination: {
+            take: 5,
+            skip,
+            order: { product: { title: direction } },
+          },
+        })
+        seen.push(...data.map((product) => product.id))
+      }
+
+      expect(seen).toEqual([...ids].sort())
+    }
+  })
+
   it("should query products filtering by deep nested levels", async () => {
     const { data, metadata } = await module.query({
       fields: ["product.*"],
