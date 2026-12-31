@@ -45,7 +45,6 @@ export function OrderAllocateItemsForm({ order }: OrderAllocateItemsFormProps) {
   const { t } = useTranslation()
   const { handleSuccess } = useRouteModal()
   const direction = useDocumentDirection()
-  const [disableSubmit, setDisableSubmit] = useState(false)
   const [filterTerm, setFilterTerm] = useState("")
 
   const { mutateAsync: allocateItems, isPending: isMutating } =
@@ -83,7 +82,30 @@ export function OrderAllocateItemsForm({ order }: OrderAllocateItemsFormProps) {
 
   const { stock_locations = [] } = useStockLocations()
 
+  const [selectedLocationId, quantities] = useWatch({
+    name: ["location_id", "quantity"],
+    control: form.control,
+  })
+
+  const hasStockError = itemsToAllocate.some((item) =>
+    item.variant?.inventory?.some((inventory) => {
+      const location = inventory.location_levels?.find(
+        (l) => l.location_id === selectedLocationId
+      )
+
+      return (
+        !!location &&
+        Number(quantities[`${item.id}-${inventory.id}`] ?? 0) >
+          (location.available_quantity ?? 0)
+      )
+    })
+  )
+
   const handleSubmit = form.handleSubmit(async (data) => {
+    if (hasStockError) {
+      return
+    }
+
     try {
       const payload = Object.entries(data.quantity)
         .filter(([key]) => !key.endsWith("-"))
@@ -148,28 +170,12 @@ export function OrderAllocateItemsForm({ order }: OrderAllocateItemsFormProps) {
     value: number | null,
     isRoot?: boolean
   ) => {
-    let shouldDisableSubmit = false
-
     const key =
       isRoot && hasInventoryKit
         ? `quantity.${lineItem.id}-`
         : `quantity.${lineItem.id}-${inventoryItem.id}`
 
     form.setValue(key as keyof AllocateItemsSchemaType, `${value ?? ""}`)
-
-    // For a kit root, `value` is the line item quantity rather than a demand on
-    // any single inventory item. The per-item demand is derived below, once the
-    // line quantity has been multiplied by each item's required_quantity.
-    if (value && !(isRoot && hasInventoryKit)) {
-      const location = inventoryItem.location_levels?.find(
-        (l) => l.location_id === selectedLocationId
-      )
-      if (location) {
-        if ((location.available_quantity ?? 0) < value) {
-          shouldDisableSubmit = true
-        }
-      }
-    }
 
     if (hasInventoryKit && !isRoot) {
       // changed subitem in the kit -> we need to set parent to "-"
@@ -190,28 +196,11 @@ export function OrderAllocateItemsForm({ order }: OrderAllocateItemsFormProps) {
           `quantity.${lineItem.id}-${inventory?.id}`,
           requiredQuantity
         )
-
-        if (value) {
-          const location = inventory?.location_levels?.find(
-            (l) => l.location_id === selectedLocationId
-          )
-          if (location) {
-            if ((location.available_quantity ?? 0) < requiredQuantity) {
-              shouldDisableSubmit = true
-            }
-          }
-        }
       })
     }
 
     form.clearErrors("root.quantityNotAllocated")
-    setDisableSubmit(shouldDisableSubmit)
   }
-
-  const selectedLocationId = useWatch({
-    name: "location_id",
-    control: form.control,
-  })
 
   useEffect(() => {
     if (selectedLocationId) {
@@ -333,7 +322,7 @@ export function OrderAllocateItemsForm({ order }: OrderAllocateItemsFormProps) {
               size="small"
               type="submit"
               isLoading={isMutating}
-              disabled={!selectedLocationId || disableSubmit}
+              disabled={!selectedLocationId || hasStockError}
             >
               {t("orders.allocateItems.action")}
             </Button>
