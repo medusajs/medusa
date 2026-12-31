@@ -1093,6 +1093,120 @@ moduleIntegrationTestRunner({
         ).toHaveLength(1)
       })
 
+      describe("when skipping usage limit checks", () => {
+        const computeWithBudget = async (
+          promotion: Partial<CreatePromotionDTO>,
+          type: CampaignBudgetType,
+          budget: { used: number; limit: number }
+        ) => {
+          const campaignId =
+            type === CampaignBudgetType.SPEND
+              ? "campaign-id-1"
+              : "campaign-id-2"
+
+          await service.updateCampaigns({ id: campaignId, budget })
+          await createDefaultPromotion(service, {
+            code: "BUDGET_PROMO",
+            campaign_id: campaignId,
+            ...promotion,
+          })
+
+          const actions = await service.computeActions(
+            ["BUDGET_PROMO"],
+            {
+              currency_code: "usd",
+              items: [
+                {
+                  id: "item_cotton_tshirt",
+                  quantity: 2,
+                  subtotal: 200,
+                  original_total: 200,
+                  is_discountable: true,
+                  product: { id: "prod_tshirt" },
+                },
+              ],
+              shipping_methods: [
+                { id: "shipping_method", subtotal: 100, original_total: 100 },
+              ],
+            } as any,
+            { skip_usage_limit_checks: true }
+          )
+
+          return JSON.parse(JSON.stringify(actions)).map((a) => a.action)
+        }
+
+        const fixed = (applicationMethod: Record<string, unknown>) =>
+          ({
+            application_method: {
+              type: "fixed",
+              target_type: "items",
+              allocation: "each",
+              value: 60,
+              max_quantity: 1,
+              target_rules: [],
+              ...applicationMethod,
+            },
+          }) as any
+
+        const productRule = [
+          { attribute: "product.id", operator: "eq", values: ["prod_tshirt"] },
+        ]
+
+        it.each([
+          ["items", fixed({}), "addItemAdjustment"],
+          [
+            "shipping methods",
+            fixed({ target_type: "shipping_methods" }),
+            "addShippingMethodAdjustment",
+          ],
+          [
+            "buyget",
+            {
+              type: PromotionType.BUYGET,
+              ...fixed({
+                target_rules: productRule,
+                buy_rules: productRule,
+                buy_rules_min_quantity: 1,
+                apply_to_quantity: 1,
+              }),
+            },
+            "addItemAdjustment",
+          ],
+        ])(
+          "should apply a promotion on %s when its budget is already used up",
+          async (_, promotion, action) => {
+            expect(
+              await computeWithBudget(promotion, CampaignBudgetType.USAGE, {
+                used: 1,
+                limit: 1,
+              })
+            ).toEqual([action])
+
+            await service.deletePromotions(
+              (await service.listPromotions({ code: ["BUDGET_PROMO"] })).map(
+                (p) => p.id
+              )
+            )
+
+            expect(
+              await computeWithBudget(promotion, CampaignBudgetType.SPEND, {
+                used: 60,
+                limit: 100,
+              })
+            ).toEqual([action])
+          }
+        )
+
+        it("should still cap the computed discount at the budget limit", async () => {
+          expect(
+            await computeWithBudget(fixed({}), CampaignBudgetType.SPEND, {
+              used: 50,
+              limit: 50,
+            })
+          ).toEqual(["campaignBudgetExceeded"])
+        })
+      })
+
       describe("when code is not present in database", () => {
         it("should return empty array when promotion does not exist", async () => {
           const response = await service.computeActions(["DOES_NOT_EXIST"], {
