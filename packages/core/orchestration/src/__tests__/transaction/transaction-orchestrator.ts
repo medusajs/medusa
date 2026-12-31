@@ -7,6 +7,7 @@ import { setTimeout } from "timers/promises"
 import {
   DistributedTransaction,
   DistributedTransactionType,
+  SkipStepResponse,
   TransactionHandlerType,
   TransactionOrchestrator,
   TransactionPayload,
@@ -1504,6 +1505,65 @@ describe("Transaction Orchestrator", () => {
 
     expect(transaction.getState()).toBe(TransactionState.REVERTED)
   })
+
+  it.each([
+    ["no step is", []],
+    ["one step is", ["two"]],
+    ["consecutive steps are", ["two", "three"]],
+  ])(
+    "Should compensate the steps in reverse order when %s skipped",
+    async (_, skipped: string[]) => {
+      const calls: string[] = []
+
+      async function handler(
+        actionId: string,
+        functionHandlerType: TransactionHandlerType
+      ) {
+        if (functionHandlerType === TransactionHandlerType.COMPENSATE) {
+          await setTimeout(5)
+          calls.push(actionId)
+          return
+        }
+
+        if (actionId === "five") {
+          throw new Error("Fifth step error")
+        }
+
+        return skipped.includes(actionId) ? new SkipStepResponse() : actionId
+      }
+
+      const strategy = new TransactionOrchestrator({
+        id: "transaction-name",
+        definition: {
+          next: {
+            action: "one",
+            next: {
+              action: "two",
+              next: {
+                action: "three",
+                next: {
+                  action: "four",
+                  next: { action: "five", maxRetries: 0, noCompensation: true },
+                },
+              },
+            },
+          },
+        },
+      })
+
+      const transaction = await strategy.beginTransaction({
+        transactionId: "transaction_id_123",
+        handler,
+      })
+
+      await strategy.resume(transaction)
+
+      expect(calls).toEqual(
+        ["four", "three", "two", "one"].filter((s) => !skipped.includes(s))
+      )
+      expect(transaction.getState()).toBe(TransactionState.REVERTED)
+    }
+  )
 
   it("Should revert a transaction when .cancelTransaction() is called", async () => {
     const mocks = {
