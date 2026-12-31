@@ -19,6 +19,7 @@ import {
   ProductCategoryDTO,
   ProductCollectionDTO,
   ProductDTO,
+  ProductImageDTO,
   ProductOptionDTO,
   ProductOptionProductPair,
   ProductOptionProductValueUpdate,
@@ -33,6 +34,7 @@ import {
   UpdateProductCollectionWithIdDTO,
   UpdateProductCollectionWithSelectorDTO,
   UpdateProductDTO,
+  UpdateProductImageDTO,
   UpdateProductWithIdDTO,
   UpdateProductWithSelectorDTO,
   UpdateProductOptionDTO,
@@ -2716,6 +2718,29 @@ export interface IProductModuleService extends IModuleService {
     config?: RestoreReturn<TReturnableLinkableKeys>,
     sharedContext?: Context
   ): Promise<Record<string, string[]> | void>
+
+  /**
+   * This method is used to update existing product images. Unlike passing `images` to {@link updateProducts}, it doesn't
+   * affect the product's other images.
+   *
+   * @since 2.25.8
+   *
+   * @param {(UpdateProductImageDTO & { id: string })[]} data - The attributes to update in the images, including each image's ID.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ProductImageDTO[]>} The updated images.
+   *
+   * @example
+   * const images = await productModuleService.updateProductImages([
+   *   {
+   *     id: "img_123",
+   *     url: "https://cdn.example.com/shirt.png",
+   *   },
+   * ])
+   */
+  updateProductImages(
+    data: (UpdateProductImageDTO & { id: string })[],
+    sharedContext?: Context
+  ): Promise<ProductImageDTO[]>
 
   /**
    * This method is used to associate images and variants.
