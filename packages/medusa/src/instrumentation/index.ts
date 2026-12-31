@@ -14,6 +14,7 @@ import { ICachingModuleService } from "@medusajs/framework/types"
 import { camelToSnakeCase, FeatureFlag } from "@medusajs/framework/utils"
 import CacheModule from "../modules/caching"
 import { configureWorkflowTracing } from "../modules/workflows"
+import { createMedusaCloudSpanProcessor } from "./medusa-cloud-span-processor"
 
 const EXCLUDED_RESOURCES = [".vite", "virtual:"]
 
@@ -501,6 +502,9 @@ let otelSdk: { shutdown(): Promise<void> } | undefined
  * - @opentelemetry/sdk-trace
  * - @opentelemetry/instrumentation-pg
  * - @opentelemetry/instrumentation
+ *
+ * While Medusa Cloud traces the environment, spans also go to Medusa Cloud,
+ * through a span processor added next to the application's.
  */
 export function registerOtel(
   options: Partial<NodeSDKConfiguration> & {
@@ -557,6 +561,15 @@ export function registerOtel(
     instrumentCache()
   }
 
+  // Without spanProcessors, the SDK sets its processors up from the OTEL_*
+  // variables, which can't be combined with another: Medusa Cloud's is then
+  // the only one
+  const spanProcessors =
+    "spanProcessors" in nodeSdkOptions
+      ? nodeSdkOptions.spanProcessors
+      : [new SimpleSpanProcessor({ exporter })]
+  const cloudSpanProcessor = createMedusaCloudSpanProcessor()
+
   const sdk = new NodeSDK({
     serviceName,
     /**
@@ -568,8 +581,10 @@ export function registerOtel(
           "service.name": serviceName,
         })
       : new Resource({ "service.name": serviceName }),
-    spanProcessors: [new SimpleSpanProcessor({ exporter })],
     ...nodeSdkOptions,
+    spanProcessors: cloudSpanProcessor
+      ? [...(spanProcessors ?? []), cloudSpanProcessor]
+      : spanProcessors,
     instrumentations: instrumentations,
   } satisfies Partial<NodeSDKConfiguration>)
 
