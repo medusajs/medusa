@@ -224,9 +224,12 @@ export class TransactionOrchestrator extends EventEmitter {
 
   private canMoveBackward(flow: TransactionFlow, step: TransactionStep) {
     const siblings = step.next.map((sib) => flow.steps[sib])
-    return (
-      siblings.length === 0 ||
-      siblings.every((sib) => canMoveBackwardStates.has(sib.compensate.state))
+    return siblings.every(
+      (sib) =>
+        canMoveBackwardStates.has(sib.compensate.state) &&
+        // A skipped step has nothing to compensate, but the steps after it might.
+        (sib.invoke.state !== TransactionStepState.SKIPPED ||
+          this.canMoveBackward(flow, sib))
     )
   }
 
