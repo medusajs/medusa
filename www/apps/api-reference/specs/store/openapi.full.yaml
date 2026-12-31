@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.25.8
+  version: 2.25.9
   title: Medusa Storefront API
   license:
     name: MIT
@@ -35085,11 +35085,6 @@ components:
                   expected: 150
                   translated: 120
                   missing: 30
-          required:
-            - by_locale
-            - expected
-            - translated
-            - missing
           additionalProperties:
             type: object
             properties:
@@ -35101,10 +35096,6 @@ components:
                     expected: 150
                     translated: 120
                     missing: 30
-                required:
-                  - expected
-                  - translated
-                  - missing
                 additionalProperties:
                   type: object
                   properties:
@@ -35120,6 +35111,10 @@ components:
                       type: number
                       title: missing
                       description: The number of fields that are yet to be translated.
+                  required:
+                    - expected
+                    - translated
+                    - missing
               expected:
                 type: number
                 title: expected
@@ -35132,6 +35127,11 @@ components:
                 type: number
                 title: missing
                 description: The number of fields that are yet to be translated across specified locales.
+            required:
+              - by_locale
+              - expected
+              - translated
+              - missing
     AdminTranslationsBatchResponse:
       type: object
       description: The batch response for managing translations.
@@ -37473,13 +37473,6 @@ components:
         steps:
           type: object
           description: The execution's steps. Each object key is a step ID, and the value is the object whose properties are shown below.
-          required:
-            - id
-            - invoke
-            - definition
-            - compensate
-            - depth
-            - startedAt
           additionalProperties:
             type: object
             properties:
@@ -37553,6 +37546,13 @@ components:
                 type: string
                 title: error_message
                 description: The message of the error the step's latest attempt failed with. Only set when the `workflow_engine_v2` feature flag is enabled.
+            required:
+              - id
+              - invoke
+              - definition
+              - compensate
+              - depth
+              - startedAt
         runId:
           type: string
           title: runId
@@ -48385,8 +48385,6 @@ components:
             invoke:
               type: object
               description: The step's invokation details.
-              required:
-                - output
               additionalProperties:
                 type: object
                 properties:
@@ -48401,6 +48399,8 @@ components:
                         description: the step's output
                       compensateInput:
                         description: the compensation function's input.
+                required:
+                  - output
             payload:
               description: the payload of the transaction.
           required:

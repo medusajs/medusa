@@ -14,8 +14,6 @@
  *       invoke:
  *         type: object
  *         description: The step's invokation details.
- *         required:
- *           - output
  *         additionalProperties:
  *           type: object
  *           properties:
@@ -30,6 +28,8 @@
  *                   description: the step's output
  *                 compensateInput:
  *                   description: the compensation function's input.
+ *           required:
+ *             - output
  *       payload:
  *         description: the payload of the transaction.
  *     required:
