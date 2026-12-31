@@ -1,5 +1,21 @@
 # @medusajs/customer
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18661](https://github.com/medusajs/medusa/pull/18661) [`39893b4`](https://github.com/medusajs/medusa/commit/39893b4ed6570be1cf7d5adc185360cf18d1d4b4) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(cart,customer,order,settings,tax,types): support object and array inputs in the remaining update methods
+
+- Updated dependencies [[`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9), [`087555d`](https://github.com/medusajs/medusa/commit/087555d2b042a8fff1edd8a28303c2251bb4a417)]:
+  - @medusajs/framework@2.25.9
+
+## 2.25.8
+
+### Patch Changes
+
+- Updated dependencies [[`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712)]:
+  - @medusajs/framework@2.25.8
+
 ## 2.25.7
 
 ### Patch Changes

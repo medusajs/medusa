@@ -37,7 +37,10 @@ const setup = async (flavor: "posix" | "win32") => {
   }
 
   vi.doMock("path", () => ({ default: pathImpl, ...pathImpl }))
-  vi.doMock("child_process", () => ({
+  const mockModule = (name: string, exports: Record<string, unknown>) =>
+    vi.doMock(name, () => ({ default: exports, ...exports }))
+
+  mockModule("child_process", {
     // emulates a shell that only understands plain commands, like cmd.exe
     exec: (
       command: string,
@@ -49,16 +52,16 @@ const setup = async (flavor: "posix" | "win32") => {
       }
       callback(null, { stdout: gitOutputs[command], stderr: "" })
     },
-  }))
-  vi.doMock("fs", () => ({ existsSync: fileExists }))
-  vi.doMock("fs/promises", () => ({
+  })
+  mockModule("fs", { existsSync: fileExists })
+  mockModule("fs/promises", {
     readdir: vi.fn(),
     readFile: async () => `${PREFIX}{}`,
     stat: async () => ({ mtime: new Date("2026-01-01T00:00:00.000Z") }),
     writeFile: async (_path: string, content: string) => {
       written.content = content
     },
-  }))
+  })
 
   const { generateEditedDates } = await import("../generate-edited-dates.js")
 

@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 53525,
+	"id": 54495,
 	"name": "tax-provider",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 53526,
+			"id": 54496,
 			"name": "ShippingTaxCalculationLine",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -22,7 +22,7 @@
 			},
 			"children": [
 				{
-					"id": 53528,
+					"id": 54498,
 					"name": "shipping_line",
 					"variant": "declaration",
 					"kind": 1024,
@@ -40,7 +40,7 @@
 							"fileName": "provider.ts",
 							"line": 18,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/tax/provider.ts#L18"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/tax/provider.ts#L18"
 						}
 					],
 					"type": {
@@ -55,7 +55,7 @@
 					}
 				},
 				{
-					"id": 53529,
+					"id": 54499,
 					"name": "rates",
 					"variant": "declaration",
 					"kind": 1024,
@@ -73,7 +73,7 @@
 							"fileName": "provider.ts",
 							"line": 22,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/tax/provider.ts#L22"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/tax/provider.ts#L22"
 						}
 					],
 					"type": {
@@ -95,8 +95,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						53528,
-						53529
+						54498,
+						54499
 					]
 				}
 			],
@@ -105,12 +105,12 @@
 					"fileName": "provider.ts",
 					"line": 14,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/tax/provider.ts#L14"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/tax/provider.ts#L14"
 				}
 			]
 		},
 		{
-			"id": 53530,
+			"id": 54500,
 			"name": "ItemTaxCalculationLine",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -125,7 +125,7 @@
 			},
 			"children": [
 				{
-					"id": 53532,
+					"id": 54502,
 					"name": "line_item",
 					"variant": "declaration",
 					"kind": 1024,
@@ -143,7 +143,7 @@
 							"fileName": "provider.ts",
 							"line": 33,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/tax/provider.ts#L33"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/tax/provider.ts#L33"
 						}
 					],
 					"type": {
@@ -158,7 +158,7 @@
 					}
 				},
 				{
-					"id": 53533,
+					"id": 54503,
 					"name": "rates",
 					"variant": "declaration",
 					"kind": 1024,
@@ -176,7 +176,7 @@
 							"fileName": "provider.ts",
 							"line": 37,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/tax/provider.ts#L37"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/tax/provider.ts#L37"
 						}
 					],
 					"type": {
@@ -198,8 +198,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						53532,
-						53533
+						54502,
+						54503
 					]
 				}
 			],
@@ -208,12 +208,12 @@
 					"fileName": "provider.ts",
 					"line": 29,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/tax/provider.ts#L29"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/tax/provider.ts#L29"
 				}
 			]
 		},
 		{
-			"id": 53534,
+			"id": 54504,
 			"name": "ITaxProvider",
 			"variant": "declaration",
 			"kind": 256,
@@ -284,7 +284,7 @@
 			},
 			"children": [
 				{
-					"id": 53535,
+					"id": 54505,
 					"name": "getIdentifier",
 					"variant": "declaration",
 					"kind": 2048,
@@ -294,12 +294,12 @@
 							"fileName": "provider.ts",
 							"line": 119,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/tax/provider.ts#L119"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/tax/provider.ts#L119"
 						}
 					],
 					"signatures": [
 						{
-							"id": 53536,
+							"id": 54506,
 							"name": "getIdentifier",
 							"variant": "signature",
 							"kind": 4096,
@@ -337,7 +337,7 @@
 									"fileName": "provider.ts",
 									"line": 119,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/tax/provider.ts#L119"
+									"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/tax/provider.ts#L119"
 								}
 							],
 							"type": {
@@ -348,7 +348,7 @@
 					]
 				},
 				{
-					"id": 53537,
+					"id": 54507,
 					"name": "getTaxLines",
 					"variant": "declaration",
 					"kind": 2048,
@@ -358,12 +358,12 @@
 							"fileName": "provider.ts",
 							"line": 177,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/tax/provider.ts#L177"
+							"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/tax/provider.ts#L177"
 						}
 					],
 					"signatures": [
 						{
-							"id": 53538,
+							"id": 54508,
 							"name": "getTaxLines",
 							"variant": "signature",
 							"kind": 4096,
@@ -437,12 +437,12 @@
 									"fileName": "provider.ts",
 									"line": 177,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/tax/provider.ts#L177"
+									"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/tax/provider.ts#L177"
 								}
 							],
 							"parameters": [
 								{
-									"id": 53539,
+									"id": 54509,
 									"name": "itemLines",
 									"variant": "param",
 									"kind": 32768,
@@ -459,14 +459,14 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 53530,
+											"target": 54500,
 											"name": "ItemTaxCalculationLine",
 											"package": "@medusajs/types"
 										}
 									}
 								},
 								{
-									"id": 53540,
+									"id": 54510,
 									"name": "shippingLines",
 									"variant": "param",
 									"kind": 32768,
@@ -483,14 +483,14 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 53526,
+											"target": 54496,
 											"name": "ShippingTaxCalculationLine",
 											"package": "@medusajs/types"
 										}
 									}
 								},
 								{
-									"id": 53541,
+									"id": 54511,
 									"name": "context",
 									"variant": "param",
 									"kind": 32768,
@@ -563,8 +563,8 @@
 				{
 					"title": "Methods",
 					"children": [
-						53535,
-						53537
+						54505,
+						54507
 					]
 				}
 			],
@@ -573,7 +573,7 @@
 					"fileName": "provider.ts",
 					"line": 104,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/00e39f96f48fa3381ff1dd7805724b7eb3cb529d/packages/core/types/src/tax/provider.ts#L104"
+					"url": "https://github.com/medusajs/medusa/blob/5034151fa15abfd1968c9a4ae3d5c2bdf9204129/packages/core/types/src/tax/provider.ts#L104"
 				}
 			]
 		}
@@ -582,90 +582,90 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				53534
+				54504
 			]
 		},
 		{
 			"title": "Type Aliases",
 			"children": [
-				53526,
-				53530
+				54496,
+				54500
 			]
 		}
 	],
 	"packageName": "@medusajs/types",
 	"symbolIdMap": {
-		"53525": {
+		"54495": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": ""
 		},
-		"53526": {
+		"54496": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ShippingTaxCalculationLine"
 		},
-		"53528": {
+		"54498": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "__type.shipping_line"
 		},
-		"53529": {
+		"54499": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "__type.rates"
 		},
-		"53530": {
+		"54500": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ItemTaxCalculationLine"
 		},
-		"53532": {
+		"54502": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "__type.line_item"
 		},
-		"53533": {
+		"54503": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "__type.rates"
 		},
-		"53534": {
+		"54504": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ITaxProvider"
 		},
-		"53535": {
+		"54505": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ITaxProvider.getIdentifier"
 		},
-		"53536": {
+		"54506": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ITaxProvider.getIdentifier"
 		},
-		"53537": {
+		"54507": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ITaxProvider.getTaxLines"
 		},
-		"53538": {
+		"54508": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "ITaxProvider.getTaxLines"
 		},
-		"53539": {
+		"54509": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "itemLines"
 		},
-		"53540": {
+		"54510": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "shippingLines"
 		},
-		"53541": {
+		"54511": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/tax/provider.ts",
 			"qualifiedName": "context"
@@ -676,7 +676,7 @@
 			"1": "../../../../packages/core/types/src/tax/provider.ts"
 		},
 		"reflections": {
-			"1": 53525
+			"1": 54495
 		}
 	}
 }

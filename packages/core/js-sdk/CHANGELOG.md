@@ -1,5 +1,13 @@
 # @medusajs/js-sdk
 
+## 2.25.9
+
+## 2.25.8
+
+### Patch Changes
+
+- [#18654](https://github.com/medusajs/medusa/pull/18654) [`850b5a4`](https://github.com/medusajs/medusa/commit/850b5a455b4c9ab161f8ca7d40812d262b80ec6b) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(medusa,types,js-sdk,dashboard): add a route to list a variant's images
+
 ## 2.25.7
 
 ## 2.25.6

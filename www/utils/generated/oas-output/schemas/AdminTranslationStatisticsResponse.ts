@@ -19,11 +19,6 @@
  *             expected: 150
  *             translated: 120
  *             missing: 30
- *     required:
- *       - by_locale
- *       - expected
- *       - translated
- *       - missing
  *     additionalProperties:
  *       type: object
  *       properties:
@@ -35,10 +30,6 @@
  *               expected: 150
  *               translated: 120
  *               missing: 30
- *           required:
- *             - expected
- *             - translated
- *             - missing
  *           additionalProperties:
  *             type: object
  *             properties:
@@ -54,6 +45,10 @@
  *                 type: number
  *                 title: missing
  *                 description: The number of fields that are yet to be translated.
+ *             required:
+ *               - expected
+ *               - translated
+ *               - missing
  *         expected:
  *           type: number
  *           title: expected
@@ -66,6 +61,11 @@
  *           type: number
  *           title: missing
  *           description: The number of fields that are yet to be translated across specified locales.
+ *       required:
+ *         - by_locale
+ *         - expected
+ *         - translated
+ *         - missing
  * 
 */
 

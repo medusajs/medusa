@@ -59,7 +59,7 @@ yarn migration:create          # after any change in src/models
 
 ## Gotchas
 
-- `createPaymentSession` creates the row, then calls the provider with `session_id` in `data` and `idempotency_key` = session ID; on failure it deletes the provider session and the row.
+- `createPaymentSession` creates the row with empty `data` (the caller's `data` is only stored once the provider responds, so a concurrent authorization can't use it), then calls the provider with `session_id` in `data` and `idempotency_key` = session ID; on failure it deletes the provider session and the row.
 - `authorizePaymentSession` is idempotent (returns the existing payment if `authorized_at` is set); returns `null` for `pending` authorization; throws `NOT_ALLOWED` for other non-authorized statuses; a provider `captured` status creates the payment and captures it immediately.
 - `capturePayment` / `refundPayment` lock the payment row (`FOR UPDATE`) and throw `UNEXPECTED_STATE` if not run inside a transaction. Amounts must be > 0; refunds cannot exceed captured minus refunded (within currency epsilon); capture of a canceled payment throws.
 - Refund `idempotency_key`: same key + same amount replays a succeeded refund (without calling the provider, but recomputing the collection totals) or retries a failed one, different amount throws, a recent `pending` one throws `CONFLICT` (a stale pending one is retried). Failed provider refunds are marked `failed`, soft-deleted, and the collection totals are recomputed.

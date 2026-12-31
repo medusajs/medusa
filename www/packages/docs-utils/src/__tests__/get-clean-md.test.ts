@@ -59,12 +59,14 @@ describe("getCleanMd", () => {
       expect(md).not.toContain("{")
     })
 
-    it("resolves the OS shortcut helper", async () => {
+    it("resolves the OS shortcut component", async () => {
       const md = await clean(
-        "Press <Kbd>{getOsShortcut()}</Kbd> + <Kbd>K</Kbd>."
+        "Press <Kbd><OsShortcut /></Kbd> + <Kbd>K</Kbd>, or <Kbd><OsShortcut />E</Kbd>."
       )
 
-      expect(md.trim()).toBe("Press <Kbd>⌘</Kbd> + <Kbd>K</Kbd>.")
+      expect(md.trim()).toBe(
+        "Press <Kbd>⌘</Kbd> + <Kbd>K</Kbd>, or <Kbd>⌘E</Kbd>."
+      )
     })
 
     it("doesn't call functions that aren't in the scope", async () => {

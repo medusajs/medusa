@@ -98,6 +98,27 @@ module.exports = defineConfig({
 
 In production, register a Stripe webhook pointing to `{server_url}/hooks/payment/{provider_id}`, where `{provider_id}` is the registered ID without the `pp_` prefix, such as `stripe_stripe`. Without `webhookSecret`, webhook signature verification fails and payment flows that depend on webhooks (such as 3D Secure or async capture) can't update orders.
 
+### Extend a provider
+
+The provider classes are exported, so you can extend one in your own module provider (for example, `src/modules/my-stripe/index.ts`) and override its methods:
+
+```ts
+import { ModuleProvider, Modules } from "@medusajs/framework/utils"
+import { StripeProviderService } from "@medusajs/medusa/payment-stripe"
+
+class MyStripeProviderService extends StripeProviderService {
+  static identifier = "my-stripe"
+
+  // override methods here
+}
+
+export default ModuleProvider(Modules.PAYMENT, {
+  services: [MyStripeProviderService],
+})
+```
+
+Then, register it in the Payment Module's `providers` array with the same options. The exported classes are `StripeProviderService`, `StripeBancontactService`, `StripeBlikService`, `StripeGiropayService`, `StripeIdealService`, `StripePrzelewy24Service`, `StripePromptpayService`, and `OxxoProviderService`.
+
 ## Configuration
 
 | Option | Type | Description | Default |

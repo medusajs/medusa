@@ -1,5 +1,13 @@
 # @medusajs/eslint-plugin
 
+## 2.25.9
+
+## 2.25.8
+
+### Patch Changes
+
+- [#18649](https://github.com/medusajs/medusa/pull/18649) [`d6c7377`](https://github.com/medusajs/medusa/commit/d6c73771da4904ea18498d11529fd4dc98073364) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(eslint-plugin): add service-keys-match-data-model-names rule
+
 ## 2.25.7
 
 ## 2.25.6

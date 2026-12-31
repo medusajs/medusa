@@ -1,5 +1,25 @@
 # @medusajs/types
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18528](https://github.com/medusajs/medusa/pull/18528) [`511f1a7`](https://github.com/medusajs/medusa/commit/511f1a7d15045d5a929094d26afdf566e65282dc) Thanks [@ghazy2001](https://github.com/ghazy2001)! - fix(core-flows,types): restore only the updated fields and undo metadata changes in update step compensations
+
+- [#18661](https://github.com/medusajs/medusa/pull/18661) [`39893b4`](https://github.com/medusajs/medusa/commit/39893b4ed6570be1cf7d5adc185360cf18d1d4b4) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(cart,customer,order,settings,tax,types): support object and array inputs in the remaining update methods
+
+## 2.25.8
+
+### Patch Changes
+
+- [#18500](https://github.com/medusajs/medusa/pull/18500) [`e4fa128`](https://github.com/medusajs/medusa/commit/e4fa128f1c974857b0c4c769008fb7d54a30836b) Thanks [@sinaAvZ](https://github.com/sinaAvZ)! - fix(customer): allow filtering admin customers by phone
+
+- [#18651](https://github.com/medusajs/medusa/pull/18651) [`8fe2781`](https://github.com/medusajs/medusa/commit/8fe2781ce5b179dc78414073f74fc656742089b7) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(api-key,fulfillment,order,payment,pricing,product,region,sales-channel,stock-location,types,utils): support object and array inputs in update methods
+
+- [#18650](https://github.com/medusajs/medusa/pull/18650) [`08e7b25`](https://github.com/medusajs/medusa/commit/08e7b25a917bd81c260459e1bde0b45c55af8e4e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(store,types,utils): support object and array inputs in updateStores
+
+- [#18654](https://github.com/medusajs/medusa/pull/18654) [`850b5a4`](https://github.com/medusajs/medusa/commit/850b5a455b4c9ab161f8ca7d40812d262b80ec6b) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(medusa,types,js-sdk,dashboard): add a route to list a variant's images
+
 ## 2.25.7
 
 ### Patch Changes

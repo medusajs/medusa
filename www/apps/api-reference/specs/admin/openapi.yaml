@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.25.7
+  version: 2.25.9
   title: Medusa Admin API
   license:
     name: MIT
@@ -1200,6 +1200,8 @@ paths:
     $ref: paths/admin_products_{id}_variants_inventory-items_batch.yaml
   /admin/products/{id}/variants/{variant_id}:
     $ref: paths/admin_products_{id}_variants_{variant_id}.yaml
+  /admin/products/{id}/variants/{variant_id}/images:
+    $ref: paths/admin_products_{id}_variants_{variant_id}_images.yaml
   /admin/products/{id}/variants/{variant_id}/images/batch:
     $ref: paths/admin_products_{id}_variants_{variant_id}_images_batch.yaml
   /admin/products/{id}/variants/{variant_id}/inventory-items:

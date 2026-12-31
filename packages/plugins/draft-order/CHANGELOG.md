@@ -1,5 +1,33 @@
 # @medusajs/draft-order
 
+## 2.25.9
+
+### Patch Changes
+
+- Updated dependencies [[`d513aeb`](https://github.com/medusajs/medusa/commit/d513aeb575d81289cfdcbb1f8d72f9b5b3140eb1), [`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9), [`087555d`](https://github.com/medusajs/medusa/commit/087555d2b042a8fff1edd8a28303c2251bb4a417)]:
+  - @medusajs/dashboard@2.25.9
+  - @medusajs/cli@2.25.9
+  - @medusajs/framework@2.25.9
+  - @medusajs/test-utils@2.25.9
+  - @medusajs/js-sdk@2.25.9
+  - @medusajs/admin-sdk@2.25.9
+  - @medusajs/icons@2.25.9
+  - @medusajs/ui@4.3.16
+
+## 2.25.8
+
+### Patch Changes
+
+- Updated dependencies [[`eebb5bb`](https://github.com/medusajs/medusa/commit/eebb5bb28b2c5df885a0847fe177efc41107594f), [`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712), [`850b5a4`](https://github.com/medusajs/medusa/commit/850b5a455b4c9ab161f8ca7d40812d262b80ec6b), [`17d8355`](https://github.com/medusajs/medusa/commit/17d8355c780dbf8c4b4a2c92a2753a08ed2c1b46)]:
+  - @medusajs/dashboard@2.25.8
+  - @medusajs/framework@2.25.8
+  - @medusajs/js-sdk@2.25.8
+  - @medusajs/test-utils@2.25.8
+  - @medusajs/cli@2.25.8
+  - @medusajs/admin-sdk@2.25.8
+  - @medusajs/icons@2.25.8
+  - @medusajs/ui@4.3.15
+
 ## 2.25.7
 
 ### Patch Changes

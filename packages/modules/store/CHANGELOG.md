@@ -1,5 +1,21 @@
 # @medusajs/store
 
+## 2.25.9
+
+### Patch Changes
+
+- Updated dependencies [[`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9), [`087555d`](https://github.com/medusajs/medusa/commit/087555d2b042a8fff1edd8a28303c2251bb4a417)]:
+  - @medusajs/framework@2.25.9
+
+## 2.25.8
+
+### Patch Changes
+
+- [#18650](https://github.com/medusajs/medusa/pull/18650) [`08e7b25`](https://github.com/medusajs/medusa/commit/08e7b25a917bd81c260459e1bde0b45c55af8e4e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(store,types,utils): support object and array inputs in updateStores
+
+- Updated dependencies [[`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712)]:
+  - @medusajs/framework@2.25.8
+
 ## 2.25.7
 
 ### Patch Changes

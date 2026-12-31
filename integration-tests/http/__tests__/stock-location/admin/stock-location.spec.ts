@@ -1,3 +1,9 @@
+import { updateStockLocationsWorkflow } from "@medusajs/core-flows"
+import {
+  createStep,
+  createWorkflow,
+  WorkflowResponse,
+} from "@medusajs/framework/workflows-sdk"
 import { Modules } from "@medusajs/utils"
 import {
   adminHeaders,
@@ -292,6 +298,117 @@ medusaIntegrationTestRunner({
             }),
           })
         )
+      })
+
+      describe("when the stock locations have no address", () => {
+        const address = { address_1: "test", country_code: "dk" }
+        let service, first, second
+
+        beforeEach(async () => {
+          service = getContainer().resolve(Modules.STOCK_LOCATION)
+          ;[first, second] = await service.createStockLocations([
+            { name: "No address 1" },
+            { name: "No address 2" },
+          ])
+        })
+
+        it("should link the created address and reuse it on the next update", async () => {
+          const update = async () =>
+            (
+              await api.post(
+                `/admin/stock-locations/${first.id}`,
+                { address },
+                adminHeaders
+              )
+            ).data.stock_location
+
+          const [, addressCount] =
+            await service.listAndCountStockLocationAddresses()
+
+          const updated = await update()
+          expect(updated.address).toEqual(expect.objectContaining(address))
+
+          expect((await update()).address.id).toEqual(updated.address.id)
+
+          const [, newAddressCount] =
+            await service.listAndCountStockLocationAddresses()
+          expect(newAddressCount).toEqual(addressCount + 1)
+        })
+
+        it("should link a separate address to each location", async () => {
+          const ids = [location1.id, first.id, second.id]
+          const existingAddressId = (
+            await service.retrieveStockLocation(location1.id, {
+              relations: ["address"],
+            })
+          ).address.id
+
+          await updateStockLocationsWorkflow(getContainer()).run({
+            input: { selector: { id: ids }, update: { address } },
+          })
+
+          const locations = await service.listStockLocations(
+            { id: ids },
+            { relations: ["address"] }
+          )
+
+          expect(locations).toHaveLength(3)
+          locations.forEach((l) =>
+            expect(l.address).toEqual(expect.objectContaining(address))
+          )
+          expect(new Set(locations.map((l) => l.address.id)).size).toEqual(3)
+          expect(
+            locations.find((l) => l.id === location1.id).address.id
+          ).toEqual(existingAddressId)
+        })
+
+        it("should unlink the created address when the workflow is rolled back", async () => {
+          const failStep = createStep(
+            "fail-stock-location-update",
+            async () => {
+              throw new Error("fail")
+            }
+          )
+          const failingWorkflow = createWorkflow(
+            "test-update-stock-locations-then-fail",
+            (input: any) => {
+              const result = updateStockLocationsWorkflow.runAsStep({ input })
+              failStep(result)
+              return new WorkflowResponse(result)
+            }
+          )
+          const { address: addressBefore } =
+            await service.retrieveStockLocation(location1.id, {
+              relations: ["address"],
+            })
+
+          await expect(
+            failingWorkflow(getContainer()).run({
+              input: {
+                selector: { id: [first.id, location1.id] },
+                update: { name: "changed", address },
+              },
+            })
+          ).rejects.toThrow("fail")
+
+          const [location] = await service.listStockLocations(
+            { id: first.id },
+            { relations: ["address"] }
+          )
+          expect(location).toEqual(
+            expect.objectContaining({ name: "No address 1", address: null })
+          )
+          expect(
+            await service.retrieveStockLocation(location1.id, {
+              relations: ["address"],
+            })
+          ).toEqual(
+            expect.objectContaining({
+              name: location1.name,
+              address: { ...addressBefore, updated_at: expect.any(Date) },
+            })
+          )
+        })
       })
 
       it("should update stock location address metadata", async () => {

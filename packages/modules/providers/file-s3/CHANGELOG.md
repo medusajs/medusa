@@ -1,5 +1,21 @@
 # @medusajs/file-s3
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18703](https://github.com/medusajs/medusa/pull/18703) [`536f078`](https://github.com/medusajs/medusa/commit/536f078809e9c0d58135be3581edbb5aa7b63fc2) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(file-s3): throw when S3 fails to delete files instead of reporting success
+
+- Updated dependencies [[`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9), [`087555d`](https://github.com/medusajs/medusa/commit/087555d2b042a8fff1edd8a28303c2251bb4a417)]:
+  - @medusajs/framework@2.25.9
+
+## 2.25.8
+
+### Patch Changes
+
+- Updated dependencies [[`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712)]:
+  - @medusajs/framework@2.25.8
+
 ## 2.25.7
 
 ### Patch Changes

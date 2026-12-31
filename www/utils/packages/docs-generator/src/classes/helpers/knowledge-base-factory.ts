@@ -585,13 +585,13 @@ class KnowledgeBaseFactory {
     {
       startsWith: "update",
       template: (str, options) => {
-        const { article, isPlural, singularName, pluralName } =
+        const { isPlural, singularName, pluralName } =
           this.getPluralConfigForFunction({
             str,
             replacement: "update",
             options,
           })
-        return `updates${article} existing ${
+        return `updates${isPlural ? "" : " an"} existing ${
           isPlural ? pluralName : singularName
         }.`
       },
@@ -607,19 +607,19 @@ class KnowledgeBaseFactory {
           })
         return `soft deletes${article} ${
           isPlural ? pluralName : singularName
-        } by ${pronoun} IDs.`
+        } by ${pronoun} ID${isPlural ? "s" : ""}.`
       },
     },
     {
       startsWith: "restore",
       template: (str, options) => {
-        const { article, pronoun, isPlural, singularName, pluralName } =
+        const { pronoun, isPlural, singularName, pluralName } =
           this.getPluralConfigForFunction({
             str,
             replacement: "restore",
             options,
           })
-        return `restores${article} soft deleted ${
+        return `restores${isPlural ? "" : " a"} soft deleted ${
           isPlural ? pluralName : singularName
         } by ${pronoun} ID${isPlural ? "s" : ""}.`
       },
@@ -958,7 +958,8 @@ class KnowledgeBaseFactory {
     const typeName = camelToWords(str.replace(replacement, ""))
     const singularName = singular(typeName)
     const pluralName = pluralize(typeName)
-    const article = isPlural ? "" : " a"
+    const singularArticle = /^[aeiou]/.test(singularName) ? " an" : " a"
+    const article = isPlural ? "" : singularArticle
     const pronoun = isPlural ? "their" : "its"
 
     return {
@@ -1114,8 +1115,7 @@ class KnowledgeBaseFactory {
         // if the operation is a bulk operation and it ends with a path parameter (after removing the `/batch` part)
         // then the tag name is the targeted entity. Else, it's the last part of the OAS path (after removing the `/batch` part).
         const endingEntityName =
-          isBulk &&
-          API_ROUTE_PARAM_REGEX.test(splitOasPath[splitOasPath.length - 1])
+          isBulk && oasPath.endsWith("]/batch")
             ? tag
             : kebabToTitle(splitOasPath[splitOasPath.length - 1])
         // retrieve different formatted versions of the entity name for the summary/description
@@ -1123,7 +1123,7 @@ class KnowledgeBaseFactory {
         const singularEndingEntityName = pluralize.singular(endingEntityName)
         const lowerEndingEntityName = pluralEndingEntityName.toLowerCase()
         const singularLowerEndingEntityName =
-          pluralize.singular(endingEntityName)
+          singularEndingEntityName.toLowerCase()
 
         // set the summary/description based on the HTTP method
         if (httpMethod === "get") {
@@ -1135,7 +1135,7 @@ class KnowledgeBaseFactory {
           } to ${singularTag}`
           result.description = isBulk
             ? `Add a list of ${lowerEndingEntityName} to a ${singularLowerTag}.`
-            : `Add a ${singularLowerEndingEntityName} to a ${singularLowerTag}`
+            : `Add a ${singularLowerEndingEntityName} to a ${singularLowerTag}.`
         } else {
           result.summary = `Remove ${
             isBulk ? pluralEndingEntityName : singularEndingEntityName

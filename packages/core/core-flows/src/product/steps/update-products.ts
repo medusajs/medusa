@@ -4,13 +4,12 @@ import type {
 } from "@medusajs/framework/types"
 import {
   arrayDifference,
-  isObject,
-  isPresent,
   MedusaError,
   Modules,
   getSelectsAndRelationsFromObjectArray,
 } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
+import { buildRestoreData } from "../../common/utils/build-restore-data"
 
 /**
  * The details of the products update.
@@ -33,41 +32,21 @@ export type UpdateProductsStepInput =
       products: ProductTypes.UpsertProductDTO[]
     }
 
-// Keep only the fields the update sets, so unrelated references loaded with
-// the product (e.g. `type` next to `type_id`) don't override the restored values.
-// Metadata is merged on update, so keys the update added are cleared with "".
-function buildRestoreData(
+function buildProductRestoreData(
   product: ProductTypes.ProductDTO,
   update: ProductTypes.UpdateProductDTO
 ) {
-  const restoreData: Record<string, any> = {
-    id: product.id,
+  return {
+    ...buildRestoreData(product, update),
+    // Always needed to restore the option links
     options: product.options,
   }
-
-  for (const key of Object.keys(update)) {
-    if (key !== "options" && key in product) {
-      restoreData[key] = product[key]
-    }
-  }
-
-  if (isPresent(restoreData.metadata) && isObject(update.metadata)) {
-    const metadata = { ...restoreData.metadata }
-    for (const key of Object.keys(update.metadata)) {
-      if (!(key in metadata)) {
-        metadata[key] = ""
-      }
-    }
-    restoreData.metadata = metadata
-  }
-
-  return restoreData as ProductTypes.ProductDTO
 }
 
 export const updateProductsStepId = "update-products"
 /**
  * This step updates one or more products.
- *
+ * 
  * @example
  * To update products by their ID:
  *
@@ -138,7 +117,7 @@ export const updateProductsStep = createStep(
       const products = await service.upsertProducts(data.products)
       return new StepResponse(products, {
         prevProducts: prevProducts.map((product) =>
-          buildRestoreData(product, updateById.get(product.id) ?? {})
+          buildProductRestoreData(product, updateById.get(product.id) ?? {})
         ),
         targetOptionIdsByProductId,
       })
@@ -164,7 +143,7 @@ export const updateProductsStep = createStep(
     const products = await service.updateProducts(data.selector, data.update)
     return new StepResponse(products, {
       prevProducts: prevProducts.map((product) =>
-        buildRestoreData(product, data.update)
+        buildProductRestoreData(product, data.update)
       ),
       targetOptionIdsByProductId,
     })

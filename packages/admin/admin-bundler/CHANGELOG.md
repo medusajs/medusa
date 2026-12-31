@@ -1,5 +1,29 @@
 # @medusajs/admin-bundler
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18709](https://github.com/medusajs/medusa/pull/18709) [`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9) Thanks [@dependabot](https://github.com/apps/dependabot)! - chore(admin-bundler,http-types-generator,cli,framework): bump glob to 15.0.14
+
+- Updated dependencies [[`d513aeb`](https://github.com/medusajs/medusa/commit/d513aeb575d81289cfdcbb1f8d72f9b5b3140eb1)]:
+  - @medusajs/dashboard@2.25.9
+  - @medusajs/admin-shared@2.25.9
+  - @medusajs/admin-vite-plugin@2.25.9
+  - @medusajs/ui-preset@2.25.9
+
+## 2.25.8
+
+### Patch Changes
+
+- [#18487](https://github.com/medusajs/medusa/pull/18487) [`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712) Thanks [@SalahAdDin](https://github.com/SalahAdDin)! - fix(medusa,framework,admin-bundler): resolve tsconfig path aliases in plugin:develop and in the admin source of local plugins
+
+- Updated dependencies [[`eebb5bb`](https://github.com/medusajs/medusa/commit/eebb5bb28b2c5df885a0847fe177efc41107594f), [`850b5a4`](https://github.com/medusajs/medusa/commit/850b5a455b4c9ab161f8ca7d40812d262b80ec6b)]:
+  - @medusajs/dashboard@2.25.8
+  - @medusajs/admin-shared@2.25.8
+  - @medusajs/admin-vite-plugin@2.25.8
+  - @medusajs/ui-preset@2.25.8
+
 ## 2.25.7
 
 ### Patch Changes

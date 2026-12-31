@@ -52,7 +52,7 @@ Generated CRUD for all models, plus:
 
 - `getTaxLines(items, calculationContext)`: finds the country and province regions, picks the best rate per item, and delegates line creation to the parent region's provider.
 - `getProvider(providerId)`.
-- Overridden `createTaxRegions` (accepts `default_tax_rate`), `createTaxRates`, `updateTaxRates` / `upsertTaxRates` (accept `rules`), `createTaxRateRules`.
+- Overridden `createTaxRegions` (accepts `default_tax_rate`), `createTaxRates`, `updateTaxRates` (`(idOrIdsOrSelector, data)`, `{ id, ...data }`, `{ selector, data }`, or an array of either object) / `upsertTaxRates` (both accept `rules`), `createTaxRateRules`.
 
 ### Events and links
 

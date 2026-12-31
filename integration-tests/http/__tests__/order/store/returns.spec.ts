@@ -382,6 +382,56 @@ medusaIntegrationTestRunner({
           `Shipping option ${unpricedOption.name} does not have a price for this order`
         )
       })
+
+      it("should create only one return when the same items are returned concurrently", async () => {
+        await api.post(
+          `/admin/orders/${order.id}/fulfillments`,
+          {
+            location_id: location.id,
+            items: [
+              {
+                id: item.id,
+                quantity: item.detail.quantity - item.detail.fulfilled_quantity,
+              },
+            ],
+          },
+          adminHeaders
+        )
+
+        const requestReturn = () =>
+          api
+            .post(
+              "/store/returns",
+              {
+                order_id: order.id,
+                items: [{ id: item.id, quantity: item.detail.quantity }],
+                return_shipping: { option_id: returnShippingOption.id },
+              },
+              storeHeadersWithCustomer
+            )
+            .catch((e) => e.response)
+
+        const responses = await Promise.all(
+          Array.from({ length: 4 }, requestReturn)
+        )
+
+        expect(responses.map((r) => r.status).sort()).toEqual([
+          200, 400, 400, 400,
+        ])
+        responses
+          .filter((r) => r.status === 400)
+          .forEach((r) =>
+            expect(r.data.message).toEqual(
+              `Cannot request to return more items than what was fulfilled for item ${item.id}.`
+            )
+          )
+
+        const { returns } = (
+          await api.get(`/admin/returns?order_id=${order.id}`, adminHeaders)
+        ).data
+
+        expect(returns).toHaveLength(1)
+      })
     })
   },
 })

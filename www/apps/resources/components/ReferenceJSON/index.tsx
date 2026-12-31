@@ -23,11 +23,15 @@ export const ReferenceJSON = ({ slug }: ReferenceJSONProps) => {
     DocPage | { error: { name: string; message: string } }
   >(`${config.basePath}/api/references/${slug.join("/")}`, swrFetcher)
 
+  if (error && !data) {
+    return notFound()
+  }
+
   if (isLoading || !data) {
     return <Loading />
   }
 
-  if ("error" in data || error) {
+  if ("error" in data) {
     return notFound()
   }
 

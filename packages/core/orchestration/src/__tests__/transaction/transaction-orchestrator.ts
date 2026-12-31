@@ -321,6 +321,166 @@ describe("Transaction Orchestrator", () => {
     )
   })
 
+  it("Should schedule the remaining awaiting retry when the scheduled retry runs before the interval elapsed on the clock", async () => {
+    const scheduledRetries: { action: string; interval: number }[] = []
+
+    class BaseInMemoryDistributedTransactionStorage_ extends BaseInMemoryDistributedTransactionStorage {
+      async scheduleRetry(transaction, step, timestamp, interval) {
+        scheduledRetries.push({ action: step.definition.action, interval })
+      }
+      async clearRetry() {}
+    }
+    DistributedTransaction.setStorage(
+      new BaseInMemoryDistributedTransactionStorage_()
+    )
+
+    const mocks = {
+      one: jest.fn(),
+    }
+
+    async function handler(
+      actionId: string,
+      functionHandlerType: TransactionHandlerType
+    ) {
+      if (functionHandlerType === TransactionHandlerType.INVOKE) {
+        mocks[actionId]()
+      }
+    }
+
+    const flow: TransactionStepsDefinition = {
+      next: {
+        action: "one",
+        async: true,
+        retryIntervalAwaiting: 3,
+      },
+    }
+
+    const strategy = new TransactionOrchestrator({
+      id: "transaction-name",
+      definition: flow,
+    })
+
+    const transaction = await strategy.beginTransaction({
+      transactionId: "transaction_id_123",
+      handler,
+    })
+
+    const now = Date.now()
+    const dateNowSpy = jest.spyOn(Date, "now").mockReturnValue(now)
+
+    try {
+      await strategy.resume(transaction)
+
+      expect(mocks.one).toHaveBeenCalledTimes(1)
+      expect(scheduledRetries).toEqual([{ action: "one", interval: 3 }])
+
+      dateNowSpy.mockReturnValue(now + 2530)
+      await strategy.resume(transaction)
+
+      expect(mocks.one).toHaveBeenCalledTimes(1)
+      expect(scheduledRetries).toEqual([
+        { action: "one", interval: 3 },
+        { action: "one", interval: 0.47 },
+      ])
+
+      dateNowSpy.mockReturnValue(now + 3000)
+      await strategy.resume(transaction)
+
+      expect(mocks.one).toHaveBeenCalledTimes(1)
+      expect(scheduledRetries).toEqual([
+        { action: "one", interval: 3 },
+        { action: "one", interval: 0.47 },
+        { action: "one", interval: 0.001 },
+      ])
+
+      dateNowSpy.mockReturnValue(now + 3001)
+      await strategy.resume(transaction)
+
+      expect(mocks.one).toHaveBeenCalledTimes(2)
+    } finally {
+      dateNowSpy.mockRestore()
+      DistributedTransaction.setStorage(
+        new BaseInMemoryDistributedTransactionStorage()
+      )
+    }
+  })
+
+  it("Should schedule the remaining failure retry when the scheduled retry runs before the interval elapsed on the clock", async () => {
+    const scheduledRetries: { action: string; interval: number }[] = []
+
+    class BaseInMemoryDistributedTransactionStorage_ extends BaseInMemoryDistributedTransactionStorage {
+      async scheduleRetry(transaction, step, timestamp, interval) {
+        scheduledRetries.push({ action: step.definition.action, interval })
+      }
+      async clearRetry() {}
+    }
+    DistributedTransaction.setStorage(
+      new BaseInMemoryDistributedTransactionStorage_()
+    )
+
+    const mocks = {
+      one: jest.fn(() => {
+        throw new Error("Step one failed")
+      }),
+    }
+
+    async function handler(
+      actionId: string,
+      functionHandlerType: TransactionHandlerType
+    ) {
+      if (functionHandlerType === TransactionHandlerType.INVOKE) {
+        mocks[actionId]()
+      }
+    }
+
+    const flow: TransactionStepsDefinition = {
+      next: {
+        action: "one",
+        maxRetries: 2,
+        retryInterval: 3,
+      },
+    }
+
+    const strategy = new TransactionOrchestrator({
+      id: "transaction-name",
+      definition: flow,
+    })
+
+    const transaction = await strategy.beginTransaction({
+      transactionId: "transaction_id_123",
+      handler,
+    })
+
+    const now = Date.now()
+    const dateNowSpy = jest.spyOn(Date, "now").mockReturnValue(now)
+
+    try {
+      await strategy.resume(transaction)
+
+      expect(mocks.one).toHaveBeenCalledTimes(1)
+      expect(scheduledRetries).toEqual([{ action: "one", interval: 3 }])
+
+      dateNowSpy.mockReturnValue(now + 2530)
+      await strategy.resume(transaction)
+
+      expect(mocks.one).toHaveBeenCalledTimes(1)
+      expect(scheduledRetries).toEqual([
+        { action: "one", interval: 3 },
+        { action: "one", interval: 0.47 },
+      ])
+
+      dateNowSpy.mockReturnValue(now + 3000)
+      await strategy.resume(transaction)
+
+      expect(mocks.one).toHaveBeenCalledTimes(2)
+    } finally {
+      dateNowSpy.mockRestore()
+      DistributedTransaction.setStorage(
+        new BaseInMemoryDistributedTransactionStorage()
+      )
+    }
+  })
+
   it("Should not execute next steps when a step fails", async () => {
     const actionOrder: string[] = []
     async function handler(

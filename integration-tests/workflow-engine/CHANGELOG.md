@@ -1,5 +1,25 @@
 # integration-tests-workflow-engine
 
+## 0.0.12
+
+### Patch Changes
+
+- Updated dependencies [[`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9), [`087555d`](https://github.com/medusajs/medusa/commit/087555d2b042a8fff1edd8a28303c2251bb4a417)]:
+  - @medusajs/framework@2.25.9
+  - @medusajs/test-utils@2.25.9
+  - @medusajs/workflows@2.25.9
+  - @medusajs/workflow-engine@2.25.9
+
+## 0.0.11
+
+### Patch Changes
+
+- Updated dependencies [[`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712), [`17d8355`](https://github.com/medusajs/medusa/commit/17d8355c780dbf8c4b4a2c92a2753a08ed2c1b46)]:
+  - @medusajs/framework@2.25.8
+  - @medusajs/test-utils@2.25.8
+  - @medusajs/workflows@2.25.8
+  - @medusajs/workflow-engine@2.25.8
+
 ## 0.0.10
 
 ### Patch Changes

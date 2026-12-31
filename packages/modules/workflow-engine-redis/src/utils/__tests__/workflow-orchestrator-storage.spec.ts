@@ -1,5 +1,5 @@
 import { Logger, ModulesSdkTypes } from "@medusajs/framework/types"
-import { Queue, Worker } from "bullmq"
+import { DelayedError, Queue, Worker } from "bullmq"
 import Redis from "ioredis"
 import { RedisDistributedTransactionStorage } from "../workflow-orchestrator-storage"
 
@@ -525,6 +525,66 @@ describe("RedisDistributedTransactionStorage", () => {
         { every: 1000 * 60 * 30, startDate: expect.any(Number) },
         expect.objectContaining({ name: "cleaner" })
       )
+    })
+  })
+
+  describe("executeRetryJob", () => {
+    const transaction = {
+      modelId: "workflow",
+      transactionId: "transaction",
+      getFlow: () => ({ metadata: {} }),
+    } as any
+    const step = {
+      id: "_root.step",
+      attempts: 1,
+      definition: { retryInterval: 1 },
+      isCompensating: () => false,
+    } as any
+
+    const executeRetry = (
+      run: (storage: RedisDistributedTransactionStorage) => Promise<void>
+    ) => {
+      const storage = new RedisDistributedTransactionStorage({
+        ...baseModuleDeps,
+        redisMainQueueOptions: {},
+        redisMainWorkerOptions: {},
+        redisJobQueueOptions: {},
+        redisJobWorkerOptions: {},
+        redisCleanerQueueOptions: {},
+        redisCleanerWorkerOptions: {},
+      })
+      storage.setWorkflowOrchestratorService({ run: () => run(storage) })
+
+      const job = {
+        id: "retry|workflow|transaction|_root.step|1|retry",
+        data: { workflowId: "workflow", transactionId: "transaction" },
+        moveToDelayed: jest.fn(),
+      }
+      const execution = (storage as any).executeRetryJob(job, "token")
+
+      return { job, execution }
+    }
+
+    it("should delay the running job again when its retry is rescheduled", async () => {
+      const { job, execution } = executeRetry(async (storage) => {
+        await storage.scheduleRetry(transaction, step, Date.now(), 0.5)
+      })
+
+      await expect(execution).rejects.toBeInstanceOf(DelayedError)
+      expect(job.moveToDelayed).toHaveBeenCalledWith(
+        expect.any(Number),
+        "token"
+      )
+    })
+
+    it("should not delay the running job again when the rescheduled retry is cleared", async () => {
+      const { job, execution } = executeRetry(async (storage) => {
+        await storage.scheduleRetry(transaction, step, Date.now(), 0.5)
+        await storage.clearRetry(transaction, step)
+      })
+
+      await execution
+      expect(job.moveToDelayed).not.toHaveBeenCalled()
     })
   })
 

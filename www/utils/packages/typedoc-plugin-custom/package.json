@@ -17,7 +17,9 @@
   "scripts": {
     "build": "yarn run -T tsc",
     "watch": "yarn run -T tsc --watch",
-    "lint": "eslint --ext .ts src"
+    "lint": "eslint --ext .ts src",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "peerDependencies": {
     "typedoc": "0.28.x"
@@ -25,7 +27,8 @@
   "devDependencies": {
     "@types/eslint": "^9.6.1",
     "@types/node": "^20.12.10",
-    "types": "*"
+    "types": "*",
+    "vitest": "^2.1.8"
   },
   "keywords": [
     "typedocplugin",
@@ -36,7 +39,7 @@
   "dependencies": {
     "docs-generator": "*",
     "eslint": "^9.13.0",
-    "glob": "15.0.9",
+    "glob": "15.0.14",
     "minimatch": "^11.0.1",
     "typescript": "^6.0.3",
     "utils": "*",

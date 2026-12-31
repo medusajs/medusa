@@ -9,6 +9,7 @@ import {
   getSelectsAndRelationsFromObjectArray,
 } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
+import { buildRestoreMetadata } from "../../common/utils/build-restore-data"
 
 /**
  * The details of the carts to update.
@@ -18,7 +19,7 @@ export type UpdateCartsStepInput = UpdateCartWorkflowInputDTO[]
 export const updateCartsStepId = "update-carts"
 /**
  * This step updates a cart.
- *
+ * 
  * @example
  * const data = updateCartsStep([{
  *   id: "cart_123",
@@ -38,6 +39,7 @@ export const updateCartsStep = createStep(
     }
 
     const { selects, relations } = getSelectsAndRelationsFromObjectArray(data, {
+      objectFields: ["metadata"],
       requiredFields: [
         "id",
         "region_id",
@@ -80,8 +82,16 @@ export const updateCartsStep = createStep(
 
     const updatedCart = await cartModule.updateCarts(data)
 
+    const updateById = new Map(data.map((cart) => [cart.id, cart]))
+
     return new StepResponse(updatedCart, {
-      cartsBeforeUpdate,
+      cartsBeforeUpdate: cartsBeforeUpdate.map((cart) => ({
+        ...cart,
+        metadata: buildRestoreMetadata(
+          cart.metadata,
+          updateById.get(cart.id)?.metadata
+        ),
+      })),
       addressesBeforeUpdate,
     })
   },

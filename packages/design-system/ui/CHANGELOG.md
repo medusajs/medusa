@@ -1,5 +1,19 @@
 # @medusajs/ui
 
+## 4.3.16
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.25.9
+
+## 4.3.15
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.25.8
+
 ## 4.3.14
 
 ### Patch Changes

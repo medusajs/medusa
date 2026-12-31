@@ -1,6 +1,7 @@
 import { BigNumberInput } from "../totals"
 import {
   ChangeActionType,
+  FilterableOrderProps,
   OrderClaimDTO,
   OrderExchangeDTO,
   OrderItemDTO,
@@ -285,7 +286,7 @@ export interface CreateOrderAdjustmentDTO {
   /**
    * The code of the adjustment.
    */
-  code?: string
+  code?: string | null
 
   /**
    * The amount of the adjustment.
@@ -330,7 +331,7 @@ export interface UpdateOrderAdjustmentDTO {
   /**
    * The code of the adjustment.
    */
-  code?: string
+  code?: string | null
 
   /**
    * The amount of the adjustment.
@@ -390,7 +391,7 @@ export interface UpsertOrderLineItemAdjustmentDTO {
   /**
    * The code of the line item adjustment.
    */
-  code?: string
+  code?: string | null
 
   /**
    * The amount of the line item adjustment.
@@ -837,9 +838,13 @@ export interface CreateOrderShippingMethodAdjustmentDTO {
   shipping_method_id: string
 
   /**
-   * The code of the adjustment.
+   * The code of the promotion that lead to this adjustment.
+   *
+   * Omit the code for custom adjustments that aren't created by a promotion.
+   * The Promotion Module ignores adjustments without a code, so they're not
+   * attributed to a promotion's usage limit or campaign budget.
    */
-  code: string
+  code?: string | null
 
   /**
    * The amount of the adjustment.
@@ -881,7 +886,7 @@ export interface UpdateOrderShippingMethodAdjustmentDTO {
   /**
    * The code of the adjustment.
    */
-  code?: string
+  code?: string | null
 
   /**
    * The amount of the adjustment.
@@ -2384,6 +2389,58 @@ export interface CreateOrderCreditLineDTO {
 export interface UpdateOrderReturnReasonWithIdDTO extends UpdateOrderReturnReasonDTO {
   /**
    * The ID of the return reason to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the order with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateOrderWithIdDTO extends UpdateOrderDTO {
+  /**
+   * The ID of the order to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the orders matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateOrderWithSelectorDTO {
+  /**
+   * The filters specifying which orders to update.
+   *
+   * @since 2.25.8
+   */
+  selector: Partial<FilterableOrderProps>
+
+  /**
+   * The attributes to update in the orders.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateOrderDTO
+}
+
+/**
+ * The attributes to update in the line item with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateOrderLineItemWithIdDTO extends Omit<
+  Partial<UpdateOrderLineItemDTO>,
+  "id"
+> {
+  /**
+   * The ID of the line item to update.
    *
    * @since 2.25.8
    */

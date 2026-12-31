@@ -2,6 +2,10 @@
   "name": "typedoc-config",
   "private": true,
   "license": "MIT",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
   "publishConfig": {
     "access": "public"
   },
@@ -11,9 +15,12 @@
   "main": "_base.js",
   "version": "0.0.0",
   "dependencies": {
-    "glob": "15.0.9"
+    "glob": "15.0.14"
   },
   "devDependencies": {
-    "types": "*"
+    "typedoc": "^0.28.20",
+    "types": "*",
+    "typescript": "^6.0.3",
+    "vitest": "^2.1.8"
   }
 }

@@ -2,25 +2,30 @@ import {
   FilterableStockLocationProps,
   IStockLocationService,
   UpdateStockLocationInput,
+  UpdateStockLocationWithIdInput,
 } from "@medusajs/framework/types"
-import { getSelectsAndRelationsFromObjectArray } from "@medusajs/framework/utils"
+import {
+  Modules,
+  getSelectsAndRelationsFromObjectArray,
+} from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-
-import { Modules } from "@medusajs/framework/utils"
+import { buildRestoreData } from "../../common/utils/build-restore-data"
 
 /**
  * The data to update stock locations.
  */
-interface StepInput {
-  /**
-   * The filters to select stock locations to update.
-   */
-  selector: FilterableStockLocationProps
-  /**
-   * The data to update stock locations with.
-   */
-  update: UpdateStockLocationInput
-}
+type StepInput =
+  | {
+      /**
+       * The filters to select stock locations to update.
+       */
+      selector: FilterableStockLocationProps
+      /**
+       * The data to update stock locations with.
+       */
+      update: UpdateStockLocationInput
+    }
+  | UpdateStockLocationWithIdInput[]
 
 export const updateStockLocationsStepId = "update-stock-locations-step"
 /**
@@ -35,6 +40,16 @@ export const updateStockLocationsStepId = "update-stock-locations-step"
  *     name: "European Warehouse"
  *   }
  * })
+ *
+ * @example
+ * To update each stock location with different data, pass an array:
+ *
+ * const data = updateStockLocationsStep([
+ *   {
+ *     id: "sloc_123",
+ *     name: "European Warehouse"
+ *   }
+ * ])
  */
 export const updateStockLocationsStep = createStep(
   updateStockLocationsStepId,
@@ -42,25 +57,37 @@ export const updateStockLocationsStep = createStep(
     const stockLocationService = container.resolve<IStockLocationService>(
       Modules.STOCK_LOCATION
     )
-    const { selects, relations } = getSelectsAndRelationsFromObjectArray([
-      input.update,
-    ])
+    const { selects, relations } = getSelectsAndRelationsFromObjectArray(
+      Array.isArray(input) ? input : [input.update],
+      { objectFields: ["metadata"] }
+    )
 
     const dataBeforeUpdate = await stockLocationService.listStockLocations(
-      input.selector,
+      Array.isArray(input) ? { id: input.map((i) => i.id) } : input.selector,
       {
         select: selects,
         relations,
       }
     )
 
-    const updatedStockLocations =
-      await stockLocationService.updateStockLocations(
-        input.selector,
-        input.update
-      )
+    const updatedStockLocations = Array.isArray(input)
+      ? await stockLocationService.updateStockLocations(input)
+      : await stockLocationService.updateStockLocations(
+          input.selector,
+          input.update
+        )
 
-    return new StepResponse(updatedStockLocations, dataBeforeUpdate)
+    return new StepResponse(
+      updatedStockLocations,
+      dataBeforeUpdate.map((prev) =>
+        buildRestoreData(
+          prev,
+          Array.isArray(input)
+            ? input.find((i) => i.id === prev.id)!
+            : input.update
+        )
+      )
+    )
   },
   async (revertInput, { container }) => {
     if (!revertInput?.length) {
@@ -71,13 +98,6 @@ export const updateStockLocationsStep = createStep(
       Modules.STOCK_LOCATION
     )
 
-    await stockLocationService.upsertStockLocations(
-      revertInput.map((item) => ({
-        id: item.id,
-        name: item.name,
-        ...(item.metadata ? { metadata: item.metadata } : {}),
-        ...(item.address ? { address: item.address } : {}),
-      }))
-    )
+    await stockLocationService.upsertStockLocations(revertInput)
   }
 )

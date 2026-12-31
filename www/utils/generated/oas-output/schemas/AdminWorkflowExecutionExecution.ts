@@ -9,13 +9,6 @@
  *   steps:
  *     type: object
  *     description: The execution's steps. Each object key is a step ID, and the value is the object whose properties are shown below.
- *     required:
- *       - id
- *       - invoke
- *       - definition
- *       - compensate
- *       - depth
- *       - startedAt
  *     additionalProperties:
  *       type: object
  *       properties:
@@ -89,6 +82,13 @@
  *           type: string
  *           title: error_message
  *           description: The message of the error the step's latest attempt failed with. Only set when the `workflow_engine_v2` feature flag is enabled.
+ *       required:
+ *         - id
+ *         - invoke
+ *         - definition
+ *         - compensate
+ *         - depth
+ *         - startedAt
  *   runId:
  *     type: string
  *     title: runId

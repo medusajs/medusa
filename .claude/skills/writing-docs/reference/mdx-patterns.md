@@ -339,16 +339,16 @@ import { Kbd } from "docs-ui"
 Press <Kbd>Enter</Kbd> to confirm, or <Kbd>Escape</Kbd> to cancel.
 ```
 
-### OS-dependent shortcuts (CMD vs CTRL) — `getOsShortcut`
+### OS-dependent shortcuts (CMD vs CTRL) — `OsShortcut`
 
-When a shortcut differs between macOS (⌘ Cmd) and Windows/Linux (Ctrl), use the `getOsShortcut` utility from `docs-ui` so the correct key is shown automatically based on the user's OS:
+When a shortcut differs between macOS (⌘ Cmd) and Windows/Linux (Ctrl), use the `OsShortcut` component from `docs-ui` so the correct key is shown automatically based on the user's OS:
 
 ```mdx
-import { Kbd, getOsShortcut } from "docs-ui"
+import { Kbd, OsShortcut } from "docs-ui"
 
-Press <Kbd>{getOsShortcut()}</Kbd>+<Kbd>S</Kbd> to save.
+Press <Kbd><OsShortcut /></Kbd>+<Kbd>S</Kbd> to save.
 ```
 
-`getOsShortcut()` returns `"Cmd"` on macOS and `"Ctrl"` on other platforms.
+`OsShortcut` renders `⌘` on macOS and `Ctrl` on Windows and Linux. Don't use the `getOsShortcut` function in MDX pages: they're rendered on the server, so it always returns `⌘`.
 
-> **Rule:** Never hard-code `Cmd` or `Ctrl` alone. If the shortcut uses the primary modifier key, always use `getOsShortcut()` so both platforms are covered.
+> **Rule:** Never hard-code `Cmd` or `Ctrl` alone. If the shortcut uses the primary modifier key, always use `<OsShortcut />` so both platforms are covered.

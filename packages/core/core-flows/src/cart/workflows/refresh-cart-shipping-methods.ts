@@ -87,6 +87,12 @@ export const refreshCartShippingMethodsWorkflow = createWorkflow(
       return input.cart_id ?? input.cart?.id
     })
 
+    acquireLockStep({
+      key: cartId,
+      timeout: 2,
+      ttl: 10,
+    })
+
     const fetchCart = when(
       "fetch-cart",
       { shouldExecute },
@@ -112,12 +118,6 @@ export const refreshCartShippingMethodsWorkflow = createWorkflow(
     })
 
     validateCartStep({ cart })
-
-    acquireLockStep({
-      key: cart.id,
-      timeout: 2,
-      ttl: 10,
-    })
 
     const listShippingOptionsInput = transform({ cart }, ({ cart }) =>
       (cart.shipping_methods || [])

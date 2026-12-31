@@ -1,5 +1,31 @@
 # @medusajs/dashboard
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18698](https://github.com/medusajs/medusa/pull/18698) [`d513aeb`](https://github.com/medusajs/medusa/commit/d513aeb575d81289cfdcbb1f8d72f9b5b3140eb1) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(dashboard): validate stock of all items when allocating an order
+
+- Updated dependencies []:
+  - @medusajs/js-sdk@2.25.9
+  - @medusajs/admin-shared@2.25.9
+  - @medusajs/icons@2.25.9
+  - @medusajs/ui@4.3.16
+
+## 2.25.8
+
+### Patch Changes
+
+- [#17225](https://github.com/medusajs/medusa/pull/17225) [`eebb5bb`](https://github.com/medusajs/medusa/commit/eebb5bb28b2c5df885a0847fe177efc41107594f) Thanks [@luxapan](https://github.com/luxapan)! - fix(admin): distinguish fulfillment and shipment and use consistent payment terminology in the Croatian translation
+
+- [#18654](https://github.com/medusajs/medusa/pull/18654) [`850b5a4`](https://github.com/medusajs/medusa/commit/850b5a455b4c9ab161f8ca7d40812d262b80ec6b) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(medusa,types,js-sdk,dashboard): add a route to list a variant's images
+
+- Updated dependencies [[`850b5a4`](https://github.com/medusajs/medusa/commit/850b5a455b4c9ab161f8ca7d40812d262b80ec6b)]:
+  - @medusajs/js-sdk@2.25.8
+  - @medusajs/admin-shared@2.25.8
+  - @medusajs/icons@2.25.8
+  - @medusajs/ui@4.3.15
+
 ## 2.25.7
 
 ### Patch Changes

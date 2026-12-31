@@ -1,5 +1,29 @@
 # @medusajs/core-flows
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18528](https://github.com/medusajs/medusa/pull/18528) [`511f1a7`](https://github.com/medusajs/medusa/commit/511f1a7d15045d5a929094d26afdf566e65282dc) Thanks [@ghazy2001](https://github.com/ghazy2001)! - fix(core-flows,types): restore only the updated fields and undo metadata changes in update step compensations
+
+- [#18712](https://github.com/medusajs/medusa/pull/18712) [`da2939c`](https://github.com/medusajs/medusa/commit/da2939c7fda41eb404f57bd36d6fbdd76983568d) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): lock the order while creating a return
+
+- Updated dependencies [[`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9), [`087555d`](https://github.com/medusajs/medusa/commit/087555d2b042a8fff1edd8a28303c2251bb4a417)]:
+  - @medusajs/framework@2.25.9
+
+## 2.25.8
+
+### Patch Changes
+
+- [#17301](https://github.com/medusajs/medusa/pull/17301) [`a600837`](https://github.com/medusajs/medusa/commit/a600837f8da869fceba77bad40dcc0edb772560e) Thanks [@mrityunjay-pandey](https://github.com/mrityunjay-pandey)! - fix(core-flows): restore deleted customer addresses when `deleteCustomerAddressesWorkflow` rolls back
+
+- [#18543](https://github.com/medusajs/medusa/pull/18543) [`2a3ebb4`](https://github.com/medusajs/medusa/commit/2a3ebb44db83ede0d680b0f83e8242e60b876c15) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): stop return workflows from changing draft claims and exchanges
+
+- [#18636](https://github.com/medusajs/medusa/pull/18636) [`7a22a63`](https://github.com/medusajs/medusa/commit/7a22a63341a5bb02c91975c4210c6b0385aa72c7) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): apply customer price rules to a cart's shipping methods
+
+- Updated dependencies [[`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712)]:
+  - @medusajs/framework@2.25.8
+
 ## 2.25.7
 
 ### Patch Changes

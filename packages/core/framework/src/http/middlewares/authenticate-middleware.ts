@@ -93,10 +93,7 @@ export const authenticate = (
       actorTypes
     )
 
-    if (
-      authContext &&
-      (await isSessionIssuedBeforeCredentialsUpdate(req, authContext))
-    ) {
+    if (authContext && (await isSessionRevoked(req, authContext))) {
       delete req.session.auth_context
       authContext = null
     }
@@ -297,27 +294,40 @@ const hasEnabledMfa = async (
   return !!enabledFactor
 }
 
-const isSessionIssuedBeforeCredentialsUpdate = async (
+const isSessionRevoked = async (
   req: MedusaRequest,
   authContext: AuthContext
 ): Promise<boolean> => {
-  if (!authContext.auth_identity_id || !authContext.auth_provider) {
+  const { actor_id, actor_type, auth_identity_id, auth_provider } = authContext
+
+  if (!auth_identity_id) {
     return false
   }
 
   const authService = req.scope.resolve<IAuthModuleService>(Modules.AUTH)
-  const [providerIdentity] = await authService.listProviderIdentities(
-    {
-      auth_identity_id: authContext.auth_identity_id,
-      provider: authContext.auth_provider,
-    },
-    { take: 1 }
+  const [authIdentity] = await authService.listAuthIdentities(
+    { id: [auth_identity_id] },
+    { relations: ["provider_identities"], take: 1 }
   )
+
+  if (!authIdentity) {
+    return true
+  }
+
+  // The auth identity is kept when only one of its actors is deleted
+  if (
+    actor_id &&
+    authIdentity.app_metadata?.[`${actor_type}_id`] !== actor_id
+  ) {
+    return true
+  }
 
   return await isTokenIssuedBeforeCredentialsUpdate(authService, {
     authContext,
-    authProvider: authContext.auth_provider,
-    providerIdentity,
+    authProvider: auth_provider,
+    providerIdentity: authIdentity.provider_identities?.find(
+      (identity) => identity.provider === auth_provider
+    ),
   })
 }
 

@@ -29,8 +29,8 @@ const cart = await cartModule.retrieveCart(cartId, {
 ### Custom (non-generated) service methods (`src/services/cart-module.ts`)
 
 - `retrieveCart` / `listCarts` / `listAndCountCarts`: compute totals with `decorateCartTotals` when any total field (or `*`) is selected, auto-adding the relations needed.
-- `createCarts` (with nested `items`), `updateCarts(data[] | id | selector, data?)`.
-- `addLineItems`, `updateLineItems`, `addShippingMethods`, `createAddresses`, `updateAddresses`.
+- `createCarts` (with nested `items`), `updateCarts` (`(idOrSelector, data)`, `{ id, ...data }`, `{ selector, data }`, or an array of either object).
+- `addLineItems`, `updateLineItems` (same input forms as `updateCarts`), `addShippingMethods`, `createAddresses`, `updateAddresses`.
 - Adjustments: `addLineItemAdjustments`, `setLineItemAdjustments`, `upsertLineItemAdjustments`, `addShippingMethodAdjustments`, `setShippingMethodAdjustments`, `upsertShippingMethodAdjustments`.
 - Tax lines: `addLineItemTaxLines`, `setLineItemTaxLines`, `upsertLineItemTaxLines`, `addShippingMethodTaxLines`, `setShippingMethodTaxLines`, `upsertShippingMethodTaxLines`.
 

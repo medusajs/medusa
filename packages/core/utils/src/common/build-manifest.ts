@@ -87,6 +87,12 @@ export interface BuildManifest {
    * its `onApplicationStart` hook does not run.
    */
   lazyModules?: Record<string, { joinerConfig: Record<string, any> | null }>
+  /**
+   * The translatable entities of every module, with their translatable
+   * fields. A lazy module's data models aren't defined until it loads, so
+   * `DmlEntity.getTranslatableEntities()` includes these until then.
+   */
+  translatableEntities?: { entity: string; fields: string[] }[]
 }
 
 const BUILD_MANIFEST_KEY = "__MEDUSA_BUILD_MANIFEST__"

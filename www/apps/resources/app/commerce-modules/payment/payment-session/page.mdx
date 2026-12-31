@@ -22,6 +22,8 @@ Payment providers may need additional data to process the payment later. For exa
 
 The `PaymentSession` data model has a `data` property used to store that data. It's set by the [payment provider in Medusa](../payment-provider/page.mdx) when the payment is initialized.
 
+When you create a payment session, the Payment Module passes the `data` you provide to the payment provider. The module stores your `data` in the payment session only after the provider initializes the payment, merged with the data that the provider returns. Until then, the payment session's `data` is empty, so no one can authorize the session with the data you passed.
+
 Then, when the payment session is authorized, the `data` property is used by the payment provider in Medusa to process the payment with the third-party provider.
 
 <Note title="Tip">

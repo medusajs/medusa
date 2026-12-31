@@ -1,5 +1,39 @@
 # @medusajs/loyalty-plugin
 
+## 2.25.9
+
+### Patch Changes
+
+- Updated dependencies [[`d513aeb`](https://github.com/medusajs/medusa/commit/d513aeb575d81289cfdcbb1f8d72f9b5b3140eb1), [`434088c`](https://github.com/medusajs/medusa/commit/434088ca0e08a1603e2f34beaf9711dca83e7eb9), [`a2fbbe5`](https://github.com/medusajs/medusa/commit/a2fbbe50b3bb1af4860b6ace1c4c15dd667e894c), [`bcca1e1`](https://github.com/medusajs/medusa/commit/bcca1e18c19dba5e62b9fe267495b35bcc343d4d), [`087555d`](https://github.com/medusajs/medusa/commit/087555d2b042a8fff1edd8a28303c2251bb4a417)]:
+  - @medusajs/dashboard@2.25.9
+  - @medusajs/cli@2.25.9
+  - @medusajs/framework@2.25.9
+  - @medusajs/medusa@2.25.9
+  - @medusajs/test-utils@2.25.9
+  - @medusajs/admin-sdk@2.25.9
+  - @medusajs/icons@2.25.9
+  - @medusajs/ui@4.3.16
+
+## 2.25.8
+
+### Patch Changes
+
+- [#18655](https://github.com/medusajs/medusa/pull/18655) [`09f1344`](https://github.com/medusajs/medusa/commit/09f13445b48f415d46389222bd9ad53c4a31a41c) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - chore(loyalty-plugin): fix type error in the claim store credit account test
+
+- [#18646](https://github.com/medusajs/medusa/pull/18646) [`607fc96`](https://github.com/medusajs/medusa/commit/607fc9649ff4aa0af6250d0d561d3dd81fe19984) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(loyalty-plugin): return a 404 when claiming an unknown code
+
+- [#18622](https://github.com/medusajs/medusa/pull/18622) [`1bd93af`](https://github.com/medusajs/medusa/commit/1bd93af63a513c2df87d54d5a799864caf64c37b) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(loyalty-plugin): void purchased gift cards when their order is canceled
+
+- Updated dependencies [[`e4fa128`](https://github.com/medusajs/medusa/commit/e4fa128f1c974857b0c4c769008fb7d54a30836b), [`eebb5bb`](https://github.com/medusajs/medusa/commit/eebb5bb28b2c5df885a0847fe177efc41107594f), [`a5e38a8`](https://github.com/medusajs/medusa/commit/a5e38a89181971527bf720a131c1626c0a95b712), [`850b5a4`](https://github.com/medusajs/medusa/commit/850b5a455b4c9ab161f8ca7d40812d262b80ec6b), [`17d8355`](https://github.com/medusajs/medusa/commit/17d8355c780dbf8c4b4a2c92a2753a08ed2c1b46)]:
+  - @medusajs/medusa@2.25.8
+  - @medusajs/dashboard@2.25.8
+  - @medusajs/framework@2.25.8
+  - @medusajs/test-utils@2.25.8
+  - @medusajs/cli@2.25.8
+  - @medusajs/admin-sdk@2.25.8
+  - @medusajs/icons@2.25.8
+  - @medusajs/ui@4.3.15
+
 ## 2.25.7
 
 ### Patch Changes

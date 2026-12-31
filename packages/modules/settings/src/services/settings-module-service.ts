@@ -14,6 +14,9 @@ import {
   MedusaContext,
   MedusaError,
   MedusaService,
+  normalizeBulkUpdateInput,
+  NormalizeUpdateArgs,
+  partitionArray,
 } from "@medusajs/framework/utils"
 import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import {
@@ -37,6 +40,22 @@ type InjectedDependencies = {
   propertyLabelService: ModulesSdkTypes.IMedusaInternalService<any>
   layoutConfigurationService: ModulesSdkTypes.IMedusaInternalService<any>
 }
+
+const withConfigurationDefaults = (
+  configuration: NonNullable<
+    SettingsTypes.UpdateViewConfigurationDTO["configuration"]
+  >
+) => ({
+  visible_columns: configuration.visible_columns ?? [],
+  column_order: configuration.column_order ?? [],
+  column_widths:
+    configuration.column_widths !== undefined
+      ? configuration.column_widths
+      : {},
+  filters: configuration.filters !== undefined ? configuration.filters : {},
+  sorting: configuration.sorting !== undefined ? configuration.sorting : null,
+  search: configuration.search !== undefined ? configuration.search : "",
+})
 
 export default class SettingsModuleService
   extends MedusaService<{
@@ -167,27 +186,97 @@ export default class SettingsModuleService
     >(isArrayInput ? result : result[0])
   }
 
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateViewConfigurations(
-    idOrSelector: string | SettingsTypes.FilterableViewConfigurationProps,
-    data: SettingsTypes.UpdateViewConfigurationDTO,
+    idOrSelectorOrData:
+      | string
+      | SettingsTypes.FilterableViewConfigurationProps
+      | SettingsTypes.UpdateViewConfigurationWithIdDTO
+      | SettingsTypes.UpdateViewConfigurationWithSelectorDTO
+      | (
+          | SettingsTypes.UpdateViewConfigurationWithIdDTO
+          | SettingsTypes.UpdateViewConfigurationWithSelectorDTO
+        )[],
+    data?: SettingsTypes.UpdateViewConfigurationDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
     SettingsTypes.ViewConfigurationDTO | SettingsTypes.ViewConfigurationDTO[]
   > {
-    const updated = await this.updateViewConfigurations_(
-      idOrSelector,
-      data,
-      sharedContext
-    )
+    const updated = Array.isArray(idOrSelectorOrData)
+      ? await this.updateViewConfigurationsBulk_(
+          idOrSelectorOrData,
+          sharedContext
+        )
+      : await this.updateViewConfigurations_(
+          idOrSelectorOrData as
+            string | SettingsTypes.FilterableViewConfigurationProps,
+          data!,
+          sharedContext
+        )
 
     const serialized = await this.baseRepository_.serialize<
       SettingsTypes.ViewConfigurationDTO[] | SettingsTypes.ViewConfigurationDTO
     >(updated)
 
-    return typeof idOrSelector === "string" ? serialized[0] : serialized
+    return typeof idOrSelectorOrData === "string" ? serialized[0] : serialized
+  }
+
+  @InjectTransactionManager()
+  protected async updateViewConfigurationsBulk_(
+    data: (
+      | SettingsTypes.UpdateViewConfigurationWithIdDTO
+      | SettingsTypes.UpdateViewConfigurationWithSelectorDTO
+    )[],
+    @MedusaContext() sharedContext: Context = {}
+  ): Promise<InferEntityType<typeof ViewConfiguration>[]> {
+    const updates =
+      await normalizeBulkUpdateInput<SettingsTypes.UpdateViewConfigurationDTO>(
+        data,
+        this.viewConfigurationService_,
+        sharedContext
+      )
+
+    const existing = await this.viewConfigurationService_.list(
+      { id: updates.map(({ id }) => id) },
+      {},
+      sharedContext
+    )
+    const existingIds = new Set(existing.map(({ id }) => id))
+    const missingIds = updates
+      .map(({ id }) => id)
+      .filter((id) => !existingIds.has(id))
+
+    if (missingIds.length) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_FOUND,
+        `ViewConfiguration with id "${missingIds.join(", ")}" not found`
+      )
+    }
+
+    // `update` merges JSON fields, so configurations are replaced separately
+    const [toReplace, toUpdate] = partitionArray(
+      updates,
+      ({ configuration }) => !!configuration
+    )
+
+    const updated = await this.viewConfigurationService_.update(
+      toUpdate,
+      sharedContext
+    )
+    const { entities: replaced } =
+      await this.viewConfigurationService_.upsertWithReplace(
+        toReplace.map((update) => ({
+          ...update,
+          configuration: withConfigurationDefaults(update.configuration!),
+        })),
+        { relations: [] },
+        sharedContext
+      )
+
+    return [...updated, ...replaced]
   }
 
   @InjectTransactionManager()
@@ -221,26 +310,7 @@ export default class SettingsModuleService
       const updateDataArray = entities.map((entity) => ({
         id: entity.id,
         ...data,
-        configuration: {
-          visible_columns: data.configuration?.visible_columns ?? [],
-          column_order: data.configuration?.column_order ?? [],
-          column_widths:
-            data.configuration?.column_widths !== undefined
-              ? data.configuration.column_widths
-              : {},
-          filters:
-            data.configuration?.filters !== undefined
-              ? data.configuration.filters
-              : {},
-          sorting:
-            data.configuration?.sorting !== undefined
-              ? data.configuration.sorting
-              : null,
-          search:
-            data.configuration?.search !== undefined
-              ? data.configuration.search
-              : "",
-        },
+        configuration: withConfigurationDefaults(data.configuration!),
       }))
 
       // Use upsertWithReplace which uses nativeUpdateMany internally and doesn't merge JSON fields

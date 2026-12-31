@@ -3353,36 +3353,36 @@ __metadata:
   languageName: node
   linkType: soft
 
-"@medusajs/icons@npm:2.25.7":
-  version: 2.25.7
-  resolution: "@medusajs/icons@npm:2.25.7"
+"@medusajs/icons@npm:2.25.9":
+  version: 2.25.9
+  resolution: "@medusajs/icons@npm:2.25.9"
   peerDependencies:
     react: ^18.3.1 || ^19.0.0
-  checksum: 10c0/8c43add733016c2a2686a119e78bdd945c0b441cfd105fa5485ef29de116df78f4920c954525ec3ad7f56799fcab30a6b5bd4607b5463b698253acbf91bc7cca
+  checksum: 10c0/6da962738a78acc8125ec4eaec39a4e1f1c0254b6f4486dbdfd251ed38bb4c810761a39618ba0b588ca71cd5b5c1cc78f61803bd580edf4b8be8468297c26bf1
   languageName: node
   linkType: hard
 
-"@medusajs/ui-preset@npm:2.25.7":
-  version: 2.25.7
-  resolution: "@medusajs/ui-preset@npm:2.25.7"
+"@medusajs/ui-preset@npm:2.25.9":
+  version: 2.25.9
+  resolution: "@medusajs/ui-preset@npm:2.25.9"
   dependencies:
     tailwindcss-animate: "npm:^1.0.6"
     tw-animate-css: "npm:^1.4.0"
   peerDependencies:
     tailwindcss: ^3.4.3 || ^4.0.0
-  checksum: 10c0/d43c2cc4d8d466fc209165b964603bf2db522983a99e522e358e72db1fc3f26a1bce0e95e2e3c0cb7d3bf144aea46eb09d9908c21385c3039130115c51ccb406
+  checksum: 10c0/e60149df20309a86aa9c1e4119f9f37ee51ffa0e49856cac34a645c5fb332712bb2c23e77c7f57364a39d445afe80612eb3b415e22b3b617897ae0dc84623ac9
   languageName: node
   linkType: hard
 
-"@medusajs/ui@npm:4.3.14":
-  version: 4.3.14
-  resolution: "@medusajs/ui@npm:4.3.14"
+"@medusajs/ui@npm:4.3.16":
+  version: 4.3.16
+  resolution: "@medusajs/ui@npm:4.3.16"
   dependencies:
     "@dnd-kit/core": "npm:^6.3.0"
     "@dnd-kit/sortable": "npm:^10.0.0"
     "@dnd-kit/utilities": "npm:^3.2.2"
     "@internationalized/date": "npm:^3.12.4"
-    "@medusajs/icons": "npm:2.25.7"
+    "@medusajs/icons": "npm:2.25.9"
     "@radix-ui/react-dialog": "npm:1.3.1"
     "@radix-ui/react-dismissable-layer": "npm:1.2.1"
     "@tanstack/react-table": "npm:9.3.1"
@@ -3401,7 +3401,7 @@ __metadata:
   peerDependencies:
     react: ^19.3.1
     react-dom: ^19.3.1
-  checksum: 10c0/590d8da73460b5787f0fd099c9b981c0ba6cf4177056958d045f8b53573c1c81e3d5c971b186f7e35fe2dea1718ef6ca882c5c64fee25c4daf6a1878b366fee7
+  checksum: 10c0/45dd9678d2da1f30165563b581558f03e9b87aefa3ca06f6c4e05bfc0396d9c976b7191d152b025a235c0772b21ca97ef636cfea7318e8a1c4a219f6c71b5ca7
   languageName: node
   linkType: hard
 
@@ -7574,8 +7574,8 @@ __metadata:
     "@aws-sdk/client-s3": "npm:^3"
     "@mdx-js/loader": "npm:^3.1.0"
     "@mdx-js/react": "npm:^3.1.0"
-    "@medusajs/icons": "npm:2.25.7"
-    "@medusajs/ui": "npm:4.3.14"
+    "@medusajs/icons": "npm:2.25.9"
+    "@medusajs/ui": "npm:4.3.16"
     "@next/bundle-analyzer": "npm:16.4.6"
     "@next/mdx": "npm:16.4.6"
     "@opennextjs/cloudflare": "npm:^1.20.12"
@@ -8077,7 +8077,7 @@ __metadata:
   dependencies:
     "@mdx-js/loader": "npm:^3.1.0"
     "@mdx-js/react": "npm:^3.1.0"
-    "@medusajs/icons": "npm:2.25.7"
+    "@medusajs/icons": "npm:2.25.9"
     "@next/mdx": "npm:16.4.6"
     "@opennextjs/cloudflare": "npm:^1.20.12"
     "@stefanprobst/rehype-extract-toc": "npm:^3.0.0"
@@ -8111,6 +8111,8 @@ __metadata:
     tsconfig: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
+    vite-tsconfig-paths: "npm:^5.1.4"
+    vitest: "npm:^2.1.8"
     wrangler: "npm:^4.151.3"
   languageName: unknown
   linkType: soft
@@ -8218,6 +8220,7 @@ __metadata:
     tsconfig: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
+    vitest: "npm:^2.1.8"
     yaml: "npm:^2.7.0"
   peerDependencies:
     docs-utils: "*"
@@ -8527,7 +8530,7 @@ __metadata:
   dependencies:
     "@mdx-js/loader": "npm:^3.1.0"
     "@mdx-js/react": "npm:^3.1.0"
-    "@medusajs/icons": "npm:2.25.7"
+    "@medusajs/icons": "npm:2.25.9"
     "@next/mdx": "npm:16.4.6"
     "@opennextjs/cloudflare": "npm:^1.20.12"
     "@sanity/client": "npm:^7.11.0"
@@ -8560,6 +8563,8 @@ __metadata:
     tsconfig: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
+    vite-tsconfig-paths: "npm:^5.1.4"
+    vitest: "npm:^2.1.8"
     wrangler: "npm:^4.151.3"
   languageName: unknown
   linkType: soft
@@ -9647,7 +9652,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "docs-tailwind@workspace:packages/tailwind"
   dependencies:
-    "@medusajs/ui-preset": "npm:2.25.7"
+    "@medusajs/ui-preset": "npm:2.25.9"
     tailwindcss-animate: "npm:^1.0.7"
   peerDependencies:
     docs-ui: "*"
@@ -9660,8 +9665,8 @@ __metadata:
   dependencies:
     "@emotion/is-prop-valid": "npm:^1.3.1"
     "@kapaai/react-sdk": "npm:^0.9.0"
-    "@medusajs/icons": "npm:2.25.7"
-    "@medusajs/ui": "npm:4.3.14"
+    "@medusajs/icons": "npm:2.25.9"
+    "@medusajs/ui": "npm:4.3.16"
     "@next/third-parties": "npm:16.4.6"
     "@react-hook/resize-observer": "npm:^1.2.6"
     "@segment/analytics-next": "npm:^1.75.0"
@@ -16201,8 +16206,12 @@ __metadata:
   resolution: "remark-rehype-plugins@workspace:packages/remark-rehype-plugins"
   dependencies:
     "@cloudinary/url-gen": "npm:^1.17.0"
+    "@mdx-js/mdx": "npm:^3.1.0"
     "@types/node": "npm:^20.11.20"
     docs-utils: "npm:*"
+    rehype-mdx-code-props: "npm:^2.0.0"
+    remark-directive: "npm:^3.0.0"
+    remark-frontmatter: "npm:^5.0.0"
     rimraf: "npm:^5.0.5"
     slugify: "npm:^1.6.6"
     tsconfig: "npm:*"
@@ -16211,6 +16220,7 @@ __metadata:
     unified: "npm:^11.0.4"
     unist-builder: "npm:3.0.0"
     unist-util-visit: "npm:4.1.2"
+    vfile: "npm:^6.0.1"
     vfile-matter: "npm:^5.0.1"
     vitest: "npm:^2.1.8"
   languageName: unknown
@@ -16327,7 +16337,7 @@ __metadata:
     "@aws-sdk/client-s3": "npm:^3"
     "@mdx-js/loader": "npm:^3.1.0"
     "@mdx-js/react": "npm:^3.1.0"
-    "@medusajs/icons": "npm:2.25.7"
+    "@medusajs/icons": "npm:2.25.9"
     "@next/bundle-analyzer": "npm:16.4.6"
     "@next/mdx": "npm:16.4.6"
     "@opennextjs/cloudflare": "npm:^1.20.12"
@@ -16364,6 +16374,8 @@ __metadata:
     tsconfig: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
+    vite-tsconfig-paths: "npm:^5.1.4"
+    vitest: "npm:^2.1.8"
     wrangler: "npm:^4.151.3"
   languageName: unknown
   linkType: soft
@@ -17620,6 +17632,7 @@ __metadata:
     tsconfig: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
+    vitest: "npm:^2.1.8"
   languageName: unknown
   linkType: soft
 
@@ -18324,7 +18337,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "types@workspace:packages/types"
   dependencies:
-    "@medusajs/icons": "npm:2.25.7"
+    "@medusajs/icons": "npm:2.25.9"
     "@types/node": "npm:^20.11.20"
     openapi-types: "npm:^12.1.3"
     rimraf: "npm:^5.0.5"
@@ -18390,9 +18403,9 @@ __metadata:
     "@aws-sdk/client-s3": "npm:^3"
     "@mdx-js/loader": "npm:^3.1.0"
     "@mdx-js/react": "npm:^3.1.0"
-    "@medusajs/icons": "npm:2.25.7"
-    "@medusajs/ui": "npm:4.3.14"
-    "@medusajs/ui-preset": "npm:2.25.7"
+    "@medusajs/icons": "npm:2.25.9"
+    "@medusajs/ui": "npm:4.3.16"
+    "@medusajs/ui-preset": "npm:2.25.9"
     "@next/mdx": "npm:16.4.6"
     "@opennextjs/cloudflare": "npm:^1.20.12"
     "@stefanprobst/rehype-extract-toc": "npm:^3.0.0"
@@ -18425,6 +18438,8 @@ __metadata:
     tsconfig: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
+    vite-tsconfig-paths: "npm:^5.1.4"
+    vitest: "npm:^2.1.8"
     wrangler: "npm:^4.151.3"
   languageName: unknown
   linkType: soft
@@ -18816,7 +18831,7 @@ __metadata:
   dependencies:
     "@mdx-js/loader": "npm:^3.1.0"
     "@mdx-js/react": "npm:^3.1.0"
-    "@medusajs/icons": "npm:2.25.7"
+    "@medusajs/icons": "npm:2.25.9"
     "@next/mdx": "npm:16.4.6"
     "@opennextjs/cloudflare": "npm:^1.20.12"
     "@stefanprobst/rehype-extract-toc": "npm:^3.0.0"
@@ -18847,6 +18862,8 @@ __metadata:
     tsconfig: "npm:*"
     types: "npm:*"
     typescript: "npm:^6.0.3"
+    vite-tsconfig-paths: "npm:^5.1.4"
+    vitest: "npm:^2.1.8"
     wrangler: "npm:^4.151.3"
   languageName: unknown
   linkType: soft

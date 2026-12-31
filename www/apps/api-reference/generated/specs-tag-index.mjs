@@ -252,6 +252,7 @@ export const specsTagIndex = {
       "admin_products_{id}_variants_batch.yaml",
       "admin_products_{id}_variants_inventory-items_batch.yaml",
       "admin_products_{id}_variants_{variant_id}.yaml",
+      "admin_products_{id}_variants_{variant_id}_images.yaml",
       "admin_products_{id}_variants_{variant_id}_images_batch.yaml",
       "admin_products_{id}_variants_{variant_id}_inventory-items.yaml",
       "admin_products_{id}_variants_{variant_id}_inventory-items_{inventory_item_id}.yaml"

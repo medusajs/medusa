@@ -1,7 +1,7 @@
 import { MetadataType } from "../common"
 import { BaseFilterable } from "../dal"
 import { OperatorMap } from "../dal"
-import { TaxProviderDTO } from "./common"
+import { FilterableTaxRateProps, TaxProviderDTO } from "./common"
 
 /**
  * The tax rate to be created.
@@ -304,4 +304,39 @@ export interface CreateTaxRateRuleDTO {
    * user that created it.
    */
   created_by?: string | null
+}
+
+/**
+ * The attributes to update in the tax rate with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateTaxRateWithIdDTO extends UpdateTaxRateDTO {
+  /**
+   * The ID of the tax rate to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the tax rates matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateTaxRateWithSelectorDTO {
+  /**
+   * The filters specifying which tax rates to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableTaxRateProps
+
+  /**
+   * The attributes to update in the tax rates.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateTaxRateDTO
 }

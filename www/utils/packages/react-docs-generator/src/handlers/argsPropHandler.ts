@@ -120,6 +120,8 @@ const argsPropHandler = (
     })
   } else if (componentDefinition.isArrowFunctionExpression()) {
     componentParams = componentDefinition.get("params")
+  } else if (componentDefinition.isFunctionDeclaration()) {
+    componentParams = componentDefinition.get("params")
   }
 
   componentParams.forEach((param) => {

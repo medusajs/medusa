@@ -61,7 +61,6 @@
       "addShippingMethodToCartWorkflow",
       "addToCartWorkflow",
       "updateCartWorkflow",
-      "updateLineItemInCartWorkflow",
       "updateLineItemInCartWorkflow"
     ],
     "deprecated": false
@@ -1018,8 +1017,8 @@
     "description": "Emitted when a payment is captured.",
     "workflows": [
       "capturePaymentWorkflow",
-      "markPaymentCollectionAsPaid",
-      "processPaymentWorkflow"
+      "processPaymentWorkflow",
+      "markPaymentCollectionAsPaid"
     ],
     "deprecated": false
   },
@@ -1212,8 +1211,8 @@
       "deleteReservationsWorkflow",
       "cancelOrderWorkflow",
       "createOrderFulfillmentWorkflow",
-      "confirmOrderEditRequestWorkflow",
       "cancelOrderExchangeWorkflow",
+      "confirmOrderEditRequestWorkflow",
       "cancelOrderClaimWorkflow"
     ],
     "since": "2.18.0",

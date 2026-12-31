@@ -1,5 +1,23 @@
 # @medusajs/orchestration
 
+## 2.25.9
+
+### Patch Changes
+
+- [#18656](https://github.com/medusajs/medusa/pull/18656) [`859bf08`](https://github.com/medusajs/medusa/commit/859bf08512f5c2c0b75f8d4b1d0841d4fedba55e) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(orchestration): reschedule a step retry that runs before its interval elapsed
+
+- Updated dependencies [[`bcca1e1`](https://github.com/medusajs/medusa/commit/bcca1e18c19dba5e62b9fe267495b35bcc343d4d), [`c048af3`](https://github.com/medusajs/medusa/commit/c048af36d321f3190ac8d33c9148290aace7aaf2)]:
+  - @medusajs/utils@2.25.9
+  - @medusajs/deps@2.25.9
+
+## 2.25.8
+
+### Patch Changes
+
+- Updated dependencies [[`8fe2781`](https://github.com/medusajs/medusa/commit/8fe2781ce5b179dc78414073f74fc656742089b7), [`b39d167`](https://github.com/medusajs/medusa/commit/b39d1671e8efde240f3830f5aaff9b4679f10322), [`08e7b25`](https://github.com/medusajs/medusa/commit/08e7b25a917bd81c260459e1bde0b45c55af8e4e), [`1a997e8`](https://github.com/medusajs/medusa/commit/1a997e8901c2ffc34b93f1b2670a65902d063a61), [`b0a5f18`](https://github.com/medusajs/medusa/commit/b0a5f188fee55eeec8a274cd635d78e1f3748044)]:
+  - @medusajs/utils@2.25.8
+  - @medusajs/deps@2.25.8
+
 ## 2.25.7
 
 ### Patch Changes

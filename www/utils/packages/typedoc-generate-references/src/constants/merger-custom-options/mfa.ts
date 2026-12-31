@@ -37,7 +37,7 @@ override it or create your own custom MFA Module Provider by following the instr
 
 <Note title="Creating a Recovery Code MFA Module Provider Instead?">
 
-Refer to the [Create a Recovery Code MFA Module Provider](/references/recovery-code-mfa-module-provider) guide instead.
+Refer to the [Create a Recovery Code MFA Module Provider](/references/auth/recovery-code-mfa-module-provider) guide instead.
 
 </Note>`,
       `## Implementation Example

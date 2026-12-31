@@ -519,7 +519,9 @@ export default class PaymentModuleService
         amount: data.amount,
         currency_code: normalizeCurrencyCode(data.currency_code),
         context: data.context,
-        data: data.data,
+        // The caller's data can reference another payment at the provider, so it's only
+        // stored with the provider's data. Otherwise, the session can be authorized with it.
+        data: {},
         metadata: data.metadata,
       },
       sharedContext

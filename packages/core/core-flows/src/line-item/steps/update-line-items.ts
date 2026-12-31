@@ -9,6 +9,7 @@ import {
   removeUndefined,
 } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
+import { buildRestoreData } from "../../common/utils/build-restore-data"
 
 export const updateLineItemsStepWithSelectorId =
   "update-line-items-with-selector"
@@ -30,9 +31,10 @@ export const updateLineItemsStepWithSelector = createStep(
   async (input: UpdateLineItemWithSelectorDTO, { container }) => {
     const service = container.resolve<ICartModuleService>(Modules.CART)
 
-    const { selects, relations } = getSelectsAndRelationsFromObjectArray([
-      input.data,
-    ])
+    const { selects, relations } = getSelectsAndRelationsFromObjectArray(
+      [input.data],
+      { objectFields: ["metadata"] }
+    )
 
     const itemsBefore = await service.listLineItems(input.selector, {
       select: selects,
@@ -41,7 +43,10 @@ export const updateLineItemsStepWithSelector = createStep(
 
     const items = await service.updateLineItems(input.selector, input.data)
 
-    return new StepResponse(items, itemsBefore)
+    return new StepResponse(
+      items,
+      itemsBefore.map((prev) => buildRestoreData(prev, input.data))
+    )
   },
   async (itemsBefore, { container }) => {
     if (!itemsBefore) {
