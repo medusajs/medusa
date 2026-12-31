@@ -10,7 +10,7 @@ import { useDeleteUnusedAssetsPrompt } from "./use-delete-unused-assets-prompt"
 const mocks = vi.hoisted(() => ({
   deniedPermissions: [] as string[],
   prompt: vi.fn(),
-  retrieve: vi.fn(),
+  list: vi.fn(),
   deleteFile: vi.fn(),
   toast: { success: vi.fn(), error: vi.fn() },
 }))
@@ -31,7 +31,7 @@ vi.mock("@medusajs/ui", () => ({
 vi.mock("../../../../lib/client", () => ({
   sdk: {
     admin: {
-      asset: { retrieve: mocks.retrieve },
+      asset: { list: mocks.list },
       upload: { delete: mocks.deleteFile },
     },
   },
@@ -51,16 +51,19 @@ const image = (id: string, assetId?: string) =>
     asset: assetId ? { id: assetId } : undefined,
   }) as unknown as HttpTypes.AdminProductImage
 
-const assetResponse = (
-  id: string,
-  {
-    reference_counts = {},
-    provider_id = "s3",
-  }: Partial<HttpTypes.AdminAsset> = {}
-) => ({
-  asset: { id, file_id: `${id}.png`, provider_id, reference_counts },
-  active_provider_id: "s3",
-})
+const mockAssets = (
+  overrides: Record<string, Partial<HttpTypes.AdminAsset>> = {}
+) =>
+  mocks.list.mockImplementation(async ({ id: ids }: { id: string[] }) => ({
+    assets: ids.map((id) => ({
+      id,
+      file_id: `${id}.png`,
+      provider_id: "s3",
+      reference_counts: {},
+      ...overrides[id],
+    })),
+    active_provider_id: "s3",
+  }))
 
 const wrapper = ({ children }: PropsWithChildren) => (
   <QueryClientProvider client={new QueryClient()}>
@@ -76,7 +79,7 @@ describe("useDeleteUnusedAssetsPrompt", () => {
     vi.resetAllMocks()
     mocks.deniedPermissions = []
     mocks.prompt.mockResolvedValue(true)
-    mocks.retrieve.mockImplementation(async (id: string) => assetResponse(id))
+    mockAssets()
     mocks.deleteFile.mockResolvedValue({ deleted: true })
   })
 
@@ -87,7 +90,9 @@ describe("useDeleteUnusedAssetsPrompt", () => {
       image("img_3", "asset_2"),
     ])
 
-    expect(mocks.retrieve.mock.calls).toEqual([["asset_1"], ["asset_2"]])
+    expect(mocks.list.mock.calls).toEqual([
+      [{ id: ["asset_1", "asset_2"], limit: 2 }],
+    ])
     expect(mocks.prompt).toHaveBeenCalledTimes(1)
     expect(mocks.prompt.mock.calls[0][0].description).toBe(
       "products.media.deleteUnusedFiles.description:2"
@@ -126,13 +131,10 @@ describe("useDeleteUnusedAssetsPrompt", () => {
   })
 
   it("only counts the assets that can be deleted", async () => {
-    const overrides: Record<string, Partial<HttpTypes.AdminAsset>> = {
+    mockAssets({
       asset_used: { reference_counts: { brand: 1 } },
       asset_old_provider: { provider_id: "local" },
-    }
-    mocks.retrieve.mockImplementation(async (id: string) =>
-      assetResponse(id, overrides[id])
-    )
+    })
 
     await renderPrompt()([
       image("img_1", "asset_used"),
@@ -148,9 +150,7 @@ describe("useDeleteUnusedAssetsPrompt", () => {
   })
 
   it("doesn't prompt when the asset is still used", async () => {
-    mocks.retrieve.mockResolvedValue(
-      assetResponse("asset_1", { reference_counts: { product_image: 1 } })
-    )
+    mockAssets({ asset_1: { reference_counts: { product_image: 1 } } })
 
     await renderPrompt()([image("img_1", "asset_1")])
 
@@ -158,9 +158,7 @@ describe("useDeleteUnusedAssetsPrompt", () => {
   })
 
   it("doesn't prompt when the asset is stored by another provider", async () => {
-    mocks.retrieve.mockResolvedValue(
-      assetResponse("asset_1", { provider_id: "local" })
-    )
+    mockAssets({ asset_1: { provider_id: "local" } })
 
     await renderPrompt()([image("img_1", "asset_1")])
 
@@ -170,7 +168,7 @@ describe("useDeleteUnusedAssetsPrompt", () => {
   it("doesn't send requests or prompt for images without an asset", async () => {
     await renderPrompt()([image("img_1")])
 
-    expect(mocks.retrieve).not.toHaveBeenCalled()
+    expect(mocks.list).not.toHaveBeenCalled()
     expect(mocks.prompt).not.toHaveBeenCalled()
   })
 
@@ -181,14 +179,14 @@ describe("useDeleteUnusedAssetsPrompt", () => {
 
       await renderPrompt()([image("img_1", "asset_1")])
 
-      expect(mocks.retrieve).not.toHaveBeenCalled()
+      expect(mocks.list).not.toHaveBeenCalled()
       expect(mocks.prompt).not.toHaveBeenCalled()
     }
   )
 
   it("doesn't prompt when checking the assets fails", async () => {
     const consoleError = vi.spyOn(console, "error").mockReturnValue(undefined)
-    mocks.retrieve.mockRejectedValue(new Error("Network error"))
+    mocks.list.mockRejectedValue(new Error("Network error"))
 
     await renderPrompt()([image("img_1", "asset_1")])
 

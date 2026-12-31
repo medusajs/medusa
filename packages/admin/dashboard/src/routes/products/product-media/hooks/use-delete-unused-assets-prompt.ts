@@ -13,17 +13,16 @@ import { usePermissions } from "../../../../providers/permissions-provider"
 const listDeletableAssets = async (
   ids: string[]
 ): Promise<HttpTypes.AdminAsset[]> => {
-  const responses = await Promise.all(
-    ids.map((id) => sdk.admin.asset.retrieve(id))
-  )
+  const { assets, active_provider_id } = await sdk.admin.asset.list({
+    id: ids,
+    limit: ids.length,
+  })
 
-  return responses
-    .filter(
-      ({ asset, active_provider_id }) =>
-        !Object.keys(asset.reference_counts ?? {}).length &&
-        asset.provider_id === active_provider_id
-    )
-    .map(({ asset }) => asset)
+  return assets.filter(
+    (asset) =>
+      !Object.keys(asset.reference_counts ?? {}).length &&
+      asset.provider_id === active_provider_id
+  )
 }
 
 /**
