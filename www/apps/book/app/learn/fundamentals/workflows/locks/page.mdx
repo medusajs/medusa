@@ -209,7 +209,12 @@ In the example above, the `customCompleteCartWorkflow` acquires a lock on the ca
 
 Make sure you're acquiring the same lock key as the nested workflow.
 
-Other Medusa workflows also acquire a lock on the cart's ID. For example, [createPaymentSessionsWorkflow](!resources!/references/medusa-workflows/createPaymentSessionsWorkflow) acquires a lock on the ID of the cart that the payment collection belongs to. So, if you execute it as a nested workflow for a cart's payment collection, acquire and release a lock on the cart's ID around its execution.
+Other Medusa workflows also acquire a lock on the cart's ID. For example, the following workflows acquire a lock on the ID of the cart that the payment collection belongs to. If the payment collection doesn't belong to a cart, such as an order's payment collection, they acquire a lock on the payment collection's ID instead:
+
+- [createPaymentSessionsWorkflow](!resources!/references/medusa-workflows/createPaymentSessionsWorkflow)
+- [markPaymentCollectionAsPaid](!resources!/references/medusa-workflows/markPaymentCollectionAsPaid)
+
+So, if you execute either of these workflows as a nested workflow, acquire and release a lock on the cart's ID around its execution, or on the payment collection's ID if the payment collection doesn't belong to a cart.
 
 Similarly, the following order fulfillment workflows acquire a lock on the order's ID to prevent concurrent fulfillment operations on the same order:
 
