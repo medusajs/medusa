@@ -989,21 +989,43 @@ export default class InventoryModuleService
       ]
     }
 
-    const results: InferEntityType<typeof InventoryLevel>[] = []
-
-    for (const data of all) {
-      const result = await this.adjustInventory_(
-        data.inventoryItemId,
-        data.locationId,
-        data.adjustment,
-        context
-      )
-      results.push(result)
-    }
+    const results = await this.adjustInventoryLevels_(all, context)
 
     return await this.baseRepository_.serialize<InventoryTypes.InventoryLevelDTO>(
       Array.isArray(inventoryItemIdOrData) ? results : results[0]
     )
+  }
+
+  @InjectTransactionManager()
+  protected async adjustInventoryLevels_(
+    data: {
+      inventoryItemId: string
+      locationId: string
+      adjustment: BigNumberInput
+    }[],
+    @MedusaContext() context: Context = {}
+  ): Promise<InferEntityType<typeof InventoryLevel>[]> {
+    const results: InferEntityType<typeof InventoryLevel>[] = []
+
+    // The row locks are held until the whole batch commits, so take them in a
+    // consistent order to keep concurrent batches from deadlocking.
+    const lockKey = (index: number) =>
+      `${data[index].inventoryItemId}:${data[index].locationId}`
+    const lockOrder = [...data.keys()].sort((a, b) =>
+      lockKey(a) < lockKey(b) ? -1 : lockKey(a) > lockKey(b) ? 1 : 0
+    )
+
+    for (const index of lockOrder) {
+      const { inventoryItemId, locationId, adjustment } = data[index]
+      results[index] = await this.adjustInventory_(
+        inventoryItemId,
+        locationId,
+        adjustment,
+        context
+      )
+    }
+
+    return results
   }
 
   @InjectTransactionManager()
