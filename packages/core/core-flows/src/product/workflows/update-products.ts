@@ -546,11 +546,11 @@ export const updateProductsWorkflow = createWorkflow(
     when(
       "image-asset-references-are-outdated",
       { imageAssetReferenceChanges },
-      (data) => !!data.imageAssetReferenceChanges?.outdated_image_ids.length
+      (data) => !!data.imageAssetReferenceChanges?.to_delete.length
     ).then(() => {
       deleteAssetReferencesStep({
         reference: PRODUCT_IMAGE_ASSET_REFERENCE,
-        reference_id: imageAssetReferenceChanges!.outdated_image_ids,
+        reference_id: imageAssetReferenceChanges!.to_delete,
       })
     })
 

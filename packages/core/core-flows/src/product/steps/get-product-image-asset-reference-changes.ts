@@ -47,16 +47,16 @@ export type ProductImageAssetReferenceChanges = {
    */
   to_create: CreateAssetReferenceDTO[]
   /**
-   * The IDs of the images whose asset references are outdated, as the images were removed or their URL changed.
+   * The IDs of the images whose asset references to delete, as the images were removed or their URL changed.
    */
-  outdated_image_ids: string[]
+  to_delete: string[]
 }
 
 export const getProductImageAssetReferenceChangesStepId =
   "get-product-image-asset-reference-changes"
 /**
  * This step compares the images that products have with the ones they had, and retrieves the asset references
- * to create and the images whose references are outdated. Images that keep their ID and URL keep their
+ * to create and the images whose references to delete. Images that keep their ID and URL keep their
  * reference, and no data is retrieved for them. The step doesn't make the changes.
  *
  * A new or changed image references the asset that has the same URL. If multiple assets have it, the oldest
@@ -86,14 +86,14 @@ export const getProductImageAssetReferenceChangesStep = createStep(
     // The removed images, and the ones whose URL changed.
     const currentIds = new Set(data.images.map((image) => image.id))
     const changedIds = new Set(changedImages.map((image) => image.id))
-    const outdated_image_ids = [...previousUrls.keys()].filter(
+    const to_delete = [...previousUrls.keys()].filter(
       (id) => !currentIds.has(id) || changedIds.has(id)
     )
 
     if (!changedImages.length) {
       return new StepResponse<ProductImageAssetReferenceChanges>({
         to_create: [],
-        outdated_image_ids,
+        to_delete,
       })
     }
 
@@ -126,7 +126,7 @@ export const getProductImageAssetReferenceChangesStep = createStep(
 
     return new StepResponse<ProductImageAssetReferenceChanges>({
       to_create,
-      outdated_image_ids,
+      to_delete,
     })
   }
 )
