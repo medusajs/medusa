@@ -96,6 +96,7 @@ export class PostgresAdvisoryLockProvider
     keys = Array.isArray(keys) ? keys : [keys]
 
     const { ownerId, expire } = args ?? {}
+    const acquiredKeys: string[] = []
     for (const key of keys) {
       const row = await this.loadLock(key)
 
@@ -109,6 +110,7 @@ export class PostgresAdvisoryLockProvider
             `INSERT INTO locking (id, owner_id, expiration) VALUES (?, ?, ${expireSql})`,
             [key, ownerId ?? null]
           )
+          acquiredKeys.push(key)
         } catch (err) {
           if (err.toString().includes("locking_pkey")) {
             const owner = await this.loadLock(key)
@@ -117,6 +119,7 @@ export class PostgresAdvisoryLockProvider
               owner.owner_id === null ||
               owner.owner_id !== ownerId
             ) {
+              await this.release(acquiredKeys, { ownerId })
               throw new Error(`"${key}" is already locked.`)
             }
           } else {
@@ -128,6 +131,8 @@ export class PostgresAdvisoryLockProvider
 
       const errMessage = `Failed to acquire lock for key "${key}"`
       if (row.owner_id === null || row.owner_id !== ownerId) {
+        // Hold either all the keys or none, so that a retry isn't blocked by them.
+        await this.release(acquiredKeys, { ownerId })
         throw new Error(errMessage)
       }
 

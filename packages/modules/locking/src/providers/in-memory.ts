@@ -110,6 +110,7 @@ export class InMemoryLockingProvider implements ILockingProvider {
   ): Promise<void> {
     keys = Array.isArray(keys) ? keys : [keys]
     const { ownerId, expire } = args ?? {}
+    const acquiredKeys: string[] = []
 
     for (const key of keys) {
       const lock = this.locks.get(key)
@@ -121,6 +122,7 @@ export class InMemoryLockingProvider implements ILockingProvider {
           expiration: expire ? now + expire * 1000 : null,
           currentPromise: this.getPromise(),
         })
+        acquiredKeys.push(key)
 
         continue
       }
@@ -132,6 +134,7 @@ export class InMemoryLockingProvider implements ILockingProvider {
           expiration: expire ? now + expire * 1000 : null,
           currentPromise: this.getPromise(),
         })
+        acquiredKeys.push(key)
 
         continue
       }
@@ -144,6 +147,9 @@ export class InMemoryLockingProvider implements ILockingProvider {
 
         continue
       }
+
+      // Hold either all the keys or none, so that a retry isn't blocked by them.
+      await this.release(acquiredKeys, { ownerId })
 
       if (lock.currentPromise && args?.awaitQueue) {
         await lock.currentPromise.promise
