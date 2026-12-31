@@ -1,7 +1,7 @@
 import type { FileTypes, IFileModuleService } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import type { AssetUrlChange } from "./sync-asset-url-copies"
+import type { AssetUrlChange } from "./sync-asset-url-product-copies"
 
 /**
  * The data to relocate assets.
@@ -37,7 +37,7 @@ export const relocateAssetsStepId = "relocate-assets"
  * files. It doesn't move the files.
  *
  * Records that hold a copy of an asset's URL aren't updated. Pass the returned `changes`
- * to `syncAssetUrlCopiesStep` after it.
+ * to `syncAssetUrlProductCopiesStep` after it to update the products.
  *
  * @since 2.25.8
  *

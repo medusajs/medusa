@@ -270,6 +270,8 @@ medusaIntegrationTestRunner({
       it("restores the assets and all URLs when a later step fails", async () => {
         const asset = await createAsset()
         const productId = await createProduct(asset)
+        // Already set to the new URL, so rolling back must not change its thumbnails.
+        const otherProductId = await createProduct(asset, newUrl)
         const imagesSpy = jest.spyOn(productService, "updateProductImages")
 
         const { errors } = await relocateThenFailWorkflow(container).run({
@@ -295,6 +297,11 @@ medusaIntegrationTestRunner({
           updated_at: expect.anything(),
         })
         expect(await getUrls(productId)).toEqual(expectedUrls(asset, asset.url))
+        expect(await getUrls(otherProductId)).toEqual({
+          ...expectedUrls(asset, asset.url),
+          thumbnail: newUrl,
+          variants: { S: newUrl, M: OTHER_THUMBNAIL },
+        })
       })
 
       it("restores all URLs when updating the thumbnails fails", async () => {

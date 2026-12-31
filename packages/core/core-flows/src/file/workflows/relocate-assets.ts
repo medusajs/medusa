@@ -4,7 +4,7 @@ import {
   WorkflowData,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import { relocateAssetsStep, syncAssetUrlCopiesStep } from "../steps"
+import { relocateAssetsStep, syncAssetUrlProductCopiesStep } from "../steps"
 
 /**
  * The data to relocate assets.
@@ -89,7 +89,7 @@ export const relocateAssetsWorkflow = createWorkflow(
     input: WorkflowData<RelocateAssetsWorkflowInput>
   ): WorkflowResponse<FileTypes.AssetDTO[]> => {
     const { assets, changes } = relocateAssetsStep(input)
-    syncAssetUrlCopiesStep({ changes })
+    syncAssetUrlProductCopiesStep({ changes })
 
     return new WorkflowResponse(assets)
   }

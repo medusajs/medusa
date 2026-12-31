@@ -26,11 +26,11 @@ export type AssetUrlChange = {
 }
 
 /**
- * The asset URL changes to apply to the records that hold a copy of the URLs.
+ * The asset URL changes to apply to the products that hold a copy of the URLs.
  *
  * @since 2.25.8
  */
-export type SyncAssetUrlCopiesStepInput = {
+export type SyncAssetUrlProductCopiesStepInput = {
   /**
    * The changes in the assets' URLs.
    */
@@ -65,15 +65,16 @@ async function saveUrlCopies(
   await promiseAll(updates)
 }
 
-export const syncAssetUrlCopiesStepId = "sync-asset-url-copies"
+export const syncAssetUrlProductCopiesStepId = "sync-asset-url-product-copies"
 /**
- * This step applies changes in assets' URLs to the records that hold a copy of them: the product
- * images, product thumbnails, and product variant thumbnails that are set to a previous URL.
+ * This step applies changes in assets' URLs to the product images, product thumbnails, and product variant
+ * thumbnails that are set to a previous URL. Other data models that hold a copy of the URLs, such as custom
+ * ones, aren't updated.
  *
  * @since 2.25.8
  *
  * @example
- * syncAssetUrlCopiesStep({
+ * syncAssetUrlProductCopiesStep({
  *   changes: [
  *     {
  *       previous_url: "https://bucket.example.com/shirt.png",
@@ -82,9 +83,9 @@ export const syncAssetUrlCopiesStepId = "sync-asset-url-copies"
  *   ]
  * })
  */
-export const syncAssetUrlCopiesStep = createStep(
-  syncAssetUrlCopiesStepId,
-  async ({ changes }: SyncAssetUrlCopiesStepInput, { container }) => {
+export const syncAssetUrlProductCopiesStep = createStep(
+  syncAssetUrlProductCopiesStepId,
+  async ({ changes }: SyncAssetUrlProductCopiesStepInput, { container }) => {
     if (!changes.length) {
       return new StepResponse(void 0)
     }
@@ -93,6 +94,9 @@ export const syncAssetUrlCopiesStep = createStep(
     const previousUrls = [...newUrls.keys()]
     const query = container.resolve(ContainerRegistrationKeys.QUERY)
 
+    // The records are retrieved so that the compensation only restores these: others may already be set to
+    // a new URL, so it can't select them by it.
+    //
     // Cart and order line items also copy the thumbnail, but as a record of what the
     // customer bought at the time, so theirs is intentionally left as is.
     const [images, products, variants] = await promiseAll([
