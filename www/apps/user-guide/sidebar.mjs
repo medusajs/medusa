@@ -380,6 +380,11 @@ export const sidebar = [
           },
           {
             type: "link",
+            title: "Files",
+            path: "/settings/files",
+          },
+          {
+            type: "link",
             title: "Property Labels",
             path: "/settings/property-labels",
           },

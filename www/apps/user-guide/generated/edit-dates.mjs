@@ -5,7 +5,7 @@ export const generatedEditDates = {
   "app/settings/sales-channels/page.mdx": "2026-07-31T12:45:34.271Z",
   "app/settings/users/page.mdx": "2026-08-20T07:43:17.621Z",
   "app/page.mdx": "2026-11-24T08:41:03.951Z",
-  "app/settings/page.mdx": "2026-11-13T07:37:39.406Z",
+  "app/settings/page.mdx": "2026-12-31T16:57:36.539Z",
   "app/products/export/page.mdx": "2026-04-10T09:45:36.841Z",
   "app/settings/return-reasons/page.mdx": "2025-05-30T13:31:05.596Z",
   "app/settings/regions/page.mdx": "2025-05-30T13:30:59.228Z",
@@ -31,8 +31,8 @@ export const generatedEditDates = {
   "app/customers/manage/page.mdx": "2026-04-20T08:55:15.023Z",
   "app/orders/payments/page.mdx": "2026-04-20T10:33:51.360Z",
   "app/orders/exchanges/page.mdx": "2025-12-01T09:27:18.971Z",
-  "app/products/create/page.mdx": "2026-01-21T07:54:24.381Z",
-  "app/products/edit/page.mdx": "2026-06-04T06:35:04.744Z",
+  "app/products/create/page.mdx": "2026-12-31T16:57:43.640Z",
+  "app/products/edit/page.mdx": "2026-12-31T16:58:03.764Z",
   "app/products/variants/page.mdx": "2025-12-16T13:01:11.706Z",
   "app/products/create/bundle/page.mdx": "2025-05-30T13:29:15.958Z",
   "app/products/create/multi-part/page.mdx": "2025-11-27T08:28:54.245Z",
@@ -78,5 +78,6 @@ export const generatedEditDates = {
   "app/settings/policies/page.mdx": "2026-11-24T08:41:03.950Z",
   "app/settings/roles/common-roles/page.mdx": "2026-12-25T09:26:11.075Z",
   "app/settings/audit-logs/page.mdx": "2026-11-27T07:40:23.575Z",
-  "app/tips/login-options/page.mdx": "2026-12-15T08:58:41.630Z"
+  "app/tips/login-options/page.mdx": "2026-12-15T08:58:41.630Z",
+  "app/settings/files/page.mdx": "2026-12-31T16:57:25.402Z"
 }

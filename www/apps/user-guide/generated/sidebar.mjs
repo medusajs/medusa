@@ -554,6 +554,13 @@ export const generatedSidebars = [
           {
             "loaded": true,
             "type": "link",
+            "title": "Files",
+            "path": "/settings/files",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
             "title": "Property Labels",
             "path": "/settings/property-labels",
             "children": []

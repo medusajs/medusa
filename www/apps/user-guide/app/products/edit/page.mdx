@@ -157,6 +157,27 @@ To add images to the product:
 3. In the form that opens, upload images either by dragging and dropping them or by clicking the "Upload images" box.
 4. Once you're done, click the Save button.
 
+### Add Previously Uploaded Images
+
+<PermissionsBadge permissions={["product:update", "file:read"]} />
+
+<Note>
+
+Selecting uploaded files is available from [Medusa v2.25.10](https://github.com/medusajs/medusa/releases/tag/v2.25.10). If you don't see the "Select from uploaded files" button, request your technical team to [upgrade your Medusa application](!docs!/learn/update).
+
+</Note>
+
+Instead of uploading an image again, you can add images that were already uploaded, such as images of other products or images uploaded from the [Files page](../../settings/files/page.mdx).
+
+To add previously uploaded images to the product:
+
+1. Click on the <InlineIcon Icon={EllipsisHorizontal} alt="three-dots" /> icon in the "Media" section's header.
+2. Choose "Edit" from the dropdown.
+3. In the form that opens, click the "Select from uploaded files" button.
+4. In the window that opens, search for and check the images you want to add. The list only shows public images, and images that the product already has are checked and can't be selected.
+5. Click the Add button.
+6. Once you're done, click the Save button.
+
 ### Edit Images Order
 
 <PermissionsBadge permissions={["product:update"]} />
@@ -193,6 +214,8 @@ To delete product images:
 1. Hover over the product images you want to delete and click their checkbox.
 2. Press <Kbd>D</Kbd> or click the "Delete" button at the bottom of the page.
 3. Confirm deleting the images by clicking the "Delete" button in the pop-up.
+
+If nothing else uses the files of the deleted images, such as another product, a pop-up asks whether to delete these files from storage. Click Delete to remove them from storage, or click Cancel to keep them in the [Files page](../../settings/files/page.mdx). Deleting files from storage is irreversible. This pop-up only appears if you have the `file:read` and `file:delete` permissions.
 
 ### Associate Images with Variants
 
