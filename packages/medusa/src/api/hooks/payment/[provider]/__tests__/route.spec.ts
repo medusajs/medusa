@@ -97,6 +97,7 @@ describe("POST /hooks/payment/:provider", () => {
             data: req.body,
             headers: req.headers,
             rawData: req.rawBody,
+            receivedAt: expect.any(Number),
           },
         },
       },
