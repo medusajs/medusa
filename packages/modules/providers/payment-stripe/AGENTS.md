@@ -33,6 +33,23 @@ module.exports = defineConfig({
 - Docs: https://docs.medusajs.com/resources/commerce-modules/payment/payment-provider/stripe.md
 - Build a custom payment provider: https://docs.medusajs.com/resources/references/payment/provider.md
 
+To customize a bundled provider, extend its exported class and register it in your own module provider. The exported classes are `StripeProviderService`, `StripeBancontactService`, `StripeBlikService`, `StripeGiropayService`, `StripeIdealService`, `StripePrzelewy24Service`, `StripePromptpayService`, and `OxxoProviderService`.
+
+```ts
+import { ModuleProvider, Modules } from "@medusajs/framework/utils"
+import { StripeProviderService } from "@medusajs/medusa/payment-stripe"
+
+class MyStripeProviderService extends StripeProviderService {
+  static identifier = "my-stripe"
+
+  // override methods here
+}
+
+export default ModuleProvider(Modules.PAYMENT, {
+  services: [MyStripeProviderService],
+})
+```
+
 ## Architecture
 
 - `src/core/stripe-base.ts`: abstract `StripeBase extends AbstractPaymentProvider<StripeOptions>` with all logic. Each file in `src/services/` is a tiny subclass that sets `static identifier` (from `PaymentProviderKeys`) and a `paymentIntentOptions` getter (fixed `payment_method_types`, `capture_method: "automatic"` for redirect methods).
