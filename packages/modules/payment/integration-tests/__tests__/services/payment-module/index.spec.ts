@@ -679,6 +679,37 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
             )
           })
 
+          it("should not authorize a session with the caller's data while the provider session is being created", async () => {
+            const providerService = (service as any).paymentProviderService_
+
+            const authorizePaymentMock = jest.spyOn(
+              providerService,
+              "authorizePayment"
+            )
+
+            jest
+              .spyOn(providerService, "createSession")
+              .mockImplementationOnce(async (_, { data }: any) => {
+                await service.authorizePaymentSession(data.session_id, {})
+
+                return { id: "new-intent", data: { id: "new-intent" } }
+              })
+
+            const session = await service.createPaymentSession("pay-col-id-1", {
+              provider_id: "pp_system_default",
+              amount: 1000,
+              currency_code: "usd",
+              data: { id: "previous-intent", custom: "value" },
+            })
+
+            expect(authorizePaymentMock).toHaveBeenCalledTimes(1)
+            expect(authorizePaymentMock).toHaveBeenCalledWith(
+              "pp_system_default",
+              expect.objectContaining({ data: {} })
+            )
+            expect(session.data).toEqual({ id: "new-intent", custom: "value" })
+          })
+
           it("should gracefully handle payment session creation fails from external provider", async () => {
             jest
               .spyOn((service as any).paymentProviderService_, "createSession")
