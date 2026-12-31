@@ -73,6 +73,12 @@ export const refreshPaymentCollectionForCartWorkflow = createWorkflow(
       return input.cart_id ?? input.cart?.id
     })
 
+    acquireLockStep({
+      key: cartId,
+      timeout: 2,
+      ttl: 10,
+    })
+
     const fetchCart = when(
       "should-fetch-cart",
       { shouldExecute },
@@ -109,12 +115,6 @@ export const refreshPaymentCollectionForCartWorkflow = createWorkflow(
     })
 
     validateCartStep({ cart })
-
-    acquireLockStep({
-      key: cart.id,
-      timeout: 2,
-      ttl: 10,
-    })
 
     const validate = createHook("validate", {
       input,

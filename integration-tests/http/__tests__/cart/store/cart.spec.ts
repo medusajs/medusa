@@ -6478,6 +6478,46 @@ medusaIntegrationTestRunner({
           expect(refetched.payment_collection.payment_sessions).toEqual([])
         })
 
+        it("should keep the tax lines of an item added while taxes are recalculated", async () => {
+          const cartModule = appContainer.resolve(Modules.CART)
+          const addLineItems = cartModule.addLineItems.bind(cartModule)
+          let recalculation
+
+          const addLineItemsSpy = jest
+            .spyOn(cartModule, "addLineItems")
+            .mockImplementationOnce(async (...args) => {
+              recalculation = api
+                .post(`/store/carts/${cart.id}/taxes`, {}, storeHeaders)
+                .catch((e) => e.response)
+              await setTimeout(1000)
+              return await addLineItems(...args)
+            })
+
+          const added = await api
+            .post(
+              `/store/carts/${cart.id}/line-items`,
+              { variant_id: product.variants[1].id, quantity: 1 },
+              storeHeaders
+            )
+            .catch((e) => e.response)
+          const recalculated = await recalculation
+          addLineItemsSpy.mockRestore()
+
+          expect(added.status).toEqual(200)
+          expect(recalculated.status).toEqual(200)
+
+          const { items } = (
+            await api.get(`/store/carts/${cart.id}`, storeHeaders)
+          ).data.cart
+
+          expect(items).toHaveLength(2)
+          items.forEach((item) => {
+            expect(item.tax_lines).toEqual([
+              expect.objectContaining({ code: "CADEFAULT", rate: 5 }),
+            ])
+          })
+        })
+
         it("should not recalculate taxes for a completed cart", async () => {
           await appContainer
             .resolve(Modules.CART)
