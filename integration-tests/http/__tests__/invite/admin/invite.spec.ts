@@ -188,6 +188,47 @@ medusaIntegrationTestRunner({
         expect(error.data.message).toEqual("Unauthorized")
       })
 
+      it("should only accept an invite once when accepted concurrently", async () => {
+        const emails = [0, 1, 2, 3].map(
+          (i) => `concurrent-${i}@medusa-commerce.com`
+        )
+
+        const signups = await Promise.all(
+          emails.map((email) =>
+            api.post("/auth/user/emailpass/register", {
+              email,
+              password: "secret_password",
+            })
+          )
+        )
+
+        const responses = await Promise.all(
+          signups.map((signup, i) =>
+            api
+              .post(
+                `/admin/invites/accept?token=${invite.token}`,
+                {
+                  email: emails[i],
+                  first_name: "Test",
+                  last_name: "User",
+                },
+                {
+                  headers: { authorization: `Bearer ${signup.data.token}` },
+                }
+              )
+              .catch((e) => e.response)
+          )
+        )
+
+        const statuses = responses.map((r) => r.status).sort()
+        expect(statuses).toEqual([200, 401, 401, 401])
+
+        const users = await getContainer()
+          .resolve(Modules.USER)
+          .listUsers({ email: emails })
+        expect(users).toHaveLength(1)
+      })
+
       it("should fail to accept with an expired token", async () => {
         const signup = await api.post("/auth/user/emailpass/register", {
           email: "test@medusa-commerce.com",
