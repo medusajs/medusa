@@ -588,6 +588,11 @@
         "action": "미디어 추가"
       },
       "successToast": "미디어가 성공적으로 업데이트되었습니다.",
+      "deleteUnusedFiles": {
+        "title": "사용되지 않는 파일 삭제",
+        "description_other": "{{count}}개의 파일은 더 이상 어디에서도 사용되지 않습니다. 스토리지에서 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+        "successToast_other": "{{count}}개의 파일이 스토리지에서 삭제되었습니다."
+      },
       "variantImages": "변형 이미지",
       "showAvailableImages": "사용 가능한 이미지 보기",
       "availableImages": "이미지 선택",
@@ -4035,6 +4040,69 @@
     },
     "fields": {
       "value": "값"
+    }
+  },
+  "assets": {
+    "domain": "파일",
+    "fields": {
+      "filename": "파일 이름",
+      "altText": "대체 텍스트",
+      "size": "크기",
+      "access": "접근 권한",
+      "url": "URL"
+    },
+    "access": {
+      "public": "공개",
+      "private": "비공개"
+    },
+    "create": {
+      "action": "업로드",
+      "header": "파일 업로드",
+      "subtitle": "스토어 전체에서 사용할 이미지, 문서 등 모든 유형의 파일을 업로드하세요.",
+      "uploadLabel": "파일 업로드",
+      "uploadHint": "파일을 여기에 끌어다 놓거나 클릭하여 업로드하세요.",
+      "successToast_other": "{{count}}개의 파일이 성공적으로 업로드되었습니다."
+    },
+    "edit": {
+      "header": "파일 편집",
+      "subtitle": "파일의 파일 이름과 대체 텍스트를 편집하세요.",
+      "successToast": "파일 {{filename}}이(가) 성공적으로 업데이트되었습니다."
+    },
+    "delete": {
+      "confirmation": "스토리지에서 파일 {{filename}}을(를) 삭제하려고 합니다. 이 작업은 취소할 수 없습니다.",
+      "successToast": "파일 {{filename}}이(가) 성공적으로 삭제되었습니다."
+    },
+    "copyUrl": {
+      "action": "URL 복사",
+      "successToast": "URL이 클립보드에 복사되었습니다"
+    },
+    "usedBy": {
+      "header": "참조",
+      "empty": "어디에서도 사용되지 않음",
+      "more": "외 {{count}}개",
+      "unlink": {
+        "action": "연결 해제",
+        "productWarning": "{{title}}에서 이 파일을 사용하는 이미지가 제거됩니다. 파일은 스토리지에 그대로 남습니다.",
+        "productImageWarning": "제품에서 이 파일을 사용하는 이미지가 제거됩니다. 파일은 스토리지에 그대로 남습니다.",
+        "referenceWarning": "{{name}}에서 이 파일로의 참조가 제거됩니다. 파일은 스토리지에 그대로 남습니다.",
+        "successToast": "파일이 {{title}}에서 연결 해제되었습니다.",
+        "referenceSuccessToast": "참조가 제거되었습니다."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_other": "제품 이미지 {{count}}개"
+      },
+      "otherModel": "{{count}}개 {{name}}"
+    },
+    "otherProvider": {
+      "badge": "이전 스토리지",
+      "tooltip": "이 파일은 더 이상 설정되어 있지 않은 파일 제공자인 {{provider}}에 저장되어 있습니다. 편집하거나 삭제하려면 {{provider}}을(를) 다시 활성화하세요."
+    },
+    "picker": {
+      "action": "업로드된 파일에서 선택",
+      "header": "파일 선택",
+      "subtitle": "제품에 추가할 기존 이미지를 선택하세요."
     }
   },
   "propertyLabels": {

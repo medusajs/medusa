@@ -603,6 +603,17 @@
         "action": "Přidat média"
       },
       "successToast": "Média byla úspěšně aktualizována.",
+      "deleteUnusedFiles": {
+        "title": "Smazat nepoužívané soubory",
+        "description_one": "{{count}} soubor se již nikde nepoužívá. Chcete jej smazat z úložiště? Tuto akci nelze vrátit zpět.",
+        "description_few": "{{count}} soubory se již nikde nepoužívají. Chcete je smazat z úložiště? Tuto akci nelze vrátit zpět.",
+        "description_many": "{{count}} souborů se již nikde nepoužívá. Chcete je smazat z úložiště? Tuto akci nelze vrátit zpět.",
+        "description_other": "{{count}} souborů se již nikde nepoužívá. Chcete je smazat z úložiště? Tuto akci nelze vrátit zpět.",
+        "successToast_one": "{{count}} soubor byl smazán z úložiště.",
+        "successToast_few": "{{count}} soubory byly smazány z úložiště.",
+        "successToast_many": "{{count}} souborů bylo smazáno z úložiště.",
+        "successToast_other": "{{count}} souborů bylo smazáno z úložiště."
+      },
       "manageImageVariants": "Spravovat přidružené varianty",
       "fileTooLarge": "Jeden nebo více souborů překračuje maximální velikost {{size}}: {{name}}",
       "variantImages": "Obrázky varianty",
@@ -4094,6 +4105,75 @@
     },
     "fields": {
       "value": "Hodnota"
+    }
+  },
+  "assets": {
+    "domain": "Soubory",
+    "fields": {
+      "filename": "Název souboru",
+      "altText": "Alternativní text",
+      "size": "Velikost",
+      "access": "Přístup",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Veřejný",
+      "private": "Soukromý"
+    },
+    "create": {
+      "action": "Nahrát",
+      "header": "Nahrát soubory",
+      "subtitle": "Nahrajte soubory k použití v celém obchodě, například obrázky, dokumenty nebo jakékoli jiné typy souborů.",
+      "uploadLabel": "Nahrát soubory",
+      "uploadHint": "Přetáhněte soubory sem nebo klikněte pro nahrání.",
+      "successToast_one": "{{count}} soubor byl úspěšně nahrán.",
+      "successToast_few": "{{count}} soubory byly úspěšně nahrány.",
+      "successToast_many": "{{count}} souborů bylo úspěšně nahráno.",
+      "successToast_other": "{{count}} souborů bylo úspěšně nahráno."
+    },
+    "edit": {
+      "header": "Upravit soubor",
+      "subtitle": "Upravte název souboru a jeho alternativní text.",
+      "successToast": "Soubor {{filename}} byl úspěšně aktualizován."
+    },
+    "delete": {
+      "confirmation": "Chystáte se smazat soubor {{filename}} z úložiště. Tuto akci nelze vrátit zpět.",
+      "successToast": "Soubor {{filename}} byl úspěšně smazán."
+    },
+    "copyUrl": {
+      "action": "Zkopírovat URL",
+      "successToast": "URL zkopírováno do schránky"
+    },
+    "usedBy": {
+      "header": "Reference",
+      "empty": "Nepoužíváno nikde",
+      "more": "a ještě {{count}}",
+      "unlink": {
+        "action": "Odpojit",
+        "productWarning": "Tím se odstraní obrázek, který používá tento soubor, z produktu {{title}}. Soubor zůstane v úložišti.",
+        "productImageWarning": "Tím se odstraní obrázek, který používá tento soubor, z jeho produktu. Soubor zůstane v úložišti.",
+        "referenceWarning": "Tím se odstraní odkaz z {{name}} na tento soubor. Soubor zůstane v úložišti.",
+        "successToast": "Soubor byl odpojen od {{title}}.",
+        "referenceSuccessToast": "Odkaz byl odstraněn."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} obrázek produktu",
+        "product_image_few": "{{count}} obrázky produktu",
+        "product_image_many": "{{count}} obrázků produktu",
+        "product_image_other": "{{count}} obrázků produktu"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Staré úložiště",
+      "tooltip": "Tento soubor ukládá {{provider}}, který již není nastaveným poskytovatelem souborů. Pro úpravu nebo smazání souboru znovu zapněte {{provider}}."
+    },
+    "picker": {
+      "action": "Vybrat z nahraných souborů",
+      "header": "Vybrat soubory",
+      "subtitle": "Vyberte existující obrázky, které chcete přidat k produktu."
     }
   },
   "propertyLabels": {

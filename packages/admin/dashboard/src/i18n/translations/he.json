@@ -605,6 +605,17 @@
         "action": "הוסף מדיה"
       },
       "successToast": "המדיה עודכנה בהצלחה.",
+      "deleteUnusedFiles": {
+        "title": "מחק קבצים שאינם בשימוש",
+        "description_one": "{{count}} קובץ כבר אינו בשימוש בשום מקום. האם ברצונך למחוק אותו מהאחסון? פעולה זו אינה ניתנת לביטול.",
+        "description_two": "{{count}} קבצים כבר אינם בשימוש בשום מקום. האם ברצונך למחוק אותם מהאחסון? פעולה זו אינה ניתנת לביטול.",
+        "description_many": "{{count}} קבצים כבר אינם בשימוש בשום מקום. האם ברצונך למחוק אותם מהאחסון? פעולה זו אינה ניתנת לביטול.",
+        "description_other": "{{count}} קבצים כבר אינם בשימוש בשום מקום. האם ברצונך למחוק אותם מהאחסון? פעולה זו אינה ניתנת לביטול.",
+        "successToast_one": "{{count}} קובץ נמחק מהאחסון.",
+        "successToast_two": "{{count}} קבצים נמחקו מהאחסון.",
+        "successToast_many": "{{count}} קבצים נמחקו מהאחסון.",
+        "successToast_other": "{{count}} קבצים נמחקו מהאחסון."
+      },
       "variantImages": "תמונות וריאנט",
       "showAvailableImages": "הצג תמונות זמינות",
       "availableImages": "בחר תמונות",
@@ -4192,6 +4203,75 @@
     },
     "fields": {
       "value": "ערך"
+    }
+  },
+  "assets": {
+    "domain": "קבצים",
+    "fields": {
+      "filename": "שם קובץ",
+      "altText": "טקסט חלופי",
+      "size": "גודל",
+      "access": "גישה",
+      "url": "כתובת URL"
+    },
+    "access": {
+      "public": "ציבורי",
+      "private": "פרטי"
+    },
+    "create": {
+      "action": "העלה",
+      "header": "העלאת קבצים",
+      "subtitle": "העלה קבצים לשימוש בכל החנות שלך, כגון תמונות, מסמכים או כל סוג קובץ אחר.",
+      "uploadLabel": "העלה קבצים",
+      "uploadHint": "גרור ושחרר קבצים לכאן או לחץ כדי להעלות.",
+      "successToast_one": "{{count}} קובץ הועלה בהצלחה.",
+      "successToast_two": "{{count}} קבצים הועלו בהצלחה.",
+      "successToast_many": "{{count}} קבצים הועלו בהצלחה.",
+      "successToast_other": "{{count}} קבצים הועלו בהצלחה."
+    },
+    "edit": {
+      "header": "ערוך קובץ",
+      "subtitle": "ערוך את שם הקובץ ואת הטקסט החלופי שלו.",
+      "successToast": "הקובץ {{filename}} עודכן בהצלחה."
+    },
+    "delete": {
+      "confirmation": "אתה עומד למחוק את הקובץ {{filename}} מהאחסון. פעולה זו אינה ניתנת לביטול.",
+      "successToast": "הקובץ {{filename}} נמחק בהצלחה."
+    },
+    "copyUrl": {
+      "action": "העתק כתובת URL",
+      "successToast": "כתובת ה-URL הועתקה ללוח"
+    },
+    "usedBy": {
+      "header": "הפניות",
+      "empty": "לא בשימוש בשום מקום",
+      "more": "ו-{{count}} נוספים",
+      "unlink": {
+        "action": "בטל שיוך",
+        "productWarning": "פעולה זו מסירה את התמונה שמשתמשת בקובץ זה מ-{{title}}. הקובץ יישאר באחסון.",
+        "productImageWarning": "פעולה זו מסירה את התמונה שמשתמשת בקובץ זה מהמוצר שלה. הקובץ יישאר באחסון.",
+        "referenceWarning": "פעולה זו מסירה את ההפניה מ-{{name}} לקובץ זה. הקובץ יישאר באחסון.",
+        "successToast": "בוטל השיוך של הקובץ מ-{{title}}.",
+        "referenceSuccessToast": "ההפניה הוסרה."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} תמונת מוצר",
+        "product_image_two": "{{count}} תמונות מוצר",
+        "product_image_many": "{{count}} תמונות מוצר",
+        "product_image_other": "{{count}} תמונות מוצר"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "אחסון ישן",
+      "tooltip": "קובץ זה מאוחסן על ידי {{provider}}, שכבר אינו ספק הקבצים המוגדר. כדי לערוך או למחוק אותו, הפעל מחדש את {{provider}}."
+    },
+    "picker": {
+      "action": "בחר מתוך קבצים שהועלו",
+      "header": "בחר קבצים",
+      "subtitle": "בחר תמונות קיימות להוספה למוצר."
     }
   },
   "propertyLabels": {

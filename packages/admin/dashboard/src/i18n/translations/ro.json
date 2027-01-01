@@ -591,6 +591,15 @@
         "action": "Adăugați conținut media"
       },
       "successToast": "Media a fost actualizată cu succes.",
+      "deleteUnusedFiles": {
+        "title": "Ștergeți fișierele neutilizate",
+        "description_one": "{{count}} fișier nu mai este utilizat de nimic. Doriți să-l ștergeți din stocare? Această acțiune nu poate fi anulată.",
+        "description_few": "{{count}} fișiere nu mai sunt utilizate de nimic. Doriți să le ștergeți din stocare? Această acțiune nu poate fi anulată.",
+        "description_other": "{{count}} de fișiere nu mai sunt utilizate de nimic. Doriți să le ștergeți din stocare? Această acțiune nu poate fi anulată.",
+        "successToast_one": "{{count}} fișier a fost șters din stocare.",
+        "successToast_few": "{{count}} fișiere au fost șterse din stocare.",
+        "successToast_other": "{{count}} de fișiere au fost șterse din stocare."
+      },
       "variantImages": "Imagini variantă",
       "showAvailableImages": "Afișați imaginile disponibile",
       "availableImages": "Selectați imagini",
@@ -4131,6 +4140,73 @@
     },
     "fields": {
       "value": "Valoare"
+    }
+  },
+  "assets": {
+    "domain": "Fișiere",
+    "fields": {
+      "filename": "Nume fișier",
+      "altText": "Text alternativ",
+      "size": "Dimensiune",
+      "access": "Acces",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Public",
+      "private": "Privat"
+    },
+    "create": {
+      "action": "Încărcați",
+      "header": "Încărcați fișiere",
+      "subtitle": "Încărcați fișiere pentru a le folosi în magazinul dvs., cum ar fi imagini, documente sau orice alt tip de fișier.",
+      "uploadLabel": "Încărcați fișiere",
+      "uploadHint": "Trageți și plasați fișierele aici sau faceți clic pentru a le încărca.",
+      "successToast_one": "{{count}} fișier a fost încărcat cu succes.",
+      "successToast_few": "{{count}} fișiere au fost încărcate cu succes.",
+      "successToast_other": "{{count}} de fișiere au fost încărcate cu succes."
+    },
+    "edit": {
+      "header": "Editați fișierul",
+      "subtitle": "Editați numele fișierului și textul alternativ.",
+      "successToast": "Fișierul {{filename}} a fost actualizat cu succes."
+    },
+    "delete": {
+      "confirmation": "Urmează să ștergeți fișierul {{filename}} din stocare. Această acțiune nu poate fi anulată.",
+      "successToast": "Fișierul {{filename}} a fost șters cu succes."
+    },
+    "copyUrl": {
+      "action": "Copiați URL-ul",
+      "successToast": "URL-ul a fost copiat în clipboard"
+    },
+    "usedBy": {
+      "header": "Referințe",
+      "empty": "Nu este utilizat nicăieri",
+      "more": "și încă {{count}}",
+      "unlink": {
+        "action": "Eliminați legătura",
+        "productWarning": "Aceasta elimină imaginea care folosește acest fișier din {{title}}. Fișierul rămâne în stocare.",
+        "productImageWarning": "Aceasta elimină imaginea care folosește acest fișier din produsul său. Fișierul rămâne în stocare.",
+        "referenceWarning": "Aceasta elimină referința de la {{name}} la acest fișier. Fișierul rămâne în stocare.",
+        "successToast": "Legătura fișierului cu {{title}} a fost eliminată.",
+        "referenceSuccessToast": "Referința a fost eliminată."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} imagine de produs",
+        "product_image_few": "{{count}} imagini de produs",
+        "product_image_other": "{{count}} de imagini de produs"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Stocare veche",
+      "tooltip": "Acest fișier este stocat de {{provider}}, care nu mai este furnizorul de fișiere configurat. Pentru a-l edita sau șterge, activați din nou {{provider}}."
+    },
+    "picker": {
+      "action": "Selectați din fișierele încărcate",
+      "header": "Selectați fișiere",
+      "subtitle": "Selectați imaginile existente de adăugat la produs."
     }
   },
   "propertyLabels": {

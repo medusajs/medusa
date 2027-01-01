@@ -589,6 +589,13 @@
         "action": "Media toevoegen"
       },
       "successToast": "Media is succesvol bijgewerkt.",
+      "deleteUnusedFiles": {
+        "title": "Ongebruikte bestanden verwijderen",
+        "description_one": "{{count}} bestand wordt door niets meer gebruikt. Wilt u het uit de opslag verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
+        "description_other": "{{count}} bestanden worden door niets meer gebruikt. Wilt u ze uit de opslag verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
+        "successToast_one": "{{count}} bestand is uit de opslag verwijderd.",
+        "successToast_other": "{{count}} bestanden zijn uit de opslag verwijderd."
+      },
       "variantImages": "Variantafbeeldingen",
       "showAvailableImages": "Beschikbare afbeeldingen tonen",
       "availableImages": "Afbeeldingen selecteren",
@@ -4065,6 +4072,71 @@
     },
     "fields": {
       "value": "Waarde"
+    }
+  },
+  "assets": {
+    "domain": "Bestanden",
+    "fields": {
+      "filename": "Bestandsnaam",
+      "altText": "Alt-tekst",
+      "size": "Grootte",
+      "access": "Toegang",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Openbaar",
+      "private": "Privé"
+    },
+    "create": {
+      "action": "Uploaden",
+      "header": "Bestanden uploaden",
+      "subtitle": "Upload bestanden om ze in uw hele winkel te gebruiken, zoals afbeeldingen, documenten of andere bestandstypen.",
+      "uploadLabel": "Bestanden uploaden",
+      "uploadHint": "Sleep bestanden hierheen of klik om te uploaden.",
+      "successToast_one": "{{count}} bestand is succesvol geüpload.",
+      "successToast_other": "{{count}} bestanden zijn succesvol geüpload."
+    },
+    "edit": {
+      "header": "Bestand bewerken",
+      "subtitle": "Bewerk de bestandsnaam en alt-tekst van het bestand.",
+      "successToast": "Bestand {{filename}} is succesvol bijgewerkt."
+    },
+    "delete": {
+      "confirmation": "U staat op het punt het bestand {{filename}} uit de opslag te verwijderen. Deze actie kan niet ongedaan worden gemaakt.",
+      "successToast": "Bestand {{filename}} is succesvol verwijderd."
+    },
+    "copyUrl": {
+      "action": "URL kopiëren",
+      "successToast": "URL gekopieerd naar klembord"
+    },
+    "usedBy": {
+      "header": "Referenties",
+      "empty": "Nergens gebruikt",
+      "more": "en {{count}} meer",
+      "unlink": {
+        "action": "Ontkoppelen",
+        "productWarning": "Hiermee wordt de afbeelding die dit bestand gebruikt verwijderd van {{title}}. Het bestand blijft in de opslag.",
+        "productImageWarning": "Hiermee wordt de afbeelding die dit bestand gebruikt verwijderd van het product. Het bestand blijft in de opslag.",
+        "referenceWarning": "Hiermee wordt de verwijzing van {{name}} naar dit bestand verwijderd. Het bestand blijft in de opslag.",
+        "successToast": "Het bestand is ontkoppeld van {{title}}.",
+        "referenceSuccessToast": "De verwijzing is verwijderd."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} productafbeelding",
+        "product_image_other": "{{count}} productafbeeldingen"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Oude opslag",
+      "tooltip": "Dit bestand wordt opgeslagen door {{provider}}, die niet meer de ingestelde bestandsprovider is. Om het te bewerken of te verwijderen, schakelt u {{provider}} opnieuw in."
+    },
+    "picker": {
+      "action": "Selecteren uit geüploade bestanden",
+      "header": "Bestanden selecteren",
+      "subtitle": "Selecteer bestaande afbeeldingen om aan het product toe te voegen."
     }
   },
   "propertyLabels": {

@@ -589,6 +589,13 @@
         "action": "Adicionar multimédia"
       },
       "successToast": "A multimédia foi atualizada com sucesso.",
+      "deleteUnusedFiles": {
+        "title": "Eliminar ficheiros não utilizados",
+        "description_one": "{{count}} ficheiro já não é utilizado por nada. Queres eliminá-lo do armazenamento? Esta ação não pode ser anulada.",
+        "description_other": "{{count}} ficheiros já não são utilizados por nada. Queres eliminá-los do armazenamento? Esta ação não pode ser anulada.",
+        "successToast_one": "{{count}} ficheiro foi eliminado do armazenamento.",
+        "successToast_other": "{{count}} ficheiros foram eliminados do armazenamento."
+      },
       "variantImages": "Imagens da variante",
       "showAvailableImages": "Mostrar imagens disponíveis",
       "availableImages": "Selecionar imagens",
@@ -4060,6 +4067,71 @@
     },
     "fields": {
       "value": "Valor"
+    }
+  },
+  "assets": {
+    "domain": "Ficheiros",
+    "fields": {
+      "filename": "Nome do ficheiro",
+      "altText": "Texto alternativo",
+      "size": "Tamanho",
+      "access": "Acesso",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Público",
+      "private": "Privado"
+    },
+    "create": {
+      "action": "Carregar",
+      "header": "Carregar Ficheiros",
+      "subtitle": "Carrega ficheiros para usar em toda a tua loja, como imagens, documentos ou qualquer outro tipo de ficheiro.",
+      "uploadLabel": "Carregar ficheiros",
+      "uploadHint": "Arrasta e larga os ficheiros aqui ou clica para carregar.",
+      "successToast_one": "{{count}} ficheiro foi carregado com sucesso.",
+      "successToast_other": "{{count}} ficheiros foram carregados com sucesso."
+    },
+    "edit": {
+      "header": "Editar Ficheiro",
+      "subtitle": "Edita o nome do ficheiro e o texto alternativo.",
+      "successToast": "O ficheiro {{filename}} foi atualizado com sucesso."
+    },
+    "delete": {
+      "confirmation": "Estás prestes a eliminar o ficheiro {{filename}} do armazenamento. Esta ação não pode ser anulada.",
+      "successToast": "O ficheiro {{filename}} foi eliminado com sucesso."
+    },
+    "copyUrl": {
+      "action": "Copiar URL",
+      "successToast": "URL copiado para a área de transferência"
+    },
+    "usedBy": {
+      "header": "Referências",
+      "empty": "Não utilizado em lado nenhum",
+      "more": "e mais {{count}}",
+      "unlink": {
+        "action": "Desassociar",
+        "productWarning": "Esta ação remove a imagem que utiliza este ficheiro de {{title}}. O ficheiro mantém-se no armazenamento.",
+        "productImageWarning": "Esta ação remove a imagem que utiliza este ficheiro do teu produto. O ficheiro mantém-se no armazenamento.",
+        "referenceWarning": "Esta ação remove a referência de {{name}} para este ficheiro. O ficheiro mantém-se no armazenamento.",
+        "successToast": "O ficheiro foi desassociado de {{title}}.",
+        "referenceSuccessToast": "A referência foi removida."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} imagem de produto",
+        "product_image_other": "{{count}} imagens de produto"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Armazenamento antigo",
+      "tooltip": "Este ficheiro é armazenado por {{provider}}, que já não é o fornecedor de ficheiros configurado. Para o editar ou eliminar, volta a ativar {{provider}}."
+    },
+    "picker": {
+      "action": "Selecionar de entre os ficheiros carregados",
+      "header": "Selecionar Ficheiros",
+      "subtitle": "Seleciona imagens existentes para adicionar ao produto."
     }
   },
   "propertyLabels": {

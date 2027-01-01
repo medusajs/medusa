@@ -590,6 +590,17 @@
         "action": "Dodaj media"
       },
       "successToast": "Media zostały pomyślnie zaktualizowane.",
+      "deleteUnusedFiles": {
+        "title": "Usuń nieużywane pliki",
+        "description_one": "{{count}} plik nie jest już nigdzie używany. Czy chcesz usunąć go z pamięci masowej? Tej akcji nie można cofnąć.",
+        "description_few": "{{count}} pliki nie są już nigdzie używane. Czy chcesz usunąć je z pamięci masowej? Tej akcji nie można cofnąć.",
+        "description_many": "{{count}} plików nie jest już nigdzie używanych. Czy chcesz usunąć je z pamięci masowej? Tej akcji nie można cofnąć.",
+        "description_other": "{{count}} plików nie jest już nigdzie używanych. Czy chcesz usunąć je z pamięci masowej? Tej akcji nie można cofnąć.",
+        "successToast_one": "{{count}} plik został usunięty z pamięci masowej.",
+        "successToast_few": "{{count}} pliki zostały usunięte z pamięci masowej.",
+        "successToast_many": "{{count}} plików zostało usuniętych z pamięci masowej.",
+        "successToast_other": "{{count}} plików zostało usuniętych z pamięci masowej."
+      },
       "variantImages": "Zdjęcia wariantu",
       "showAvailableImages": "Pokaż dostępne zdjęcia",
       "availableImages": "Wybierz zdjęcia",
@@ -4175,6 +4186,75 @@
     },
     "fields": {
       "value": "Wartość"
+    }
+  },
+  "assets": {
+    "domain": "Pliki",
+    "fields": {
+      "filename": "Nazwa pliku",
+      "altText": "Tekst alternatywny",
+      "size": "Rozmiar",
+      "access": "Dostęp",
+      "url": "Adres URL"
+    },
+    "access": {
+      "public": "Publiczny",
+      "private": "Prywatny"
+    },
+    "create": {
+      "action": "Prześlij",
+      "header": "Prześlij pliki",
+      "subtitle": "Prześlij pliki, które mają być używane w sklepie, takie jak obrazy, dokumenty lub pliki dowolnego innego typu.",
+      "uploadLabel": "Prześlij pliki",
+      "uploadHint": "Przeciągnij i upuść pliki tutaj lub kliknij, aby przesłać.",
+      "successToast_one": "{{count}} plik został pomyślnie przesłany.",
+      "successToast_few": "{{count}} pliki zostały pomyślnie przesłane.",
+      "successToast_many": "{{count}} plików zostało pomyślnie przesłanych.",
+      "successToast_other": "{{count}} plików zostało pomyślnie przesłanych."
+    },
+    "edit": {
+      "header": "Edytuj plik",
+      "subtitle": "Edytuj nazwę pliku i tekst alternatywny.",
+      "successToast": "Plik {{filename}} został pomyślnie zaktualizowany."
+    },
+    "delete": {
+      "confirmation": "Zamierzasz usunąć plik {{filename}} z pamięci masowej. Tej akcji nie można cofnąć.",
+      "successToast": "Plik {{filename}} został pomyślnie usunięty."
+    },
+    "copyUrl": {
+      "action": "Kopiuj adres URL",
+      "successToast": "Adres URL skopiowany do schowka"
+    },
+    "usedBy": {
+      "header": "Odwołania",
+      "empty": "Nigdzie nie jest używany",
+      "more": "i {{count}} więcej",
+      "unlink": {
+        "action": "Odłącz",
+        "productWarning": "Spowoduje to usunięcie obrazu korzystającego z tego pliku z produktu {{title}}. Plik pozostanie w pamięci masowej.",
+        "productImageWarning": "Spowoduje to usunięcie obrazu korzystającego z tego pliku z jego produktu. Plik pozostanie w pamięci masowej.",
+        "referenceWarning": "Spowoduje to usunięcie odwołania z {{name}} do tego pliku. Plik pozostanie w pamięci masowej.",
+        "successToast": "Plik został odłączony od produktu {{title}}.",
+        "referenceSuccessToast": "Odwołanie zostało usunięte."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} zdjęcie produktu",
+        "product_image_few": "{{count}} zdjęcia produktu",
+        "product_image_many": "{{count}} zdjęć produktu",
+        "product_image_other": "{{count}} zdjęć produktu"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Stary dostawca",
+      "tooltip": "Ten plik jest przechowywany przez {{provider}}, który nie jest już skonfigurowanym dostawcą plików. Aby go edytować lub usunąć, włącz ponownie {{provider}}."
+    },
+    "picker": {
+      "action": "Wybierz z przesłanych plików",
+      "header": "Wybierz pliki",
+      "subtitle": "Wybierz istniejące obrazy, które chcesz dodać do produktu."
     }
   },
   "propertyLabels": {

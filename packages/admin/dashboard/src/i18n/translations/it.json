@@ -589,6 +589,13 @@
         "action": "Aggiungi media"
       },
       "successToast": "Il media è stato aggiornato con successo.",
+      "deleteUnusedFiles": {
+        "title": "Elimina file non utilizzati",
+        "description_one": "{{count}} file non è più utilizzato da nessuno. Vuoi eliminarlo dall'archiviazione? Questa azione non può essere annullata.",
+        "description_other": "{{count}} file non sono più utilizzati da nessuno. Vuoi eliminarli dall'archiviazione? Questa azione non può essere annullata.",
+        "successToast_one": "{{count}} file è stato eliminato dall'archiviazione.",
+        "successToast_other": "{{count}} file sono stati eliminati dall'archiviazione."
+      },
       "variantImages": "Immagini variante",
       "showAvailableImages": "Mostra immagini disponibili",
       "availableImages": "Seleziona immagini",
@@ -4067,6 +4074,71 @@
     },
     "fields": {
       "value": "Valore"
+    }
+  },
+  "assets": {
+    "domain": "File",
+    "fields": {
+      "filename": "Nome file",
+      "altText": "Testo alternativo",
+      "size": "Dimensione",
+      "access": "Accesso",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Pubblico",
+      "private": "Privato"
+    },
+    "create": {
+      "action": "Carica",
+      "header": "Carica file",
+      "subtitle": "Carica file da usare in tutto il tuo negozio, come immagini, documenti o qualsiasi altro tipo di file.",
+      "uploadLabel": "Carica file",
+      "uploadHint": "Trascina e rilascia i file qui o fai clic per caricare.",
+      "successToast_one": "{{count}} file caricato con successo.",
+      "successToast_other": "{{count}} file caricati con successo."
+    },
+    "edit": {
+      "header": "Modifica file",
+      "subtitle": "Modifica il nome file e il testo alternativo del file.",
+      "successToast": "Il file {{filename}} è stato aggiornato con successo."
+    },
+    "delete": {
+      "confirmation": "Stai per eliminare il file {{filename}} dall'archiviazione. Questa azione non può essere annullata.",
+      "successToast": "Il file {{filename}} è stato eliminato con successo."
+    },
+    "copyUrl": {
+      "action": "Copia URL",
+      "successToast": "URL copiato negli appunti"
+    },
+    "usedBy": {
+      "header": "Riferimenti",
+      "empty": "Non utilizzato da nessuna parte",
+      "more": "e altri {{count}}",
+      "unlink": {
+        "action": "Dissocia",
+        "productWarning": "Questa azione rimuove l'immagine che usa questo file da {{title}}. Il file resta nell'archiviazione.",
+        "productImageWarning": "Questa azione rimuove l'immagine che usa questo file dal suo prodotto. Il file resta nell'archiviazione.",
+        "referenceWarning": "Questa azione rimuove il riferimento da {{name}} a questo file. Il file resta nell'archiviazione.",
+        "successToast": "Il file è stato dissociato da {{title}}.",
+        "referenceSuccessToast": "Il riferimento è stato rimosso."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} immagine di prodotto",
+        "product_image_other": "{{count}} immagini di prodotto"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Archivio precedente",
+      "tooltip": "Questo file è archiviato da {{provider}}, che non è più il fornitore di file configurato. Per modificarlo o eliminarlo, abilita di nuovo {{provider}}."
+    },
+    "picker": {
+      "action": "Seleziona da file caricati",
+      "header": "Seleziona file",
+      "subtitle": "Seleziona le immagini esistenti da aggiungere al prodotto."
     }
   },
   "propertyLabels": {

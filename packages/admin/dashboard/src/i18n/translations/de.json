@@ -589,6 +589,13 @@
         "action": "Medien hinzufügen"
       },
       "successToast": "Medien wurden erfolgreich aktualisiert.",
+      "deleteUnusedFiles": {
+        "title": "Nicht verwendete Dateien löschen",
+        "description_one": "{{count}} Datei wird von nichts mehr verwendet. Möchten Sie sie aus dem Speicher löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
+        "description_other": "{{count}} Dateien werden von nichts mehr verwendet. Möchten Sie sie aus dem Speicher löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
+        "successToast_one": "{{count}} Datei wurde aus dem Speicher gelöscht.",
+        "successToast_other": "{{count}} Dateien wurden aus dem Speicher gelöscht."
+      },
       "variantImages": "Variantenbilder",
       "showAvailableImages": "Verfügbare Bilder anzeigen",
       "availableImages": "Bilder auswählen",
@@ -4067,6 +4074,71 @@
     },
     "fields": {
       "value": "Wert"
+    }
+  },
+  "assets": {
+    "domain": "Dateien",
+    "fields": {
+      "filename": "Dateiname",
+      "altText": "Alt-Text",
+      "size": "Größe",
+      "access": "Zugriff",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Öffentlich",
+      "private": "Privat"
+    },
+    "create": {
+      "action": "Hochladen",
+      "header": "Dateien hochladen",
+      "subtitle": "Laden Sie Dateien hoch, die in Ihrem Shop verwendet werden sollen, z. B. Bilder, Dokumente oder andere Dateitypen.",
+      "uploadLabel": "Dateien hochladen",
+      "uploadHint": "Ziehen Sie Dateien per Drag-and-Drop hierher oder klicken Sie zum Hochladen.",
+      "successToast_one": "{{count}} Datei wurde erfolgreich hochgeladen.",
+      "successToast_other": "{{count}} Dateien wurden erfolgreich hochgeladen."
+    },
+    "edit": {
+      "header": "Datei bearbeiten",
+      "subtitle": "Bearbeiten Sie den Dateinamen und den Alt-Text der Datei.",
+      "successToast": "Datei {{filename}} wurde erfolgreich aktualisiert."
+    },
+    "delete": {
+      "confirmation": "Sie sind dabei, die Datei {{filename}} aus dem Speicher zu löschen. Diese Aktion kann nicht rückgängig gemacht werden.",
+      "successToast": "Datei {{filename}} wurde erfolgreich gelöscht."
+    },
+    "copyUrl": {
+      "action": "URL kopieren",
+      "successToast": "URL in die Zwischenablage kopiert"
+    },
+    "usedBy": {
+      "header": "Referenzen",
+      "empty": "Nirgendwo verwendet",
+      "more": "und {{count}} weitere",
+      "unlink": {
+        "action": "Verknüpfung aufheben",
+        "productWarning": "Dies entfernt das Bild, das diese Datei verwendet, von {{title}}. Die Datei bleibt im Speicher erhalten.",
+        "productImageWarning": "Dies entfernt das Bild, das diese Datei verwendet, aus dem zugehörigen Produkt. Die Datei bleibt im Speicher erhalten.",
+        "referenceWarning": "Dies entfernt die Referenz von {{name}} auf diese Datei. Die Datei bleibt im Speicher erhalten.",
+        "successToast": "Die Verknüpfung der Datei mit {{title}} wurde aufgehoben.",
+        "referenceSuccessToast": "Die Referenz wurde entfernt."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} Produktbild",
+        "product_image_other": "{{count}} Produktbilder"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Alter Speicher",
+      "tooltip": "Diese Datei wird von {{provider}} gespeichert, das nicht mehr der konfigurierte Dateianbieter ist. Um sie zu bearbeiten oder zu löschen, aktivieren Sie {{provider}} erneut."
+    },
+    "picker": {
+      "action": "Aus hochgeladenen Dateien auswählen",
+      "header": "Dateien auswählen",
+      "subtitle": "Wählen Sie vorhandene Bilder aus, die dem Produkt hinzugefügt werden sollen."
     }
   },
   "propertyLabels": {

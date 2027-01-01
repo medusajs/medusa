@@ -644,6 +644,21 @@
         "action": "إضافة وسائط"
       },
       "successToast": "تم تحديث الوسائط بنجاح.",
+      "deleteUnusedFiles": {
+        "title": "حذف الملفات غير المستخدمة",
+        "description_zero": "{{count}} ملفات لم يعد يستخدمها أي شيء. هل تريد حذفها من التخزين؟ لا يمكن التراجع عن هذا الإجراء.",
+        "description_one": "{{count}} ملف لم يعد يستخدمه أي شيء. هل تريد حذفه من التخزين؟ لا يمكن التراجع عن هذا الإجراء.",
+        "description_two": "ملفان ({{count}}) لم يعد يستخدمهما أي شيء. هل تريد حذفهما من التخزين؟ لا يمكن التراجع عن هذا الإجراء.",
+        "description_few": "{{count}} ملفات لم يعد يستخدمها أي شيء. هل تريد حذفها من التخزين؟ لا يمكن التراجع عن هذا الإجراء.",
+        "description_many": "{{count}} ملفًا لم يعد يستخدمه أي شيء. هل تريد حذفها من التخزين؟ لا يمكن التراجع عن هذا الإجراء.",
+        "description_other": "{{count}} ملفات لم يعد يستخدمها أي شيء. هل تريد حذفها من التخزين؟ لا يمكن التراجع عن هذا الإجراء.",
+        "successToast_zero": "تم حذف {{count}} ملفات من التخزين.",
+        "successToast_one": "تم حذف {{count}} ملف من التخزين.",
+        "successToast_two": "تم حذف ملفين ({{count}}) من التخزين.",
+        "successToast_few": "تم حذف {{count}} ملفات من التخزين.",
+        "successToast_many": "تم حذف {{count}} ملفًا من التخزين.",
+        "successToast_other": "تم حذف {{count}} ملفات من التخزين."
+      },
       "variantImages": "صور البديل",
       "showAvailableImages": "عرض الصور المتاحة",
       "availableImages": "تحديد الصور",
@@ -4326,6 +4341,79 @@
     },
     "fields": {
       "value": "القيمة"
+    }
+  },
+  "assets": {
+    "domain": "الملفات",
+    "fields": {
+      "filename": "اسم الملف",
+      "altText": "النص البديل",
+      "size": "الحجم",
+      "access": "الوصول",
+      "url": "الرابط"
+    },
+    "access": {
+      "public": "عام",
+      "private": "خاص"
+    },
+    "create": {
+      "action": "تحميل",
+      "header": "تحميل الملفات",
+      "subtitle": "حمّل الملفات لاستخدامها في متجرك، مثل الصور والمستندات أو أي نوع آخر من الملفات.",
+      "uploadLabel": "تحميل الملفات",
+      "uploadHint": "اسحب وأفلت الملفات هنا أو انقر للتحميل.",
+      "successToast_zero": "تم تحميل {{count}} ملفات بنجاح.",
+      "successToast_one": "تم تحميل {{count}} ملف بنجاح.",
+      "successToast_two": "تم تحميل ملفين ({{count}}) بنجاح.",
+      "successToast_few": "تم تحميل {{count}} ملفات بنجاح.",
+      "successToast_many": "تم تحميل {{count}} ملفًا بنجاح.",
+      "successToast_other": "تم تحميل {{count}} ملفات بنجاح."
+    },
+    "edit": {
+      "header": "تحرير الملف",
+      "subtitle": "تحرير اسم الملف والنص البديل له.",
+      "successToast": "تم تحديث الملف {{filename}} بنجاح."
+    },
+    "delete": {
+      "confirmation": "أنت على وشك حذف الملف {{filename}} من التخزين. لا يمكن التراجع عن هذا الإجراء.",
+      "successToast": "تم حذف الملف {{filename}} بنجاح."
+    },
+    "copyUrl": {
+      "action": "نسخ الرابط",
+      "successToast": "تم نسخ الرابط إلى الحافظة"
+    },
+    "usedBy": {
+      "header": "المراجع",
+      "empty": "غير مستخدم في أي مكان",
+      "more": "و{{count}} أخرى",
+      "unlink": {
+        "action": "إلغاء الربط",
+        "productWarning": "سيؤدي هذا إلى إزالة الصورة التي تستخدم هذا الملف من {{title}}. يبقى الملف في التخزين.",
+        "productImageWarning": "سيؤدي هذا إلى إزالة الصورة التي تستخدم هذا الملف من منتجها. يبقى الملف في التخزين.",
+        "referenceWarning": "سيؤدي هذا إلى إزالة المرجع الذي يربط {{name}} بهذا الملف. يبقى الملف في التخزين.",
+        "successToast": "تم إلغاء ربط الملف من {{title}}.",
+        "referenceSuccessToast": "تمت إزالة المرجع."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_zero": "{{count}} صور منتجات",
+        "product_image_one": "{{count}} صورة منتج",
+        "product_image_two": "صورتا منتج ({{count}})",
+        "product_image_few": "{{count}} صور منتجات",
+        "product_image_many": "{{count}} صورة منتج",
+        "product_image_other": "{{count}} صور منتجات"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "تخزين قديم",
+      "tooltip": "يُخزَّن هذا الملف بواسطة {{provider}}، وهو لم يعد مزود الملفات المُعد. لتحريره أو حذفه، فعّل {{provider}} مرة أخرى."
+    },
+    "picker": {
+      "action": "تحديد من الملفات المحملة",
+      "header": "تحديد الملفات",
+      "subtitle": "حدّد الصور الموجودة لإضافتها إلى المنتج."
     }
   },
   "propertyLabels": {
