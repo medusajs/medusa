@@ -344,4 +344,80 @@ describe("StripeBase", () => {
       ).rejects.toThrow("An error occurred in cancelPayment")
     })
   })
+
+  describe("buildError", () => {
+    const refund = (service: StripeProviderService) =>
+      service.refundPayment({
+        amount: 20.01,
+        data: { id: "pi_123", currency: "eur" },
+      } as any)
+
+    const rejectRefund = (
+      service: StripeProviderService,
+      error: Record<string, unknown>
+    ) =>
+      jest
+        .spyOn(service["stripe_"].refunds, "create")
+        .mockRejectedValue(Object.assign(new Error(String(error.message)), error))
+
+    it("reports a refund Stripe refuses as invalid data with Stripe's message", async () => {
+      const service = new StripeProviderService({}, defaultOptions)
+      rejectRefund(service, {
+        message:
+          "Refund amount (€20.01) is greater than charge amount (€20.00)",
+        type: "StripeInvalidRequestError",
+        code: "amount_too_large",
+      })
+
+      await expect(refund(service)).rejects.toMatchObject({
+        type: MedusaError.Types.INVALID_DATA,
+        code: "amount_too_large",
+        message: expect.stringContaining(
+          "Refund amount (€20.01) is greater than charge amount (€20.00)"
+        ),
+      })
+    })
+
+    it("reports a declined card as a payment authorization error", async () => {
+      const service = new StripeProviderService({}, defaultOptions)
+      rejectRefund(service, {
+        message: "Your card was declined.",
+        type: "StripeCardError",
+        code: "card_declined",
+      })
+
+      await expect(refund(service)).rejects.toMatchObject({
+        type: MedusaError.Types.PAYMENT_AUTHORIZATION_ERROR,
+        code: "card_declined",
+      })
+    })
+
+    it("reports a rejected API key as unauthorized", async () => {
+      const service = new StripeProviderService({}, defaultOptions)
+      rejectRefund(service, {
+        message: "Invalid API Key provided",
+        type: "StripeAuthenticationError",
+        code: "api_key_invalid",
+      })
+
+      await expect(refund(service)).rejects.toMatchObject({
+        type: MedusaError.Types.UNAUTHORIZED,
+        code: "api_key_invalid",
+      })
+    })
+
+    it("leaves errors that say nothing about the request untyped", async () => {
+      const service = new StripeProviderService({}, defaultOptions)
+      rejectRefund(service, {
+        message: "Stripe is down",
+        type: "StripeAPIError",
+      })
+
+      const error = await refund(service).catch((e) => e)
+
+      expect(error).toBeInstanceOf(Error)
+      expect(error).not.toBeInstanceOf(MedusaError)
+      expect(error.message).toContain("An error occurred in refundPayment")
+    })
+  })
 })
