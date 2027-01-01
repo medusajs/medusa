@@ -61,16 +61,15 @@ type StripeErrorData = Stripe.PaymentIntent | StripeIndeterminateState
 type HandledErrorType =
   { retry: true } | { retry: false; data: StripeErrorData }
 
-// Stripe errors that come from the request itself map to a Medusa error type, so
-// the API answers with a 4xx and Stripe's message instead of a 500 unknown_error.
-// Errors that say nothing about the request (API, connection and rate limit
-// errors) are left out, since their result is uncertain and a retry may succeed.
+// Stripe errors that describe the request itself map to a Medusa error type, so
+// the API answers with a 4xx and Stripe's message instead of a 500
+// unknown_error. Errors that say nothing about the request (API, connection,
+// rate limit and authentication errors) are left out: their result is uncertain
+// or not about the request, and a 401 would sign the admin user out.
 const stripeErrorTypeToMedusaErrorType: Record<string, string> = {
   StripeCardError: MedusaError.Types.PAYMENT_AUTHORIZATION_ERROR,
   StripeInvalidRequestError: MedusaError.Types.INVALID_DATA,
   StripeIdempotencyError: MedusaError.Types.INVALID_DATA,
-  StripeAuthenticationError: MedusaError.Types.UNAUTHORIZED,
-  StripeInvalidGrantError: MedusaError.Types.UNAUTHORIZED,
   StripePermissionError: MedusaError.Types.FORBIDDEN,
 }
 
@@ -939,7 +938,7 @@ abstract class StripeBase extends AbstractPaymentProvider<StripeOptions> {
       return new MedusaError(error.type, fullMessage, error.code)
     }
 
-    const stripeError = error as Stripe.StripeRawError
+    const stripeError = error as Stripe.errors.StripeError
     const medusaErrorType = stripeError.type
       ? stripeErrorTypeToMedusaErrorType[stripeError.type]
       : undefined
