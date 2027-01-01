@@ -56,6 +56,7 @@ createProductsWorkflow.hooks.productsCreated(
 - Cart and other concurrency-sensitive workflows wrap their body in `acquireLockStep({ key: input.cart_id, ... })` / `releaseLockStep` (from `locking/`).
 - Order fulfillment creation, shipment, cancellation, and delivery, and return creation from the storefront (`createAndCompleteReturnOrderWorkflow`) share a lock keyed by the order ID, acquired before reading the order and released after the workflow's writes and hooks. They use the existing 2-second acquisition timeout and 10-second TTL. Callers composing them as subworkflows must hold the parent workflow's order lock.
 - `createPaymentSessionsWorkflow`, `processPaymentWorkflow`, and `markPaymentCollectionAsPaid` hold a lock while they replace or authorize a payment collection's sessions. It's keyed by the ID of the cart linked to the payment collection, or by the payment collection's ID if it has no cart (e.g. an order's additional payment). Lock the same key in custom workflows that authorize sessions.
+- `acceptInviteWorkflow` holds a lock keyed by a SHA-256 hash of the invite token (`accept-invite:<hash>`) from before validating the token until the invite is deleted, so concurrent requests can't redeem one invite more than once.
 - Step convention (see `product/steps/create-products.ts`):
 
 ```ts

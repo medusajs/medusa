@@ -1,3 +1,4 @@
+import { createHash } from "crypto"
 import type { InviteWorkflow, UserDTO } from "@medusajs/framework/types"
 import { InviteWorkflowEvents } from "@medusajs/framework/utils"
 import {
@@ -9,6 +10,7 @@ import {
 } from "@medusajs/framework/workflows-sdk"
 import { setAuthAppMetadataStep } from "../../auth"
 import { emitEventStep } from "../../common/steps/emit-event"
+import { acquireLockStep, releaseLockStep } from "../../locking"
 import {
   deleteRoleAssignmentsStep,
   getRoleAssignmentsStep,
@@ -52,6 +54,21 @@ export const acceptInviteWorkflow = createWorkflow(
   (
     input: WorkflowData<InviteWorkflow.AcceptInviteWorkflowInputDTO>
   ): WorkflowResponse<UserDTO[]> => {
+    const lockKey = transform(
+      { input },
+      ({ input }) =>
+        `accept-invite:${createHash("sha256")
+          .update(input.invite_token)
+          .digest("hex")}`
+    )
+
+    acquireLockStep({
+      key: lockKey,
+      timeout: 2,
+      ttl: 10,
+      executeOnSubWorkflow: true,
+    })
+
     const invite = validateTokenStep(input.invite_token)
 
     // Get roles associated with the invite
@@ -108,6 +125,11 @@ export const acceptInviteWorkflow = createWorkflow(
         data: { id: invite.id },
       })
     )
+
+    releaseLockStep({
+      key: lockKey,
+      executeOnSubWorkflow: true,
+    })
 
     return new WorkflowResponse(users)
   }
