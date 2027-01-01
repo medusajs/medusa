@@ -589,6 +589,11 @@
         "action": "メディアを追加"
       },
       "successToast": "メディアは正常に更新されました。",
+      "deleteUnusedFiles": {
+        "title": "未使用のファイルを削除",
+        "description_other": "{{count}}件のファイルは、もうどこからも使用されていません。ストレージから削除しますか？この操作は元に戻せません。",
+        "successToast_other": "{{count}}件のファイルをストレージから削除しました。"
+      },
       "variantImages": "バリアント画像",
       "showAvailableImages": "利用可能な画像を表示",
       "availableImages": "画像を選択",
@@ -4046,6 +4051,68 @@
     },
     "fields": {
       "value": "値"
+    }
+  },
+  "assets": {
+    "domain": "ファイル",
+    "fields": {
+      "filename": "ファイル名",
+      "altText": "代替テキスト",
+      "size": "サイズ",
+      "access": "アクセス",
+      "url": "URL"
+    },
+    "access": {
+      "public": "公開",
+      "private": "非公開"
+    },
+    "create": {
+      "action": "アップロード",
+      "header": "ファイルをアップロード",
+      "subtitle": "画像、ドキュメントなど、あらゆる種類のファイルをストア全体で使用するためにアップロードします。",
+      "uploadLabel": "ファイルをアップロード",
+      "uploadHint": "ここにファイルをドラッグ＆ドロップするか、クリックしてアップロードします。",
+      "successToast_other": "{{count}}件のファイルが正常にアップロードされました。"
+    },
+    "edit": {
+      "header": "ファイルを編集",
+      "subtitle": "ファイルのファイル名と代替テキストを編集します。",
+      "successToast": "ファイル「{{filename}}」が正常に更新されました。"
+    },
+    "delete": {
+      "confirmation": "ファイル「{{filename}}」をストレージから削除しようとしています。この操作は元に戻せません。",
+      "successToast": "ファイル「{{filename}}」が正常に削除されました。"
+    },
+    "copyUrl": {
+      "action": "URLをコピー",
+      "successToast": "URLをクリップボードにコピーしました"
+    },
+    "usedBy": {
+      "header": "使用箇所",
+      "empty": "どこでも使用されていません",
+      "more": "他{{count}}件",
+      "unlink": {
+        "action": "紐付けを解除",
+        "productWarning": "この操作により、このファイルを使用している画像が商品「{{title}}」から削除されます。ファイル自体はストレージに残ります。",
+        "productImageWarning": "この操作により、このファイルを使用している画像が商品から削除されます。ファイル自体はストレージに残ります。",
+        "referenceWarning": "この操作により、{{name}}からこのファイルへの参照が削除されます。ファイル自体はストレージに残ります。",
+        "successToast": "「{{title}}」からファイルの紐付けを解除しました。",
+        "referenceSuccessToast": "参照を削除しました。"
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_other": "{{count}}件の商品画像"
+      },
+      "otherModel": "{{name}}（{{count}}件）"
+    },
+    "otherProvider": {
+      "badge": "旧ストレージ"
+    },
+    "picker": {
+      "action": "アップロード済みのファイルから選択",
+      "header": "ファイルを選択",
+      "subtitle": "商品に追加する既存の画像を選択します。"
     }
   },
   "propertyLabels": {

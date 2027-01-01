@@ -574,6 +574,13 @@
         "action": "Lisää mediaa"
       },
       "successToast": "Media päivitettiin onnistuneesti.",
+      "deleteUnusedFiles": {
+        "title": "Poista käyttämättömät tiedostot",
+        "description_one": "{{count}} tiedosto ei ole enää käytössä missään. Haluatko poistaa sen tallennustilasta? Tätä toimintoa ei voi peruuttaa.",
+        "description_other": "{{count}} tiedostoa ei ole enää käytössä missään. Haluatko poistaa ne tallennustilasta? Tätä toimintoa ei voi peruuttaa.",
+        "successToast_one": "{{count}} tiedosto poistettiin tallennustilasta.",
+        "successToast_other": "{{count}} tiedostoa poistettiin tallennustilasta."
+      },
       "variantImages": "Variantin kuvat",
       "showAvailableImages": "Näytä saatavilla olevat kuvat",
       "availableImages": "Valitse kuvat",
@@ -4045,6 +4052,71 @@
     },
     "fields": {
       "value": "Arvo"
+    }
+  },
+  "assets": {
+    "domain": "Tiedostot",
+    "fields": {
+      "filename": "Tiedostonimi",
+      "altText": "Vaihtoehtoinen teksti",
+      "size": "Koko",
+      "access": "Käyttöoikeus",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Julkinen",
+      "private": "Yksityinen"
+    },
+    "create": {
+      "action": "Lataa",
+      "header": "Lataa tiedostoja",
+      "subtitle": "Lataa tiedostoja käytettäväksi kaupassasi, esimerkiksi kuvia, asiakirjoja tai mitä tahansa muuta tiedostotyyppiä.",
+      "uploadLabel": "Lataa tiedostoja",
+      "uploadHint": "Vedä ja pudota tiedostoja tähän tai napsauta ladataksesi.",
+      "successToast_one": "{{count}} tiedosto ladattiin onnistuneesti.",
+      "successToast_other": "{{count}} tiedostoa ladattiin onnistuneesti."
+    },
+    "edit": {
+      "header": "Muokkaa tiedostoa",
+      "subtitle": "Muokkaa tiedoston nimeä ja vaihtoehtoista tekstiä.",
+      "successToast": "Tiedosto {{filename}} päivitettiin onnistuneesti."
+    },
+    "delete": {
+      "confirmation": "Olet poistamassa tiedoston {{filename}} tallennustilasta. Tätä toimintoa ei voi peruuttaa.",
+      "successToast": "Tiedosto {{filename}} poistettiin onnistuneesti."
+    },
+    "copyUrl": {
+      "action": "Kopioi URL",
+      "successToast": "URL kopioitu leikepöydälle"
+    },
+    "usedBy": {
+      "header": "Viittaukset",
+      "empty": "Ei käytössä missään",
+      "more": "ja {{count}} lisää",
+      "unlink": {
+        "action": "Irrota",
+        "productWarning": "Tämä poistaa tätä tiedostoa käyttävän kuvan tuotteesta {{title}}. Tiedosto säilyy tallennustilassa.",
+        "productImageWarning": "Tämä poistaa tätä tiedostoa käyttävän kuvan tuotteesta. Tiedosto säilyy tallennustilassa.",
+        "referenceWarning": "Tämä poistaa viittauksen kohteesta {{name}} tähän tiedostoon. Tiedosto säilyy tallennustilassa.",
+        "successToast": "Tiedosto irrotettiin tuotteesta {{title}}.",
+        "referenceSuccessToast": "Viittaus poistettiin."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} tuotekuva",
+        "product_image_other": "{{count}} tuotekuvaa"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Vanha tallennustila",
+      "tooltip": "Tämän tiedoston tallentaa {{provider}}, joka ei ole enää määritetty tiedostopalveluntarjoaja. Jos haluat muokata tai poistaa tiedoston, ota {{provider}} uudelleen käyttöön."
+    },
+    "picker": {
+      "action": "Valitse ladatuista tiedostoista",
+      "header": "Valitse tiedostot",
+      "subtitle": "Valitse tuotteeseen lisättävät olemassa olevat kuvat."
     }
   },
   "propertyLabels": {

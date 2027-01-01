@@ -588,6 +588,11 @@
         "action": "添加媒体"
       },
       "successToast": "媒体更新成功。",
+      "deleteUnusedFiles": {
+        "title": "删除未使用的文件",
+        "description_other": "{{count}} 个文件已不再被任何内容使用。您要从存储中删除这些文件吗？此操作无法撤销。",
+        "successToast_other": "已从存储中删除 {{count}} 个文件。"
+      },
       "variantImages": "变体图片",
       "showAvailableImages": "显示可用图片",
       "availableImages": "选择图片",
@@ -4035,6 +4040,68 @@
     },
     "fields": {
       "value": "值"
+    }
+  },
+  "assets": {
+    "domain": "文件",
+    "fields": {
+      "filename": "文件名",
+      "altText": "替代文本",
+      "size": "大小",
+      "access": "访问权限",
+      "url": "URL"
+    },
+    "access": {
+      "public": "公开",
+      "private": "私有"
+    },
+    "create": {
+      "action": "上传",
+      "header": "上传文件",
+      "subtitle": "上传文件以在您的商店中使用，例如图片、文档或任何其他类型的文件。",
+      "uploadLabel": "上传文件",
+      "uploadHint": "将文件拖放到此处或点击上传。",
+      "successToast_other": "已成功上传 {{count}} 个文件。"
+    },
+    "edit": {
+      "header": "编辑文件",
+      "subtitle": "编辑文件的文件名和替代文本。",
+      "successToast": "文件 {{filename}} 已成功更新。"
+    },
+    "delete": {
+      "confirmation": "您即将从存储中删除文件 {{filename}}。此操作无法撤销。",
+      "successToast": "文件 {{filename}} 已成功删除。"
+    },
+    "copyUrl": {
+      "action": "复制 URL",
+      "successToast": "URL 已复制到剪贴板"
+    },
+    "usedBy": {
+      "header": "引用",
+      "empty": "未在任何地方使用",
+      "more": "以及另外 {{count}} 个",
+      "unlink": {
+        "action": "取消关联",
+        "productWarning": "这将从 {{title}} 中移除使用此文件的图片。文件将保留在存储中。",
+        "productImageWarning": "这将从其产品中移除使用此文件的图片。文件将保留在存储中。",
+        "referenceWarning": "这将移除 {{name}} 对此文件的引用。文件将保留在存储中。",
+        "successToast": "文件已从 {{title}} 取消关联。",
+        "referenceSuccessToast": "引用已移除。"
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_other": "{{count}} 张产品图片"
+      },
+      "otherModel": "{{count}} 个 {{name}}"
+    },
+    "otherProvider": {
+      "badge": "旧存储"
+    },
+    "picker": {
+      "action": "从已上传的文件中选择",
+      "header": "选择文件",
+      "subtitle": "选择要添加到产品中的现有图片。"
     }
   },
   "propertyLabels": {

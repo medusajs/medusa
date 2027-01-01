@@ -562,6 +562,15 @@
         "action": "Dodajte medije"
       },
       "successToast": "Mediji su uspješno ažurirani.",
+      "deleteUnusedFiles": {
+        "title": "Izbriši nekorištene datoteke",
+        "description_one": "{{count}} datoteka se više ne koristi nigdje. Želite li je izbrisati iz pohrane? Ova radnja se ne može poništiti.",
+        "description_few": "{{count}} datoteke se više ne koriste nigdje. Želite li ih izbrisati iz pohrane? Ova radnja se ne može poništiti.",
+        "description_other": "{{count}} datoteka se više ne koristi nigdje. Želite li ih izbrisati iz pohrane? Ova radnja se ne može poništiti.",
+        "successToast_one": "{{count}} datoteka je izbrisana iz pohrane.",
+        "successToast_few": "{{count}} datoteke su izbrisane iz pohrane.",
+        "successToast_other": "{{count}} datoteka je izbrisano iz pohrane."
+      },
       "variantImages": "Slike varijanti",
       "showAvailableImages": "Prikaži dostupne slike",
       "availableImages": "Odaberi slike",
@@ -3489,6 +3498,73 @@
     },
     "fields": {
       "value": "Vrijednost"
+    }
+  },
+  "assets": {
+    "domain": "Datoteke",
+    "fields": {
+      "filename": "Naziv datoteke",
+      "altText": "Alt tekst",
+      "size": "Veličina",
+      "access": "Pristup",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Javno",
+      "private": "Privatno"
+    },
+    "create": {
+      "action": "Otpremi",
+      "header": "Otpremi datoteke",
+      "subtitle": "Otpremite datoteke koje želite koristiti u trgovini, poput slika, dokumenata ili bilo koje druge vrste datoteka.",
+      "uploadLabel": "Otpremi datoteke",
+      "uploadHint": "Povucite i ispustite datoteke ovdje ili kliknite za prijenos.",
+      "successToast_one": "{{count}} datoteka je uspješno otpremljena.",
+      "successToast_few": "{{count}} datoteke su uspješno otpremljene.",
+      "successToast_other": "{{count}} datoteka je uspješno otpremljeno."
+    },
+    "edit": {
+      "header": "Uredi datoteku",
+      "subtitle": "Uredite naziv datoteke i alt tekst.",
+      "successToast": "Datoteka {{filename}} je uspješno ažurirana."
+    },
+    "delete": {
+      "confirmation": "Uskoro ćete izbrisati datoteku {{filename}} iz pohrane. Ova radnja se ne može poništiti.",
+      "successToast": "Datoteka {{filename}} je uspješno izbrisana."
+    },
+    "copyUrl": {
+      "action": "Kopiraj URL",
+      "successToast": "URL je kopiran u međuspremnik"
+    },
+    "usedBy": {
+      "header": "Reference",
+      "empty": "Nigdje se ne koristi",
+      "more": "i još {{count}}",
+      "unlink": {
+        "action": "Odspoji",
+        "productWarning": "Ovime se uklanja slika koja koristi ovu datoteku iz proizvoda {{title}}. Datoteka ostaje u pohrani.",
+        "productImageWarning": "Ovime se uklanja slika koja koristi ovu datoteku iz njezina proizvoda. Datoteka ostaje u pohrani.",
+        "referenceWarning": "Ovime se uklanja referenca iz {{name}} na ovu datoteku. Datoteka ostaje u pohrani.",
+        "successToast": "Datoteka je odspojena od {{title}}.",
+        "referenceSuccessToast": "Referenca je uklonjena."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} slika proizvoda",
+        "product_image_few": "{{count}} slike proizvoda",
+        "product_image_other": "{{count}} slika proizvoda"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Stara pohrana",
+      "tooltip": "Ovu datoteku pohranjuje {{provider}}, koji više nije konfigurirani pružatelj datoteka. Da biste je uredili ili izbrisali, ponovno omogućite {{provider}}."
+    },
+    "picker": {
+      "action": "Odaberi iz otpremljenih datoteka",
+      "header": "Odaberi datoteke",
+      "subtitle": "Odaberite postojeće slike koje želite dodati proizvodu."
     }
   },
   "notifications": {

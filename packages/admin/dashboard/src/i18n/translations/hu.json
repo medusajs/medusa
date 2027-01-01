@@ -589,6 +589,13 @@
         "action": "Képek feltöltése"
       },
       "successToast": "A média sikeresen frissítve.",
+      "deleteUnusedFiles": {
+        "title": "Használaton kívüli fájlok törlése",
+        "description_one": "{{count}} fájl már nincs használatban. Szeretné törölni a tárhelyről? Ez a művelet nem vonható vissza.",
+        "description_other": "{{count}} fájl már nincs használatban. Szeretné törölni a tárhelyről? Ez a művelet nem vonható vissza.",
+        "successToast_one": "{{count}} fájl törölve lett a tárhelyről.",
+        "successToast_other": "{{count}} fájl törölve lett a tárhelyről."
+      },
       "variantImages": "Variáns képek",
       "showAvailableImages": "Elérhető képek megjelenítése",
       "availableImages": "Képek kiválasztása",
@@ -4065,6 +4072,71 @@
     },
     "fields": {
       "value": "Érték"
+    }
+  },
+  "assets": {
+    "domain": "Fájlok",
+    "fields": {
+      "filename": "Fájlnév",
+      "altText": "Alternatív szöveg",
+      "size": "Méret",
+      "access": "Hozzáférés",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Nyilvános",
+      "private": "Privát"
+    },
+    "create": {
+      "action": "Fájlok feltöltése",
+      "header": "Fájlok feltöltése",
+      "subtitle": "Töltsön fel fájlokat, amelyeket az áruházban használhat, például képeket, dokumentumokat vagy bármilyen más típusú fájlt.",
+      "uploadLabel": "Fájlok feltöltése",
+      "uploadHint": "Húzza ide a fájlokat, vagy kattintson a feltöltéshez.",
+      "successToast_one": "{{count}} fájl sikeresen feltöltve.",
+      "successToast_other": "{{count}} fájl sikeresen feltöltve."
+    },
+    "edit": {
+      "header": "Fájl szerkesztése",
+      "subtitle": "Szerkessze a fájl nevét és alternatív szövegét.",
+      "successToast": "A(z) {{filename}} fájl sikeresen frissítve."
+    },
+    "delete": {
+      "confirmation": "A(z) {{filename}} fájlt készül törölni a tárhelyről. Ez a művelet nem vonható vissza.",
+      "successToast": "A(z) {{filename}} fájl sikeresen törölve."
+    },
+    "copyUrl": {
+      "action": "URL másolása",
+      "successToast": "Az URL a vágólapra másolva"
+    },
+    "usedBy": {
+      "header": "Hivatkozások",
+      "empty": "Sehol sincs használva",
+      "more": "és még {{count}}",
+      "unlink": {
+        "action": "Leválasztás",
+        "productWarning": "Ez eltávolítja a fájlt használó képet a(z) {{title}} termékből. A fájl a tárhelyen marad.",
+        "productImageWarning": "Ez eltávolítja a fájlt használó képet a termékből. A fájl a tárhelyen marad.",
+        "referenceWarning": "Ez eltávolítja a(z) {{name}} erre a fájlra mutató hivatkozását. A fájl a tárhelyen marad.",
+        "successToast": "A fájl le lett választva a(z) {{title}} termékről.",
+        "referenceSuccessToast": "A hivatkozás eltávolítva."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} termékkép",
+        "product_image_other": "{{count}} termékkép"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Régi tárhely",
+      "tooltip": "Ezt a fájlt a(z) {{provider}} tárolja, amely már nem a konfigurált fájlszolgáltató. A szerkesztéséhez vagy törléséhez engedélyezze újra a(z) {{provider}} szolgáltatót."
+    },
+    "picker": {
+      "action": "Feltöltött fájlok kiválasztása",
+      "header": "Fájlok kiválasztása",
+      "subtitle": "Válassza ki a termékhez adni kívánt meglévő képeket."
     }
   },
   "propertyLabels": {

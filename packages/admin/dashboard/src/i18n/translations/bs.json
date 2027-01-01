@@ -597,6 +597,15 @@
         "action": "Dodajte medije"
       },
       "successToast": "Mediji su uspješno ažurirani.",
+      "deleteUnusedFiles": {
+        "title": "Izbriši nekorištene fajlove",
+        "description_one": "{{count}} fajl se više ne koristi nigdje. Želite li ga izbrisati iz pohrane? Ova radnja se ne može poništiti.",
+        "description_few": "{{count}} fajla se više ne koriste nigdje. Želite li ih izbrisati iz pohrane? Ova radnja se ne može poništiti.",
+        "description_other": "{{count}} fajlova se više ne koriste nigdje. Želite li ih izbrisati iz pohrane? Ova radnja se ne može poništiti.",
+        "successToast_one": "{{count}} fajl je obrisan iz pohrane.",
+        "successToast_few": "{{count}} fajla su obrisana iz pohrane.",
+        "successToast_other": "{{count}} fajlova je obrisano iz pohrane."
+      },
       "variantImages": "Slike varijante",
       "showAvailableImages": "Prikaži dostupne slike",
       "availableImages": "Odaberi slike",
@@ -4129,6 +4138,73 @@
     },
     "fields": {
       "value": "Vrijednost"
+    }
+  },
+  "assets": {
+    "domain": "Fajlovi",
+    "fields": {
+      "filename": "Naziv fajla",
+      "altText": "Alternativni tekst",
+      "size": "Veličina",
+      "access": "Pristup",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Javno",
+      "private": "Privatno"
+    },
+    "create": {
+      "action": "Otpremi",
+      "header": "Otpremi fajlove",
+      "subtitle": "Otpremite fajlove za upotrebu u vašoj prodavnici, kao što su slike, dokumenti ili bilo koja druga vrsta fajla.",
+      "uploadLabel": "Otpremi fajlove",
+      "uploadHint": "Prevucite i ispustite fajlove ovdje ili kliknite da biste ih otpremili.",
+      "successToast_one": "{{count}} fajl je uspješno otpremljen.",
+      "successToast_few": "{{count}} fajla su uspješno otpremljena.",
+      "successToast_other": "{{count}} fajlova je uspješno otpremljeno."
+    },
+    "edit": {
+      "header": "Uredi fajl",
+      "subtitle": "Uredite naziv fajla i alternativni tekst.",
+      "successToast": "Fajl {{filename}} je uspješno ažuriran."
+    },
+    "delete": {
+      "confirmation": "Uskoro ćete obrisati fajl {{filename}} iz pohrane. Ova radnja se ne može poništiti.",
+      "successToast": "Fajl {{filename}} je uspješno obrisan."
+    },
+    "copyUrl": {
+      "action": "Kopiraj URL",
+      "successToast": "URL je kopiran u međuspremnik"
+    },
+    "usedBy": {
+      "header": "Reference",
+      "empty": "Nigdje se ne koristi",
+      "more": "i još {{count}}",
+      "unlink": {
+        "action": "Ukloni vezu",
+        "productWarning": "Ovo uklanja sliku koja koristi ovaj fajl sa proizvoda {{title}}. Fajl ostaje u pohrani.",
+        "productImageWarning": "Ovo uklanja sliku koja koristi ovaj fajl sa proizvoda kojem pripada. Fajl ostaje u pohrani.",
+        "referenceWarning": "Ovo uklanja referencu sa {{name}} na ovaj fajl. Fajl ostaje u pohrani.",
+        "successToast": "Veza između fajla i {{title}} je uklonjena.",
+        "referenceSuccessToast": "Referenca je uklonjena."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} slika proizvoda",
+        "product_image_few": "{{count}} slike proizvoda",
+        "product_image_other": "{{count}} slika proizvoda"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Stara pohrana",
+      "tooltip": "Ovaj fajl pohranjuje {{provider}}, koji više nije konfigurisani provajder fajlova. Da biste ga uredili ili izbrisali, ponovo omogućite {{provider}}."
+    },
+    "picker": {
+      "action": "Odaberi iz otpremljenih fajlova",
+      "header": "Odaberi fajlove",
+      "subtitle": "Odaberite postojeće slike za dodavanje proizvodu."
     }
   },
   "propertyLabels": {

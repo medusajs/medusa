@@ -569,6 +569,11 @@
         "action": "Thêm phương tiện"
       },
       "successToast": "Phương tiện đã được cập nhật thành công.",
+      "deleteUnusedFiles": {
+        "title": "Xóa tệp không sử dụng",
+        "description_other": "{{count}} tệp không còn được sử dụng ở bất kỳ đâu. Bạn có muốn xóa chúng khỏi bộ nhớ không? Hành động này không thể hoàn tác.",
+        "successToast_other": "Đã xóa {{count}} tệp khỏi bộ nhớ."
+      },
       "availableImages": "Chọn ảnh",
       "fileTooLarge": "Một hoặc nhiều tệp vượt quá kích thước tối đa {{size}}: {{name}}",
       "manageImageVariants": "Quản lý biến thể liên quan",
@@ -3367,6 +3372,69 @@
     },
     "fields": {
       "value": "Giá trị"
+    }
+  },
+  "assets": {
+    "domain": "Tệp",
+    "fields": {
+      "filename": "Tên tệp",
+      "altText": "Văn bản thay thế",
+      "size": "Kích thước",
+      "access": "Quyền truy cập",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Công khai",
+      "private": "Riêng tư"
+    },
+    "create": {
+      "action": "Tải lên",
+      "header": "Tải lên tệp",
+      "subtitle": "Tải tệp lên để sử dụng trong cửa hàng, chẳng hạn như hình ảnh, tài liệu hoặc bất kỳ loại tệp nào khác.",
+      "uploadLabel": "Tải tệp lên",
+      "uploadHint": "Kéo và thả tệp vào đây hoặc nhấp để tải lên.",
+      "successToast_other": "{{count}} tệp đã được tải lên thành công."
+    },
+    "edit": {
+      "header": "Chỉnh sửa tệp",
+      "subtitle": "Chỉnh sửa tên tệp và văn bản thay thế của tệp.",
+      "successToast": "Tệp {{filename}} đã được cập nhật thành công."
+    },
+    "delete": {
+      "confirmation": "Bạn sắp xóa tệp {{filename}} khỏi bộ nhớ. Hành động này không thể hoàn tác.",
+      "successToast": "Tệp {{filename}} đã được xóa thành công."
+    },
+    "copyUrl": {
+      "action": "Sao chép URL",
+      "successToast": "URL đã được sao chép vào bộ nhớ tạm"
+    },
+    "usedBy": {
+      "header": "Tham chiếu",
+      "empty": "Chưa được sử dụng ở đâu",
+      "more": "và {{count}} mục khác",
+      "unlink": {
+        "action": "Hủy liên kết",
+        "productWarning": "Thao tác này sẽ xóa hình ảnh sử dụng tệp này khỏi {{title}}. Tệp vẫn được giữ trong bộ nhớ.",
+        "productImageWarning": "Thao tác này sẽ xóa hình ảnh sử dụng tệp này khỏi sản phẩm của nó. Tệp vẫn được giữ trong bộ nhớ.",
+        "referenceWarning": "Thao tác này sẽ xóa tham chiếu từ {{name}} đến tệp này. Tệp vẫn được giữ trong bộ nhớ.",
+        "successToast": "Tệp đã được hủy liên kết khỏi {{title}}.",
+        "referenceSuccessToast": "Tham chiếu đã được xóa."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_other": "{{count}} ảnh sản phẩm"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Bộ nhớ cũ",
+      "tooltip": "Tệp này được lưu trữ bởi {{provider}}, hiện không còn là nhà cung cấp tệp được cấu hình. Để chỉnh sửa hoặc xóa tệp, hãy bật lại {{provider}}."
+    },
+    "picker": {
+      "action": "Chọn từ các tệp đã tải lên",
+      "header": "Chọn tệp",
+      "subtitle": "Chọn hình ảnh hiện có để thêm vào sản phẩm."
     }
   },
   "notifications": {

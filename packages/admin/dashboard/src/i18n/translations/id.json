@@ -588,6 +588,11 @@
         "action": "Tambah media"
       },
       "successToast": "Media berhasil diperbarui.",
+      "deleteUnusedFiles": {
+        "title": "Hapus file yang tidak digunakan",
+        "description_other": "{{count}} file tidak lagi digunakan oleh apa pun. Apakah Anda ingin menghapusnya dari penyimpanan? Tindakan ini tidak dapat dibatalkan.",
+        "successToast_other": "{{count}} file berhasil dihapus dari penyimpanan."
+      },
       "variantImages": "Gambar varian",
       "showAvailableImages": "Tampilkan gambar yang tersedia",
       "availableImages": "Pilih gambar",
@@ -4035,6 +4040,69 @@
     },
     "fields": {
       "value": "Nilai"
+    }
+  },
+  "assets": {
+    "domain": "File",
+    "fields": {
+      "filename": "Nama file",
+      "altText": "Teks alt",
+      "size": "Ukuran",
+      "access": "Akses",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Publik",
+      "private": "Privat"
+    },
+    "create": {
+      "action": "Unggah",
+      "header": "Unggah File",
+      "subtitle": "Unggah file untuk digunakan di seluruh toko Anda, seperti gambar, dokumen, atau jenis file lainnya.",
+      "uploadLabel": "Unggah file",
+      "uploadHint": "Seret dan lepas file di sini atau klik untuk mengunggah.",
+      "successToast_other": "{{count}} file berhasil diunggah."
+    },
+    "edit": {
+      "header": "Edit File",
+      "subtitle": "Edit nama file dan teks alt dari file.",
+      "successToast": "File {{filename}} berhasil diperbarui."
+    },
+    "delete": {
+      "confirmation": "Anda akan menghapus file {{filename}} dari penyimpanan. Tindakan ini tidak dapat dibatalkan.",
+      "successToast": "File {{filename}} berhasil dihapus."
+    },
+    "copyUrl": {
+      "action": "Salin URL",
+      "successToast": "URL disalin ke clipboard"
+    },
+    "usedBy": {
+      "header": "Referensi",
+      "empty": "Tidak digunakan di mana pun",
+      "more": "dan {{count}} lainnya",
+      "unlink": {
+        "action": "Lepas tautan",
+        "productWarning": "Ini akan menghapus gambar yang menggunakan file ini dari {{title}}. File tetap tersimpan di penyimpanan.",
+        "productImageWarning": "Ini akan menghapus gambar yang menggunakan file ini dari produknya. File tetap tersimpan di penyimpanan.",
+        "referenceWarning": "Ini akan menghapus referensi dari {{name}} ke file ini. File tetap tersimpan di penyimpanan.",
+        "successToast": "File berhasil dilepas tautannya dari {{title}}.",
+        "referenceSuccessToast": "Referensi berhasil dihapus."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_other": "{{count}} gambar produk"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Penyimpanan lama",
+      "tooltip": "File ini disimpan oleh {{provider}}, yang tidak lagi menjadi penyedia file yang dikonfigurasi. Untuk mengedit atau menghapusnya, aktifkan kembali {{provider}}."
+    },
+    "picker": {
+      "action": "Pilih dari file yang diunggah",
+      "header": "Pilih File",
+      "subtitle": "Pilih gambar yang sudah ada untuk ditambahkan ke produk."
     }
   },
   "propertyLabels": {

@@ -621,6 +621,13 @@
         "action": "Agregar medios"
       },
       "successToast": "Medios actualizados correctamente.",
+      "deleteUnusedFiles": {
+        "title": "Eliminar archivos no utilizados",
+        "description_one": "{{count}} archivo ya no es utilizado por nada. ¿Quieres eliminarlo del almacenamiento? Esta acción no puede deshacerse.",
+        "description_other": "{{count}} archivos ya no son utilizados por nada. ¿Quieres eliminarlos del almacenamiento? Esta acción no puede deshacerse.",
+        "successToast_one": "{{count}} archivo se eliminó del almacenamiento.",
+        "successToast_other": "{{count}} archivos se eliminaron del almacenamiento."
+      },
       "variantImages": "Imágenes de variante",
       "showAvailableImages": "Mostrar imágenes disponibles",
       "availableImages": "Seleccionar imágenes",
@@ -4194,6 +4201,71 @@
     },
     "fields": {
       "value": "Valor"
+    }
+  },
+  "assets": {
+    "domain": "Archivos",
+    "fields": {
+      "filename": "Nombre de archivo",
+      "altText": "Texto alternativo",
+      "size": "Tamaño",
+      "access": "Acceso",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Público",
+      "private": "Privado"
+    },
+    "create": {
+      "action": "Subir",
+      "header": "Subir archivos",
+      "subtitle": "Sube archivos para usarlos en toda tu tienda, como imágenes, documentos o cualquier otro tipo de archivo.",
+      "uploadLabel": "Subir archivos",
+      "uploadHint": "Arrastra y suelta archivos aquí o haz clic para cargarlos.",
+      "successToast_one": "{{count}} archivo se subió correctamente.",
+      "successToast_other": "{{count}} archivos se subieron correctamente."
+    },
+    "edit": {
+      "header": "Editar archivo",
+      "subtitle": "Edita el nombre de archivo y el texto alternativo del archivo.",
+      "successToast": "El archivo {{filename}} se actualizó correctamente."
+    },
+    "delete": {
+      "confirmation": "Estás a punto de eliminar el archivo {{filename}} del almacenamiento. Esta acción no puede deshacerse.",
+      "successToast": "El archivo {{filename}} se eliminó correctamente."
+    },
+    "copyUrl": {
+      "action": "Copiar URL",
+      "successToast": "URL copiada al portapapeles"
+    },
+    "usedBy": {
+      "header": "Referencias",
+      "empty": "No se usa en ningún lugar",
+      "more": "y {{count}} más",
+      "unlink": {
+        "action": "Desvincular",
+        "productWarning": "Esto elimina la imagen que usa este archivo de {{title}}. El archivo se mantiene en el almacenamiento.",
+        "productImageWarning": "Esto elimina la imagen que usa este archivo del producto. El archivo se mantiene en el almacenamiento.",
+        "referenceWarning": "Esto elimina la referencia de {{name}} a este archivo. El archivo se mantiene en el almacenamiento.",
+        "successToast": "El archivo se desvinculó de {{title}}.",
+        "referenceSuccessToast": "La referencia se eliminó."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} imagen de producto",
+        "product_image_other": "{{count}} imágenes de producto"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Almacenamiento anterior",
+      "tooltip": "Este archivo está almacenado por {{provider}}, que ya no es el proveedor de archivos configurado. Para editarlo o eliminarlo, vuelve a habilitar {{provider}}."
+    },
+    "picker": {
+      "action": "Seleccionar de los archivos subidos",
+      "header": "Seleccionar archivos",
+      "subtitle": "Selecciona las imágenes existentes que quieres agregar al producto."
     }
   },
   "notifications": {

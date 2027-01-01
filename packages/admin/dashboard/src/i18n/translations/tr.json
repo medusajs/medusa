@@ -571,6 +571,13 @@
         "action": "Medya ekle"
       },
       "successToast": "Medya başarıyla güncellendi.",
+      "deleteUnusedFiles": {
+        "title": "Kullanılmayan dosyaları sil",
+        "description_one": "{{count}} dosya artık hiçbir yerde kullanılmıyor. Depolamadan silmek ister misiniz? Bu işlem geri alınamaz.",
+        "description_other": "{{count}} dosya artık hiçbir yerde kullanılmıyor. Depolamadan silmek ister misiniz? Bu işlem geri alınamaz.",
+        "successToast_one": "{{count}} dosya depolamadan silindi.",
+        "successToast_other": "{{count}} dosya depolamadan silindi."
+      },
       "variantImages": "Varyant görselleri",
       "showAvailableImages": "Mevcut görselleri göster",
       "availableImages": "Görselleri seçin",
@@ -3467,6 +3474,71 @@
     },
     "fields": {
       "value": "Değer"
+    }
+  },
+  "assets": {
+    "domain": "Dosyalar",
+    "fields": {
+      "filename": "Dosya adı",
+      "altText": "Alternatif metin",
+      "size": "Boyut",
+      "access": "Erişim",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Herkese açık",
+      "private": "Özel"
+    },
+    "create": {
+      "action": "Yükle",
+      "header": "Dosyaları Yükle",
+      "subtitle": "Mağazanızda kullanmak üzere görseller, belgeler veya diğer her türlü dosyayı yükleyin.",
+      "uploadLabel": "Dosyaları yükle",
+      "uploadHint": "Dosyaları buraya sürükleyip bırakın veya yüklemek için tıklayın.",
+      "successToast_one": "{{count}} dosya başarıyla yüklendi.",
+      "successToast_other": "{{count}} dosya başarıyla yüklendi."
+    },
+    "edit": {
+      "header": "Dosyayı Düzenle",
+      "subtitle": "Dosyanın adını ve alternatif metnini düzenleyin.",
+      "successToast": "Dosya {{filename}} başarıyla güncellendi."
+    },
+    "delete": {
+      "confirmation": "{{filename}} dosyasını depolamadan silmek üzeresiniz. Bu işlem geri alınamaz.",
+      "successToast": "Dosya {{filename}} başarıyla silindi."
+    },
+    "copyUrl": {
+      "action": "URL'yi kopyala",
+      "successToast": "URL panoya kopyalandı"
+    },
+    "usedBy": {
+      "header": "Referanslar",
+      "empty": "Hiçbir yerde kullanılmıyor",
+      "more": "ve {{count}} tane daha",
+      "unlink": {
+        "action": "Bağlantıyı kaldır",
+        "productWarning": "Bu, bu dosyayı kullanan görseli {{title}} ürününden kaldırır. Dosya depolamada kalır.",
+        "productImageWarning": "Bu, bu dosyayı kullanan görseli ürününden kaldırır. Dosya depolamada kalır.",
+        "referenceWarning": "Bu, {{name}} kaydından bu dosyaya olan referansı kaldırır. Dosya depolamada kalır.",
+        "successToast": "Dosyanın {{title}} ile bağlantısı kaldırıldı.",
+        "referenceSuccessToast": "Referans kaldırıldı."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} ürün görseli",
+        "product_image_other": "{{count}} ürün görseli"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Eski depolama",
+      "tooltip": "Bu dosya, artık yapılandırılmış dosya sağlayıcısı olmayan {{provider}} tarafından depolanıyor. Düzenlemek veya silmek için {{provider}} sağlayıcısını yeniden etkinleştirin."
+    },
+    "picker": {
+      "action": "Yüklenmiş dosyalardan seç",
+      "header": "Dosyaları seç",
+      "subtitle": "Ürüne eklemek için mevcut görselleri seçin."
     }
   },
   "notifications": {

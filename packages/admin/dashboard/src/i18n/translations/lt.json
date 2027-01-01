@@ -605,6 +605,17 @@
         "action": "Pridėti nuotraukas"
       },
       "successToast": "Nuotraukos sėkmingai atnaujintos.",
+      "deleteUnusedFiles": {
+        "title": "Ištrinti nenaudojamus failus",
+        "description_one": "{{count}} failas nebenaudojamas nė vienoje vietoje. Ar norite ištrinti jį iš saugyklos? Šio veiksmo pasekmės neatstatomos.",
+        "description_few": "{{count}} failai nebenaudojami nė vienoje vietoje. Ar norite ištrinti juos iš saugyklos? Šio veiksmo pasekmės neatstatomos.",
+        "description_many": "{{count}} failai nebenaudojami nė vienoje vietoje. Ar norite ištrinti juos iš saugyklos? Šio veiksmo pasekmės neatstatomos.",
+        "description_other": "{{count}} failų nebenaudojama nė vienoje vietoje. Ar norite ištrinti juos iš saugyklos? Šio veiksmo pasekmės neatstatomos.",
+        "successToast_one": "{{count}} failas ištrintas iš saugyklos.",
+        "successToast_few": "{{count}} failai ištrinti iš saugyklos.",
+        "successToast_many": "{{count}} failai ištrinti iš saugyklos.",
+        "successToast_other": "{{count}} failų ištrinta iš saugyklos."
+      },
       "variantImages": "Varianto nuotraukos",
       "showAvailableImages": "Rodyti galimas nuotraukas",
       "availableImages": "Pasirinkti nuotraukas",
@@ -4196,6 +4207,75 @@
     },
     "fields": {
       "value": "Reikšmė"
+    }
+  },
+  "assets": {
+    "domain": "Failai",
+    "fields": {
+      "filename": "Failo pavadinimas",
+      "altText": "Alternatyvus tekstas",
+      "size": "Dydis",
+      "access": "Prieiga",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Viešas",
+      "private": "Privatus"
+    },
+    "create": {
+      "action": "Įkelti",
+      "header": "Įkelti failus",
+      "subtitle": "Įkelkite failus, kuriuos galėsite naudoti visoje parduotuvėje, pavyzdžiui, nuotraukas, dokumentus ar bet kokio kito tipo failus.",
+      "uploadLabel": "Įkelti failus",
+      "uploadHint": "Atvilkite failus čia arba spustelėkite, kad įkeltumėte.",
+      "successToast_one": "{{count}} failas sėkmingai įkeltas.",
+      "successToast_few": "{{count}} failai sėkmingai įkelti.",
+      "successToast_many": "{{count}} failai sėkmingai įkelti.",
+      "successToast_other": "{{count}} failų sėkmingai įkelta."
+    },
+    "edit": {
+      "header": "Redaguoti failą",
+      "subtitle": "Redaguokite failo pavadinimą ir alternatyvųjį tekstą.",
+      "successToast": "Failas {{filename}} sėkmingai atnaujintas."
+    },
+    "delete": {
+      "confirmation": "Ketinate ištrinti failą {{filename}} iš saugyklos. Šio veiksmo pasekmės neatstatomos.",
+      "successToast": "Failas {{filename}} sėkmingai ištrintas."
+    },
+    "copyUrl": {
+      "action": "Kopijuoti URL",
+      "successToast": "URL nukopijuotas į iškarpinę"
+    },
+    "usedBy": {
+      "header": "Naudojimo vietos",
+      "empty": "Niekur nenaudojamas",
+      "more": "ir dar {{count}}",
+      "unlink": {
+        "action": "Atsieti",
+        "productWarning": "Tai pašalins nuotrauką, naudojančią šį failą, iš {{title}}. Failas liks saugykloje.",
+        "productImageWarning": "Tai pašalins nuotrauką, naudojančią šį failą, iš jos prekės. Failas liks saugykloje.",
+        "referenceWarning": "Tai pašalins nuorodą iš {{name}} į šį failą. Failas liks saugykloje.",
+        "successToast": "Failas atsietas nuo {{title}}.",
+        "referenceSuccessToast": "Nuoroda pašalinta."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} prekės nuotrauka",
+        "product_image_few": "{{count}} prekės nuotraukos",
+        "product_image_many": "{{count}} prekės nuotraukos",
+        "product_image_other": "{{count}} prekių nuotraukų"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Senoji saugykla",
+      "tooltip": "Šis failas saugomas naudojant {{provider}}, kuris nebėra sukonfigūruotas failų teikėjas. Norėdami jį redaguoti ar ištrinti, vėl įjunkite {{provider}}."
+    },
+    "picker": {
+      "action": "Pasirinkti iš įkeltų failų",
+      "header": "Pasirinkti failus",
+      "subtitle": "Pasirinkite esamas nuotraukas, kurias norite pridėti prie prekės."
     }
   },
   "propertyLabels": {

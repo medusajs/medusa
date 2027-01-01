@@ -574,6 +574,13 @@
         "action": "Lägg till media"
       },
       "successToast": "Media har uppdaterats.",
+      "deleteUnusedFiles": {
+        "title": "Ta bort oanvända filer",
+        "description_one": "{{count}} fil används inte längre av något. Vill du ta bort den från lagringen? Den här åtgärden kan inte ångras.",
+        "description_other": "{{count}} filer används inte längre av något. Vill du ta bort dem från lagringen? Den här åtgärden kan inte ångras.",
+        "successToast_one": "{{count}} fil har tagits bort från lagringen.",
+        "successToast_other": "{{count}} filer har tagits bort från lagringen."
+      },
       "variantImages": "Variantbilder",
       "showAvailableImages": "Visa tillgängliga bilder",
       "availableImages": "Välj bilder",
@@ -4045,6 +4052,71 @@
     },
     "fields": {
       "value": "Värde"
+    }
+  },
+  "assets": {
+    "domain": "Filer",
+    "fields": {
+      "filename": "Filnamn",
+      "altText": "Alt-text",
+      "size": "Storlek",
+      "access": "Åtkomst",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Publik",
+      "private": "Privat"
+    },
+    "create": {
+      "action": "Ladda upp",
+      "header": "Ladda upp filer",
+      "subtitle": "Ladda upp filer att använda i din butik, till exempel bilder, dokument eller andra filtyper.",
+      "uploadLabel": "Ladda upp filer",
+      "uploadHint": "Dra och släpp filer här eller klicka för att ladda upp.",
+      "successToast_one": "{{count}} fil har laddats upp.",
+      "successToast_other": "{{count}} filer har laddats upp."
+    },
+    "edit": {
+      "header": "Redigera fil",
+      "subtitle": "Redigera filnamnet och alt-texten för filen.",
+      "successToast": "Filen {{filename}} har uppdaterats."
+    },
+    "delete": {
+      "confirmation": "Du håller på att ta bort filen {{filename}} från lagringen. Den här åtgärden kan inte ångras.",
+      "successToast": "Filen {{filename}} har tagits bort."
+    },
+    "copyUrl": {
+      "action": "Kopiera URL",
+      "successToast": "URL har kopierats till urklipp"
+    },
+    "usedBy": {
+      "header": "Referenser",
+      "empty": "Används inte någonstans",
+      "more": "och {{count}} till",
+      "unlink": {
+        "action": "Koppla bort",
+        "productWarning": "Det här tar bort bilden som använder den här filen från {{title}}. Filen finns kvar i lagringen.",
+        "productImageWarning": "Det här tar bort bilden som använder den här filen från produkten. Filen finns kvar i lagringen.",
+        "referenceWarning": "Det här tar bort referensen från {{name}} till den här filen. Filen finns kvar i lagringen.",
+        "successToast": "Filen kopplades bort från {{title}}.",
+        "referenceSuccessToast": "Referensen har tagits bort."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} produktbild",
+        "product_image_other": "{{count}} produktbilder"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Gammal lagring",
+      "tooltip": "Den här filen lagras av {{provider}}, som inte längre är konfigurerad filleverantör. För att redigera eller ta bort den behöver du aktivera {{provider}} igen."
+    },
+    "picker": {
+      "action": "Välj från uppladdade filer",
+      "header": "Välj filer",
+      "subtitle": "Välj befintliga bilder att lägga till på produkten."
     }
   },
   "propertyLabels": {
