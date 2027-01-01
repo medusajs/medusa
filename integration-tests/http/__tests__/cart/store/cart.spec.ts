@@ -261,6 +261,48 @@ medusaIntegrationTestRunner({
           )
         })
 
+        it("should not expose the details of a guest customer matched by email", async () => {
+          await api.post(
+            "/admin/customers",
+            {
+              email: "guest@example.com",
+              first_name: "Guest",
+              last_name: "Customer",
+              phone: "+10000000000",
+              company_name: "Guest Company",
+              metadata: { note: "internal" },
+            },
+            adminHeaders
+          )
+
+          const response = await api
+            .post(
+              `/store/carts?fields=*customer`,
+              { region_id: region.id, email: "guest@example.com" },
+              storeHeaders
+            )
+            .catch((e) => e.response)
+
+          const customer = response.data.cart?.customer ?? {}
+          expect(customer.first_name).toBeUndefined()
+          expect(customer.last_name).toBeUndefined()
+          expect(customer.phone).toBeUndefined()
+          expect(customer.company_name).toBeUndefined()
+          expect(customer.metadata).toBeUndefined()
+
+          const explicitFields = await api
+            .post(
+              `/store/carts?fields=+customer.first_name,+customer.metadata`,
+              { region_id: region.id, email: "guest@example.com" },
+              storeHeaders
+            )
+            .catch((e) => e.response)
+
+          const explicitCustomer = explicitFields.data.cart?.customer ?? {}
+          expect(explicitCustomer.first_name).toBeUndefined()
+          expect(explicitCustomer.metadata).toBeUndefined()
+        })
+
         it("should throw when the shipping address country is not within the region", async () => {
           const response = await api
             .post(
