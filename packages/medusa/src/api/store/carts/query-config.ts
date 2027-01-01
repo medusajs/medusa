@@ -143,7 +143,6 @@ export const allowedStoreCartExtraFields = [
   "items",
   "region",
   "promotions",
-  "customer",
   "shipping_methods",
   "shipping_address",
   "billing_address",
