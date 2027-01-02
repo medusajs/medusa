@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
   returns: [] as unknown[],
   claims: [] as unknown[],
   exchanges: [] as unknown[],
+  canUpdate: false,
 }))
 
 vi.mock("react-i18next", () => ({
@@ -58,7 +59,7 @@ vi.mock("../../../../../hooks/api/exchanges", () => ({
 }))
 
 vi.mock("../../../../../hooks/use-resource-permissions", () => {
-  const permissions = () => ({ canRead: true, canUpdate: false })
+  const permissions = () => ({ canRead: true, canUpdate: mocks.canUpdate })
   return {
     useFulfillmentPermissions: permissions,
     useOrderChangePermissions: permissions,
@@ -91,7 +92,46 @@ describe("OrderTimeline", () => {
     mocks.returns = []
     mocks.claims = []
     mocks.exchanges = []
+    mocks.canUpdate = false
     cleanup()
+  })
+
+  it("shows the cancel action for a claim that isn't canceled", () => {
+    mocks.canUpdate = true
+    mocks.claims = [
+      {
+        id: "claim_1",
+        order_id: "order_1",
+        created_at: "2024-01-01T00:00:00.000Z",
+        canceled_at: null,
+        additional_items: [],
+      },
+    ]
+
+    renderTimeline()
+
+    expect(screen.getByText("orders.activity.events.claim.created")).toBeTruthy()
+    expect(screen.getByText("actions.cancel")).toBeTruthy()
+  })
+
+  it("hides the cancel action for a canceled claim", () => {
+    mocks.canUpdate = true
+    mocks.claims = [
+      {
+        id: "claim_1",
+        order_id: "order_1",
+        created_at: "2024-01-01T00:00:00.000Z",
+        canceled_at: "2024-01-02T00:00:00.000Z",
+        additional_items: [],
+      },
+    ]
+
+    renderTimeline()
+
+    expect(
+      screen.getByText("orders.activity.events.claim.canceled")
+    ).toBeTruthy()
+    expect(screen.queryByText("actions.cancel")).toBeNull()
   })
 
   it("shows a claim's returned items as items to return and its additional items as items to send", () => {

@@ -965,7 +965,7 @@ const ClaimBody = ({
   const prompt = usePrompt()
   const { t } = useTranslation()
 
-  const isCanceled = !!claim.created_at
+  const isCanceled = !!claim.canceled_at
 
   const { canUpdate: canUpdateOrder } = useOrderPermissions()
   const { canUpdate: canUpdateClaim } = useOrderClaimPermissions()
