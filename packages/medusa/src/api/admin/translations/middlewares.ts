@@ -21,7 +21,7 @@ export const adminTranslationsRoutesMiddlewares: MiddlewareRoute[] = [
   {
     // Match all translations routes except the settings subtree, which is
     // guarded by its own `translation_setting` policy below.
-    matcher: /^\/admin\/translations(?!\/settings(\/|$))(\/.*)?$/,
+    matcher: /^\/admin\/translations(?!\/settings(\/|$))(\/.*)?$/i,
     middlewares: [
       authorize([
         {
@@ -33,7 +33,7 @@ export const adminTranslationsRoutesMiddlewares: MiddlewareRoute[] = [
   },
   {
     // Match the settings route itself and everything below it.
-    matcher: /^\/admin\/translations\/settings(\/|$)/,
+    matcher: /^\/admin\/translations\/settings(\/|$)/i,
     middlewares: [
       authorize([
         {
