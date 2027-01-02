@@ -10,7 +10,7 @@ import { SearchResult } from "./result"
  */
 export interface ProviderSearchQuery extends Omit<
   SearchQuery,
-  "entity" | "fields"
+  "entity" | "fields" | "scope_filters"
 > {
   /**
    * The resolved definition of the index to query. Use its `physical_name` as

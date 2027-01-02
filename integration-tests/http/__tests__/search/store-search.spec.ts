@@ -398,6 +398,29 @@ medusaIntegrationTestRunner({
         })
       })
 
+      it("keeps the endpoint's product filters on disjunctive facets", async () => {
+        const response = await search({
+          queries: [
+            {
+              entity: "product",
+              fields: ["id"],
+              filters: { q: "zephyr" },
+              search_options: { facets: ["status"], disjunctive_facets: true },
+            },
+          ],
+        })
+
+        expect(response.status).toEqual(200)
+        expect(response.data.results[0].hits).toEqual([
+          expect.objectContaining({ id: shirt.id }),
+        ])
+        // "Zephyr Draft" is in the key's sales channel but not published.
+        expect(response.data.results[0].facets.status).toEqual({
+          type: "value",
+          values: [{ value: "published", count: 1 }],
+        })
+      })
+
       it("rejects an unknown search option", async () => {
         const error = await search({
           queries: [
