@@ -217,6 +217,29 @@ export function normalizeSearchQuery({
     typeof facet === "string" ? { field: facet, type: "value" as const } : facet
   )
 
+  // Highlights hand back field text, so `true` only covers the searched fields
+  // the index can also return.
+  if (searchOptions.highlight === true) {
+    const fieldMap = buildFieldMap(index)
+    const searched =
+      searchOptions.attributes_to_search_on ??
+      flattenFields(index.fields)
+        .filter(({ field }) => isSearchable(field))
+        .map(({ path }) => path)
+    const highlighted = searched.filter((path) => {
+      const known = fieldMap.get(path)
+      return !!known && isRetrievableField(known.field)
+    })
+
+    if (highlighted.length < searched.length) {
+      if (highlighted.length) {
+        searchOptions.highlight = { fields: highlighted }
+      } else {
+        delete searchOptions.highlight
+      }
+    }
+  }
+
   if (searchOptions.vector && !searchOptions.vector.field) {
     const vectorFields = flattenFields(index.fields).filter(
       ({ field }) => field.type === "vector"
@@ -338,6 +361,22 @@ export function buildDisjunctiveFacetQueries(
   return { base, per_facet: perFacet }
 }
 
+// ANDs the caller's `scope_filters` into a query's filters. Applied after the
+// disjunctive facet expansion, so no facet query relaxes them.
+export function withScopeFilters(
+  query: SearchTypes.ProviderSearchQuery,
+  scope: SearchTypes.SearchFilters | undefined
+): SearchTypes.ProviderSearchQuery {
+  if (!scope || !Object.keys(scope).length) {
+    return query
+  }
+
+  return {
+    ...query,
+    filters: query.filters ? { $and: [scope, query.filters] } : scope,
+  }
+}
+
 export function mergeDisjunctiveFacetResults({
   base,
   per_facet,
@@ -448,6 +487,18 @@ export function validateFieldUsage({
     const field = lookup(path, "search_options.attributes_to_search_on")
     if (!isSearchable(field)) {
       fail(`Field "${path}" is not searchable on search index "${index.name}"`)
+    }
+  }
+
+  const highlight = query.search_options?.highlight
+  if (highlight && highlight !== true) {
+    for (const path of highlight.fields) {
+      const field = lookup(path, "search_options.highlight")
+      if (!isRetrievableField(field)) {
+        fail(
+          `Field "${path}" is not retrievable on search index "${index.name}"`
+        )
+      }
     }
   }
 

@@ -39,6 +39,7 @@ import {
   SearchIndexState,
   SearchSyncStatus,
   validateFieldUsage,
+  withScopeFilters,
 } from "@utils"
 import {
   ActiveIndexVersion,
@@ -264,9 +265,13 @@ export default class SearchModuleService
         // Whether the *provider* can serve the query is the provider's call, made
         // while it translates. This only checks the query against the definition,
         // which is provider-independent.
-        validateFieldUsage({ index, query: normalized })
+        const scope = query.scope_filters
+        validateFieldUsage({
+          index,
+          query: withScopeFilters(normalized, scope),
+        })
 
-        return { normalized, provider }
+        return { normalized, provider, scope }
       })
     )
 
@@ -281,19 +286,27 @@ export default class SearchModuleService
 
     const flattened: FlatQuery[] = []
 
-    prepared.forEach(({ normalized, provider }, originalIndex) => {
+    prepared.forEach(({ normalized, provider, scope }, originalIndex) => {
       if (!normalized.search_options?.disjunctive_facets) {
-        flattened.push({ provider, query: normalized, originalIndex })
+        flattened.push({
+          provider,
+          query: withScopeFilters(normalized, scope),
+          originalIndex,
+        })
         return
       }
 
       const { base, per_facet } = buildDisjunctiveFacetQueries(normalized)
-      flattened.push({ provider, query: base, originalIndex })
+      flattened.push({
+        provider,
+        query: withScopeFilters(base, scope),
+        originalIndex,
+      })
 
       for (const [field, facetQuery] of per_facet) {
         flattened.push({
           provider,
-          query: facetQuery,
+          query: withScopeFilters(facetQuery, scope),
           originalIndex,
           facetField: field,
         })

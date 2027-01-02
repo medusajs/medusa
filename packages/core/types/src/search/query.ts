@@ -307,6 +307,14 @@ export interface SearchQuery<TEntry extends string = string> {
   filters?: SearchFilters
 
   /**
+   * Filters the query is always narrowed by, combined with `filters` using AND.
+   * Unlike `filters`, they are kept when `disjunctive_facets` relaxes the
+   * filter on a faceted field, so a caller can scope a query without a facet
+   * widening past that scope.
+   */
+  scope_filters?: SearchFilters
+
+  /**
    * How the results are paginated and sorted.
    */
   pagination?: SearchPagination

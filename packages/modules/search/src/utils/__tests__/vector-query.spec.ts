@@ -178,3 +178,73 @@ describe("query.search vector options", () => {
     expect(normalized.attributes_to_retrieve).toContain("title")
   })
 })
+
+describe("query.search highlight options", () => {
+  const withNotes: SearchTypes.ResolvedSearchIndexDefinition = {
+    ...index,
+    fields: {
+      ...index.fields,
+      notes: { type: "text", searchable: true, retrievable: false },
+    },
+  }
+
+  it("rejects highlighting a field that isn't retrievable", () => {
+    const normalized = normalizeSearchQuery({
+      query: {
+        entity: "product",
+        filters: { q: "secret" },
+        search_options: { highlight: { fields: ["notes"], snippet: true } },
+      },
+      index: withNotes,
+    })
+
+    expect(() =>
+      validateFieldUsage({ index: withNotes, query: normalized })
+    ).toThrow(`Field "notes" is not retrievable on search index "product"`)
+  })
+
+  it("highlights only retrievable fields when highlight is true", () => {
+    const normalized = normalizeSearchQuery({
+      query: {
+        entity: "product",
+        filters: { q: "secret" },
+        search_options: { highlight: true },
+      },
+      index: withNotes,
+    })
+
+    expect(normalized.search_options?.highlight).toEqual({ fields: ["title"] })
+    expect(() =>
+      validateFieldUsage({ index: withNotes, query: normalized })
+    ).not.toThrow()
+  })
+
+  it("drops highlight: true when no searched field is retrievable", () => {
+    const normalized = normalizeSearchQuery({
+      query: {
+        entity: "product",
+        filters: { q: "secret" },
+        search_options: {
+          highlight: true,
+          attributes_to_search_on: ["notes"],
+        },
+      },
+      index: withNotes,
+    })
+
+    expect(normalized.search_options?.highlight).toBeUndefined()
+  })
+
+  it("keeps highlight: true when every searched field is retrievable", () => {
+    const normalized = normalizeSearchQuery({
+      query: {
+        entity: "product",
+        filters: { q: "shoe" },
+        search_options: { highlight: true },
+      },
+      index,
+    })
+
+    expect(normalized.search_options?.highlight).toBe(true)
+  })
+})

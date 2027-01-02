@@ -85,6 +85,8 @@ yarn migration:create                       # after any change in src/models
 - `src/joiner-config.ts` must keep `models: []`; otherwise `defineJoinerConfig` discovers `src/models` from disk and makes the bookkeeping models linkable.
 - Index definitions are resolved once in the constructor; nothing registers an index at runtime.
 - Seeding on application start runs only in worker mode (`worker_mode !== "server"`) and when `seed_on_start` isn't `false`, is fire-and-forget, and only seeds indexes already migrated. Errors are logged as `[Search] Failed to seed search indexes`.
+- `disjunctive_facets` drops every predicate on the faceted field from `filters`. Filters a caller must always apply (e.g. `/store/search`'s published status and sales channels) go in `scope_filters`, which the module ANDs into every query after the expansion. Providers never see `scope_filters`.
+- Highlighting only covers retrievable fields: `validateFieldUsage` rejects a `retrievable: false` field in `highlight.fields`, and `normalizeSearchQuery` narrows `highlight: true` to the searched fields the index can return.
 - `deleteDocuments` throws `INVALID_DATA` without `filters`; use `{ id: [...] }` or a reindex.
 - Registering the same provider identifier twice throws; `default_provider` naming an unregistered provider throws at boot.
 - Reads use a cached active version and retry once on `NOT_FOUND` (`withActiveIndexRetry`); writes resolve it with `fresh: true`.

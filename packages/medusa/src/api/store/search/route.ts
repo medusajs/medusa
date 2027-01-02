@@ -96,15 +96,22 @@ export const POST = async (
 
   // Every selected field is retrievable, so `query.search` never expands the
   // hits through the graph.
+  // The endpoint's own filters go in `scope_filters`, which disjunctive facets
+  // never relax.
   const results = await query.search(
-    queries.map((searchQuery, i) => ({
-      ...searchQuery,
-      filters: mergeSearchFilters(
-        plans[i].productFilters,
-        plans[i].filters,
-        searchQuery.filters
-      ),
-    }))
+    queries.map((searchQuery, i) => {
+      const { q, ...scope } =
+        mergeSearchFilters(plans[i].productFilters, plans[i].filters) ?? {}
+
+      return {
+        ...searchQuery,
+        filters: mergeSearchFilters(
+          isPresent(q) ? { q } : undefined,
+          searchQuery.filters
+        ),
+        scope_filters: isPresent(scope) ? scope : undefined,
+      }
+    })
   )
 
   res.json({
